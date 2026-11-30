@@ -1,0 +1,79 @@
+# AGENTS.md
+
+給在這個資料夾工作的 AI 代理（Claude Code、Codex 等）。這裡只放**長期有效的規則**；目前進度、發布網址、待辦寫在 `交接.md`（只在本機，不進 git），開工前一併讀過。
+
+## 一律用繁體中文
+
+回覆、文件、commit 訊息、網站內容都用繁體中文（台灣用語）。高中教程的 OCR 是簡體，轉寫時改成繁體。
+
+## 專案是什麼
+
+給台灣數學教育圈的競賽數學知識平台。重點是證明寫作與思路，不做按鈕式測驗。
+
+- 四大領域：A 代數、N 數論、C 組合、G 幾何；單元編號如 `G-4-3`。G 分為綜合法（G-1～G-6）、計算法（G-7、G-8）、立體（G-9）、不等式（G-10）。
+- 難度四級：C 最基礎、B 偏低、A 有難度、S 挑戰。依解法複雜度估計；評級不能假設學生會做大數計算。
+- 年級、課綱只當輕量標籤（`data/curriculum.txt`）。
+- 一題可多解，每個解法連到用到的單元，單元頁自動產生反向連結並標「另有他解」。也可依考卷（比賽、年份）瀏覽。
+- 幾何題附可拖動的互動圖，輔助線、輔助圓用按鈕切換；另有畫板讓學生自己畫線、畫圓、量角度。
+- 網站分兩站：競賽站（現在做）與基礎大眾站（之後再做）。
+
+## 著作權（一定要遵守）
+
+網站會公開。
+
+- 講解、定理說明、證明、詳解**一律用自己的話重寫**，不逐字翻譯或照抄原書。
+- 題目敘述可以翻譯，但要標出處：比賽名稱、年份、題號，以及資料來源（書名、講次、題號）。
+- 掃描書、OCR、講義原文、官方 PDF 原檔只留在本機。**不要改動 `.gitignore` 的排除規則**，也不要把這些檔案加進 git。
+- 原題庫的原文公式可能失真，放進單元頁前先對照官方 PDF 改寫成正確的 LaTeX。
+
+## 寫作風格（使用者指定）
+
+- 從最小的情形開始：二次 → 三次 → 看出規律 → 一般式，不要直接丟一般式。
+- 每個例子要有完整題目情境，不寫只有懂的人才看得懂的片段。
+- 連續推導寫成同一個 `aligned`，等號對齊。
+- 標題裡的數學也用 `$…$`，不用 Unicode 上下標。
+- 「顯然／易知／同理」一律寫成 `⟦顯然｜拆解⟧`，網頁上顯示 ▼ 可展開。
+- 書本編譯的完整規範在 `docs/書本編譯規範.md`，動 `data/books/`、`data/units/` 前必讀。
+
+## 檔案配置
+
+| 位置 | 內容 |
+|---|---|
+| `math-map.html` | 網站本體（單元地圖、書本、AMC 課程、依考卷、畫板）。`index.html` 轉到這裡 |
+| `data/books/<cz\|gz>/L<NN>.txt` | 書本入口：初中／高中教程逐講重寫 |
+| `data/units/<單元>/<book>-L<NN>.txt` | 單元入口：消化後的重點圖卡 |
+| `data/amc_zh/chNN.txt` | AMC 課程中譯與重寫，一章一檔，格式見 `tools/build_amc_course.py` 開頭 |
+| `data/bank_zh/<IMO\|APMO>-<年>.txt` | 題庫中譯 |
+| `data/curriculum.txt` | 單元的課綱／競賽階段標註 |
+| `data/imo.json`、`data/apmo.json`、`data/amc_index.json` | 原題索引 |
+| `books/*.js`、`amc/course.js`、`amc/fig/`、`bank/zh.js`、`curric.js` | **建置產物**，不要手改，改來源再重建 |
+| `docs/` | 書本編譯規範、題目來源調查 |
+| `tools/` | 抽取、建置、檢查腳本 |
+
+## 建置與檢查
+
+Python 一律加 `-I`。改了來源檔就重建對應產物，並和來源一起 commit。
+
+| 改了什麼 | 執行 |
+|---|---|
+| `data/books/`、`data/units/` | `python -I tools/build_books.py`，再 `python -I tools/check_books.py` |
+| 附圖 | `python -I tools/check_figs.py <舊版 commit> [檔案 ...]` 比對前後差異 |
+| `data/amc_zh/` | `python -I tools/build_amc_course.py` |
+| `data/bank_zh/` | `python -I tools/build_bank_zh.py` |
+| `data/curriculum.txt` | `python -I tools/build_curriculum.py` |
+| IMO／APMO 原題 | `ext.py` → `parse_imo.py`／`parse_apmo.py` → `build_bank.py` |
+| AMC 講義重抽 | `parse_amc_book.py` → `amc_figs.py` → `build_amc_course.py` |
+| OCR | `render_pages.py` → `ocr_win.ps1` → `ocr_clean.py` |
+
+本機預覽：`.claude/launch.json` 的 `static`（`python -m http.server 8765`），開 `http://localhost:8765/math-map.html`。
+
+## Git 與工作階段
+
+- 在 `main` 上工作；平行工作階段用各自的 worktree 分支，完成後合併回 `main`，合併 commit 寫成「合併：<分支名>（做了什麼）」。
+- **不要 push**，也不要自行發布網站；怎麼發布由使用者決定（目前狀態見 `交接.md`）。
+- 大量轉譯工作先用 Haiku（low effort）開一個工作階段試一章，沒問題再全部交給 Haiku。
+- 同一批檔案一次只讓一個工作階段寫。
+
+## 維護這份檔案
+
+定下新的長期規則（使用者說「以後都…」或「一律…」）時更新這裡；只是進度或一次性的事寫進 `交接.md`。
