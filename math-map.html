@@ -1297,7 +1297,7 @@ function bookReady(id) { return need(`books/${id}.js`, () => window.BOOK_DATA &&
 
 function viewBooks() {
   const ids = Object.keys(BOOKS), ready = ids.map(bookReady).every(Boolean);
-  const head = `<div><h1>書本</h1><p class="lead">把競賽教程「解壓縮」：保留原書的講次順序，補上省略的步驟與附圖，數學式全部重新排版。講解與詳解由本站重寫，題目標明原書出處。</p></div>${entries('books')}${resumeBox()}`;
+  const head = `<div><h1>書本</h1><p class="lead">把競賽教程「解壓縮」：保留原書的講次順序，補上省略的步驟與附圖，數學式全部重新排版。講解與詳解由本站重寫，題目標明原書出處。</p></div>${BOOK_SITE ? '' : entries('books')}${resumeBox()}`;
   if (!ready) return head + waitMsg(`books/${ids.find(i => !(window.BOOK_DATA && window.BOOK_DATA[i]))}.js`);
   return head + myMarks() + ids.map(id => { const B = window.BOOK_DATA[id], r = readLog(), n = B.lectures.filter(l => r.done[`${id}-${l.no}`]).length;
     return `<section class="panel"><div class="bankhead"><h2><a href="#book-${id}">${esc(B.title)}</a></h2><span class="note">${n ? `你已看完 ${n}／${B.lectures.length} 講` : `共 ${B.lectures.length} 講`}</span></div>
@@ -1395,12 +1395,27 @@ window.addEventListener('hashchange', closeStudy);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && study) closeStudy(); });
 
 /* ===================== ROUTER ===================== */
+/* 學生站：learn.html 轉到 math-map.html?site=learn，只顯示兩本教程與 AMC 講義；
+   單元地圖、考卷等尚未完成的內容不開放，頁面裡指向它們的連結改成純文字 */
+const BOOK_SITE = new URLSearchParams(location.search).get('site') === 'learn';
+const LEARN_OK = /^(home|books|book-(cz|gz)(-\d+)?|amc(-\d+)?)?$/;
+function learnStrip(root) {
+  root.querySelectorAll('a[href^="#"]').forEach(a => { if (LEARN_OK.test(a.getAttribute('href').slice(1))) return;
+    const s = document.createElement('span'); s.innerHTML = a.innerHTML; a.replaceWith(s); });
+  root.querySelectorAll('a[href^="math-map.html"]').forEach(a => a.removeAttribute('href'));
+}
+if (BOOK_SITE) {
+  document.title = '競賽學習站';
+  document.querySelector('.brand').textContent = '競賽學習站';
+  document.getElementById('nav').innerHTML = '<a href="#books" data-k="books">書本</a><a href="#book-cz" data-k="cz">初中教程</a><a href="#book-gz" data-k="gz">高中教程</a><a href="#amc" data-k="amc">AMC 講義</a>';
+}
 function route(keep) {
   boards.forEach(b => { try { if (b._ro) b._ro.disconnect(); JXG.JSXGraph.freeBoard(b); } catch (_) {} }); boards = [];
   gbPage.forEach(g => g.destroy()); gbPage = [];
   const h = (location.hash || '#home').slice(1);
   let html, key = h; curLecture = null;
-  if (h === 'home' || h === '') html = viewHome();
+  if (BOOK_SITE && (!LEARN_OK.test(h) || h === 'home' || h === '' || h === 'books')) { html = viewBooks() + `<section class="panel"><div class="bankhead"><h2><a href="#amc">AMC 10/12 講義</a></h2><span class="note">OmegaLearn</span></div><p class="note">排列組合、機率、代數、數論、幾何，一章一個主題，附例題與練習題。</p></section>`; key = 'books'; }
+  else if (h === 'home' || h === '') html = viewHome();
   else if (h === 'map') html = viewMap();
   else if (h === 'exams') html = viewExams();
   else if (h === 'board') html = viewBoard();
@@ -1417,9 +1432,11 @@ function route(keep) {
   else if (/^bank-(IMO|APMO)-\d{4}$/.test(h)) { const [, k, y] = h.split('-'); html = viewBankYear(k, +y); key = 'exams'; }
   else html = viewNotFound();
   app.innerHTML = html;
+  if (BOOK_SITE && /^book-(cz|gz)/.test(h)) key = h.slice(5, 7);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
   if (keep !== true) window.scrollTo(0, 0);
   addStudyButtons(app);
+  if (BOOK_SITE) learnStrip(app);
   if (window.JXG) app.querySelectorAll('.demo').forEach(el => { const f = DEMOS[el.dataset.demo]; if (f) try { f(el); } catch (err) { el.textContent = '互動圖載入失敗：' + err.message; } });
   else app.querySelectorAll('.demo').forEach(el => { el.textContent = '互動圖需要網路載入繪圖元件。'; });
   const resume = resumeNext && curLecture, jump = jumpTo; resumeNext = false; jumpTo = '';
