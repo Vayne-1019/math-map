@@ -12,6 +12,10 @@ examples/problems are kept as "待翻譯" placeholders.
 """
 import json, os, re, sys
 
+# 原書沒有結構資料的補充章（只靠 data/amc_zh/chNN.txt 建置）
+EXTRA = {46: {"en": "Additional Techniques and Strategies", "zh": "進階技巧與考場策略", "domain": "M",
+              "advanced": False, "units": [], "pages": [678, 687]}}
+SEC_ORDER = ["Meta-solving", "Silly", "Strategy"]
 ORDER = {"A": [13, 14, 15, 16, 17, 18, 19, 20, 21, 40, 41, 42, 43, 45],
          "N": [22, 23, 24, 25, 26, 27, 28, 29],
          "C": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -99,13 +103,13 @@ def read_zh(no):
                 cur = res["items"].setdefault(m.group(1), {}); field = None
                 if m.group(2): cur["title"] = m.group(2).strip()
             continue
-        m = re.match(r"^(zh|sol|hint|ans):\s?(.*)$", line)
+        m = re.match(r"^(zh|sol|hint|ans|kind|sec):\s?(.*)$", line)
         if m and cur is not None and cur is not res:
             field = m.group(1); cur[field] = m.group(2); continue
         if cur is not None and field:
             cur[field] = (cur.get(field) or "") + ("\n" if cur.get(field) else "") + line
     for it in list(res["items"].values()) + [res]:
-        for k in ("zh", "sol", "hint", "ans", "intro"):
+        for k in ("zh", "sol", "hint", "ans", "intro", "kind", "sec"):
             if isinstance(it.get(k), str):
                 it[k] = it[k].strip()
     return res
@@ -142,8 +146,19 @@ def main():
             out.append({"no": no, "zh": c["zh"], "en": c["en"], "domain": dom, "advanced": c["advanced"],
                         "units": c["units"], "pages": c["pages"], "intro": zh.get("intro"),
                         "done": sum(1 for i in probs if i.get("zh")), "total": len(probs), "items": items})
+    for no, meta in EXTRA.items():
+        zh = read_zh(no)
+        items = []
+        for lab, z in zh["items"].items():
+            items.append({"kind": z.get("kind", "fact"), "label": lab, "section": zh.get("sections", {}).get(z.get("sec")),
+                          "page": meta["pages"][0], "title": z.get("title"), "zh": z.get("zh")})
+        items = [{k: v for k, v in i.items() if v not in (None, "")} for i in items]
+        out.append({"no": no, **meta, "intro": zh.get("intro"), "done": 0, "total": 0, "items": items})
+    pre = ""
+    if os.path.exists("data/amc_zh/preface.txt"):
+        pre = open("data/amc_zh/preface.txt", encoding="utf-8").read().strip()
     os.makedirs("amc", exist_ok=True)
-    js = "window.AMC_COURSE = " + json.dumps({"source": book["source"], "chapters": out}, ensure_ascii=False) + ";\n"
+    js = "window.AMC_COURSE = " + json.dumps({"source": book["source"], "preface": pre, "chapters": out}, ensure_ascii=False) + ";\n"
     open("amc/course.js", "w", encoding="utf-8").write(js)
     done = sum(c["done"] for c in out); total = sum(c["total"] for c in out)
     print(f"amc/course.js  {len(js)//1024} KB  translated {done}/{total} problems")

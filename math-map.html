@@ -18,7 +18,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
 :root {
   --bg: #f3f5f8; --surface: #ffffff; --fg: #172033; --muted: #5a6478; --line: #d9dee7;
   --accent: #2a55b8; --accent-weak: #e6ecfa;
-  --dA: #3d63c9; --dN: #8a4fb8; --dC: #1f8a70; --dG: #c2562b;
+  --dA: #3d63c9; --dN: #8a4fb8; --dC: #1f8a70; --dG: #c2562b; --dM: #6b7280;
   --tC: #5b7d68; --tB: #2b6cb0; --tA: #b06f12; --tS: #b52f48;
   --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-head: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
@@ -774,7 +774,7 @@ const DOMAINS = [], UNITS = {}, CLASSES = {};
     else { const m = line.match(/^(\S+)\s+(.*?)((?:【.】)*)$/); const tags = (m[3].match(/【(.)】/g) || []).map(t => t[1]); const u = { code: m[1], name: m[2].trim(), tags, cls: c.code, domain: d.code }; c.units.push(u); UNITS[u.code] = u; }
   });
 })();
-const DNAME = { A: '代數', N: '數論', C: '組合', G: '幾何' };
+const DNAME = { A: '代數', N: '數論', C: '組合', G: '幾何', M: '綜合' };
 const TAGNAME = { '國': '國中', '高': '高中', '延': '延伸' };
 /* 課綱對照（data/curriculum.txt）：課綱內標國中／高中；超出課綱一律算競賽，標建議開始的階段；難度 C B A S */
 const LVNAME = { '國': '國中', '高': '高中', '國高': '國中・高中' };
@@ -1178,8 +1178,8 @@ function amcReady() {
   return false;
 }
 const amcWait = () => amcState === 'fail' ? `<p class="lead warn">課程資料載入失敗，請重新整理頁面。</p>` : `<p class="lead">載入課程資料中…</p>`;
-const AMC_KIND = { definition: '定義', theorem: '定理', corollary: '推論', lemma: '引理', fact: '事實', remark: '說明', note: '附註', example: '例題', problem: '練習' };
-function amcOrder() { return ['A', 'N', 'C', 'G'].flatMap(d => AMC.chapters.filter(c => c.domain === d)); }
+const AMC_KIND = { definition: '定義', theorem: '定理', corollary: '推論', lemma: '引理', fact: '事實', concept: '要點', remark: '說明', note: '附註', example: '例題', problem: '練習' };
+function amcOrder() { return ['A', 'N', 'C', 'G', 'M'].flatMap(d => AMC.chapters.filter(c => c.domain === d)); }
 
 function viewAmcIndex() {
   const head = `<div><h1>AMC 10／12 課程</h1>
@@ -1187,13 +1187,14 @@ function viewAmcIndex() {
   if (!amcReady()) return head + amcWait();
   const all = AMC.chapters, done = all.reduce((s, c) => s + c.done, 0), total = all.reduce((s, c) => s + c.total, 0);
   return head + `<div class="stats"><span><b>${all.length}</b> 章</span><span><b>${total}</b> 道例題與練習</span><span>已翻譯 <b>${done}</b> 道</span></div>
-  ${['A', 'N', 'C', 'G'].map(d => { const cs = all.filter(c => c.domain === d); let divided = false;
-    return `<section class="domain" style="--dc:var(--d${d})"><h2><span class="letter">${d}</span>${DNAME[d]}</h2><ol class="course">
+  ${AMC.preface ? `<section class="panel prose"><h3>先讀這裡：這本講義怎麼用</h3>${AMC.preface}</section>` : ''}
+  ${['A', 'N', 'C', 'G', 'M'].map(d => { const cs = all.filter(c => c.domain === d); let divided = false;
+    return `<section class="domain" style="--dc:var(--d${d})"><h2><span class="letter">${d === 'M' ? '綜' : d}</span>${DNAME[d]}</h2><ol class="course">
     ${cs.map(c => { let pre = '';
       if (c.advanced && !divided) { divided = true; pre = `<li class="divider" role="separator"><span>以下難度提升</span></li>`; }
-      const full = c.done === c.total && c.total > 0;
+      const full = c.done === c.total && c.total > 0, noq = c.total === 0;
       return pre + `<li><span class="no">第 ${c.no} 章</span><span><a href="#amc-${c.no}"${c.done ? ' style="font-weight:700"' : ''}>${esc(c.zh)}</a><span class="en">${esc(c.en)}</span></span>
-        <span class="prog${full ? ' full' : ''}">${full ? '已翻譯' : c.done ? `翻譯中 ${c.done}/${c.total}` : `${c.total} 題 · 待翻譯`}</span>
+        <span class="prog${full || noq ? ' full' : ''}">${noq ? '已翻譯' : full ? '已翻譯' : c.done ? `翻譯中 ${c.done}/${c.total}` : `${c.total} 題 · 待翻譯`}</span>
         ${c.units.length ? `<span class="units-mini">${c.units.map(u => `<a href="#u-${u}" title="${esc(UNITS[u] ? UNITS[u].name : '')}">${u}</a>`).join('')}</span>` : ''}</li>`; }).join('')}
     </ol></section>`; }).join('')}
   <section class="panel prose"><h3>出處與著作權</h3><p class="note">章節架構與題目選材來自 OmegaLearn《AMC 10/12》講義（OmegaLearn.org，2025 年 1 月版 PDF）。題目原出處多為 AMC、AIME 等，著作權屬原主辦單位。原書的講解與詳解沒有轉載，本站版本是重寫的；原書例題多附影片詳解，請到 OmegaLearn 觀看。</p></section>`;
@@ -1222,7 +1223,7 @@ function viewAmcChapter(no) {
   const link = x => x ? `<a href="#amc-${x.no}">第 ${x.no} 章 ${esc(x.zh)}</a>` : '';
   return `${crumb(c.domain)}
   <div><h1><span class="mono" style="color:var(--d${c.domain})">第 ${c.no} 章</span> ${esc(c.zh)}${c.advanced ? '<span class="adv">難度提升</span>' : ''}</h1>
-  <p class="lead">${esc(c.en)} · 原書第 ${c.pages[0]}–${c.pages[1]} 頁 · ${c.done === c.total ? `${c.total} 題已翻譯` : `已翻譯 ${c.done}/${c.total} 題`}</p>
+  <p class="lead">${esc(c.en)} · 原書第 ${c.pages[0]}–${c.pages[1]} 頁 · ${c.total === 0 ? '策略與技巧' : c.done === c.total ? `${c.total} 題已翻譯` : `已翻譯 ${c.done}/${c.total} 題`}</p>
   ${c.units.length ? `<div class="chips">對應單元：${c.units.map(u => `<a class="chip" href="#u-${u}">${u} ${esc(UNITS[u] ? UNITS[u].name : '')}</a>`).join('')}</div>` : ''}</div>
   ${c.intro ? `<section class="panel prose"><h3>這一章在做什麼</h3>${c.intro}</section>` : ''}
   ${secs.map(s => `<section class="ch-sec"><h2>${esc(s.name)}</h2>${s.items.map(amcItem).join('')}</section>`).join('')}
