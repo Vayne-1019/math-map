@@ -90,9 +90,9 @@ $$\begin{aligned}x^2+xy+y^2&=\frac{x(x+y)}2+\frac{y(x+y)}2+\frac{x^2+y^2}2\\&\ge
 zh: 設 $a_1,\dots,a_n$ 為正數，$S=a_1+\dots+a_n$。求證
 $$(1+a_1)(1+a_2)\cdots(1+a_n)\le1+S+\frac{S^2}{2!}+\dots+\frac{S^n}{n!}.$$
 sol: 由 $G_n\le A_n$，
-$$\begin{aligned}\text{左邊}&\le\Big(\frac{n+a_1+\dots+a_n}n\Big)^n=\Big(1+\frac Sn\Big)^n\\&=1+\mathrm C_n^1\frac Sn+\mathrm C_n^2\Big(\frac Sn\Big)^2+\dots+\mathrm C_n^m\Big(\frac Sn\Big)^m+\dots+\Big(\frac Sn\Big)^n.\end{aligned}$$
+$$\begin{aligned}\text{左邊}&\le\Big(\frac{n+a_1+\dots+a_n}n\Big)^n=\Big(1+\frac Sn\Big)^n\\&=1+\mathrm C^{n}_{1}\frac Sn+\mathrm C^{n}_{2}\Big(\frac Sn\Big)^2+\dots+\mathrm C^{n}_{m}\Big(\frac Sn\Big)^m+\dots+\Big(\frac Sn\Big)^n.\end{aligned}$$
 因為 $$n!=(n-m)!\,(n-m+1)\cdots n\le(n-m)!\,n^m$$，所以
-$$\mathrm C_n^m\Big(\frac Sn\Big)^m=\frac{n!}{m!(n-m)!}\cdot\frac{S^m}{n^m}\le\frac{S^m}{m!},$$
+$$\mathrm C^{n}_{m}\Big(\frac Sn\Big)^m=\frac{n!}{m!(n-m)!}\cdot\frac{S^m}{n^m}\le\frac{S^m}{m!},$$
 從而 左邊 $\le1+S+\dots+\dfrac{S^m}{m!}+\dots+\dfrac{S^n}{n!}$。
 用 $G_n\le A_n$ 時常把乘冪看成連乘積，有時還要巧妙地湊上因子 $1$。
 
@@ -209,7 +209,7 @@ zh: 設 $a_1,\dots,a_n$ 為正數，求證：$\dfrac{a_1}{a_2}+\dfrac{a_2}{a_3}+
 sol: 由 $A_n\ge G_n$：左邊 $\ge n\sqrt[n]{\frac{a_1}{a_2}\cdot\frac{a_2}{a_3}\cdots\frac{a_n}{a_1}}=n\sqrt[n]1=n$。
 
 === 習題 3
-zh: 設 $n$ 為正整數，$n>1$，求證：$\mathrm C_n^1+\mathrm C_n^2+\dots+\mathrm C_n^n>n\cdot2^{\frac{n-1}2}$。
+zh: 設 $n$ 為正整數，$n>1$，求證：$\mathrm C^{n}_{1}+\mathrm C^{n}_{2}+\dots+\mathrm C^{n}_{n}>n\cdot2^{\frac{n-1}2}$。
 sol: 由二項式定理，左邊 $=2^n-1=1+2+2^2+\dots+2^{n-1}$。對右邊這 $n$ 個數用 $A_n\ge G_n$（它們不全相等，嚴格成立）：
 $$1+2+\dots+2^{n-1}>n\sqrt[n]{2^{0+1+\dots+(n-1)}}=n\cdot2^{\frac{n-1}2}.$$
 ⟦指數｜$0+1+\dots+(n-1)=\frac{n(n-1)}2$，開 $n$ 次方得 $\frac{n-1}2$。⟧
@@ -227,9 +227,9 @@ $$\sum_{k=2}^n\frac d{a_k}=(n-1)-\sum_{k=2}^n\frac{a_{k-1}}{a_k}\lt (n-1)-(n-1)\
 zh: 求證：$$\Big(1-\dfrac1{365}\Big)\Big(1-\dfrac2{365}\Big)\cdots\Big(1-\dfrac{25}{365}\Big)\lt \dfrac12$$。
 hint: 先用 $G\le A$ 化成 $\big(1-\frac{13}{365}\big)^{25}$，再展開並兩兩配對。
 sol: 這 25 個因子的平均是 $1-\frac{13}{365}$⟦平均｜$\frac{1+2+\dots+25}{25}=\frac{325}{25}=13$。⟧，由 $A_n>G_n$，左邊 $\lt \big(1-\frac{13}{365}\big)^{25}$。記 $x=\frac{13}{365}$。展開後，相鄰兩項滿足
-$$\mathrm C_{25}^kx^k>\mathrm C_{25}^{k+1}x^{k+1}\quad\Big(\text{因為 }\frac{\mathrm C_{25}^{k+1}}{\mathrm C_{25}^k}x=\frac{25-k}{k+1}\cdot\frac{13}{365}\lt 1\Big),$$
+$$\mathrm C^{25}_{k}x^k>\mathrm C^{25}_{k+1}x^{k+1}\quad\Big(\text{因為 }\frac{\mathrm C^{25}_{k+1}}{\mathrm C^{25}_{k}}x=\frac{25-k}{k+1}\cdot\frac{13}{365}\lt 1\Big),$$
 所以
-$$(1-x)^{25}=1-\mathrm C_{25}^1x+\mathrm C_{25}^2x^2-\big[\mathrm C_{25}^3x^3-\mathrm C_{25}^4x^4\big]-\dots-x^{25}\lt 1-25x+300x^2.$$
+$$(1-x)^{25}=1-\mathrm C^{25}_{1}x+\mathrm C^{25}_{2}x^2-\big[\mathrm C^{25}_{3}x^3-\mathrm C^{25}_{4}x^4\big]-\dots-x^{25}\lt 1-25x+300x^2.$$
 而 $$1-25\cdot\frac{13}{365}+300\cdot\big(\frac{13}{365}\big)^2\approx1-0.8904+0.3806=0.4902\lt \frac12$$。（原書解答最後一式印作 $\big(\frac2{365}\big)^2$，應為 $\big(\frac{13}{365}\big)^2$。）
 
 === 習題 6
@@ -239,6 +239,6 @@ $$\Big(\sum_{k=1}^n\frac1k\Big)^2=\Big(\sum_{k=1}^n\frac{\sqrt{a_k}}k\cdot\frac1
 $a_k$ 是互不相同的正整數，所以 $\sum\frac1{a_k}\le1+\frac12+\dots+\frac1n=T$⟦為什麼｜把 $a_k$ 由小到大排成 $b_1\lt \dots\lt b_n$，$b_k\ge k$，所以 $\frac1{b_k}\le\frac1k$。⟧。因此 $T^2\le\sum\frac{a_k}{k^2}\cdot T$，即 $\sum\frac{a_k}{k^2}\ge T$。
 
 === 習題 7
-zh: 設 $n$ 為正整數，求證：$\displaystyle\sum_{k=1}^n\sqrt{\mathrm C_n^k}\le\sqrt{n(2^n-1)}$。
+zh: 設 $n$ 為正整數，求證：$\displaystyle\sum_{k=1}^n\sqrt{\mathrm C^{n}_{k}}\le\sqrt{n(2^n-1)}$。
 sol: 由柯西不等式（一組全是 $1$）：
-$$\sum_{k=1}^n1\cdot\sqrt{\mathrm C_n^k}\le(1+1+\dots+1)^{1/2}\Big(\sum_{k=1}^n\mathrm C_n^k\Big)^{1/2}=\sqrt{n(2^n-1)}.$$
+$$\sum_{k=1}^n1\cdot\sqrt{\mathrm C^{n}_{k}}\le(1+1+\dots+1)^{1/2}\Big(\sum_{k=1}^n\mathrm C^{n}_{k}\Big)^{1/2}=\sqrt{n(2^n-1)}.$$

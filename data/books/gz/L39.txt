@@ -174,7 +174,7 @@ ans: $212$ 人
 zh: 設 $p$ 為質數，$a^p\equiv b^p\pmod p$，則 $a^p\equiv b^p\pmod{p^2}$。
 hint: 由費馬小定理 $a\equiv a^p\equiv b^p\equiv b\pmod p$，設 $a=b+pt$，用二項式定理展開。
 sol: 由費馬小定理，$a\equiv b\pmod p$，設 $a=b+pt$。
-$$a^p-b^p=(b+pt)^p-b^p=\mathrm C_p^1b^{p-1}pt+\mathrm C_p^2b^{p-2}(pt)^2+\cdots+(pt)^p.$$
+$$a^p-b^p=(b+pt)^p-b^p=\mathrm C^{p}_{1}b^{p-1}pt+\mathrm C^{p}_{2}b^{p-2}(pt)^2+\cdots+(pt)^p.$$
 第一項是 $p^2b^{p-1}t$，其餘各項都含 $p^2$，所以 $p^2\mid a^p-b^p$。
 
 === 習題 2

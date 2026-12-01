@@ -7,7 +7,7 @@ order: 40
 <div class="hero"><b>$\big(\sum a_ib_i\big)^2\le\sum a_i^2\cdot\sum b_i^2$</b>，等號 ⇔ $b_i=ka_i$<br>用法：把要估的和寫成 $\sum a_ib_i$，讓 $\sum a_i^2$ 與 $\sum b_i^2$ <b>都好算</b></div>
 <div class="cards">
 <div class="card"><h4>① 一組全是 1</h4><div class="rule">$\big(\sum x_i\big)^2\le n\sum x_i^2$</div>
-<div class="eg">$\sum_{k=1}^n\sqrt{\mathrm C_n^k}\le\sqrt{n(2^n-1)}$</div></div>
+<div class="eg">$\sum_{k=1}^n\sqrt{\mathrm C^{n}_{k}}\le\sqrt{n(2^n-1)}$</div></div>
 <div class="card"><h4>② 倒數配對</h4><div class="rule">$\sum a_i\cdot\sum\frac1{a_i}\ge n^2$</div>
 <div class="eg">$a_i=\sqrt{a_i}^2$，$\frac1{a_i}=\big(\frac1{\sqrt{a_i}}\big)^2$，乘積為 1</div></div>
 <div class="card"><h4>③ 插入權重</h4><div class="rule">$\sqrt{r_i}=\sqrt{a_ir_i}\cdot\sqrt{1/a_i}$</div>

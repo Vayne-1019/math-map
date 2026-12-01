@@ -13,9 +13,9 @@ order: 20
 <div class="card"><h4>③ 錯排 $D_n$</h4><div class="rule">$D_n=n!\displaystyle\sum_{j=0}^n\frac{(-1)^j}{j!}$</div>
 <div class="eg">6 封信全裝錯：<br>$720-720+360-120$<br>$+30-6+1=265$</div></div>
 </div>
-<p>為什麼每個元素剛好被算對？⟦貢獻法｜若 $x$ 恰屬於 $m\ge1$ 個集合，右邊算了它 $1-\mathrm C_m^1+\mathrm C_m^2-\cdots=(1-1)^m=0$ 次；若一個都不屬於，只在 $|S|$ 被算 1 次。⟧</p>
+<p>為什麼每個元素剛好被算對？⟦貢獻法｜若 $x$ 恰屬於 $m\ge1$ 個集合，右邊算了它 $1-\mathrm C^{m}_{1}+\mathrm C^{m}_{2}-\cdots=(1-1)^m=0$ 次；若一個都不屬於，只在 $|S|$ 被算 1 次。⟧</p>
 <div class="pitfall"><h4>⚠ 最常錯</h4><ul>
 <li>符號弄錯：第 $j$ 層的符號是 $(-1)^j$，「全部」是第 0 層</li>
-<li>以為 $\Sigma_2$ 只有一項：$k$ 個集合的兩兩交集有 $\mathrm C_k^2$ 個</li>
+<li>以為 $\Sigma_2$ 只有一項：$k$ 個集合的兩兩交集有 $\mathrm C^{k}_{2}$ 個</li>
 <li>$[999/35]=28$ 不是 $[999/5]\cdot[999/7]$ 之類的乘積</li></ul></div>
 <div class="bottomline">把「都不」的條件換成「缺了誰」的集合 $A_i$，交集好數，就用容斥。</div>

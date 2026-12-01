@@ -99,8 +99,8 @@ $q(1)=1\cdot n-n=0$，由因式定理 $(x-1)\mid q(x)$，從而 $(x-1)^2\mid f(x
 === 例 7
 zh: $n>1$，求方程 $f(x)=x^n-nx+n-1$ 的根 $1$ 的重數。
 sol: 要求的是使 $(x-1)^m\mid f(x)$ 的最大 $m$。令 $y=x-1$，$m$ 就是使 $y^m\mid f(y+1)$ 的最大整數，也就是 $f(y+1)$ 展開後最低次非零項的次數。
-$$\begin{aligned}f(y+1)&=(y+1)^n-n(y+1)+n-1\\&=\big(y^n+C_n^1y^{n-1}+\cdots+C_n^{n-2}y^2+ny+1\big)-ny-n+n-1\\&=y^n+C_n^1y^{n-1}+\cdots+C_n^{n-2}y^2,\end{aligned}$$
-最低次非零項是 $C_n^{n-2}y^2$，所以根 $1$ 的重數是 $2$。
+$$\begin{aligned}f(y+1)&=(y+1)^n-n(y+1)+n-1\\&=\big(y^n+C^{n}_{1}y^{n-1}+\cdots+C^{n}_{n-2}y^2+ny+1\big)-ny-n+n-1\\&=y^n+C^{n}_{1}y^{n-1}+\cdots+C^{n}_{n-2}y^2,\end{aligned}$$
+最低次非零項是 $C^{n}_{n-2}y^2$，所以根 $1$ 的重數是 $2$。
 ans: $2$
 
 === 例 8

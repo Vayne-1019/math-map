@@ -52,7 +52,7 @@ $$\text{左邊}\ge4\big(2^{2k}-2^{k+1}\big)+2^{k+2}=2^{2k+2}-2^{k+2}=\text{右�
 zh: 設 $a>1$，$n$ 為正整數，$n\ge2$。求證：$\sqrt[n]a-1\lt \dfrac{a-1}{n}$。
 sol: 直接處理 $\sqrt[n]a$ 不容易。令 $x=\sqrt[n]a-1>0$，則 $a=(1+x)^n$，原來的無理不等式化為有理不等式
 $$(1+x)^n>1+nx.$$
-由二項式定理及 $n>1,\ x>0$，這顯然成立⟦展開｜$$(1+x)^n=1+nx+\mathrm C_n^2x^2+\dots\ge1+nx+\mathrm C_n^2x^2>1+nx$$，因為 $n\ge2$ 時 $\mathrm C_n^2x^2>0$。⟧，所以原式成立。
+由二項式定理及 $n>1,\ x>0$，這顯然成立⟦展開｜$$(1+x)^n=1+nx+\mathrm C^{n}_{2}x^2+\dots\ge1+nx+\mathrm C^{n}_{2}x^2>1+nx$$，因為 $n\ge2$ 時 $\mathrm C^{n}_{2}x^2>0$。⟧，所以原式成立。
 
 === 例 5 | 換成乘積為 1 的變數
 zh: 設 $x_1,\dots,x_n$ 為正數（$n\ge2$），求證
@@ -218,7 +218,7 @@ $$\text{左}-\text{右}\ge\delta\Big[c^2+3c\delta+\delta^2-\frac34(c^2+2c\delta+
 === 習題 7
 zh: 設 $x,y$ 為正數，$n$ 為正整數。求證：$\dfrac{x^n+y^n}2\ge\Big(\dfrac{x+y}2\Big)^n$。
 sol: 設 $x\ge y$，令 $x=a+\delta,\ y=a-\delta$，則 $a=\frac{x+y}2>0$，$\delta=\frac{x-y}2\ge0$。
-$$\text{左}=\frac12\big[(a+\delta)^n+(a-\delta)^n\big]=a^n+\mathrm C_n^2a^{n-2}\delta^2+\mathrm C_n^4a^{n-4}\delta^4+\dots\ge a^n=\text{右}.$$
+$$\text{左}=\frac12\big[(a+\delta)^n+(a-\delta)^n\big]=a^n+\mathrm C^{n}_{2}a^{n-2}\delta^2+\mathrm C^{n}_{4}a^{n-4}\delta^4+\dots\ge a^n=\text{右}.$$
 ⟦為什麼只剩偶次項｜二項式展開中 $\delta$ 的奇次項在 $(a+\delta)^n$ 與 $(a-\delta)^n$ 裡正負相反，相加抵消；偶次項相同，相加再除以 2 不變，而且都非負。⟧
 
 === 習題 8

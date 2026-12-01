@@ -119,8 +119,8 @@ sol: 對 $n$ 用歸納法，$n=2$ 就是定理 4 的 2°。由定理 5 與 2°�
 <p>變數取整數時，整係數多項式的值當然是整數；但有些係數不是整數的多項式，變數取整數時也總取整數值，例如 $f(n)=\frac{n^2}2+\frac n2=\frac{n(n+1)}2$。變數取整數時值也是整數的多項式叫做<b>整值多項式</b>。什麼樣的多項式是整值多項式？</p>
 <p>最基本的一類整值多項式是
 $$\binom x0=1,\qquad\binom xr=\frac{x(x-1)\cdots(x-r+1)}{r!}\quad(r\ge1).$$
-當 $0\le x\le r-1$ 時 $\binom xr=0$；$x\ge r$ 時 $\binom xr=\mathrm C_x^r$；$x\lt 0$ 時
-$$\binom xr=(-1)^r\frac{(-x)(-x+1)\cdots(-x+r-1)}{r!}=(-1)^r\mathrm C_{r-x-1}^r,$$
+當 $0\le x\le r-1$ 時 $\binom xr=0$；$x\ge r$ 時 $\binom xr=\mathrm C^{x}_{r}$；$x\lt 0$ 時
+$$\binom xr=(-1)^r\frac{(-x)(-x+1)\cdots(-x+r-1)}{r!}=(-1)^r\mathrm C^{r-x-1}_{r},$$
 都是整數。注意這裡 $\binom xr$ 是多項式，不是組合數（$x$ 可以是任何數）。</p>
 
 === 定理 7
@@ -151,8 +151,8 @@ $$a_0=P(n)-a_{k+1}\binom n{k+1}-\cdots-a_1\binom n1$$
 例如 $P(x)=\frac{x^3-x}6$ 是 3 次，$P(0)=0,P(1)=0,P(2)=1,P(3)=4$ 都是整數，所以它是整值多項式，即 $6\mid x^3-x$ 對一切整數成立。
 
 === 習題 1
-zh: 設 $p$ 為質數，$1\le k\le p-1$，則 $p\mid\mathrm C_p^k$。
-sol: $\mathrm C_p^k=p\cdot\dfrac{(p-1)\cdots(p-k+1)}{k!}$ 是整數，所以 $k!\mid p(p-1)\cdots(p-k+1)$。$1\le k\le p-1$ 時 $(p,k!)=1$，⟦為什麼互質｜$k!$ 的質因數都不超過 $k\lt p$，所以不含 $p$。⟧由定理 4 的 3°，$k!\mid(p-1)\cdots(p-k+1)$，所以 $\mathrm C_p^k$ 是 $p$ 乘上一個整數，$p\mid\mathrm C_p^k$。
+zh: 設 $p$ 為質數，$1\le k\le p-1$，則 $p\mid\mathrm C^{p}_{k}$。
+sol: $\mathrm C^{p}_{k}=p\cdot\dfrac{(p-1)\cdots(p-k+1)}{k!}$ 是整數，所以 $k!\mid p(p-1)\cdots(p-k+1)$。$1\le k\le p-1$ 時 $(p,k!)=1$，⟦為什麼互質｜$k!$ 的質因數都不超過 $k\lt p$，所以不含 $p$。⟧由定理 4 的 3°，$k!\mid(p-1)\cdots(p-k+1)$，所以 $\mathrm C^{p}_{k}$ 是 $p$ 乘上一個整數，$p\mid\mathrm C^{p}_{k}$。
 
 === 習題 2
 zh: 若 $n$ 是大於 9 的奇合數，則 $n^2\mid(n-1)!$。

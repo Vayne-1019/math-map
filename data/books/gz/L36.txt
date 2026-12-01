@@ -7,8 +7,8 @@ status: 完成
 
 === text
 <p>在組合恆等式那一講（第 34 講例 9），為了計算
-$$a_n=\sum_{k=0}^n(-1)^k2^{2n-2k}\mathrm C_{2n-k+1}^k,$$
-我們引進了數列 $b_n=\sum_{k=0}^n(-1)^k2^{2n-2k}\mathrm C_{2n-k}^k$ 當橋梁，導出遞推關係
+$$a_n=\sum_{k=0}^n(-1)^k2^{2n-2k}\mathrm C^{2n-k+1}_{k},$$
+我們引進了數列 $b_n=\sum_{k=0}^n(-1)^k2^{2n-2k}\mathrm C^{2n-k}_{k}$ 當橋梁，導出遞推關係
 $$a_n=2a_{n-1}-a_{n-2},\tag{1}$$
 再由初始條件 $a_0=1,a_1=2$ 得到 $a_n=n+1$。</p>
 <p>這是求數列一般項的一種方法：<b>先找出數列滿足的遞推關係，再由遞推關係和初始條件求出一般項</b>。再看一個經典的例子。</p>
@@ -146,8 +146,8 @@ ans: $2^n-1$
 
 === 習題 6
 zh: 證明（$r>-\frac14$）
-$$\sum_{k=0}^{[n/2]}\mathrm C_{n-k}^kr^k=\frac1{2^{n+1}\sqrt{1+4r}}\left[\left(1+\sqrt{1+4r}\right)^{n+1}-\left(1-\sqrt{1+4r}\right)^{n+1}\right].$$
+$$\sum_{k=0}^{[n/2]}\mathrm C^{n-k}_{k}r^k=\frac1{2^{n+1}\sqrt{1+4r}}\left[\left(1+\sqrt{1+4r}\right)^{n+1}-\left(1-\sqrt{1+4r}\right)^{n+1}\right].$$
 hint: 令 $a_n$ 為左邊，證明 $a_n=a_{n-1}+ra_{n-2}$，$a_0=a_1=1$。
-sol: 由 (ii)，$\mathrm C_{n-k}^k=\mathrm C_{n-1-k}^k+\mathrm C_{n-1-k}^{k-1}$，所以
-$$a_n=\sum_k\mathrm C_{n-1-k}^kr^k+r\sum_k\mathrm C_{n-2-(k-1)}^{k-1}r^{k-1}=a_{n-1}+ra_{n-2}.$$
+sol: 由 (ii)，$\mathrm C^{n-k}_{k}=\mathrm C^{n-1-k}_{k}+\mathrm C^{n-1-k}_{k-1}$，所以
+$$a_n=\sum_k\mathrm C^{n-1-k}_{k}r^k+r\sum_k\mathrm C^{n-2-(k-1)}_{k-1}r^{k-1}=a_{n-1}+ra_{n-2}.$$
 ⟦求和範圍｜超出範圍的組合數都是 0，所以不必細究上限，兩個和分別就是 $a_{n-1}$ 和 $a_{n-2}$ 的全部項。⟧又 $a_0=a_1=1$。特徵方程 $x^2=x+r$ 的兩根 $x_{1,2}=\frac{1\pm\sqrt{1+4r}}2$ 相異。仿費波那契的計算（令 $a_{-1}=0$ 也滿足遞推），$a_n=\dfrac{x_1^{n+1}-x_2^{n+1}}{x_1-x_2}$，⟦為什麼是這個形式｜$\frac{x_1^{n+1}-x_2^{n+1}}{x_1-x_2}$ 是兩個等比數列的組合，滿足遞推；$n=0$ 時為 1，$n=1$ 時為 $x_1+x_2=1$，初始值吻合。⟧而 $x_1-x_2=\sqrt{1+4r}$，整理即得。

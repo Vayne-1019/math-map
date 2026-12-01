@@ -190,11 +190,11 @@ $$1\le|a^j-Q(j)|=\frac{|a^{j+1}-P(j+1)-a^j+P(j)|}{a-1}\le\frac{|a^{j+1}-P(j+1)|+
 
 === 習題 8
 zh: 設 $m,n$ 是整數，$0\le m\le n$。證明
-$$2^{n-m}\mathrm C_m^m+2^{n-m-1}\mathrm C_{m+1}^m+\cdots+\mathrm C_n^m=\mathrm C_{n+1}^{m+1}+\mathrm C_{n+1}^{m+2}+\cdots+\mathrm C_{n+1}^{n+1},$$
-其中 $\mathrm C_k^l$ 是組合數。
+$$2^{n-m}\mathrm C^{m}_{m}+2^{n-m-1}\mathrm C^{m+1}_{m}+\cdots+\mathrm C^{n}_{m}=\mathrm C^{n+1}_{m+1}+\mathrm C^{n+1}_{m+2}+\cdots+\mathrm C^{n+1}_{n+1},$$
+其中 $\mathrm C^{k}_{l}$ 是組合數。
 hint: 對 $n-m$ 歸納，避免對 $m,n$ 兩個變數做雙重歸納。
-sol: 固定 $m$，記左邊為 $L_n$、右邊為 $R_n$，對 $n-m$ 歸納。$n=m$ 時兩邊都是 1。由左邊的形狀，$L_n=2L_{n-1}+\mathrm C_n^m$。若 $L_{n-1}=R_{n-1}=\sum_{j=m+1}^{n}\mathrm C_n^j$，則
-$$L_n=2\sum_{j=m+1}^{n}\mathrm C_n^j+\mathrm C_n^m.$$
-另一方面，由 $\mathrm C_{n+1}^j=\mathrm C_n^j+\mathrm C_n^{j-1}$，
-$$R_n=\sum_{j=m+1}^{n+1}\big(\mathrm C_n^j+\mathrm C_n^{j-1}\big)=\sum_{j=m+1}^{n}\mathrm C_n^j+\sum_{j=m}^{n}\mathrm C_n^j=2\sum_{j=m+1}^{n}\mathrm C_n^j+\mathrm C_n^m,$$
+sol: 固定 $m$，記左邊為 $L_n$、右邊為 $R_n$，對 $n-m$ 歸納。$n=m$ 時兩邊都是 1。由左邊的形狀，$L_n=2L_{n-1}+\mathrm C^{n}_{m}$。若 $L_{n-1}=R_{n-1}=\sum_{j=m+1}^{n}\mathrm C^{n}_{j}$，則
+$$L_n=2\sum_{j=m+1}^{n}\mathrm C^{n}_{j}+\mathrm C^{n}_{m}.$$
+另一方面，由 $\mathrm C^{n+1}_{j}=\mathrm C^{n}_{j}+\mathrm C^{n}_{j-1}$，
+$$R_n=\sum_{j=m+1}^{n+1}\big(\mathrm C^{n}_{j}+\mathrm C^{n}_{j-1}\big)=\sum_{j=m+1}^{n}\mathrm C^{n}_{j}+\sum_{j=m}^{n}\mathrm C^{n}_{j}=2\sum_{j=m+1}^{n}\mathrm C^{n}_{j}+\mathrm C^{n}_{m},$$
 所以 $L_n=R_n$。

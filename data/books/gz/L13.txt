@@ -35,7 +35,7 @@ zh: 設 $m,n$ 為正整數，$m>n$，證明：$\Big(1+\dfrac1n\Big)^n\lt \Big(1+
 sol: 由遞移性，只要證相鄰兩項：
 $$\Big(1+\frac1n\Big)^n\lt \Big(1+\frac1{n+1}\Big)^{n+1}.\qquad(2)$$
 用二項式定理展開並變形：
-$$\begin{aligned}\Big(1+\frac1n\Big)^n&=\sum_{k=0}^{n}\mathrm C_n^k\frac1{n^k}=\sum_{k=0}^n\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot\frac1{k!}\\&=\sum_{k=0}^n\frac1{k!}\Big(1-\frac1n\Big)\Big(1-\frac2n\Big)\cdots\Big(1-\frac{k-1}n\Big).\end{aligned}$$
+$$\begin{aligned}\Big(1+\frac1n\Big)^n&=\sum_{k=0}^{n}\mathrm C^{n}_{k}\frac1{n^k}=\sum_{k=0}^n\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot\frac1{k!}\\&=\sum_{k=0}^n\frac1{k!}\Big(1-\frac1n\Big)\Big(1-\frac2n\Big)\cdots\Big(1-\frac{k-1}n\Big).\end{aligned}$$
 ⟦最後一步｜$\frac{n(n-1)\cdots(n-k+1)}{n^k}=\frac nn\cdot\frac{n-1}n\cdots\frac{n-k+1}n$，共 $k$ 個分數，第 $i$ 個是 $1-\frac{i-1}n$。⟧
 同理
 $$\begin{aligned}\Big(1+\frac1{n+1}\Big)^{n+1}&=\sum_{k=0}^{n+1}\frac1{k!}\Big(1-\frac1{n+1}\Big)\cdots\Big(1-\frac{k-1}{n+1}\Big)\\&=\sum_{k=0}^{n}\frac1{k!}\Big(1-\frac1{n+1}\Big)\cdots\Big(1-\frac{k-1}{n+1}\Big)+\Big(\frac1{n+1}\Big)^{n+1}.\end{aligned}$$
