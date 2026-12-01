@@ -185,6 +185,14 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .item details { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
 .item details > summary { cursor: pointer; font-weight: 700; font-size: .92rem; color: var(--accent); }
 .item details > div { padding-top: 4px; }
+.ways { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ways > details.way { margin: 0; border: 0; padding: 0; flex: 0 0 auto; }
+.ways > details.way[open] { flex: 1 0 100%; order: 0; }
+.ways > details.way > summary { list-style: none; display: inline-block; padding: 5px 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-weak); }
+.ways > details.way > summary::-webkit-details-marker { display: none; }
+.ways > details.way[open] > summary { background: var(--accent); color: var(--bg); }
+.ways > details.way.sum > summary { border-style: dashed; background: none; }
+.ways > details.way > div { padding: 8px 2px 4px; }
 .item .todo { color: var(--muted); font-size: .9rem; }
 .srcchip { font-size: .74rem; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; color: var(--muted); }
 .figs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
@@ -1316,11 +1324,30 @@ function viewBook(id) {
       ${has ? markBtns(`${id}-${l.no}`) : ''}</li>`; }).join('')}</ol></section>`).join('')}`;
 }
 const THM_KINDS = ['定理', '定義', '引理', '性質', '公式', '推論'];
+/* 一題多解：詳解裡有「解法一、解法二……」（或證法）時，各解法分別收成按鈕，
+   外面只看得到「解法一（從盒子看）」這類標題，學生先想再點開。
+   解法一之前的分析放進「思路」，最後總評各解法的段落放進「小結」。 */
+const WAY_RE = /(<p>|<br>\s*)?<b>((?:解法|證法)[一二三四五六])([^<]*)<\/b>\s*([（(][^）)<]{1,20}[）)])?\s*[：:。.]?/g;
+function waysHtml(sol, label) {
+  const ms = [...sol.matchAll(WAY_RE)];
+  if (ms.length < 2 || !/一$/.test(ms[0][2])) return `<details><summary>${label}</summary><div>${sol}</div></details>`;
+  const box = (t, body, cls = '') => body.replace(/<[^>]+>|\s/g, '') ? `<details class="way${cls}"><summary>${t}</summary><div>${body}</div></details>` : '';
+  const pre = sol.slice(0, ms[0].index);
+  const parts = ms.map((m, i) => {
+    const end = i + 1 < ms.length ? ms[i + 1].index : sol.length;
+    const name = (m[3] || '').replace(/[。.：:\s]+$/, '').trim() || (m[4] || '');
+    return { t: m[2] + name, body: (m[1] && m[1].startsWith('<p') ? '<p>' : '') + sol.slice(m.index + m[0].length, end) };
+  });
+  let post = '';
+  const last = parts[parts.length - 1], k = last.body.lastIndexOf('<br>');
+  if (k >= 0 && /(兩|三|四|幾|各)種(解|證)法|殊途同歸|以上(幾|兩|三)?(種)?(解|證)法/.test(last.body.slice(k))) { post = last.body.slice(k + 4); last.body = last.body.slice(0, k); }
+  return `<div class="ways">${box('思路', pre)}${parts.map(p => box(p.t, p.body)).join('')}${box('小結', post, ' sum')}</div>`;
+}
 function bookBlock(b) {
   const lab = [b.kind, b.label].filter(Boolean).join(' ');
   if (b.kind === 'text') return `<section class="panel prose bk-text">${b.html}</section>`;
   if (THM_KINDS.includes(b.kind))
-    return `<div class="item thm"><div class="ih"><b>${esc(lab)}${b.title ? '：' + esc(b.title) : ''}</b></div><div class="body">${b.zh || ''}</div>${b.sol ? `<details><summary>證明</summary><div>${b.sol}</div></details>` : ''}</div>`;
+    return `<div class="item thm"><div class="ih"><b>${esc(lab)}${b.title ? '：' + esc(b.title) : ''}</b></div><div class="body">${b.zh || ''}</div>${b.sol ? waysHtml(b.sol, '證明') : ''}</div>`;
   const isEx = b.kind === '例', labKey = `${b.kind} ${b.label}`;
   const head = `<div class="item" data-lab="${esc(labKey)}"><div class="ih"><b>${esc(lab)}</b>${b.title ? `<span>${esc(b.title)}</span>` : ''}${b.src ? `<span class="srcchip">${esc(b.src)}</span>` : ''}</div>
     <div class="body">${b.zh || ''}</div>`;
@@ -1329,7 +1356,7 @@ function bookBlock(b) {
   if (sm) return `${head}<p class="note same">這題原書在《${BOOKS[sm[1]]}》第 ${+sm[2]} 講${esc(sm[3].replace(/\s+/g, ' '))} 也收錄過，詳解寫在那裡：<a href="#book-${sm[1]}-${+sm[2]}" onclick="jumpTo='${esc(sm[3].replace(/\s+/g, ' '))}'">前往 →</a></p></div>`;
   return `${head}
     ${b.hint ? `<details><summary>提示</summary><div>${b.hint}</div></details>` : ''}
-    ${b.sol ? `<details><summary>${isEx ? '解' : '解答'}</summary><div>${b.sol}</div></details>` : ''}
+    ${b.sol ? waysHtml(b.sol, isEx ? '解' : '解答') : ''}
     ${b.ans ? `<details><summary>答案</summary><div>${b.ans}</div></details>` : ''}</div>`;
 }
 function viewLecture(id, no) {
