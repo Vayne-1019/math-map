@@ -1030,7 +1030,7 @@ function viewBankAMC() {
 }
 
 function viewBoard() {
-  return `<div><h1>畫板</h1><p class="lead">自己畫圖、量測，先猜性質再證明。上排選工具類別，下排選工具；滾輪或雙指可以縮放，拖空白處可以移動畫面。書上的幾何附圖下方有「在畫板研究」，會在題目右邊開一個載入那張圖的畫板。</p></div>
+  return `<div><h1>畫板</h1><p class="lead">自己畫圖、量測，先猜性質再證明。上排選工具類別，下排選工具；按住 Ctrl（Mac 為 ⌘）再滾滾輪，或用雙指，可以縮放，拖空白處可以移動畫面。書上的幾何附圖下方有「在畫板研究」，會在題目右邊開一個載入那張圖的畫板。</p></div>
   <section class="panel"><div class="demo gbhost" data-demo="sandbox"></div></section>`;
 }
 
@@ -1550,7 +1550,7 @@ function learnStrip(root) {
 if (BOOK_SITE) {
   document.title = '競賽學習站';
   document.querySelector('.brand').textContent = '競賽學習站';
-  document.getElementById('nav').innerHTML = '<a href="#books" data-k="books">書本</a><a href="#book-cz" data-k="cz">初中教程</a><a href="#book-gz" data-k="gz">高中教程</a><a href="#amc" data-k="amc">AMC 講義</a>';
+  document.getElementById('nav').innerHTML = '<a href="#books" data-k="books">書本</a><a href="#book-cz" data-k="cz">初中教程</a><a href="#book-gz" data-k="gz">高中教程</a><a href="#book-ys" data-k="ys">排容專欄</a><a href="#amc" data-k="amc">AMC 講義</a>';
 }
 function route(keep) {
   boards.forEach(b => { try { if (b._ro) b._ro.disconnect(); JXG.JSXGraph.freeBoard(b); } catch (_) {} }); boards = [];

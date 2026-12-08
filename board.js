@@ -7,7 +7,7 @@
   const pal = () => ({ fg: CSSV('--fg') || '#172033', muted: CSSV('--muted') || '#5a6478', accent: CSSV('--accent') || '#2a55b8', warm: '#c2562b', line: CSSV('--line') || '#d9dee7' });
 
   const GROUPS = [
-    { g: '移動', tools: [['move', '移動', '拖動點；拖空白處可移動畫面，滾輪或雙指縮放。']] },
+    { g: '移動', tools: [['move', '移動', '拖動點；拖空白處可移動畫面，Ctrl＋滾輪或雙指縮放。']] },
     { g: '點', tools: [['point', '點', '點一下放一個點；點在線或圓上會黏在上面。'], ['intersect', '交點', '點兩個物件（線、圓）。'], ['midpoint', '中點', '點兩個點。']] },
     { g: '線', tools: [['segment', '線段', '點兩個點。'], ['line', '直線', '點兩個點。'], ['ray', '射線', '先點起點，再點方向上的一點。'], ['polygon', '多邊形', '依序點頂點，最後再點一次第一個頂點。']] },
     { g: '作圖', tools: [['perp', '垂線', '先點一個點，再點一條線。'], ['parallel', '平行線', '先點一個點，再點一條線。'], ['pbis', '中垂線', '點兩個點。'], ['abis', '角平分線', '依序點三個點，中間那個是頂點。'], ['tangent', '切線', '先點圓外一點，再點圓。']] },
@@ -40,9 +40,18 @@
     const b = JXG.JSXGraph.initBoard(box.id, {
       boundingbox: bbox0, keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false,
       pan: { enabled: true, needShift: false, needTwoFingers: false },
-      zoom: { enabled: true, wheel: true, needShift: false, pinch: true, min: 0.05, max: 40, factorX: 1.15, factorY: 1.15 },
+      zoom: { enabled: true, wheel: false, needShift: false, pinch: true, min: 0.05, max: 40, factorX: 1.15, factorY: 1.15 },
     });
     const fit = () => b.setBoundingBox(bbox0, true);
+    /* 滾輪只在按住 Ctrl（Mac 為 ⌘）時縮放畫板，以游標為中心；沒按就照常捲動頁面。
+       觸控板雙指縮放在瀏覽器裡也會以 ctrlKey 送出，一併由這裡處理。 */
+    box.addEventListener('wheel', e => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const r = box.getBoundingClientRect();
+      const u = new JXG.Coords(JXG.COORDS_BY_SCREEN, [e.clientX - r.left, e.clientY - r.top], b).usrCoords;
+      if (e.deltaY < 0) b.zoomIn(u[1], u[2]); else if (e.deltaY > 0) b.zoomOut(u[1], u[2]);
+    }, { passive: false });
     let ro = null;
     let lastW = 0, lastH = 0;
     const resize = () => { const w = box.clientWidth, h = box.clientHeight; if (w < 20 || h < 20 || (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 2)) return; lastW = w; lastH = h; try { b.resizeContainer(w, h, true, true); fit(); } catch (_) {} };
