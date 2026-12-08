@@ -8,7 +8,7 @@ units: C-1-5
 status: 完成
 
 === text
-<p class="note">本講整理自游森棚〈排容原理（Principle of Inclusion and Exclusion）（二）〉，原載科學Online（國立臺灣大學，2010/12/22）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，本站依此授權改寫，補上步驟與 ▼ 拆解，並更正原文兩處筆誤（遞迴式 (5) 的下標、$D_7$ 的數值）。改寫版同樣只供非商業使用。</p>
+<p class="note">本講整理自游森棚〈排容原理（Principle of Inclusion and Exclusion）（二）〉，原載科學Online（國立臺灣大學，2010/12/22）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，著作權歸原作者所有。本頁補上步驟與 ▼ 拆解，並更正原文兩處筆誤（遞迴式 (5) 的下標、$D_7$ 的數值）。僅供非商業使用。</p>
 <p>上一講說過，排容原理該寫成「每個條件都不成立」的形式，而且四個以上的集合需要真正的證明。這一講把兩件事一起解決。</p>
 <p>記號：$X$ 是全集，所有集合都是有限集合，$\overline A=X-A$ 表示 $A$ 的補集，$|A|$ 表示 $A$ 的元素個數。</p>
 

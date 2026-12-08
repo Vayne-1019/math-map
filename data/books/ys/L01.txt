@@ -8,7 +8,7 @@ units: C-1-5
 status: 完成
 
 === text
-<p class="note">本講整理自游森棚〈排容原理（Principle of Inclusion and Exclusion）（一）〉，原載科學Online（國立臺灣大學，2010/10/15）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，本站依此授權改寫：保留原文的思路、例子與論點，補上計算步驟、附圖與 ▼ 拆解，並更正筆誤。改寫版同樣只供非商業使用。原站連結可能已失效。</p>
+<p class="note">本講整理自游森棚〈排容原理（Principle of Inclusion and Exclusion）（一）〉，原載科學Online（國立臺灣大學，2010/10/15）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，著作權歸原作者所有。本頁補上計算步驟、附圖與 ▼ 拆解，並更正筆誤。僅供非商業使用。原站連結可能已失效。</p>
 <p>高中排列組合有三個最基本的計數原理：<b>乘法原理</b>、<b>加法原理</b>，以及這系列的主角<b>排容原理</b>（有些書譯作「容斥原理」）。名字裡的「排」是排除，「容」是容納，課堂上常用四個字概括它的精神：<b>多退少補</b>。數重複了就扣掉，扣過頭了就補回來。</p>
 <h3>課堂上常見的講法</h3>
 <p>通常先畫兩個圈，講兩個集合的情形：</p>

@@ -8,7 +8,7 @@ units: C-1-5, C-1-2
 status: 完成
 
 === text
-<p class="note">本講整理自游森棚〈排容原理（Principle of Inclusion and Exclusion）（三）〉，原載科學Online（國立臺灣大學，2010/12/24）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，本站依此授權改寫，補上步驟、驗算與 ▼ 拆解，並更正原文一處計算筆誤（例 1 的 $|A_1\cap A_3|$）。改寫版同樣只供非商業使用。</p>
+<p class="note">本講整理自游森棚〈排容原理（Principle of Inclusion and Exclusion）（三）〉，原載科學Online（國立臺灣大學，2010/12/24）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，著作權歸原作者所有。本頁補上步驟、驗算與 ▼ 拆解，並更正原文一處計算筆誤（例 1 的 $|A_1\cap A_3|$）。僅供非商業使用。</p>
 <p>這一講看排容原理的兩個典型應用。兩個例子的共同點是：先把要數的東西寫成 $\left|\overline{A_1}\cap\cdots\cap\overline{A_n}\right|$ 的樣子，剩下的就是機械化的計算。</p>
 <h3>歐拉函數</h3>
 <p>$\phi(n)$ 表示 $1,2,\dots,n$ 中和 $n$ 互質的數的個數。課本會給公式：若 $n$ 的相異質因數是 $p_1,\dots,p_t$，則</p>
