@@ -1252,7 +1252,7 @@ function need(src, ok) {  // lazy <script>; true when ready
   return false;
 }
 const waitMsg = src => loaded[src] === 'fail' ? `<p class="lead warn">資料載入失敗，請重新整理頁面。</p>` : `<p class="lead">載入中…</p>`;
-const BOOKS = { cz: '初中數學競賽教程', gz: '高中數學競賽教程' };
+const BOOKS = { cz: '初中數學競賽教程', gz: '高中數學競賽教程', ys: '游森棚專欄：排容原理' };
 /* 閱讀紀錄：只存在這台裝置的瀏覽器（localStorage），讀不到時網站照常運作 */
 const RK = 'mathmap.reading.v1';
 function readLog() {
@@ -1273,9 +1273,9 @@ document.addEventListener('click', e => {
 });
 function myMarks() {
   const r = readLog(), keys = [...new Set([...Object.keys(r.star), ...Object.keys(r.mark)])];
-  const rows = keys.map(k => { const m = /^(cz|gz)-(\d+)$/.exec(k); if (!m || !window.BOOK_DATA || !window.BOOK_DATA[m[1]]) return '';
+  const rows = keys.map(k => { const m = /^(cz|gz|ys)-(\d+)$/.exec(k); if (!m || !window.BOOK_DATA || !window.BOOK_DATA[m[1]]) return '';
     const L = window.BOOK_DATA[m[1]].lectures.find(l => l.no === +m[2]); if (!L) return '';
-    return `<li><span class="no">${m[1] === 'cz' ? '初中' : '高中'} 第 ${L.no} 講</span><span><a href="#book-${k.replace('-', '-')}">${esc(L.title)}</a></span>${markBtns(k)}</li>`; }).join('');
+    return `<li><span class="no">${{cz: '初中', gz: '高中', ys: '游森棚'}[m[1]]} 第 ${L.no} 講</span><span><a href="#book-${k.replace('-', '-')}">${esc(L.title)}</a></span>${markBtns(k)}</li>`; }).join('');
   return rows ? `<section class="panel"><h2>我的標記</h2><p class="note">標成「重要」或加了「書籤」的講次。標記只存在這台裝置的瀏覽器。</p><ol class="lec">${rows}</ol></section>` : '';
 }
 function saveLog(r) { try { localStorage.setItem(RK, JSON.stringify(r)); } catch (_) {} }
@@ -1352,7 +1352,7 @@ function bookBlock(b) {
   const head = `<div class="item" data-lab="${esc(labKey)}"><div class="ih"><b>${esc(lab)}</b>${b.title ? `<span>${esc(b.title)}</span>` : ''}${b.src ? `<span class="srcchip">${esc(b.src)}</span>` : ''}</div>
     <div class="body">${b.zh || ''}</div>`;
   /* 原書重複收錄的題目：只留題目，詳解連到收錄較完整的那一處 */
-  const sm = b.same && /^(cz|gz)-L(\d+)\s+(.+)$/.exec(b.same);
+  const sm = b.same && /^(cz|gz|ys)-L(\d+)\s+(.+)$/.exec(b.same);
   if (sm) return `${head}<p class="note same">這題原書在《${BOOKS[sm[1]]}》第 ${+sm[2]} 講${esc(sm[3].replace(/\s+/g, ' '))} 也收錄過，詳解寫在那裡：<a href="#book-${sm[1]}-${+sm[2]}" onclick="jumpTo='${esc(sm[3].replace(/\s+/g, ' '))}'">前往 →</a></p></div>`;
   return `${head}
     ${b.hint ? `<details><summary>提示</summary><div>${b.hint}</div></details>` : ''}
@@ -1368,7 +1368,7 @@ function viewLecture(id, no) {
   const prev = B.lectures.find(l => l.no === no - 1), next = B.lectures.find(l => l.no === no + 1);
   const lk = l => `<a href="#book-${id}-${l.no}">第 ${l.no} 講 ${esc(l.title)}</a>`;
   return `${crumb}<div><h1><span class="mono">第 ${no} 講</span> ${esc(L.title)}</h1>
-    <p class="lead">${L.author ? esc(L.author) + '・' : ''}原書 PDF 第 ${esc(L.pages || L.page)} 頁</p>
+    <p class="lead">${L.author ? esc(L.author) + '・' : ''}${L.source ? `原載 <a href="${esc(L.source)}" target="_blank" rel="noopener">${esc(L.venue || '原文')}</a>${L.date ? '（' + esc(L.date) + '）' : ''}` : `原書 PDF 第 ${esc(L.pages || L.page)} 頁`}</p>
     ${L.blocks.length ? markBtns(`${id}-${no}`, true) : ''}
     ${L.units && L.units.length ? `<div class="chips">對應單元：${L.units.map(u => `<a class="chip" href="#u-${u}">${u} ${esc(UNITS[u] ? UNITS[u].name : '')}</a>`).join('')}</div>` : ''}</div>
   ${L.blocks.length ? L.blocks.map(bookBlock).join('') + `<div class="endmark"><span>讀到這裡了</span>${markBtns(`${id}-${no}`, true)}</div>` : `<section class="panel"><p class="lead">這一講還在編譯。</p></section>`}
@@ -1377,7 +1377,7 @@ function viewLecture(id, no) {
 function digestForUnit(code) {
   if (!need('books/digest.js', () => window.UNIT_DIGEST)) return '';
   const ds = window.UNIT_DIGEST[code] || [];
-  const srcName = f => { const m = /^(cz|gz)-L(\d+)$/.exec(f); return m ? `<a href="#book-${m[1]}-${+m[2]}">${BOOKS[m[1]]}第 ${+m[2]} 講</a>` : esc(f); };
+  const srcName = f => { const m = /^(cz|gz|ys)-L(\d+)$/.exec(f); return m ? `<a href="#book-${m[1]}-${+m[2]}">${BOOKS[m[1]]}第 ${+m[2]} 講</a>` : esc(f); };
   return ds.map(d => `<section class="panel digest">${d.title ? `<h2>${esc(d.title)}</h2>` : ''}${d.html}<div class="from">出處：${srcName(d.from)}</div></section>`).join('');
 }
 app.addEventListener('click', e => {
@@ -1425,7 +1425,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && study) clo
 /* 學生站：learn.html 轉到 math-map.html?site=learn，只顯示兩本教程與 AMC 講義；
    單元地圖、考卷等尚未完成的內容不開放，頁面裡指向它們的連結改成純文字 */
 const BOOK_SITE = new URLSearchParams(location.search).get('site') === 'learn';
-const LEARN_OK = /^(home|books|book-(cz|gz)(-\d+)?|amc(-\d+)?)?$/;
+const LEARN_OK = /^(home|books|book-(cz|gz|ys)(-\d+)?|amc(-\d+)?)?$/;
 function learnStrip(root) {
   root.querySelectorAll('a[href^="#"]').forEach(a => { if (LEARN_OK.test(a.getAttribute('href').slice(1))) return;
     const s = document.createElement('span'); s.innerHTML = a.innerHTML; a.replaceWith(s); });
@@ -1449,8 +1449,8 @@ function route(keep) {
   else if (h === 'sources') html = viewSources();
   else if (h === 'basic') html = viewBasic();
   else if (h === 'books') html = viewBooks();
-  else if (/^book-(cz|gz)$/.test(h)) { html = viewBook(h.slice(5)); key = 'books'; }
-  else if (/^book-(cz|gz)-\d+$/.test(h)) { const [, id, n] = h.split('-'); html = viewLecture(id, +n); key = 'books'; }
+  else if (/^book-(cz|gz|ys)$/.test(h)) { html = viewBook(h.slice(5)); key = 'books'; }
+  else if (/^book-(cz|gz|ys)-\d+$/.test(h)) { const [, id, n] = h.split('-'); html = viewLecture(id, +n); key = 'books'; }
   else if (h === 'amc') html = viewAmcIndex();
   else if (/^amc-\d+$/.test(h)) { html = viewAmcChapter(+h.slice(4)); key = 'amc'; }
   else if (h.startsWith('u-')) { html = viewUnit(h.slice(2)); key = 'map'; }
@@ -1459,7 +1459,7 @@ function route(keep) {
   else if (/^bank-(IMO|APMO)-\d{4}$/.test(h)) { const [, k, y] = h.split('-'); html = viewBankYear(k, +y); key = 'exams'; }
   else html = viewNotFound();
   app.innerHTML = html;
-  if (BOOK_SITE && /^book-(cz|gz)/.test(h)) key = h.slice(5, 7);
+  if (BOOK_SITE && /^book-(cz|gz|ys)/.test(h)) key = h.slice(5, 7);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
   if (keep !== true) window.scrollTo(0, 0);
   addStudyButtons(app);

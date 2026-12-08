@@ -1,6 +1,6 @@
 """Static checks for book lectures and unit digests.
 
-usage: python -I tools/check_books.py [book ...]   (default: cz gz)
+usage: python -I tools/check_books.py [book ...]   (default: cz gz ys)
 Checks: meta fields, status, unit codes exist in OUTLINE, digest `from` points to an
 existing lecture, ⟦…｜…⟧ balanced and free of block tags, $ / $$ balanced, SVG
 well-formed (viewBox, closed), no <img> of scans, simplified characters left in gz.
@@ -74,7 +74,7 @@ def main(books):
             bl = parse(f); m = meta_of(bl)
             if re.search(r"[²³₀-₉]", m.get("title", "")):
                 warn(f, "標題用了 Unicode 上下標，請改成 $…$")
-            for k in ("title", "pages", "units", "status"):
+            for k in ("title", "source" if m.get("source") else "pages", "units", "status"):
                 if not m.get(k):
                     warn(f, f"meta 缺 {k}")
             if m.get("status") != "完成":
@@ -84,7 +84,7 @@ def main(books):
                     warn(f, f"單元 {u} 不在大綱")
             for b in bl:
                 if b.get("same"):
-                    sm = re.match(r"(cz|gz)-L(\d+)\s+(\S+)\s*(\S+)$", b["same"])
+                    sm = re.match(r"(cz|gz|ys)-L(\d+)\s+(\S+)\s*(\S+)$", b["same"])
                     tf = sm and f"data/books/{sm.group(1)}/L{int(sm.group(2)):02d}.txt"
                     if not sm or not os.path.exists(tf) or not any(x["kind"] == sm.group(3) and x.get("label") == sm.group(4) for x in parse(tf)):
                         warn(f, f"same: {b['same']} 找不到對應的題目")
@@ -112,4 +112,4 @@ def main(books):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main(sys.argv[1:] or ["cz", "gz"])
+    main(sys.argv[1:] or ["cz", "gz", "ys"])

@@ -116,6 +116,7 @@ def build_book(book):
             items.append(it)
         out.append({"no": no, "title": m.get("title", plan["title"]), "author": m.get("author", plan["author"]),
                     "page": plan["page"], "pages": m.get("pages", ""), "status": m.get("status", "草稿"),
+                    "source": m.get("source", ""), "venue": m.get("venue", ""), "date": m.get("date", ""),
                     "units": [u.strip() for u in m.get("units", "").split(",") if u.strip()], "blocks": items})
     data = {"id": book, **info, "parts": parts, "lectures": out}
     js = f"window.BOOK_DATA = window.BOOK_DATA || {{}};\nwindow.BOOK_DATA[{json.dumps(book)}] = " + json.dumps(data, ensure_ascii=False) + ";\n"
@@ -143,6 +144,6 @@ def build_digest():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     os.makedirs("books", exist_ok=True)
-    for b in ("cz", "gz"):
+    for b in ("cz", "gz", "ys"):
         build_book(b)
     build_digest()

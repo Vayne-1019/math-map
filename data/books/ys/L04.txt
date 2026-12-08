@@ -1,0 +1,55 @@
+=== meta
+title: 排容原理（四）：抽象形式與反演公式
+author: 游森棚
+venue: 科學Online
+date: 2010/12/25
+source: https://case.ntu.edu.tw/highscope/%E6%8E%92%E5%AE%B9%E5%8E%9F%E7%90%86principle-of-inclusion-and-exclusion%EF%BC%88%E5%9B%9B%EF%BC%89-2/index.html
+units: C-1-5
+status: 完成
+
+=== text
+<p class="note">本講整理自游森棚〈排容原理（四）〉，原載科學Online（國立臺灣大學，2010/12/25）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，本站依此授權改寫，補上例子的計算與 ▼ 拆解。改寫版同樣只供非商業使用。</p>
+<p>最後一講把排容原理從「集合」抽離出來，改用「性質」來說，看出它更一般的樣子。</p>
+<h3>性質與兩種計數</h3>
+<p>設 $X$ 是一個有限集合，$E=\{e_1,e_2,\dots,e_n\}$ 是一組<b>性質</b>，$X$ 的每個元素對每個性質，不是具有就是不具有。對 $E$ 的子集 $T$，定義兩個數：</p>
+<ul><li>$N_{\supseteq T}$：<b>至少</b>具有 $T$ 裡所有性質的元素個數（也可以多具有別的性質）；</li>
+<li>$N_{=T}$：<b>恰好</b>具有 $T$ 裡的性質、其他性質都不具有的元素個數。</li></ul>
+<p>例如 $X=\{1,2,\dots,60\}$，$e_1$：是 2 的倍數，$e_2$：是 3 的倍數，$e_3$：是 5 的倍數。那麼 30 同時是 2、3、5 的倍數，所以：</p>
+<ul><li>30 被算在 $N_{\supseteq\{e_1,e_2\}}$ 裡（它至少具有 $e_1,e_2$）；</li>
+<li>30 被算在 $N_{=\{e_1,e_2,e_3\}}$ 裡；</li>
+<li>30 <b>不</b>被算在 $N_{=\{e_1,e_2\}}$ 裡，因為它還多具有 $e_3$。</li></ul>
+<p>$N_{\supseteq T}$ 通常好數（上一講的 $|A_{i_1}\cap\cdots\cap A_{i_k}|$ 都是這種），$N_{=T}$ 才是我們常想知道的。排容原理就是用好數的 $N_{\supseteq}$ 去算 $N_{=}$。</p>
+
+=== 定理 1 | 排容原理（抽象形式）
+zh: $$N_{=\varnothing}=\sum_{T\subseteq E}(-1)^{|T|}N_{\supseteq T}.$$
+sol: 這就是第二講的定理 1 換個寫法：令 $A_i$ 為具有性質 $e_i$ 的元素，則 $N_{=\varnothing}=\left|\overline{A_1}\cap\cdots\cap\overline{A_n}\right|$，而 $N_{\supseteq T}$ 是 $T$ 裡那些 $A_i$ 的交集大小（$T=\varnothing$ 時是 $|X|$）。
+
+=== 定理 2 | 一般化的排容原理
+zh: 對 $E$ 的任一子集 $A$，
+$$N_{=A}=\sum_{T\supseteq A}(-1)^{|T|-|A|}N_{\supseteq T}.$$
+例如在上面 $1,\dots,60$ 的例子裡，取 $A=\{e_1\}$：
+$$\begin{aligned}N_{=\{e_1\}}&=N_{\supseteq\{e_1\}}-N_{\supseteq\{e_1,e_2\}}-N_{\supseteq\{e_1,e_3\}}+N_{\supseteq\{e_1,e_2,e_3\}}\\&=30-10-6+2\\&=16,\end{aligned}$$
+也就是 $1,\dots,60$ 中「是偶數，但不是 3 的倍數、也不是 5 的倍數」的數有 16 個。⟦這四個數怎麼來｜$N_{\supseteq\{e_1\}}$：偶數，$60\div2=30$ 個。<br>$N_{\supseteq\{e_1,e_2\}}$：6 的倍數，$60\div6=10$ 個。<br>$N_{\supseteq\{e_1,e_3\}}$：10 的倍數，$60\div10=6$ 個。<br>$N_{\supseteq\{e_1,e_2,e_3\}}$：30 的倍數，$60\div30=2$ 個。⟧
+sol: （本站補充證明，方法和第二講定理 1 相同。）看一個元素 $x$，設它恰好具有的性質組成集合 $U$。<br>
+$x$ 被算進 $N_{\supseteq T}$，若且唯若 $T\subseteq U$。所以右邊數到 $x$ 的次數是
+$$\sum_{A\subseteq T\subseteq U}(-1)^{|T|-|A|}.$$
+若 $U\not\supseteq A$，沒有這樣的 $T$，次數是 0。若 $U\supseteq A$，設 $U$ 比 $A$ 多 $m$ 個性質，$T$ 就是 $A$ 再從這 $m$ 個裡挑 $j$ 個，次數是
+$$\sum_{j=0}^{m}(-1)^j\mathrm C^{m}_{j}=\begin{cases}1,&m=0,\\0,&m\ge1.\end{cases}$$
+所以右邊只數到 $U=A$ 的元素，每個數 1 次，正好是 $N_{=A}$。
+
+=== text
+<h3>反演公式</h3>
+<p>下面兩個式子是顯然的，⟦為什麼顯然｜一個元素「至少具有 $A$ 的性質」，就是它恰好具有的性質集合 $T$ 包含 $A$。把所有可能的 $T$ 分開數再加起來，就得到 $N_{\supseteq A}$。$A=\varnothing$ 時就是第一式：每個元素都恰好屬於某一個 $N_{=T}$。⟧</p>
+$$N_{\supseteq\varnothing}=|X|=\sum_{T\subseteq E}N_{=T},\qquad N_{\supseteq A}=\sum_{T\supseteq A}N_{=T}.$$
+<p>把它們和定理 1、定理 2 擺在一起看：一邊是「用 $N_{=}$ 加總得到 $N_{\supseteq}$」，另一邊是「用 $N_{\supseteq}$ 帶正負號加總得到 $N_{=}$」，兩個方向互為反運算。把 $N_{\supseteq}$、$N_{=}$ 換成任意的函數，就得到下面的定理。</p>
+
+=== 定理 3 | 反演公式
+zh: 設 $E$ 是有限集合，$f,g$ 是把 $E$ 的每個子集對應到實數的函數。則
+$$f(A)=\sum_{T\supseteq A}g(T)\ \text{對所有 }A\subseteq E\text{ 成立}\iff g(A)=\sum_{T\supseteq A}(-1)^{|T|-|A|}f(T)\ \text{對所有 }A\subseteq E\text{ 成立}.$$
+取 $f(A)=N_{\supseteq A}$、$g(A)=N_{=A}$，左邊是上面那個顯然的式子，右邊就是定理 2。
+sol: （本站補充「⇒」的證明，「⇐」類似。）把左式代入右邊：
+$$\begin{aligned}\sum_{T\supseteq A}(-1)^{|T|-|A|}f(T)&=\sum_{T\supseteq A}(-1)^{|T|-|A|}\sum_{U\supseteq T}g(U)\\&=\sum_{U\supseteq A}g(U)\sum_{A\subseteq T\subseteq U}(-1)^{|T|-|A|}.\end{aligned}$$
+內層的和就是定理 2 證明裡的那個和：$U=A$ 時是 1，其他時候是 0。所以整個式子等於 $g(A)$。
+
+=== text
+<p>作者的結語：定理 3 其實是組合數學中 <b>Möbius 反演</b>（在偏序集上的反演公式）的一個特例。「子集之間的包含關係」只是許多偏序集中的一種，換成其他偏序集（例如正整數之間的整除關係），就會得到數論裡的 Möbius 反演公式。排容原理背後的數學，比課本上那幾條公式深得多。</p>

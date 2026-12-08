@@ -1,0 +1,72 @@
+=== meta
+title: 排容原理（三）：歐拉函數與有上限的重複組合
+author: 游森棚
+venue: 科學Online
+date: 2010/12/24
+source: https://case.ntu.edu.tw/highscope/%E6%8E%92%E5%AE%B9%E5%8E%9F%E7%90%86principle-of-inclusion-and-exclusion%EF%BC%88%E4%B8%89%EF%BC%89-2/index.html
+units: C-1-5, C-1-2
+status: 完成
+
+=== text
+<p class="note">本講整理自游森棚〈排容原理（Principle of Inclusion and Exclusion）（三）〉，原載科學Online（國立臺灣大學，2010/12/24）。原文採<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">創用 CC 姓名標示－非商業性 4.0</a> 授權，本站依此授權改寫，補上步驟、驗算與 ▼ 拆解，並更正原文一處計算筆誤（例 1 的 $|A_1\cap A_3|$）。改寫版同樣只供非商業使用。</p>
+<p>這一講看排容原理的兩個典型應用。兩個例子的共同點是：先把要數的東西寫成 $\left|\overline{A_1}\cap\cdots\cap\overline{A_n}\right|$ 的樣子，剩下的就是機械化的計算。</p>
+<h3>歐拉函數</h3>
+<p>$\phi(n)$ 表示 $1,2,\dots,n$ 中和 $n$ 互質的數的個數。課本會給公式：若 $n$ 的相異質因數是 $p_1,\dots,p_t$，則</p>
+$$\phi(n)=n\left(1-\frac1{p_1}\right)\left(1-\frac1{p_2}\right)\cdots\left(1-\frac1{p_t}\right).$$
+<p>例如 $60=2^2\cdot3\cdot5$，所以 $\phi(60)=60\cdot\dfrac12\cdot\dfrac23\cdot\dfrac45=16$。但作者發現，大部分學生說不出這個公式為什麼對。用排容原理就能看得很清楚。</p>
+
+=== 例 1 | $\phi(60)$
+zh: $1,2,\dots,60$ 中有幾個數和 60 互質？
+sol: 和 60 互質，就是不被 60 的任何質因數 $2,3,5$ 整除。令 $X=\{1,2,\dots,60\}$，
+$$A_1=\{\text{2 的倍數}\},\quad A_2=\{\text{3 的倍數}\},\quad A_3=\{\text{5 的倍數}\},$$
+所求是 $\left|\overline{A_1}\cap\overline{A_2}\cap\overline{A_3}\right|$。各項：
+<ul><li>$|A_1|=\dfrac{60}{2}=30$，$|A_2|=\dfrac{60}{3}=20$，$|A_3|=\dfrac{60}{5}=12$；</li>
+<li>⟦交集就是公倍數｜同時是 2 和 3 的倍數，就是 6 的倍數，因為 2、3 互質。其他交集也一樣。⟧$|A_1\cap A_2|=\dfrac{60}{6}=10$，$|A_1\cap A_3|=\dfrac{60}{10}=6$，$|A_2\cap A_3|=\dfrac{60}{15}=4$；</li>
+<li>$|A_1\cap A_2\cap A_3|=\dfrac{60}{30}=2$。</li></ul>
+由排容原理，
+$$\begin{aligned}\left|\overline{A_1}\cap\overline{A_2}\cap\overline{A_3}\right|&=60-(30+20+12)+(10+6+4)-2\\&=60-62+20-2\\&=16.\end{aligned}$$
+（原文把 $|A_1\cap A_3|$ 寫成 10，應為 6。）
+ans: 16
+
+=== 定理 1 | 歐拉函數公式
+zh: 若 $n=p_1^{a_1}p_2^{a_2}\cdots p_t^{a_t}$（$p_i$ 是相異質數），則
+$$\phi(n)=n\prod_{i=1}^{t}\left(1-\frac1{p_i}\right).$$
+sol: 令 $A_i$ 為 $1,\dots,n$ 中 $p_i$ 的倍數。任取幾個下標 $i_1<\cdots<i_k$，交集 $A_{i_1}\cap\cdots\cap A_{i_k}$ 就是 $p_{i_1}\cdots p_{i_k}$ 的倍數，因為這個乘積整除 $n$，個數恰好是 $\dfrac{n}{p_{i_1}\cdots p_{i_k}}$。由排容原理，
+$$\phi(n)=n-\sum_i\frac{n}{p_i}+\sum_{i<j}\frac{n}{p_ip_j}-\cdots+(-1)^t\frac{n}{p_1\cdots p_t}.$$
+⟦為什麼等於連乘積｜先看 $t=2$：$$n\left(1-\frac1{p_1}\right)\left(1-\frac1{p_2}\right)=n-\frac{n}{p_1}-\frac{n}{p_2}+\frac{n}{p_1p_2},$$ 和上式相同。<br>一般地，把 $\left(1-\frac1{p_1}\right)\cdots\left(1-\frac1{p_t}\right)$ 展開，每一項是從每個括號各挑 $1$ 或 $-\frac1{p_i}$ 相乘；挑了 $k$ 個 $-\frac1{p_i}$ 的項，就是 $(-1)^k\dfrac1{p_{i_1}\cdots p_{i_k}}$，正好對應上式的每一項。⟧右邊正好是連乘積展開，所以 $\phi(n)=n\prod_i\left(1-\frac1{p_i}\right)$。
+
+=== text
+<h3>有上限的重複組合</h3>
+<p>先複習課本內容。方程式 $x_1+x_2+\cdots+x_n=k$ 的非負整數解個數，等於把 $k$ 顆相同的球放進 $n$ 個不同的盒子的方法數，記作</p>
+$$\mathrm H^{n}_{k}=\mathrm C^{n+k-1}_{k}.$$
+<p>例如 $x_1+x_2+x_3+x_4=12$ 的非負整數解有 $\mathrm H^{4}_{12}=\mathrm C^{15}_{12}=455$ 組。</p>
+<p>如果有<b>下限</b>，例如 $x_1\ge2$、$x_2\ge1$、$x_3\ge0$、$x_4\ge3$，也很好處理：先在四個盒子裡分別放 2、1、0、3 顆球，剩下 $12-6=6$ 顆隨意放，共 $\mathrm H^{4}_{6}=\mathrm C^{9}_{6}=84$ 組。</p>
+<p>可是如果有<b>上限</b>呢？作者指出，高中課程通常不談這種情形，這是教材上的一個缺口。排容原理正好可以補上：把「超過上限」當成不想要的條件。</p>
+
+=== 例 2 | 有上限的非負整數解
+zh: 求 $x_1+x_2+x_3=12$ 滿足 $x_1\le4$、$x_2\le7$、$x_3\le3$ 的非負整數解個數。
+sol: 令 $X$ 為 $x_1+x_2+x_3=12$ 的所有非負整數解，$|X|=\mathrm H^{3}_{12}=\mathrm C^{14}_{12}=91$。把「超過上限」設成三個條件：
+$$A_1:\ x_1\ge5,\qquad A_2:\ x_2\ge8,\qquad A_3:\ x_3\ge4.$$
+所求是 $\left|\overline{A_1}\cap\overline{A_2}\cap\overline{A_3}\right|$。每一項都是有下限的問題，先放好下限、再數剩下的球：
+<ul><li>$|A_1|$：先給 $x_1$ 放 5 顆，剩 7 顆，$\mathrm H^{3}_{7}=\mathrm C^{9}_{7}=36$；</li>
+<li>$|A_2|$：先放 8 顆，剩 4 顆，$\mathrm H^{3}_{4}=\mathrm C^{6}_{4}=15$；</li>
+<li>$|A_3|$：先放 4 顆，剩 8 顆，$\mathrm H^{3}_{8}=\mathrm C^{10}_{8}=45$；</li>
+<li>$|A_1\cap A_2|$：要先放 $5+8=13>12$ 顆，不可能，是 $0$；</li>
+<li>$|A_1\cap A_3|$：先放 $5+4=9$ 顆，剩 3 顆，$\mathrm H^{3}_{3}=\mathrm C^{5}_{3}=10$；</li>
+<li>$|A_2\cap A_3|$：先放 $8+4=12$ 顆，剩 0 顆，$\mathrm H^{3}_{0}=1$；</li>
+<li>$|A_1\cap A_2\cap A_3|=0$。</li></ul>
+由排容原理，
+$$\begin{aligned}\left|\overline{A_1}\cap\overline{A_2}\cap\overline{A_3}\right|&=91-(36+15+45)+(0+10+1)-0\\&=91-96+11\\&=6.\end{aligned}$$
+⟦直接列出來驗算｜因為 $x_1\le4$、$x_2\le7$，所以 $x_1+x_2\le11$，$x_3\ge1$。<br>$x_3=1$：$x_1+x_2=11$，只有 $(4,7)$，1 組。<br>$x_3=2$：$x_1+x_2=10$，有 $(3,7),(4,6)$，2 組。<br>$x_3=3$：$x_1+x_2=9$，有 $(2,7),(3,6),(4,5)$，3 組。<br>共 $1+2+3=6$ 組，和排容的結果相同。⟧
+ans: 6
+
+=== text
+<p>作者的評語：這類問題用生成函數可以一次全部處理，但排容原理是最初等的方法。只要先把問題寫成 $\left|\overline{A_1}\cap\cdots\cap\overline{A_n}\right|$ 的形式，後面的計算都是機械化的，不需要額外的巧思。</p>
+
+=== 習題 1 | 夫妻不相鄰（排成一列）
+zh: $n$ 對夫妻共 $2n$ 人排成一列，要求每一對夫妻都不相鄰。共有幾種排法？
+hint: 令 $A_i$ 為「第 $i$ 對夫妻相鄰」的排法。任意 $k$ 對夫妻相鄰時，把這 $k$ 對各自綁成一個單位，共有 $2n-k$ 個單位可以排，每對夫妻內部還有 2 種左右順序。
+sol: 令 $A_i$ 為第 $i$ 對夫妻相鄰的排法，所求是 $\left|\overline{A_1}\cap\cdots\cap\overline{A_n}\right|$。任意指定 $k$ 對夫妻相鄰：把每對綁成一個單位，連同其他 $2n-2k$ 人，共 $2n-k$ 個單位，排法 $(2n-k)!$ 種；每對內部可以左右互換，再乘 $2^k$。指定 $k$ 對的方法有 $\mathrm C^{n}_{k}$ 種。由排容原理，
+$$\sum_{k=0}^{n}(-1)^k\mathrm C^{n}_{k}\,2^k(2n-k)!=\sum_{k=0}^{n}(-2)^k\mathrm C^{n}_{k}(2n-k)!.$$
+⟦用小的 $n$ 驗算｜$n=1$：$2!-2\cdot1!=0$，一對夫妻排兩人一定相鄰，正確。<br>$n=2$：$4!-2\cdot2\cdot3!+4\cdot1\cdot2!=24-24+8=8$。直接數：兩對夫妻 $A,a$、$B,b$ 不相鄰，只能是「甲乙甲乙」的交錯型，交錯型有 $ABAB$、$BABA$ 兩種，每對的兩人可以互換位置，再乘 $2\times2$，共 $2\times4=8$ 種，正確。⟧
+ans: $\displaystyle\sum_{k=0}^{n}(-2)^k\mathrm C^{n}_{k}(2n-k)!$
