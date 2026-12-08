@@ -14,7 +14,7 @@ status: 完成
 
 === 定理 1 | 排容原理
 zh: 設 $A_1,A_2,\dots,A_n$ 都是 $X$ 的子集，則
-$$\left|\overline{A_1}\cap\overline{A_2}\cap\cdots\cap\overline{A_n}\right|=|X|-\sum_{i}|A_i|+\sum_{i<j}|A_i\cap A_j|-\sum_{i<j<k}|A_i\cap A_j\cap A_k|+\cdots+(-1)^n|A_1\cap\cdots\cap A_n|.$$
+$$\left|\overline{A_1}\cap\overline{A_2}\cap\cdots\cap\overline{A_n}\right|=|X|-\sum_{i}|A_i|+\sum_{i\lt j}|A_i\cap A_j|-\sum_{i\lt j\lt k}|A_i\cap A_j\cap A_k|+\cdots+(-1)^n|A_1\cap\cdots\cap A_n|.$$
 sol: 證明的想法是：<b>檢查 $X$ 的每一個元素，在等號兩邊被數的次數一樣多。</b>左邊每個「一個 $A_i$ 都不屬於」的元素數 1 次，其他元素數 0 次。看右邊：<br>
 <b>情形 1：$x$ 不屬於任何 $A_i$。</b>右邊只有 $|X|$ 這一項數到它，共 1 次，和左邊相同。<br>
 <b>情形 2：$x$ 恰好屬於其中 $m$ 個集合（$m\ge1$）。</b>不妨設是 $A_1,\dots,A_m$。在右邊：

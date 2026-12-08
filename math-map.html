@@ -204,6 +204,27 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .ob .obt[aria-expanded="true"]::after { content: " ▲"; }
 .ob .obx { display: block; margin: 6px 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-weak); border-radius: 0 6px 6px 0; font-size: .95em; }
 .ob .obx[hidden] { display: none; }
+.venn { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; margin: 10px 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.venn svg { flex: 1 1 260px; max-width: 360px; width: 100%; height: auto; }
+.venn .vside { flex: 1 1 240px; min-width: 0; }
+.venn .vbase { fill: var(--accent); fill-opacity: var(--vo, 0); transition: fill-opacity .25s; }
+.venn .neg .vbase { fill: #c2562b; }
+.venn .vhl { fill: #f2b134; fill-opacity: 0; transition: fill-opacity .15s; }
+.venn .hl .vhl { fill-opacity: .45; }
+.venn .picked .vhl { fill: var(--fg); fill-opacity: .12; }
+.venn .vreg { cursor: pointer; outline: none; }
+.venn .vreg:focus-visible .vhl { fill: var(--fg); fill-opacity: .18; }
+.venn .vline { fill: none; stroke: currentColor; stroke-width: 1.5; pointer-events: none; }
+.venn .vlab { fill: currentColor; font-size: 15px; pointer-events: none; }
+.venn .vnum { fill: currentColor; font-size: 16px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.venn .vf { margin: 0 0 6px; font-weight: 700; }
+.venn .ovl { text-decoration: overline; }
+.venn .vterms { display: flex; flex-wrap: wrap; gap: 6px; }
+.venn .vt, .venn .vctl button { font: inherit; font-size: .95rem; min-height: 40px; padding: 4px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); cursor: pointer; }
+.venn .vt.on { border-color: var(--accent); background: var(--accent-weak); font-weight: 700; }
+.venn .vctl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.venn .vctl .vnext { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.venn .vinfo { margin: 10px 0 0; font-size: .95rem; line-height: 1.6; min-height: 4.8em; }
 /* 畫板 */
 .gb { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .gb-groups, .gb-tools, .gb-foot { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -1421,6 +1442,101 @@ function closeStudy() {
 window.addEventListener('hashchange', closeStudy);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && study) closeStudy(); });
 
+/* ===================== 互動文氏圖：一項一項加入容斥公式，看每一塊被算了幾次 =====================
+   用法（書本內容裡）：<div class="widget" data-widget="venn" data-n="3" data-mode="none"></div>
+   data-n：2 或 3 個集合；data-mode：none（「都不屬於」的形式，從 |S| 開始）或 union（並集形式） */
+const WIDGETS = {
+  venn(el) {
+    const n = el.dataset.n === '2' ? 2 : 3, mode = el.dataset.mode === 'union' ? 'union' : 'none';
+    const uid = 'v' + Math.random().toString(36).slice(2, 8);
+    const W = 320, H = n === 2 ? 200 : 224, R = { x: 8, y: 8, w: W - 16, h: H - 16 };
+    const C = n === 2 ? [[128, 100, 64], [192, 100, 64]] : [[130, 84, 58], [190, 84, 58], [160, 140, 58]];
+    const inC = (x, y, c) => (x - c[0]) ** 2 + (y - c[1]) ** 2 < c[2] ** 2;
+    const maskOf = (x, y) => C.reduce((m, c, i) => m | (inC(x, y, c) ? 1 << i : 0), 0);
+    /* 每一塊找一個離邊界最遠的點放數字 */
+    const best = {};
+    for (let x = R.x + 4; x < R.x + R.w - 4; x += 2) for (let y = R.y + 4; y < R.y + R.h - 4; y += 2) {
+      const m = maskOf(x, y);
+      let d = Math.min(x - R.x, R.x + R.w - x, y - R.y, R.y + R.h - y);
+      C.forEach(c => { d = Math.min(d, Math.abs(Math.hypot(x - c[0], y - c[1]) - c[2])); });
+      if (m === 0) d = Math.min(d, 26);
+      if (!best[m] || d > best[m].d) best[m] = { x, y, d };
+    }
+    const regions = Object.keys(best).map(Number).sort((a, b) => a - b);
+    const bits = m => C.map((_, i) => i).filter(i => m >> i & 1);
+    const nm = i => `<i>A</i><sub>${i + 1}</sub>`;
+    const setName = T => T.length ? T.map(nm).join('∩') : '<i>S</i>';
+    /* 公式的每一項：子集 T，係數 ± */
+    const terms = [];
+    for (let k = mode === 'union' ? 1 : 0; k <= n; k++)
+      for (let m = 0; m < 1 << n; m++) if (bits(m).length === k)
+        terms.push({ m, T: bits(m), sign: mode === 'union' ? (k % 2 ? 1 : -1) : (k % 2 ? -1 : 1) });
+    const covers = (t, r) => (r & t.m) === t.m; /* 區塊 r 在 T 的每個集合裡 */
+    const on = terms.map(() => false);
+    const count = r => terms.reduce((s, t, i) => s + (on[i] && covers(t, r) ? t.sign : 0), 0);
+    const want = r => mode === 'union' ? (r ? 1 : 0) : (r ? 0 : 1);
+    const defs = C.map((c, i) => `<clipPath id="${uid}c${i}"><circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/></clipPath>`).join('') +
+      regions.map(r => `<mask id="${uid}m${r}"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>${C.map((c, i) => r >> i & 1 ? '' : `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#000"/>`).join('')}</mask>`).join('');
+    const regionSvg = r => {
+      let inner = `<g mask="url(#${uid}m${r})"><rect class="vbase" x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}"/><rect class="vhl" x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}"/></g>`;
+      bits(r).forEach(i => { inner = `<g clip-path="url(#${uid}c${i})">${inner}</g>`; });
+      return `<g class="vreg" data-r="${r}" tabindex="0" role="button" aria-label="區塊">${inner}</g>`;
+    };
+    const lab = n === 2 ? [[70, 44], [236, 44]] : [[78, 34], [228, 34], [218, 204]];
+    const termBtn = (t, i) => `<button type="button" class="vt" data-i="${i}">${t.sign > 0 ? (i === 0 && mode === 'none' ? '' : '+') : '−'}|${setName(t.T)}|</button>`;
+    const formulaLeft = mode === 'union' ? `|${C.map((_, i) => nm(i)).join('∪')}|` : `|${C.map((_, i) => `<span class="ovl">${nm(i)}</span>`).join('∩')}|`;
+    el.innerHTML = `<div class="venn">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} 個集合的文氏圖，數字是每一塊目前被算了幾次"><defs>${defs}</defs>
+        ${regions.map(regionSvg).join('')}
+        <g class="vline"><rect x="${R.x}" y="${R.y}" width="${R.w}" height="${R.h}" rx="10"/>${C.map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>
+        <g class="vlab">${lab.map((p, i) => `<text x="${p[0]}" y="${p[1]}"><tspan font-style="italic">A</tspan><tspan font-size="11" dy="4">${i + 1}</tspan></text>`).join('')}<text x="${W - 26}" y="28" font-style="italic">S</text></g>
+        <g class="vnum">${regions.map(r => `<text data-r="${r}" x="${best[r].x}" y="${best[r].y + 6}">0</text>`).join('')}</g>
+      </svg>
+      <div class="vside">
+        <p class="vf">${formulaLeft} ＝</p>
+        <div class="vterms">${terms.map(termBtn).join('')}</div>
+        <div class="vctl"><button type="button" class="vnext">加下一項 ▸</button><button type="button" class="vall">全部加上</button><button type="button" class="vreset">重設</button></div>
+        <p class="vinfo"></p>
+      </div></div>`;
+    const svg = el.querySelector('svg'), info = el.querySelector('.vinfo');
+    let picked = null;
+    const describe = r => {
+      const T = bits(r), out = C.map((_, i) => i).filter(i => !(r >> i & 1));
+      const where = T.length ? `在 ${T.map(nm).join('、')} 裡${out.length ? `，不在 ${out.map(nm).join('、')} 裡` : ''}` : `${C.map((_, i) => nm(i)).join('、')} 都不在`;
+      const used = terms.map((t, i) => on[i] && covers(t, r) ? `${t.sign > 0 ? '+1' : '−1'}（${termBtn(t, i).replace(/<\/?button[^>]*>/g, '')}）` : '').filter(Boolean);
+      const c = count(r), done = on.every(Boolean);
+      return `<b>這一塊${where}。</b><br>${used.length ? `已加入的項裡，數到它的有：${used.join('、')}，合計 <b>${c}</b> 次。` : '目前還沒有任何一項數到它。'}` +
+        (done ? `<br>${c === want(r) ? '✓ ' : ''}它${want(r) ? '應該' : '不該'}被算到，${want(r) ? '要算 1 次' : '要算 0 次'}，結果正好是 ${c}。` : '');
+    };
+    const paint = () => {
+      regions.forEach(r => {
+        const c = count(r), g = svg.querySelector(`.vreg[data-r="${r}"]`), t = svg.querySelector(`.vnum text[data-r="${r}"]`);
+        g.style.setProperty('--vo', Math.min(Math.abs(c), 3) * .2); g.classList.toggle('neg', c < 0); g.classList.toggle('picked', r === picked);
+        t.textContent = c;
+      });
+      el.querySelectorAll('.vt').forEach((b, i) => b.classList.toggle('on', on[i]));
+      const done = on.every(Boolean);
+      if (picked !== null) info.innerHTML = describe(picked);
+      else if (done) info.innerHTML = `全部加完了：${mode === 'union' ? '圈外是 0，圈內每一塊都是 1' : '圈外那一塊是 1，其他每一塊都是 0'}。也就是說，${mode === 'union' ? '屬於某個集合的元素都恰好被算 1 次' : '只有「一個集合都不屬於」的元素被算到，而且恰好 1 次'}。點任一塊看它是怎麼加減出來的。`;
+      else info.innerHTML = '照順序按「加下一項」，或直接點公式裡的某一項。圖上的數字是每一塊目前被算了幾次；點任一塊看詳細的加減。';
+    };
+    const hl = i => regions.forEach(r => svg.querySelector(`.vreg[data-r="${r}"]`).classList.toggle('hl', i !== null && covers(terms[i], r)));
+    el.querySelectorAll('.vt').forEach((b, i) => {
+      b.addEventListener('click', () => { on[i] = !on[i]; paint(); });
+      b.addEventListener('mouseenter', () => hl(i)); b.addEventListener('mouseleave', () => hl(null));
+      b.addEventListener('focus', () => hl(i)); b.addEventListener('blur', () => hl(null));
+    });
+    el.querySelector('.vnext').addEventListener('click', () => { const i = on.indexOf(false); if (i >= 0) { on[i] = true; hl(i); setTimeout(() => hl(null), 900); } paint(); });
+    el.querySelector('.vall').addEventListener('click', () => { on.fill(true); paint(); });
+    el.querySelector('.vreset').addEventListener('click', () => { on.fill(false); picked = null; paint(); });
+    svg.querySelectorAll('.vreg').forEach(g => {
+      const pick = () => { const r = +g.dataset.r; picked = picked === r ? null : r; paint(); };
+      g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+    paint();
+  }
+};
+
 /* ===================== ROUTER ===================== */
 /* 學生站：learn.html 轉到 math-map.html?site=learn，只顯示兩本教程與 AMC 講義；
    單元地圖、考卷等尚未完成的內容不開放，頁面裡指向它們的連結改成純文字 */
@@ -1464,6 +1580,7 @@ function route(keep) {
   if (keep !== true) window.scrollTo(0, 0);
   addStudyButtons(app);
   if (BOOK_SITE) learnStrip(app);
+  app.querySelectorAll('.widget').forEach(el => { const f = WIDGETS[el.dataset.widget]; if (f) try { f(el); } catch (err) { el.textContent = '互動圖載入失敗：' + err.message; } });
   if (window.JXG) app.querySelectorAll('.demo').forEach(el => { const f = DEMOS[el.dataset.demo]; if (f) try { f(el); } catch (err) { el.textContent = '互動圖載入失敗：' + err.message; } });
   else app.querySelectorAll('.demo').forEach(el => { el.textContent = '互動圖需要網路載入繪圖元件。'; });
   const resume = resumeNext && curLecture, jump = jumpTo; resumeNext = false; jumpTo = '';

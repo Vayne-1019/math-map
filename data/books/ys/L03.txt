@@ -31,8 +31,8 @@ ans: 16
 === 定理 1 | 歐拉函數公式
 zh: 若 $n=p_1^{a_1}p_2^{a_2}\cdots p_t^{a_t}$（$p_i$ 是相異質數），則
 $$\phi(n)=n\prod_{i=1}^{t}\left(1-\frac1{p_i}\right).$$
-sol: 令 $A_i$ 為 $1,\dots,n$ 中 $p_i$ 的倍數。任取幾個下標 $i_1<\cdots<i_k$，交集 $A_{i_1}\cap\cdots\cap A_{i_k}$ 就是 $p_{i_1}\cdots p_{i_k}$ 的倍數，因為這個乘積整除 $n$，個數恰好是 $\dfrac{n}{p_{i_1}\cdots p_{i_k}}$。由排容原理，
-$$\phi(n)=n-\sum_i\frac{n}{p_i}+\sum_{i<j}\frac{n}{p_ip_j}-\cdots+(-1)^t\frac{n}{p_1\cdots p_t}.$$
+sol: 令 $A_i$ 為 $1,\dots,n$ 中 $p_i$ 的倍數。任取幾個下標 $i_1\lt \cdots\lt i_k$，交集 $A_{i_1}\cap\cdots\cap A_{i_k}$ 就是 $p_{i_1}\cdots p_{i_k}$ 的倍數，因為這個乘積整除 $n$，個數恰好是 $\dfrac{n}{p_{i_1}\cdots p_{i_k}}$。由排容原理，
+$$\phi(n)=n-\sum_i\frac{n}{p_i}+\sum_{i\lt j}\frac{n}{p_ip_j}-\cdots+(-1)^t\frac{n}{p_1\cdots p_t}.$$
 ⟦為什麼等於連乘積｜先看 $t=2$：$$n\left(1-\frac1{p_1}\right)\left(1-\frac1{p_2}\right)=n-\frac{n}{p_1}-\frac{n}{p_2}+\frac{n}{p_1p_2},$$ 和上式相同。<br>一般地，把 $\left(1-\frac1{p_1}\right)\cdots\left(1-\frac1{p_t}\right)$ 展開，每一項是從每個括號各挑 $1$ 或 $-\frac1{p_i}$ 相乘；挑了 $k$ 個 $-\frac1{p_i}$ 的項，就是 $(-1)^k\dfrac1{p_{i_1}\cdots p_{i_k}}$，正好對應上式的每一項。⟧右邊正好是連乘積展開，所以 $\phi(n)=n\prod_i\left(1-\frac1{p_i}\right)$。
 
 === text
