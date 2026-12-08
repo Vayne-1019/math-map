@@ -11,8 +11,8 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.8.0/distrib/jsxgraphcore.js"></script>
-<script src="curric.js"></script>
-<script src="board.js"></script>
+<script src="curric.js?v=2f44b9567a"></script>
+<script src="board.js?v=b3600a2601"></script>
 <style>
 /* Layout: a narrow reading column under a sticky bar; the map is a stack of four domain blocks. */
 :root {
@@ -205,7 +205,7 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .ob .obx { display: block; margin: 6px 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-weak); border-radius: 0 6px 6px 0; font-size: .95em; }
 .ob .obx[hidden] { display: none; }
 .venn { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-start; margin: 10px 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.venn svg { flex: 1 1 260px; max-width: 360px; width: 100%; height: auto; }
+.venn > svg { flex: 1 1 260px; max-width: 360px; width: 100%; height: auto; }
 .venn .vside { flex: 1 1 240px; min-width: 0; }
 .venn .vbase { fill: var(--accent); fill-opacity: var(--vo, 0); transition: fill-opacity .25s; }
 .venn .neg .vbase { fill: #c2562b; }
@@ -1261,11 +1261,13 @@ function viewAmcChapter(no) {
 
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
+/* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
+const DATA_V = {"books/cz.js": "6448e66ba7", "books/digest.js": "a114841089", "books/gz.js": "ecfd627171", "books/ys.js": "66cbde2689", "bank/zh.js": "76e2b99c3a", "amc/course.js": "e5ad6050fa"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
     loaded[src] = 'loading';
-    const s = document.createElement('script'); s.src = src;
+    const s = document.createElement('script'); s.src = DATA_V[src] ? `${src}?v=${DATA_V[src]}` : src;
     s.onload = () => { loaded[src] = 'ok'; route(true); };
     s.onerror = () => { loaded[src] = 'fail'; route(true); };
     document.head.appendChild(s);
@@ -1464,8 +1466,8 @@ const WIDGETS = {
     }
     const regions = Object.keys(best).map(Number).sort((a, b) => a - b);
     const bits = m => C.map((_, i) => i).filter(i => m >> i & 1);
-    const nm = i => `<i>A</i><sub>${i + 1}</sub>`;
-    const setName = T => T.length ? T.map(nm).join('∩') : '<i>S</i>';
+    const tn = i => `A_{${i + 1}}`, nm = i => `$${tn(i)}$`;
+    const setName = T => T.length ? T.map(tn).join('\\cap ') : 'S';
     /* 公式的每一項：子集 T，係數 ± */
     const terms = [];
     for (let k = mode === 'union' ? 1 : 0; k <= n; k++)
@@ -1483,8 +1485,9 @@ const WIDGETS = {
       return `<g class="vreg" data-r="${r}" tabindex="0" role="button" aria-label="區塊">${inner}</g>`;
     };
     const lab = n === 2 ? [[70, 44], [236, 44]] : [[78, 34], [228, 34], [218, 204]];
-    const termBtn = (t, i) => `<button type="button" class="vt" data-i="${i}">${t.sign > 0 ? (i === 0 && mode === 'none' ? '' : '+') : '−'}|${setName(t.T)}|</button>`;
-    const formulaLeft = mode === 'union' ? `|${C.map((_, i) => nm(i)).join('∪')}|` : `|${C.map((_, i) => `<span class="ovl">${nm(i)}</span>`).join('∩')}|`;
+    const termTex = (t, i) => `${t.sign > 0 ? (i === 0 && mode === 'none' ? '' : '+') : '-'}\\left|${setName(t.T)}\\right|`;
+    const termBtn = (t, i) => `<button type="button" class="vt" data-i="${i}">$${termTex(t, i)}$</button>`;
+    const formulaLeft = mode === 'union' ? `$\\left|${C.map((_, i) => tn(i)).join('\\cup ')}\\right|=$` : `$\\left|${C.map((_, i) => `\\overline{${tn(i)}}`).join('\\cap ')}\\right|=$`;
     el.innerHTML = `<div class="venn">
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} 個集合的文氏圖，數字是每一塊目前被算了幾次"><defs>${defs}</defs>
         ${regions.map(regionSvg).join('')}
@@ -1493,7 +1496,7 @@ const WIDGETS = {
         <g class="vnum">${regions.map(r => `<text data-r="${r}" x="${best[r].x}" y="${best[r].y + 6}">0</text>`).join('')}</g>
       </svg>
       <div class="vside">
-        <p class="vf">${formulaLeft} ＝</p>
+        <p class="vf">${formulaLeft}</p>
         <div class="vterms">${terms.map(termBtn).join('')}</div>
         <div class="vctl"><button type="button" class="vnext">加下一項 ▸</button><button type="button" class="vall">全部加上</button><button type="button" class="vreset">重設</button></div>
         <p class="vinfo"></p>
@@ -1503,7 +1506,7 @@ const WIDGETS = {
     const describe = r => {
       const T = bits(r), out = C.map((_, i) => i).filter(i => !(r >> i & 1));
       const where = T.length ? `在 ${T.map(nm).join('、')} 裡${out.length ? `，不在 ${out.map(nm).join('、')} 裡` : ''}` : `${C.map((_, i) => nm(i)).join('、')} 都不在`;
-      const used = terms.map((t, i) => on[i] && covers(t, r) ? `${t.sign > 0 ? '+1' : '−1'}（${termBtn(t, i).replace(/<\/?button[^>]*>/g, '')}）` : '').filter(Boolean);
+      const used = terms.map((t, i) => on[i] && covers(t, r) ? `${t.sign > 0 ? '+1' : '−1'}（$${termTex(t, i)}$）` : '').filter(Boolean);
       const c = count(r), done = on.every(Boolean);
       return `<b>這一塊${where}。</b><br>${used.length ? `已加入的項裡，數到它的有：${used.join('、')}，合計 <b>${c}</b> 次。` : '目前還沒有任何一項數到它。'}` +
         (done ? `<br>${c === want(r) ? '✓ ' : ''}它${want(r) ? '應該' : '不該'}被算到，${want(r) ? '要算 1 次' : '要算 0 次'}，結果正好是 ${c}。` : '');
@@ -1519,6 +1522,7 @@ const WIDGETS = {
       if (picked !== null) info.innerHTML = describe(picked);
       else if (done) info.innerHTML = `全部加完了：${mode === 'union' ? '圈外是 0，圈內每一塊都是 1' : '圈外那一塊是 1，其他每一塊都是 0'}。也就是說，${mode === 'union' ? '屬於某個集合的元素都恰好被算 1 次' : '只有「一個集合都不屬於」的元素被算到，而且恰好 1 次'}。點任一塊看它是怎麼加減出來的。`;
       else info.innerHTML = '照順序按「加下一項」，或直接點公式裡的某一項。圖上的數字是每一塊目前被算了幾次；點任一塊看詳細的加減。';
+      if (info.innerHTML.includes('$') && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([info]).catch(() => {});
     };
     const hl = i => regions.forEach(r => svg.querySelector(`.vreg[data-r="${r}"]`).classList.toggle('hl', i !== null && covers(terms[i], r)));
     el.querySelectorAll('.vt').forEach((b, i) => {

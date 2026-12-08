@@ -147,3 +147,5 @@ if __name__ == "__main__":
     for b in ("cz", "gz", "ys"):
         build_book(b)
     build_digest()
+    import stamp  # noqa: E402  寫入版本號，避免瀏覽器沿用舊快取
+    stamp.main()

@@ -62,6 +62,7 @@ Python 一律加 `-I`。改了來源檔就重建對應產物，並和來源一�
 | `data/amc_zh/` | `python -I tools/build_amc_course.py` |
 | `data/bank_zh/` | `python -I tools/build_bank_zh.py` |
 | `data/curriculum.txt` | `python -I tools/build_curriculum.py` |
+| 任何 `books/`、`bank/`、`amc/course.js`、`curric.js`、`board.js` 有變動 | `python -I tools/stamp.py`（更新 `math-map.html` 裡的版本號，否則瀏覽器會沿用舊快取；`build_books.py` 結束時會自動跑） |
 | IMO／APMO 原題 | `ext.py` → `parse_imo.py`／`parse_apmo.py` → `build_bank.py` |
 | AMC 講義重抽 | `parse_amc_book.py` → `amc_figs.py` → `build_amc_course.py` |
 | OCR | `render_pages.py` → `ocr_win.ps1` → `ocr_clean.py` |
