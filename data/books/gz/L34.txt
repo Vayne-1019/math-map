@@ -8,14 +8,14 @@ status: 完成
 === text
 <p>第 34、35 兩講介紹計算含組合數的和式、證明組合恆等式的常用方法。想在競賽中取得好成績，熟練掌握組合數的性質並靈活運用，是必要的基本功。</p>
 <p>基本工具是下面六個<b>基本組合恆等式</b>：</p>
-$$\begin{aligned}
-&\text{(i)}\quad \mathrm C^{n}_{k}=\mathrm C^{n}_{n-k};\\
-&\text{(ii)}\quad \mathrm C^{n}_{k}=\mathrm C^{n-1}_{k}+\mathrm C^{n-1}_{k-1};\\
-&\text{(iii)}\quad \mathrm C^{n}_{k}=\frac nk\,\mathrm C^{n-1}_{k-1};\\
-&\text{(iv)}\quad \mathrm C^{n}_{k}\mathrm C^{k}_{m}=\mathrm C^{n}_{m}\mathrm C^{n-m}_{k-m};\\
-&\text{(v)}\quad \mathrm C^{n}_{0}+\mathrm C^{n}_{1}+\cdots+\mathrm C^{n}_{n}=2^n;\\
-&\text{(vi)}\quad \mathrm C^{n}_{0}-\mathrm C^{n}_{1}+\mathrm C^{n}_{2}-\cdots+(-1)^n\mathrm C^{n}_{n}=0.
-\end{aligned}$$
+$$\begin{array}{l@{\qquad}l}
+\text{(i)} & \mathrm C^{n}_{k} = \mathrm C^{n}_{n-k}\\[6pt]
+\text{(ii)} & \mathrm C^{n}_{k} = \mathrm C^{n-1}_{k}+\mathrm C^{n-1}_{k-1}\\[6pt]
+\text{(iii)} & \mathrm C^{n}_{k} = \dfrac nk\,\mathrm C^{n-1}_{k-1}\\[8pt]
+\text{(iv)} & \mathrm C^{n}_{k}\,\mathrm C^{k}_{m} = \mathrm C^{n}_{m}\,\mathrm C^{n-m}_{k-m}\\[6pt]
+\text{(v)} & \mathrm C^{n}_{0}+\mathrm C^{n}_{1}+\cdots+\mathrm C^{n}_{n} = 2^n\\[6pt]
+\text{(vi)} & \mathrm C^{n}_{0}-\mathrm C^{n}_{1}+\mathrm C^{n}_{2}-\cdots+(-1)^n\mathrm C^{n}_{n} = 0
+\end{array}$$
 <p>前兩個大家都熟悉。(v)、(vi) 在二項式定理中分別取 $a=b=1$ 與 $a=1,b=-1$ 就得到。(iii) 是 (iv) 取 $m=1$ 的特例。⟦為什麼是特例｜$\mathrm C^{n}_{k}\cdot k=n\,\mathrm C^{n-1}_{k-1}$，兩邊除以 $k$ 即得 (iii)。⟧下面證 (iv)：
 $$\mathrm C^{n}_{k}\mathrm C^{k}_{m}=\frac{n!}{k!\,(n-k)!}\cdot\frac{k!}{m!\,(k-m)!}=\frac{n!}{m!\,(n-k)!\,(k-m)!},$$
 $$\mathrm C^{n}_{m}\mathrm C^{n-m}_{k-m}=\frac{n!}{m!\,(n-m)!}\cdot\frac{(n-m)!}{(k-m)!\,(n-k)!}=\frac{n!}{m!\,(n-k)!\,(k-m)!}.$$
@@ -140,7 +140,7 @@ ans: $(n+2)2^{n-1}$
 
 === 習題 3
 zh: 計算 $\displaystyle\sum_{k=0}^{n-1}\mathrm C^{2n-1}_{k}$。
-sol: 記 $a_n=\sum_{k=0}^{n-1}\mathrm C^{2n-1}_{k}$，$b_n=\sum_{k=n}^{2n-1}\mathrm C^{2n-1}_{k}$，則 $a_n+b_n=2^{2n-1}$。由 (i)，$\mathrm C^{2n-1}_{k}=\mathrm C^{2n-1}_{2n-1-k}$，⟦容易知道 bₙ=aₙ｜$k$ 從 $n$ 到 $2n-1$ 時，$2n-1-k$ 從 $n-1$ 到 $0$，正好是 $a_n$ 的各項。⟧所以 $a_n=2^{2n-2}$。
+sol: 記 $a_n=\sum_{k=0}^{n-1}\mathrm C^{2n-1}_{k}$，$b_n=\sum_{k=n}^{2n-1}\mathrm C^{2n-1}_{k}$，則 $a_n+b_n=2^{2n-1}$。由 (i)，$\mathrm C^{2n-1}_{k}=\mathrm C^{2n-1}_{2n-1-k}$，⟦容易知道 $b_n=a_n$｜$k$ 從 $n$ 到 $2n-1$ 時，$2n-1-k$ 從 $n-1$ 到 $0$，正好是 $a_n$ 的各項。⟧所以 $a_n=2^{2n-2}$。
 ans: $2^{2n-2}$
 
 === 習題 4
