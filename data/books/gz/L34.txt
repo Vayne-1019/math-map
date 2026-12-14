@@ -168,29 +168,77 @@ $$G(m)=(-1)^{n-m}G(n)=(-1)^m,$$
 === 習題 7
 zh: 證明 $$\begin{aligned}&\sum_{k=1}^n(-1)^{k+1}\frac1k\mathrm C^{n}_{k}\left[1-(1-x)^k\right]\\&=x+\frac{x^2}2+\cdots+\frac{x^n}n.\end{aligned}$$
 hint: 仿例 6：$\frac1k\mathrm C^{n}_{k}=\frac1k\mathrm C^{n-1}_{k}+\frac1n\mathrm C^{n}_{k}$，導出遞推式 $f_n=f_{n-1}+\frac1nx^n$。
-sol: 記左邊為 $f_n$。用 $\frac1k\mathrm C^{n}_{k}=\frac1k\mathrm C^{n-1}_{k}+\frac1n\mathrm C^{n}_{k}$（例 6）：
-$$f_n=\sum_{k=1}^{n-1}(-1)^{k+1}\frac1k\mathrm C^{n-1}_{k}\left[1-(1-x)^k\right]+\frac1n\sum_{k=1}^n(-1)^{k+1}\mathrm C^{n}_{k}\left[1-(1-x)^k\right]=f_{n-1}+g_n.$$
-⟦k=n 那項去哪了｜$\mathrm C^{n-1}_{n}=0$，所以把第一個和寫到 $k=n-1$ 為止就好；第二個和本來就到 $k=n$。⟧其中
-$$\begin{aligned}g_n&=-\frac1n\left[\sum_{k=1}^n(-1)^k\mathrm C^{n}_{k}-\sum_{k=1}^n(-1)^k\mathrm C^{n}_{k}(1-x)^k\right]\\&=-\frac1n\left[\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}-\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}(1-x)^k\right]\\&=-\frac1n\left[0-\big(1-(1-x)\big)^n\right]=\frac1nx^n.\end{aligned}$$
-⟦為什麼從 0 起算｜兩個和的 $k=0$ 項都是 1，一加一減抵消。⟧由 $f_n=f_{n-1}+\frac1nx^n$ 與 $f_1=x$ 即得。
+sol: <b>先試小情形。</b>記左邊為 $f_n$。$n=1$、$n=2$ 時：
+$$\begin{aligned}f_1&=\mathrm C^{1}_{1}\big[1-(1-x)\big]=x,\\f_2&=\mathrm C^{2}_{1}\big[1-(1-x)\big]-\frac12\mathrm C^{2}_{2}\big[1-(1-x)^2\big]\\&=2x-\frac12\left(2x-x^2\right)\\&=x+\frac{x^2}2.\end{aligned}$$
+從 $f_1$ 到 $f_2$ 剛好多了 $\dfrac{x^2}2$，所以猜 $f_n=f_{n-1}+\dfrac{x^n}n$。只要證明這個遞推式，再從 $f_1=x$ 一路加上去就好。⟦和例 6 的關係｜取 $x=1$，方括號 $1-(1-x)^k$ 都變成 $1$，題目就是例 6，右邊也變成 $1+\frac12+\cdots+\frac1n$。所以這題是例 6 的推廣，方法照搬。⟧
+<br><b>第一步：拆開 $\frac1k\mathrm C^{n}_{k}$。</b>和例 6 一樣，先用 (ii)，再對第二項用 (iii)：
+$$\begin{aligned}\frac1k\mathrm C^{n}_{k}&=\frac1k\mathrm C^{n-1}_{k}+\frac1k\mathrm C^{n-1}_{k-1}\\&=\frac1k\mathrm C^{n-1}_{k}+\frac1n\mathrm C^{n}_{k}.\end{aligned}$$
+⟦第二項怎麼來｜由 (iii)，$\mathrm C^{n}_{k}=\frac nk\mathrm C^{n-1}_{k-1}$，兩邊乘 $\frac1n$ 得 $\frac1n\mathrm C^{n}_{k}=\frac1k\mathrm C^{n-1}_{k-1}$。⟧這個式子對 $k=1,2,\dots,n$ 都成立；$k=n$ 時 $\mathrm C^{n-1}_{n}=0$，兩邊都是 $\frac1n$。
+<br><b>第二步：把 $f_n$ 分成兩個和。</b>把上式代入 $f_n$ 的每一項：
+$$\begin{aligned}f_n&=\sum_{k=1}^{n}(-1)^{k+1}\frac1k\mathrm C^{n-1}_{k}\big[1-(1-x)^k\big]\\&\quad+\frac1n\sum_{k=1}^n(-1)^{k+1}\mathrm C^{n}_{k}\big[1-(1-x)^k\big]\\&=f_{n-1}+g_n.\end{aligned}$$
+第一個和的 $k=n$ 項含 $\mathrm C^{n-1}_{n}=0$，去掉後只剩 $k=1$ 到 $n-1$，正好是 $f_{n-1}$。第二個和（連同前面的 $\frac1n$）記作 $g_n$。
+<br><b>第三步：算 $g_n$。</b>把方括號拆開，$g_n$ 是兩個和相減。兩個和都補上 $k=0$ 那項，差不變。⟦為什麼差不變｜兩個和的 $k=0$ 項都是 $(-1)^{1}\mathrm C^{n}_{0}=-1$（第二個和還乘 $(1-x)^0=1$），同時補上，相減時抵消。⟧於是
+$$\begin{aligned}g_n&=\frac1n\sum_{k=0}^n(-1)^{k+1}\mathrm C^{n}_{k}\\&\quad-\frac1n\sum_{k=0}^n(-1)^{k+1}\mathrm C^{n}_{k}(1-x)^k\\&=-\frac1n\sum_{k=0}^n(-1)^{k}\mathrm C^{n}_{k}+\frac1n\sum_{k=0}^n\mathrm C^{n}_{k}(x-1)^k\\&=-\frac1n\cdot0+\frac1n\big(1+(x-1)\big)^n\\&=\frac{x^n}n.\end{aligned}$$
+⟦第二行到第三行｜第一個和由 (vi) 是 $0$。第二個和：$(-1)^k(1-x)^k=(x-1)^k$，再用二項式定理 $(1+t)^n=\sum_{k=0}^n\mathrm C^{n}_{k}t^k$，取 $t=x-1$。⟧
+<br><b>第四步：一路加上去。</b>有了 $f_n=f_{n-1}+\dfrac{x^n}n$：
+$$\begin{aligned}f_n&=f_{n-1}+\frac{x^n}n\\&=f_{n-2}+\frac{x^{n-1}}{n-1}+\frac{x^n}n\\&=\cdots\\&=f_1+\frac{x^2}2+\cdots+\frac{x^n}n\\&=x+\frac{x^2}2+\cdots+\frac{x^n}n.\end{aligned}$$
 
 === 習題 8
 zh: 證明 $\displaystyle\sum_{k=0}^n\frac{(-1)^k}{2k+1}\mathrm C^{n}_{k}=\frac{2^{2n}}{2n+1}\left(\mathrm C^{2n}_{n}\right)^{-1}$。
 hint: 記 $b_n=\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}\frac m{m+k}$，先證 $b_n=\frac n{m+n}b_{n-1}$，再取 $m=\frac12$。
-sol: 對任意正數 $m$，令 $b_n=\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}\dfrac m{m+k}$。因為
-$$\frac{m+n}{m+k}=1+\frac{n-k}{m+k},\qquad (n-k)\mathrm C^{n}_{k}=n\,\mathrm C^{n-1}_{k},$$
-⟦第二式｜$(n-k)\dfrac{n!}{k!(n-k)!}=n\cdot\dfrac{(n-1)!}{k!(n-1-k)!}$，這也是 (i)、(iii) 合用的結果。⟧所以（$n\ge1$）
-$$(m+n)b_n=m\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}+n\sum_{k=0}^{n-1}(-1)^k\mathrm C^{n-1}_{k}\frac m{m+k}=0+n\,b_{n-1},$$
-即 $b_n=\dfrac n{m+n}b_{n-1}$，$b_0=1$。取 $m=\frac12$，$b_n=\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}\dfrac1{2k+1}$，且
-$$\begin{aligned}b_n&=\frac{n}{\frac12+n}\cdot\frac{n-1}{\frac12+n-1}\cdots\frac{1}{\frac12+1}\,b_0=\frac{2^nn!}{(2n+1)(2n-1)\cdots3}\\&=\frac{2^{2n}(n!)^2}{(2n+1)\,(2n)!}=\frac{2^{2n}}{2n+1}\left(\mathrm C^{2n}_{n}\right)^{-1}.\end{aligned}$$
-⟦倒數第二步｜$(2n+1)(2n-1)\cdots3\cdot1$ 等於 $\dfrac{(2n+1)!}{2\cdot4\cdots2n}=\dfrac{(2n+1)!}{2^nn!}$，代入後分母是 $(2n+1)!=(2n+1)\cdot(2n)!$。⟧
+sol: <b>先試小情形。</b><br>
+$n=1$：左邊 $1-\dfrac13=\dfrac23$；右邊 $\dfrac{2^2}{3}\cdot\dfrac1{\mathrm C^{2}_{1}}=\dfrac43\cdot\dfrac12=\dfrac23$。<br>
+$n=2$：左邊 $1-\dfrac23+\dfrac15=\dfrac8{15}$；右邊 $\dfrac{2^4}{5}\cdot\dfrac1{\mathrm C^{4}_{2}}=\dfrac{16}5\cdot\dfrac16=\dfrac8{15}$。<br>
+<b>想法：把分母一般化。</b>分母 $2k+1$ 不是 (iii) 能吸收的 $k+1$。改寫成
+$$\frac1{2k+1}=\frac{\frac12}{\frac12+k},$$
+再把 $\frac12$ 換成任意正數 $m$，考慮
+$$b_n=\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}\frac m{m+k}.$$
+$m=\frac12$ 時 $b_n$ 就是題目的左邊。換成一般的 $m$ 之後，$n$ 變動時分母的形式 $m+k$ 不變，比較容易找出 $b_n$ 和 $b_{n-1}$ 的關係。⟦$m=1$ 時是什麼｜$\frac1{1+k}$，$b_n$ 就是例 5 的 $q_n=\frac1{n+1}$。待會求出的公式可以拿它驗算。⟧
+<br><b>第一步：兩個小工具。</b>
+$$\begin{aligned}\frac{m+n}{m+k}&=1+\frac{n-k}{m+k},\\(n-k)\,\mathrm C^{n}_{k}&=n\,\mathrm C^{n-1}_{k}.\end{aligned}$$
+⟦兩式怎麼來｜第一式：右邊通分，$\frac{(m+k)+(n-k)}{m+k}=\frac{m+n}{m+k}$。<br>第二式：$(n-k)\dfrac{n!}{k!\,(n-k)!}=\dfrac{n!}{k!\,(n-k-1)!}=n\cdot\dfrac{(n-1)!}{k!\,(n-1-k)!}$。$k=n$ 時兩邊都是 $0$。⟧
+<br><b>第二步：求遞推式。</b>設 $n\ge1$，把 $b_n$ 乘上 $m+n$，用第一個工具拆開：
+$$\begin{aligned}(m+n)b_n&=\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}\cdot m\cdot\frac{m+n}{m+k}\\&=\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}\cdot m\left(1+\frac{n-k}{m+k}\right)\\&=m\sum_{k=0}^n(-1)^k\mathrm C^{n}_{k}\\&\quad+\sum_{k=0}^n(-1)^k(n-k)\mathrm C^{n}_{k}\frac m{m+k}\\&=m\cdot0+n\sum_{k=0}^{n-1}(-1)^k\mathrm C^{n-1}_{k}\frac m{m+k}\\&=n\,b_{n-1}.\end{aligned}$$
+⟦倒數第二行｜第一個和由 (vi) 是 $0$（這裡要 $n\ge1$）。第二個和用第二個工具把 $(n-k)\mathrm C^{n}_{k}$ 換成 $n\,\mathrm C^{n-1}_{k}$；$k=n$ 那項是 $0$，所以只加到 $n-1$，正好是 $n$ 倍的 $b_{n-1}$。⟧
+所以 $b_n=\dfrac n{m+n}\,b_{n-1}$，而 $b_0=\dfrac mm=1$。
+<br><b>第三步：一路乘下去。</b>
+$$\begin{aligned}b_n&=\frac n{m+n}\,b_{n-1}\\&=\frac n{m+n}\cdot\frac{n-1}{m+n-1}\,b_{n-2}\\&=\cdots\\&=\frac n{m+n}\cdot\frac{n-1}{m+n-1}\cdots\frac1{m+1}.\end{aligned}$$
+⟦用 $m=1$ 驗算｜$\frac n{n+1}\cdot\frac{n-1}n\cdots\frac12=\frac1{n+1}$，和例 5 的 $q_n$ 一致。⟧
+<br><b>第四步：取 $m=\frac12$。</b>每個因子 $\dfrac j{\frac12+j}=\dfrac{2j}{2j+1}$，所以
+$$\begin{aligned}b_n&=\frac{2n}{2n+1}\cdot\frac{2n-2}{2n-1}\cdots\frac23\\&=\frac{2\cdot4\cdots(2n)}{3\cdot5\cdots(2n+1)}.\end{aligned}$$
+分子、分母同乘 $2\cdot4\cdots(2n)$，分母變成 $1\cdot2\cdot3\cdots(2n+1)=(2n+1)!$：
+$$\begin{aligned}b_n&=\frac{\big(2\cdot4\cdots(2n)\big)^2}{(2n+1)!}=\frac{\left(2^n\,n!\right)^2}{(2n+1)\cdot(2n)!}\\&=\frac{2^{2n}}{2n+1}\cdot\frac{(n!)^2}{(2n)!}=\frac{2^{2n}}{2n+1}\left(\mathrm C^{2n}_{n}\right)^{-1}.\end{aligned}$$
+⟦兩處說明｜$2\cdot4\cdots(2n)$ 每個因數提出一個 $2$，得 $2^n\cdot(1\cdot2\cdots n)=2^n\,n!$。<br>$\mathrm C^{2n}_{n}=\dfrac{(2n)!}{n!\,n!}$，所以 $\dfrac{(n!)^2}{(2n)!}=\left(\mathrm C^{2n}_{n}\right)^{-1}$。<br>驗算 $n=2$：$\frac23\cdot\frac45=\frac8{15}$，和開頭算的一樣。⟧
 
 === 習題 9
 zh: 證明 $$\begin{aligned}&\sum_{k=0}^nk\,\mathrm C^{2n+1}_{k}\\&=(2n+1)2^{2n-1}-\frac{2n+1}2\mathrm C^{2n}_{n}.\end{aligned}$$
-sol: 由 (iii) 與例 7：
-$$\begin{aligned}\sum_{k=0}^nk\,\mathrm C^{2n+1}_{k}&=(2n+1)\sum_{k=1}^n\mathrm C^{2n}_{k-1}=(2n+1)\sum_{k=0}^{n-1}\mathrm C^{2n}_{k}\\&=(2n+1)\left(\sum_{k=0}^n\mathrm C^{2n}_{k}-\mathrm C^{2n}_{n}\right)\\&=(2n+1)\left(2^{2n-1}-\frac12\mathrm C^{2n}_{n}\right).\end{aligned}$$
+sol: <b>先試小情形。</b><br>
+$n=1$：左邊 $0\cdot\mathrm C^{3}_{0}+1\cdot\mathrm C^{3}_{1}=3$；右邊 $3\cdot2-\dfrac32\cdot\mathrm C^{2}_{1}=6-3=3$。<br>
+$n=2$：左邊 $\mathrm C^{5}_{1}+2\,\mathrm C^{5}_{2}=5+20=25$；右邊 $5\cdot8-\dfrac52\cdot\mathrm C^{4}_{2}=40-15=25$。<br>
+<b>想法：</b>和例 3 一樣，用 (iii) 消掉因子 $k$；剩下的是「楊輝三角形一列的左半邊」，用例 7 處理。
+<br><b>第一步：用 (iii) 消掉 $k$。</b>(iii) 寫成 $k\,\mathrm C^{N}_{k}=N\,\mathrm C^{N-1}_{k-1}$，取 $N=2n+1$：
+$$k\,\mathrm C^{2n+1}_{k}=(2n+1)\,\mathrm C^{2n}_{k-1}.$$
+$k=0$ 那項本來就是 $0$，從 $k=1$ 加起，再令 $j=k-1$（$k$ 從 $1$ 到 $n$ 時，$j$ 從 $0$ 到 $n-1$）：
+$$\begin{aligned}\sum_{k=0}^nk\,\mathrm C^{2n+1}_{k}&=(2n+1)\sum_{k=1}^n\mathrm C^{2n}_{k-1}\\&=(2n+1)\sum_{j=0}^{n-1}\mathrm C^{2n}_{j}.\end{aligned}$$
+<br><b>第二步：算 $\sum_{j=0}^{n-1}\mathrm C^{2n}_{j}$。</b>它比例 7 的和 $\sum_{j=0}^{n}\mathrm C^{2n}_{j}$ 少了最後一項 $\mathrm C^{2n}_{n}$，所以由例 7：
+$$\begin{aligned}\sum_{j=0}^{n-1}\mathrm C^{2n}_{j}&=\sum_{j=0}^{n}\mathrm C^{2n}_{j}-\mathrm C^{2n}_{n}\\&=2^{2n-1}+\frac12\mathrm C^{2n}_{n}-\mathrm C^{2n}_{n}\\&=2^{2n-1}-\frac12\mathrm C^{2n}_{n}.\end{aligned}$$
+⟦不用例 7 的看法｜楊輝三角形第 $2n$ 列有 $2n+1$ 個數，左右對稱，正中間是 $\mathrm C^{2n}_{n}$。中間左邊 $n$ 個數的和 $S$ 等於右邊 $n$ 個數的和，所以 $2S+\mathrm C^{2n}_{n}=2^{2n}$，$S=2^{2n-1}-\frac12\mathrm C^{2n}_{n}$。<br>例如 $n=2$，第 4 列是 $1,4,6,4,1$，左邊兩數的和 $1+4=5=8-3$。⟧
+<br><b>第三步：代回。</b>
+$$\begin{aligned}\sum_{k=0}^nk\,\mathrm C^{2n+1}_{k}&=(2n+1)\left(2^{2n-1}-\frac12\mathrm C^{2n}_{n}\right)\\&=(2n+1)2^{2n-1}-\frac{2n+1}2\mathrm C^{2n}_{n}.\end{aligned}$$
 
 === 習題 10
 zh: 證明 $\displaystyle\sum_{k=m}^n\mathrm C^{n}_{k}\mathrm C^{k}_{m}x^k(1-x)^{n-k}=\mathrm C^{n}_{m}x^m$。
-sol: 由 (iv)，令 $j=k-m$：
-$$\begin{aligned}\sum_{k=m}^n\mathrm C^{n}_{k}\mathrm C^{k}_{m}x^k(1-x)^{n-k}&=\mathrm C^{n}_{m}\sum_{k=m}^n\mathrm C^{n-m}_{k-m}x^k(1-x)^{n-k}\\&=\mathrm C^{n}_{m}x^m\sum_{j=0}^{n-m}\mathrm C^{n-m}_{j}x^j(1-x)^{n-m-j}\\&=\mathrm C^{n}_{m}x^m\big[x+(1-x)\big]^{n-m}=\mathrm C^{n}_{m}x^m.\end{aligned}$$
+sol: <b>先試小情形。</b>取 $n=2$、$m=1$，左邊只有 $k=1,2$ 兩項：
+$$\begin{aligned}&\mathrm C^{2}_{1}\mathrm C^{1}_{1}\,x(1-x)+\mathrm C^{2}_{2}\mathrm C^{2}_{1}\,x^2\\&=2x-2x^2+2x^2=2x=\mathrm C^{2}_{1}x.\end{aligned}$$
+<b>想法：</b>和例 8 一樣，困難在 $\mathrm C^{n}_{k}\mathrm C^{k}_{m}$ 兩個因子都隨 $k$ 變。用 (iv) 換成只有一個因子隨 $k$ 變，提出常數後，剩下的就是二項式定理。
+<br><b>第一步：用 (iv)。</b>
+$$\mathrm C^{n}_{k}\mathrm C^{k}_{m}=\mathrm C^{n}_{m}\mathrm C^{n-m}_{k-m},$$
+$\mathrm C^{n}_{m}$ 和 $k$ 無關，可以提到求和號外：
+$$\begin{aligned}&\sum_{k=m}^n\mathrm C^{n}_{k}\mathrm C^{k}_{m}x^k(1-x)^{n-k}\\&=\mathrm C^{n}_{m}\sum_{k=m}^n\mathrm C^{n-m}_{k-m}x^k(1-x)^{n-k}.\end{aligned}$$
+<br><b>第二步：換指標。</b>令 $j=k-m$，$k$ 從 $m$ 到 $n$ 時 $j$ 從 $0$ 到 $n-m$，而且
+$$x^k=x^m\cdot x^j,\qquad n-k=(n-m)-j.$$
+把 $x^m$ 也提出來：
+$$\begin{aligned}&\mathrm C^{n}_{m}\sum_{k=m}^n\mathrm C^{n-m}_{k-m}x^k(1-x)^{n-k}\\&=\mathrm C^{n}_{m}x^m\sum_{j=0}^{n-m}\mathrm C^{n-m}_{j}x^j(1-x)^{(n-m)-j}.\end{aligned}$$
+<br><b>第三步：二項式定理。</b>右邊的和正是 $\big(x+(1-x)\big)^{n-m}$ 的展開式：
+$$\begin{aligned}\sum_{j=0}^{n-m}\mathrm C^{n-m}_{j}x^j(1-x)^{(n-m)-j}&=\big[x+(1-x)\big]^{n-m}\\&=1^{n-m}=1,\end{aligned}$$
+所以原式 $=\mathrm C^{n}_{m}x^m$。⟦機率上的意義｜丟 $n$ 枚硬幣，每枚出現正面的機率是 $x$。恰好 $k$ 枚正面的機率是 $\mathrm C^{n}_{k}x^k(1-x)^{n-k}$，這時從正面的硬幣中選 $m$ 枚有 $\mathrm C^{k}_{m}$ 種選法。所以左邊是「全是正面的 $m$ 枚組」個數的期望值。<br>換個數法：任選 $m$ 枚硬幣有 $\mathrm C^{n}_{m}$ 組，每一組全是正面的機率是 $x^m$，期望值也是 $\mathrm C^{n}_{m}x^m$。⟧
