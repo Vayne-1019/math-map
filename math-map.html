@@ -693,15 +693,15 @@ C-4-5 染色法【延】
 C-4-6 構造法【延】
 C-4-7 數列的組合性質（Erdős–Szekeres）【延】
 ## C-5 圖論
-C-5-1 圖的基本概念與握手定理【延】
-C-5-2 樹【延】
-C-5-3 歐拉路徑與哈密頓路徑【延】
-C-5-4 二分圖與 Hall 配對定理【延】
-C-5-5 圖的染色【延】
-C-5-6 極值圖論（Turán 定理）【延】
-C-5-7 Ramsey 理論【延】
-C-5-8 平面圖與歐拉公式【延】
-C-5-9 有向圖與競賽圖【延】
+C-5-1 圖的基本概念與握手定理（graph basics, handshaking lemma）【延】
+C-5-2 樹（tree）【延】
+C-5-3 歐拉路徑與哈密頓路徑（Euler path, Hamilton path）【延】
+C-5-4 二分圖與 Hall 配對定理（bipartite graph, Hall's marriage theorem）【延】
+C-5-5 圖的染色（graph coloring）【延】
+C-5-6 極值圖論（extremal graph theory，Turán 定理）【延】
+C-5-7 Ramsey 理論（Ramsey theory）【延】
+C-5-8 平面圖與歐拉公式（planar graph, Euler's formula）【延】
+C-5-9 有向圖與競賽圖（directed graph, tournament）【延】
 ## C-6 組合幾何
 C-6-1 格點與 Pick 定理【延】
 C-6-2 凸包與點集配置【延】
@@ -1263,7 +1263,7 @@ function viewAmcChapter(no) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "a68348079c", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "e5ad6050fa"};
+const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "ed9fc984db", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "e5ad6050fa"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
