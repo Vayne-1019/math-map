@@ -144,7 +144,7 @@ def build_digest():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     os.makedirs("books", exist_ok=True)
-    for b in ("cz", "gz", "ys"):
+    for b in ("cz", "gz", "ys", "tk"):
         build_book(b)
     build_digest()
     import stamp  # noqa: E402  寫入版本號，避免瀏覽器沿用舊快取

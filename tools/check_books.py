@@ -84,7 +84,7 @@ def main(books):
                     warn(f, f"單元 {u} 不在大綱")
             for b in bl:
                 if b.get("same"):
-                    sm = re.match(r"(cz|gz|ys)-L(\d+)\s+(\S+)\s*(\S+)$", b["same"])
+                    sm = re.match(r"(cz|gz|ys|tk)-L(\d+)\s+(\S+)\s*(\S+)$", b["same"])
                     tf = sm and f"data/books/{sm.group(1)}/L{int(sm.group(2)):02d}.txt"
                     if not sm or not os.path.exists(tf) or not any(x["kind"] == sm.group(3) and x.get("label") == sm.group(4) for x in parse(tf)):
                         warn(f, f"same: {b['same']} 找不到對應的題目")
@@ -112,4 +112,4 @@ def main(books):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main(sys.argv[1:] or ["cz", "gz", "ys"])
+    main(sys.argv[1:] or ["cz", "gz", "ys", "tk"])
