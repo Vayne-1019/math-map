@@ -9,47 +9,66 @@
 
 === 30.1
 zh: 在 $\triangle ABC$ 中，$AB=2\cdot AC$。$D$ 在 $AB$ 上，$E$ 在 $BC$ 上，使 $\angle BAE=\angle ACD$。$F$ 為線段 $AE$ 與 $CD$ 的交點，且 $\triangle CFE$ 是正三角形。求 $\angle ACB$。
-sol: 設 $\angle BAE=\angle ACD=x$，$\angle A=\angle BAC$。在 $\triangle AFC$ 中，$\angle FAC=\angle A-x$，$\angle FCA=x$，所以 $\angle AFC=180^\circ-\angle A$。因為 $E$ 在 $AF$ 的延長線上，$\angle CFE=180^\circ-\angle AFC=\angle A$。$\triangle CFE$ 是正三角形，故 $\angle A=60^\circ$。再由 $AB=2AC$ 得 $\dfrac{\sin C}{\sin B}=2$，代入 $B=120^\circ-C$ 化簡得 $\sqrt3\cos C=0$，所以 $C=90^\circ$。
-ans: $90^\circ$（與原書相同）
-hint: 用 $\triangle AFC$ 的內角和把 $\angle CFE$ 轉成 $\angle A$，再用正弦定理處理邊長比。
+sol: <p><b>先求 $\angle BAC$。</b>設 $\angle BAE=\angle ACD=x$。$\angle CFE$ 是 $\triangle AFC$ 在 $F$ 的外角，等於兩個不相鄰內角的和：</p>
+$$\begin{aligned}\angle CFE&=\angle FAC+\angle ACF\\&=\angle FAC+x\\&=\angle FAC+\angle BAE\\&=\angle BAC\end{aligned}$$
+<p>$\triangle CFE$ 是正三角形，所以 $\angle BAC=60^\circ$。</p>
+<p><b>再用 $AB=2AC$。</b>取 $AB$ 的中點 $M$，則 $AM=\dfrac12AB=AC$。$\triangle AMC$ 有兩邊相等且夾角為 $60^\circ$，所以是正三角形，$\angle ACM=60^\circ$，而且 $MC=MA=MB$。</p>
+<p>由 $MC=MB$，$\triangle MBC$ 是等腰三角形，外角 $\angle AMC=60^\circ$ 等於兩個相等底角的和，所以 $\angle MCB=30^\circ$。因此</p>
+$$\angle ACB=\angle ACM+\angle MCB=60^\circ+30^\circ=90^\circ$$
+ans: $90^\circ$
+hint: $\angle CFE$ 是 $\triangle AFC$ 的外角，用它求出 $\angle BAC$；再取 $AB$ 的中點，把 $AB=2AC$ 變成等長的線段。
 
 === 30.2
-zh: 在 $\triangle ABC$ 中，$AB=AC$。$D$ 在邊 $AC$ 上（嚴格位於 $A$ 與 $C$ 之間），$E$ 在邊 $AB$ 上（嚴格位於 $A$ 與 $B$ 之間），使 $AE=ED=DB=BC$。$\angle ABC$ 的度數可寫成 $\dfrac mn$，其中 $m,n$ 互質。求 $m+n$。
-sol: 設 $\angle A=a$。由 $AE=ED$ 得 $\angle EDA=a$，所以 $\angle DEB=2a$。由 $ED=DB$ 得 $\angle DBE=2a$，故 $\angle ADB=180^\circ-3a$，從而 $\angle BDC=3a$。由 $BD=BC$ 得 $\angle BCD=\angle BDC=3a$，即 $\angle C=3a$。因為 $AB=AC$，$\angle B=\angle C=3a$。再由 $\angle A+\angle B+\angle C=180^\circ$ 得 $7a=180^\circ$，所以 $\angle B=\dfrac{540^\circ}{7}$，$m+n=540+7=547$。
-ans: $547$（與原書相同）
-hint: 一路用等腰三角形把角都換成 $a$。
+zh: 在 $\triangle ABC$ 中，$AB=AC$。$D$ 在邊 $AC$ 上（不與 $A,C$ 重合），$E$ 在邊 $AB$ 上（不與 $A,B$ 重合），使 $AE=ED=DB=BC$。$\angle ABC$ 的度數可寫成 $\dfrac mn$，其中 $m,n$ 是互質的正整數。求 $m+n$。
+sol: <p>四段等長的線段接成一串等腰三角形，從 $\angle A=a$ 開始，把角一個一個用 $a$ 表示。</p>
+<ol>
+<li>$AE=ED$，所以 $\angle EDA=\angle A=a$。$\angle DEB$ 是 $\triangle AED$ 的外角，$\angle DEB=a+a=2a$。</li>
+<li>$ED=DB$，所以 $\angle DBE=\angle DEB=2a$。</li>
+<li>$\angle BDC$ 是 $\triangle ABD$ 的外角，$\angle BDC=\angle A+\angle ABD=a+2a=3a$。</li>
+<li>$DB=BC$，所以 $\angle C=\angle BDC=3a$。</li>
+<li>$AB=AC$，所以 $\angle ABC=\angle C=3a$。</li>
+</ol>
+<p>三角形內角和給出 $a+3a+3a=180^\circ$，$a=\dfrac{180^\circ}{7}$，於是 $\angle ABC=3a=\dfrac{540^\circ}{7}$。$540$ 不是 $7$ 的倍數，分數已是最簡，$m+n=540+7=547$。</p>
+ans: $547$
+hint: 設 $\angle A=a$，用等腰三角形的底角與外角，一路把其他角都寫成 $a$ 的倍數。
 
 === 30.3
 zh: 設 $\triangle ABC$ 為等腰三角形，$BC=AC$，$\angle ACB=40^\circ$。以 $BC$ 為直徑作圓，此圓與邊 $AC$、$AB$ 分別交於另一點 $D$、$E$。$F$ 為四邊形 $BCDE$ 兩條對角線的交點。求 $\angle BFC$。
-sol: 因為 $BC$ 是直徑，$\angle BDC=\angle BEC=90^\circ$。在 $\triangle ABC$ 中，$\angle A=\angle B=70^\circ$。在直角三角形 $BDC$ 中，$\angle DCB=40^\circ$，故 $\angle DBC=50^\circ$。在直角三角形 $BEC$ 中，$\angle EBC=70^\circ$，故 $\angle ECB=20^\circ$。於是在 $\triangle FBC$ 中 $\angle FBC=50^\circ$、$\angle FCB=20^\circ$，$\angle BFC=110^\circ$。
-ans: $110^\circ$（與原書相同）
+sol: <p>$BC$ 是直徑，而 $D$、$E$ 在圓上，所以 $\angle BDC=\angle BEC=90^\circ$。四邊形 $BCDE$ 的對角線是 $BD$ 與 $CE$，要求的 $\angle BFC$ 在 $\triangle FBC$ 中，只要算出另外兩個角。</p>
+<p>由 $BC=AC$，兩底角 $\angle A=\angle ABC=\dfrac{180^\circ-40^\circ}{2}=70^\circ$。</p>
+<ul>
+<li>直角三角形 $BDC$ 中，$\angle DCB=40^\circ$，所以 $\angle FBC=\angle DBC=90^\circ-40^\circ=50^\circ$。</li>
+<li>直角三角形 $BEC$ 中，$\angle EBC=70^\circ$，所以 $\angle FCB=\angle ECB=90^\circ-70^\circ=20^\circ$。</li>
+</ul>
+<p>因此 $\angle BFC=180^\circ-50^\circ-20^\circ=110^\circ$。</p>
+ans: $110^\circ$
 
 === 30.1.5 | 多邊形的內角和
-zh: $n$ 邊形的內角和為 $(n-2)\cdot 180^\circ$；正 $n$ 邊形每個內角為 $\dfrac{(n-2)}{n}\cdot 180^\circ$，每個外角為 $\dfrac{360^\circ}{n}$。
+zh: $n$ 邊形的內角和為 $(n-2)\cdot 180^\circ$（從一個頂點連對角線，可切成 $n-2$ 個三角形）。正 $n$ 邊形的每個內角為 $\dfrac{n-2}{n}\cdot 180^\circ$，每個外角為 $\dfrac{360^\circ}{n}$。
 
 === 30.1.7 | 圓周角定理
-zh: 同一段弧所對的圓心角，是圓周角的 $2$ 倍。
+zh: 同一段弧所對的圓心角，是它所對圓周角的 $2$ 倍。因此同一段弧所對的圓周角都相等。
 
 === 30.1.8 | 直徑上的圓周角
-zh: 以直徑為一邊的內接三角形必為直角三角形。
+zh: 圓內接三角形若有一邊是直徑，則該邊所對的角是直角。這是圓周角定理的特例：直徑所對的圓心角是 $180^\circ$，圓周角就是 $90^\circ$。
 
 === 30.1.9 | 弦
 zh: 圓上任兩相異點之間的線段稱為弦。圓中最長的弦是直徑。
 
 === 30.1.10 | 弦的中垂線過圓心
-zh: 任一弦的中垂線必通過圓心。因此兩條弦的中垂線交點就是圓心。
+zh: 任一弦的中垂線必通過圓心，因為圓心到弦的兩端點等距。所以兩條不平行的弦，中垂線的交點就是圓心（如圖中 $AB$、$CD$ 的中垂線交於 $O$）。
 
 === 30.1.11 | 等弦的性質
-zh: 等長的弦到圓心的距離相等；等弦所截的弧相等；等弦所對的圓心角也相等。
+zh: 在同一個圓中：等長的弦到圓心的距離相等；等弦所截的劣弧相等；等弦所對的圓心角也相等。
 
-=== 30.1.12 | 圓內兩弧夾角
-zh: 圖中所標的角，等於兩段紅弧度數差的一半。（$\angle APC=\dfrac12(\overset\frown{BD}-\overset\frown{AC})$）
+=== 30.1.12 | 圓外角（兩割線的夾角）
+zh: 從圓外一點 $P$ 作兩條割線，一條依序交圓於 $A,B$，另一條依序交圓於 $C,D$。兩割線的夾角等於所夾兩段弧（圖中的紅弧）度數差的一半：$\angle APC=\dfrac12\left(\overset\frown{BD}-\overset\frown{AC}\right)$。
 
 === 30.1.13 | 相交弦的夾角
-zh: 若弦 $AB$ 與 $CD$ 交於 $P$，則 $\angle BPC$ 與 $\angle APD$ 都等於兩段相關弧度數和的一半。（$\angle BPC=\angle APD=\dfrac12(\overset\frown{BC}+\overset\frown{AD})$）
+zh: 若弦 $AB$ 與 $CD$ 在圓內交於 $P$，則對頂角 $\angle BPC$ 與 $\angle APD$ 都等於它們所夾兩段弧度數和的一半：$\angle BPC=\angle APD=\dfrac12\left(\overset\frown{BC}+\overset\frown{AD}\right)$。
 
 === 30.1.14 | 弦切角
-zh: 若切線 $R$ 在 $Q$ 點與圓相切，連弦 $QP$，則 $\angle RQP$ 等於所夾弧度數的一半。
+zh: 直線 $QR$ 與圓相切於 $Q$，再作弦 $QP$，則 $\angle RQP$ 等於它所夾的弧 $\overset\frown{PQ}$（圖中的紅弧）度數的一半，也就等於這段弧所對的圓周角。
 
 === 30.1.15 | 圓與角度追蹤
 zh: 圓很適合做角度追蹤，遇到題目要留意圓周角定理。
@@ -58,117 +77,208 @@ zh: 圓很適合做角度追蹤，遇到題目要留意圓周角定理。
 zh: 解正多邊形的角度題時，常在正多邊形外畫一個圓，再用圓周角定理。
 
 === 30.1.17 | 等弦對等弧
-zh: 兩條等長的弦所截出的弧相等，因此它們所夾的扇形也相等。
+zh: 在同一個圓（或等圓）中，兩條等長的弦所截出的劣弧相等，因此對應的扇形也全等。
 
 === 30.1.18 | 切線
-zh: 切線是從圓外一點出發、恰好只碰到圓一次的直線。
+zh: 和圓恰好只有一個交點的直線稱為圓的切線，這個交點稱為切點。過圓外一點可以作出兩條切線。
 
 === 30.1.19 | 切點與圓心
-zh: 圓心與切點的連線，會和切線垂直，形成直角。
+zh: 圓心與切點的連線（半徑）垂直於切線。
 
 === 30.1.20 | 切線問題的輔助線
 zh: 這個性質讓我們能用直角來解題。另外，畫出通往各重要點的半徑，常能引出新的已知量。
 
 === 30.1.21 | 圓內接四邊形
-zh: 圓內接四邊形的一組對角和為 $180^\circ$。
+zh: 圓內接四邊形的每一組對角和都是 $180^\circ$（圖中 $p+q=180^\circ$、$r+s=180^\circ$）。因為兩個對角所對的弧合起來正好是整個圓。
 
 === 30.2.1
 zh: 等角六邊形 $ABCDEF$ 的直線 $AB$、$CD$、$EF$ 圍成的三角形面積為 $192\sqrt3$，直線 $BC$、$DE$、$FA$ 圍成的三角形面積為 $324\sqrt3$。六邊形的周長可寫成 $m+n\sqrt p$，其中 $m,n,p$ 為正整數且 $p$ 不被任何質數的平方整除。求 $m+n+p$。
-sol: 設六邊依序為 $a,b,c,d,e,f$。延長 $AB,CD,EF$ 得到的正三角形，邊長為 $S_1=a+b+f=b+c+d=d+e+f$；延長 $BC,DE,FA$ 得到的正三角形，邊長為 $S_2=a+b+c=c+d+e=e+f+a$。由面積 $\dfrac{\sqrt3}{4}S^2$ 得 $S_1^2=768$，$S_1=16\sqrt3$；$S_2^2=1296$，$S_2=36$。周長 $=S_1+S_2=36+16\sqrt3$，故 $m+n+p=36+16+3=55$。
-ans: $55$（與原書相同）
-hint: 六邊形的周長可以拆成兩個大正三角形的邊長和。
+sol: <p><b>觀察圖形。</b>等角六邊形的每個內角是 $120^\circ$，外角是 $60^\circ$。延長 $AB,CD,EF$ 時，是在邊 $BC$、$DE$、$FA$ 外側各補上一個三角形；這些小三角形有兩個角是 $60^\circ$，所以都是正三角形，圍成的大三角形也是正三角形。延長 $BC,DE,FA$ 時，補的是以 $AB$、$CD$、$EF$ 為邊的正三角形。</p>
+<p><b>設邊長。</b>令 $AB,BC,CD,DE,EF,FA$ 的長依序為 $a,b,c,d,e,f$。</p>
+<p>第一個大三角形在直線 $AB$ 上的邊，由 $AB$ 加上兩側小正三角形的邊組成，長 $f+a+b$；另兩邊為 $b+c+d$ 與 $d+e+f$。設邊長為 $S_1$，三邊相加：</p>
+$$3S_1=(a+c+e)+2(b+d+f)$$
+<p>第二個大三角形的三邊為 $a+b+c$、$c+d+e$、$e+f+a$。設邊長為 $S_2$，三邊相加：</p>
+$$3S_2=2(a+c+e)+(b+d+f)$$
+<p>兩式相加，得 $3S_1+3S_2=3(a+b+c+d+e+f)$，所以六邊形的周長就是 $S_1+S_2$。</p>
+<p><b>由面積求邊長。</b>邊長 $S$ 的正三角形面積為 $\dfrac{\sqrt3}{4}S^2$：</p>
+$$\begin{aligned}\dfrac{\sqrt3}{4}S_1^2=192\sqrt3&\Rightarrow S_1^2=768\Rightarrow S_1=16\sqrt3\\ \dfrac{\sqrt3}{4}S_2^2=324\sqrt3&\Rightarrow S_2^2=1296\Rightarrow S_2=36\end{aligned}$$
+<p>周長為 $36+16\sqrt3$，$m+n+p=36+16+3=55$。</p>
+ans: $55$
+hint: 把六邊形補成大正三角形，周長可以拆成兩個大正三角形的邊長和。
 
 === 30.2.2
-zh: 兩個全等的圓，圓心分別為 $A$、$B$，且每個圓都經過另一個圓的圓心。直線 $AB$ 延長後與兩圓分別交於 $C$、$D$。兩圓相交於兩點，其中一點為 $E$。求 $\angle CED$ 的度數。
-sol: 設半徑為 $r$，則 $AB=r$。取 $A=(0,0)$、$B=(r,0)$，得 $C=(-r,0)$、$D=(2r,0)$，兩圓的交點 $E=\left(\dfrac r2,\dfrac{\sqrt3}{2}r\right)$。計算得 $\vec{EC}\cdot\vec{ED}=-\tfrac32r^2$，且 $|EC|=|ED|=\sqrt3\,r$，故 $\cos\angle CED=-\dfrac12$，$\angle CED=120^\circ$。
-ans: $120^\circ$（與原書相同）
+zh: 兩個全等的圓，圓心分別為 $A$、$B$，且每個圓都經過另一個圓的圓心。把線段 $AB$ 向兩端延長，與兩圓分別交於 $C$、$D$（四點依序為 $C,A,B,D$）。兩圓相交於兩點，其中一點為 $E$。求 $\angle CED$ 的度數。
+sol: <p>設半徑為 $r$。圓 $A$ 經過 $B$，所以 $AB=r$；$E$ 在兩圓上，所以 $AE=BE=r$。$\triangle ABE$ 三邊相等，是正三角形，三個角都是 $60^\circ$。</p>
+<p>$C$ 在圓 $A$ 上，所以 $AC=AE=r$，$\triangle ACE$ 是等腰三角形。它在 $A$ 的外角是 $\angle EAB=60^\circ$，等於兩個相等底角的和，所以 $\angle CEA=30^\circ$。</p>
+<p>另一側，$BD=BE=r$，$\triangle BDE$ 在 $B$ 的外角是 $\angle EBA=60^\circ$，所以 $\angle BED=30^\circ$。</p>
+$$\angle CED=\angle CEA+\angle AEB+\angle BED=30^\circ+60^\circ+30^\circ=120^\circ$$
+ans: $120^\circ$
 
 === 30.2.3
-zh: Abdul 與 Chiang 在田地中相距 $48$ 呎。Bharat 站在同一塊田地中，使他看 Abdul 與 Chiang 的視線夾角為 $60^\circ$，而且他與 Abdul 的距離盡可能遠。求 Bharat 與 Abdul 距離的平方（單位：呎）。
-sol: Bharat 的位置在過 $A,C$ 且對 $AC$ 張角為 $60^\circ$ 的圓上。由正弦定理，外接圓半徑 $R=\dfrac{48}{2\sin60^\circ}=16\sqrt3$。$AB=2R\sin C$，當 $C=90^\circ$ 時最大，此時 $AB=2R=32\sqrt3$，平方為 $3072$。
-ans: $3072$（與原書相同）
+zh: Abdul 與 Chiang 在田地中相距 $48$ 呎。Bharat 站在同一塊田地中，他看 Abdul 與看 Chiang 的兩條視線夾角為 $60^\circ$，而且他與 Abdul 的距離已是滿足此條件的最大值。求 Abdul 與 Bharat 距離（以呎計）的平方。
+sol: <p>把三人的位置記為 $A$、$B$、$C$，則 $AC=48$，$\angle ABC=60^\circ$，要讓 $AB$ 最大。</p>
+<p>從 $A$ 作直線 $BC$ 的垂線，垂足為 $H$。在直角三角形 $ABH$ 中，$AB$ 是斜邊、$B$ 處的角是 $60^\circ$，由 $30^\circ$-$60^\circ$-$90^\circ$ 三角形的邊比，$AH=\dfrac{\sqrt3}{2}AB$。</p>
+<p>另一方面，$AH$ 是 $A$ 到直線 $BC$ 的最短距離，而 $C$ 也在這條直線上，所以 $AH\le AC=48$。因此</p>
+$$\begin{aligned}\dfrac{\sqrt3}{2}AB&\le48\\ AB&\le\dfrac{96}{\sqrt3}=32\sqrt3\end{aligned}$$
+<p>當 $H$ 與 $C$ 重合，也就是 $\angle ACB=90^\circ$ 時等號成立，這個位置確實存在。所以最大距離的平方為 $(32\sqrt3)^2=1024\cdot3=3072$。</p>
+ans: $3072$
+hint: 從 Abdul 向直線 $BC$ 作垂線，垂線段不會超過 $48$ 呎。
 
 === 30.2.4
 zh: 正方形 $ABCD$ 繞其中心順時針旋轉 $20^\circ$ 得到正方形 $EFGH$（如圖）。求 $\angle EAB$。
-sol: 取中心為原點，$A$ 在單位圓上、位於 $90^\circ$，$B$ 位於 $0^\circ$。$E$ 是 $A$ 順時針轉 $20^\circ$ 的位置，位於 $70^\circ$。$\overrightarrow{AE}$ 的方向約為 $-9.9^\circ$，$\overrightarrow{AB}$ 的方向為 $-45^\circ$，夾角約為 $35^\circ$。
-ans: $35^\circ$（與原書相同）
+sol: <p>正方形旋轉時頂點到中心的距離不變，所以八個頂點都在同一個圓上，圓心就是正方形的中心 $O$。角度可以用弧來算。</p>
+<p>$E$ 是 $A$ 順時針轉 $20^\circ$ 的位置，所以弧 $\overset\frown{AE}=20^\circ$。$A$ 到 $B$ 也是順時針方向，$\angle AOB=90^\circ$，所以弧 $\overset\frown{AB}=90^\circ$。$E$ 落在這段弧上，因此</p>
+$$\overset\frown{EB}=90^\circ-20^\circ=70^\circ$$
+<p>$\angle EAB$ 是弧 $\overset\frown{EB}$ 所對的圓周角，等於弧度數的一半，$\angle EAB=35^\circ$。</p>
+ans: $35^\circ$
+hint: 八個頂點都在以正方形中心為圓心的同一個圓上。
 
 === 30.2.5
-zh: 正六邊形內部有一個正方形，圖中標示了某些頂點。求 $\angle ABC$ 的度數。
-sol: 本題依賴圖形，僅憑文字無法唯一重建。依原書圖形與答案，$\angle ABC=45^\circ$。（本條未能獨立核對，請對照圖形。）
-ans: $45^\circ$（依原書；未獨立核對）
+zh: 如圖，正六邊形內部有一個正方形，正方形的底邊就是正六邊形的底邊。$A,B,D$ 是正六邊形上相鄰的三個頂點，$C$ 是正方形中與 $D$ 相鄰、位於六邊形內部的頂點。求 $\angle ABC$ 的度數。
+sol: <p>要求的 $\angle ABC=\angle ABD-\angle CBD$，其中 $\angle ABD=120^\circ$ 是正六邊形的內角，所以只要求 $\angle CBD$。</p>
+<p>看 $\triangle BCD$。正方形與正六邊形共用底邊，邊長相同，所以 $DC=DB$，是等腰三角形。在 $D$ 處，正六邊形的內角 $120^\circ$ 扣掉正方形的內角 $90^\circ$，得 $\angle CDB=30^\circ$。因此</p>
+$$\begin{aligned}\angle CBD&=\dfrac{180^\circ-30^\circ}{2}=75^\circ\\ \angle ABC&=120^\circ-75^\circ=45^\circ\end{aligned}$$
+ans: $45^\circ$
+hint: $\triangle BCD$ 是等腰三角形，先求 $\angle CDB$。
 
 === 30.2.6
-zh: 圓中，直徑 $EB$ 與弦 $DC$ 平行，$AB$ 與 $ED$ 平行。$\angle AEB$ 與 $\angle ABE$ 的比為 $4:5$。求 $\angle BCD$ 的度數。
-sol: 設 $\angle AEB=4k$，$\angle ABE=5k$。因 $EB$ 為直徑，$\angle EAB=90^\circ$，故 $9k=90^\circ$，$k=10^\circ$，$\angle ABE=50^\circ$。由 $AB\parallel ED$，$\angle BED=50^\circ$，故不含 $E$ 的弧 $\overset\frown{BD}=100^\circ$。由 $DC\parallel EB$，$C$ 與 $D$ 關於圓心所在的垂直線對稱，$\angle BCD$ 所對的弧為 $360^\circ-100^\circ=260^\circ$，故 $\angle BCD=130^\circ$。
-ans: $130^\circ$（與原書相同）
+zh: 如圖，$A,B,C,D,E$ 都在圓上，直徑 $EB$ 平行於 $DC$，且 $AB$ 平行於 $ED$。$\angle AEB$ 與 $\angle ABE$ 的比為 $4:5$。求 $\angle BCD$ 的度數。
+sol: <p>$EB$ 是直徑，所以 $\angle EAB=90^\circ$，$\angle AEB+\angle ABE=90^\circ$。依 $4:5$ 分配，每份 $90^\circ\div9=10^\circ$，得 $\angle AEB=40^\circ$、$\angle ABE=50^\circ$。</p>
+<p>$AB\parallel ED$，$EB$ 是截線，內錯角相等，所以 $\angle BED=\angle ABE=50^\circ$。</p>
+<p>$B,C,D,E$ 四點在圓上，$BCDE$ 是圓內接四邊形，$\angle BED$ 與 $\angle BCD$ 是一組對角，和為 $180^\circ$。所以 $\angle BCD=180^\circ-50^\circ=130^\circ$。</p>
+ans: $130^\circ$
+hint: 先由直徑求出 $\angle ABE$，再用平行線與圓內接四邊形。
 
 === 30.2.7
-zh: 拱門（keystone arch）由 $9$ 個全等的等腰梯形沿腰拼接而成，兩端的底邊水平。若較大的內角為 $x$ 度，求 $x$。
-sol: 各梯形的腰都沿過圓心的半徑方向，兩端底邊水平，故 $9$ 個梯形共占半圓，每個梯形占圓心角 $20^\circ$。梯形的腰與較長底邊的夾角為 $90^\circ-10^\circ=80^\circ$，所以較大的內角（在短底邊上）為 $180^\circ-80^\circ=100^\circ$。
-ans: $100$（與原書相同）
+zh: 如圖，一座拱門由 $9$ 個全等的等腰梯形，沿不平行的兩邊（腰）依序拼接而成，左右兩端的梯形各以一腰水平地立在地面上。設梯形較大的內角為 $x$ 度，求 $x$。
+sol: <p>相鄰兩個梯形共用一腰。把所有的腰延長：每個等腰梯形的兩腰延長後會交於一點，由於梯形全等，這些交點都是同一點 $O$。這樣每個梯形都補成一個以 $O$ 為頂點的等腰三角形。</p>
+<p>最左與最右的兩腰都在地面這條水平線上，所以 $9$ 個相等的頂角合起來是 $180^\circ$，每個頂角為 $180^\circ\div9=20^\circ$。</p>
+<p>等腰三角形的底角是 $\dfrac{180^\circ-20^\circ}{2}=80^\circ$，這就是梯形長底（外側）兩端的內角。梯形的兩底平行，同側內角互補，短底（內側）兩端的內角為 $180^\circ-80^\circ=100^\circ$。較大的是 $x=100$。</p>
+ans: $100$
+hint: 把每個梯形的腰延長，$9$ 個等腰三角形的頂角合成一個平角。
 
 === 30.2.8
-zh: $\triangle ABC$ 為以 $AC$ 為底的等腰三角形。$P,Q$ 分別在 $CB$、$AB$ 上，使 $AC=AP=PQ=QB$。求 $\angle B$ 的度數。
-sol: 設 $\angle B=x$，則底角 $\angle A=\angle C=y=\dfrac{180^\circ-x}{2}$。由 $PQ=QB$ 得 $\angle QPB=x$，$\angle PQA=2x$；由 $AP=PQ$ 得 $\angle PAQ=2x$。又 $\angle CAP=180^\circ-2y=x$，且 $\angle A=\angle CAP+\angle PAQ=3x$。由 $3x=\dfrac{180^\circ-x}{2}$ 得 $x=\dfrac{180^\circ}{7}$。
-ans: $\dfrac{180}{7}^\circ$（即 $25\dfrac57^\circ$，與原書相同）
+zh: $\triangle ABC$ 是以 $AC$ 為底的等腰三角形。$P,Q$ 分別在 $CB$、$AB$ 上，使 $AC=AP=PQ=QB$。求 $\angle B$ 的度數。
+sol: <p>設 $\angle B=x$，沿著等長線段 $QB\to PQ\to AP\to AC$，把角都用 $x$ 表示。</p>
+<ol>
+<li>$PQ=QB$，所以 $\angle QPB=\angle B=x$，外角 $\angle AQP=x+x=2x$。</li>
+<li>$AP=PQ$，所以 $\angle PAQ=\angle AQP=2x$。</li>
+<li>$\angle APC$ 是 $\triangle ABP$ 的外角，$\angle APC=\angle B+\angle PAB=x+2x=3x$。</li>
+<li>$AC=AP$，所以 $\angle C=\angle APC=3x$。</li>
+<li>底邊是 $AC$，所以 $\angle BAC=\angle C=3x$。</li>
+</ol>
+<p>由內角和 $x+3x+3x=180^\circ$，得 $x=\dfrac{180^\circ}{7}=25\dfrac57^\circ$。</p>
+ans: $\left(\dfrac{180}{7}\right)^\circ=25\dfrac57^\circ$
+hint: 設 $\angle B=x$，用等腰三角形的底角與外角把 $\angle C$ 寫成 $x$ 的倍數。
 
 === 30.2.9
-zh: 等腰三角形 $ABC$（$AB=AC$）內接正三角形 $DEF$，$D,E,F$ 分別在 $AB,AC,BC$ 上（依圖）。令 $a=\angle BFD$，$b=\angle ADE$，$c=\angle FEC$。則：（A）$b=\dfrac{a+c}{2}$（B）$b=\dfrac{a-c}{2}$（C）$a=\dfrac{b-c}{2}$（D）$a=\dfrac{b+c}{2}$（E）none of these
-sol: 在 $F$ 處，$\angle DFE=60^\circ$，故 $\angle EFC=120^\circ-a$；在 $D$ 處，$\angle FDB=120^\circ-b$。在 $\triangle BDF$ 中 $B+a+(120^\circ-b)=180^\circ$，得 $a=60^\circ+b-B$；在 $\triangle FEC$ 中 $C+c+(120^\circ-a)=180^\circ$，得 $c=60^\circ+a-C$。因 $B=C$，相加得 $b+c=2a$，即 $a=\dfrac{b+c}{2}$。
-ans: (D)（與原書相同；此結果依上述圖形標示推得）
+zh: 如圖，等腰三角形 $ABC$（$AB=AC$）內接一個正三角形 $DEF$，$D,E,F$ 分別在 $AB,AC,BC$ 上。令 $a=\angle BFD$，$b=\angle ADE$，$c=\angle FEC$。則下列何者正確？<br>（A）$b=\dfrac{a+c}{2}$　（B）$b=\dfrac{a-c}{2}$　（C）$a=\dfrac{b-c}{2}$　（D）$a=\dfrac{b+c}{2}$　（E）以上皆非
+sol: <p>正三角形的每個角都是 $60^\circ$。用外角把 $a,b,c$ 和兩底角 $\angle B$、$\angle C$ 連起來。</p>
+<ul>
+<li>$\angle ADF$ 是 $\triangle BDF$ 的外角，$\angle ADF=\angle B+a$；而 $\angle ADF=b+60^\circ$，所以 $\angle B=b+60^\circ-a$。</li>
+<li>$\angle BFE$ 是 $\triangle CEF$ 的外角，$\angle BFE=\angle C+c$；而 $\angle BFE=a+60^\circ$，所以 $\angle C=a+60^\circ-c$。</li>
+</ul>
+<p>因為 $AB=AC$，$\angle B=\angle C$，所以</p>
+$$\begin{aligned}b+60^\circ-a&=a+60^\circ-c\\ 2a&=b+c\\ a&=\dfrac{b+c}{2}\end{aligned}$$
+<p>答案是 (D)。其他三式不會總是成立：例如 $\angle ADE$ 與 $\angle FEC$ 不相等時，$a$ 是 $b,c$ 的平均，$b$ 就不會是 $a,c$ 的平均；(B)、(C) 在 $a=b=c=60^\circ$ 的對稱情形也不成立。</p>
+ans: (D) $a=\dfrac{b+c}{2}$
+hint: 在 $D$ 與 $F$ 兩處各用一次外角定理，再用 $\angle B=\angle C$。
 
 === 30.2.10
 zh: 有多少個不相似的三角形，其三個內角的度數皆為互不相同的正整數，且成等差數列？
-sol: 設三內角為 $60^\circ-d,\ 60^\circ,\ 60^\circ+d$（中間項必為 $60^\circ$，因為三數和為 $180^\circ$）。$d$ 為正整數，且 $60^\circ-d>0$，$d\le59$。每個 $d$ 對應不同的角組，互不相似，共 $59$ 個。
-ans: $59$（與原書相同）
+sol: <p>三個角成等差，設為 $60^\circ$ 附近的 $m-d,\ m,\ m+d$（度），其中 $d$ 為公差。三角和為 $3m=180$，所以中間的角必為 $60^\circ$，三角是 $60-d,\ 60,\ 60+d$。</p>
+<p>三個角是互不相同的正整數，所以 $d$ 是正整數，且 $60-d\ge1$，即 $1\le d\le59$。</p>
+<p>不同的 $d$ 給出不同的最小角 $60-d$，三角形的角不同就不相似。所以共有 $59$ 個。</p>
+ans: $59$
 
 === 30.2.11
-zh: 凹四邊形 $ABCD$ 對稱於直線 $AC$。已知 $\angle DAB=84^\circ$，$\angle ABC=32^\circ$。虛線分別平分 $\angle ABC$ 與 $\angle ADC$。求兩條虛線相交所成的銳角度數。
-sol: 由對稱，$\angle BAC=\angle DAC=42^\circ$，$\angle ACB=180^\circ-42^\circ-32^\circ=106^\circ$。兩條平分線的交點 $P$ 在對稱軸 $AC$ 上。在 $\triangle BPC$ 中，$\angle PBC=16^\circ$，$\angle BCP=106^\circ$，故 $\angle BPC=58^\circ$。兩虛線 $PB$、$PD$ 的夾角為 $2\times58^\circ=116^\circ$，其補角 $64^\circ$ 為銳角。
-ans: $64^\circ$（與原書相同）
+zh: 如圖，凹四邊形 $ABCD$ 對稱於直線 $AC$。已知 $\angle DAB=84^\circ$，$\angle ABC=32^\circ$。兩條虛線分別平分 $\angle ABC$ 與 $\angle ADC$。求兩條虛線相交所成的銳角度數。
+sol: <p>設兩條虛線交於 $P$。圖形對稱於直線 $AC$，所以 $\angle ADC=\angle ABC=32^\circ$，兩條平分線分出的角都是 $16^\circ$：$\angle ABP=\angle ADP=16^\circ$。</p>
+<p>連接 $AP$ 並延長到 $X$。用外角定理：</p>
+$$\begin{aligned}\angle BPX&=\angle BAP+16^\circ\\ \angle DPX&=\angle DAP+16^\circ\end{aligned}$$
+<p>兩式相加，$\angle BPD=\angle DAB+16^\circ+16^\circ=84^\circ+32^\circ=116^\circ$。這是鈍角，兩直線相交所成的銳角是它的補角 $180^\circ-116^\circ=64^\circ$。</p>
+ans: $64^\circ$
+hint: 連接 $A$ 與兩虛線的交點，用兩次外角定理。
 
 === 30.2.12
-zh: 如圖，$E$ 位於直線 $CD$ 與 $A$ 相異的半平面上，使 $\angle CDE=110^\circ$。$F$ 在 $AD$ 上，使 $DE=DF$，且 $ABCD$ 為正方形。求 $\angle AFE$。
-sol: 取正方形邊長為 $1$，$D=(0,0)$，$C=(1,0)$，$A=(0,1)$。取 $DE=t$，$E=t(\cos(-110^\circ),\sin(-110^\circ))$，$F=(0,t)$。計算 $\overrightarrow{FA}=(0,1-t)$ 與 $\overrightarrow{FE}$ 的夾角，約為 $170^\circ$，與 $t$ 無關。
-ans: $170^\circ$（與原書相同）
+zh: 如圖，$ABCD$ 為正方形，$E$ 與 $A$ 在直線 $CD$ 的異側，且 $\angle CDE=110^\circ$。$F$ 在 $AD$ 上，使 $DE=DF$。求 $\angle AFE$ 的度數。
+sol: <p>先看繞 $D$ 點一圈的角：$\angle ADC=90^\circ$，$\angle CDE=110^\circ$，剩下的就是 $\angle FDE$（$F$ 在 $AD$ 上）：</p>
+$$\angle FDE=360^\circ-90^\circ-110^\circ=160^\circ$$
+<p>$DE=DF$，所以 $\triangle DEF$ 是等腰三角形，底角 $\angle DFE=\dfrac{180^\circ-160^\circ}{2}=10^\circ$。</p>
+<p>$A,F,D$ 在同一直線上，$\angle AFE$ 與 $\angle DFE$ 互補，所以 $\angle AFE=180^\circ-10^\circ=170^\circ$。</p>
+ans: $170^\circ$
+hint: 先算出繞 $D$ 一圈剩下的 $\angle FDE$。
 
 === 30.2.13
-zh: 正方形 $ABCD$ 之外，以 $AB$ 為邊向外作正三角形 $ABE$（$E$ 在正方形外）。求 $\angle AED$ 的度數。
-sol: 取 $A=(0,0)$，$B=(1,0)$，$D=(0,1)$，$E=\left(\dfrac12,-\dfrac{\sqrt3}{2}\right)$。$\overrightarrow{EA}=\left(-\dfrac12,\dfrac{\sqrt3}2\right)$，$\overrightarrow{ED}=\left(-\dfrac12,1+\dfrac{\sqrt3}2\right)$，夾角餘弦約為 $0.966$，即 $15^\circ$。
-ans: $15^\circ$（與原書相同）
+zh: 如圖，$ABCD$ 是正方形，$ABE$ 是正三角形，且 $E$ 在正方形外部。求 $\angle AED$ 的度數。
+sol: <p>正方形與正三角形共用 $AB$，所以 $AD=AB=AE$，$\triangle ADE$ 是等腰三角形。</p>
+<p>它的頂角由正方形的直角與正三角形的 $60^\circ$ 拼成：$\angle DAE=90^\circ+60^\circ=150^\circ$。因此底角</p>
+$$\angle AED=\dfrac{180^\circ-150^\circ}{2}=15^\circ$$
+ans: $15^\circ$
 
 === 30.2.14
 zh: 四邊形 $ABCD$ 的內角滿足 $\angle A=2\angle B=3\angle C=4\angle D$。求 $\angle A$ 的度數，精確到整數。
-sol: 設 $\angle A=\theta$，則 $\angle B=\dfrac\theta2$，$\angle C=\dfrac\theta3$，$\angle D=\dfrac\theta4$。由內角和 $\theta\left(1+\tfrac12+\tfrac13+\tfrac14\right)=360^\circ$，$\dfrac{25}{12}\theta=360^\circ$，$\theta=172.8^\circ$，四捨五入為 $173$。
-ans: $173$（與原書相同）
+sol: <p>設 $\angle A=\theta$ 度。由 $\angle A=2\angle B=3\angle C=4\angle D$，得 $\angle B=\dfrac\theta2$，$\angle C=\dfrac\theta3$，$\angle D=\dfrac\theta4$。四邊形內角和為 $360^\circ$：</p>
+$$\begin{aligned}\theta\left(1+\dfrac12+\dfrac13+\dfrac14\right)&=360\\ \dfrac{25}{12}\theta&=360\\ \theta&=\dfrac{360\cdot12}{25}=172.8\end{aligned}$$
+<p>四捨五入到整數為 $173$ 度。</p>
+ans: $173^\circ$
 
 === 30.2.15
 zh: 三角形中兩個角的和是直角的 $\dfrac65$，其中一個角比另一個大 $30^\circ$。求最大內角的度數。
-sol: 兩角和為 $\dfrac65\times90^\circ=108^\circ$。設較小者為 $x$，則 $x+(x+30^\circ)=108^\circ$，$x=39^\circ$，另一角為 $69^\circ$，第三角為 $72^\circ$。最大角為 $72^\circ$。
-ans: $72$（與原書相同）
+sol: <p>直角是 $90^\circ$，所以這兩個角的和為 $\dfrac65\times90^\circ=108^\circ$。設較小的是 $x$，則另一個是 $x+30^\circ$：</p>
+$$\begin{aligned}x+(x+30^\circ)&=108^\circ\\ x&=39^\circ\end{aligned}$$
+<p>兩角為 $39^\circ$ 與 $69^\circ$，第三個角是 $180^\circ-108^\circ=72^\circ$。別忘了比較三個角：最大的是第三個角 $72^\circ$。</p>
+ans: $72^\circ$
 
 === 30.2.16
 zh: Mary 把圓分成 $12$ 個扇形，各扇形的圓心角度數皆為整數，且成等差數列。求最小扇形角度的可能最小值。
-sol: 設首項為 $a$、公差為 $d$，則 $12a+66d=360$，即 $2a+11d=60$，故 $d$ 為偶數。取 $d=4$ 得 $a=8$，各項為 $8,12,\dots,52$，全為正。取 $d=-4$ 時 $a=52$，最小項為 $52-44=8$。$|d|\ge6$ 時最小項必不為正或更大，所以最小角的可能最小值為 $8^\circ$。
-ans: $8$（與原書相同）
+sol: <p>把 $12$ 個角由小到大排，設最小的是 $a$ 度，公差是 $d$ 度（$d\ge0$）。各角都是整數，所以 $a,d$ 都是整數，且 $a\ge1$。最大的角是 $a+11d$，總和為 $360$：</p>
+$$\begin{aligned}\dfrac{12\bigl(a+(a+11d)\bigr)}{2}&=360\\ 2a+11d&=60\end{aligned}$$
+<p>要讓 $a$ 小，$d$ 就要大。$2a$ 與 $60$ 都是偶數，所以 $11d$ 是偶數，$d$ 是偶數。又 $11d=60-2a\lt60$，所以 $d\le5$，最大的偶數是 $d=4$，此時 $a=\dfrac{60-44}{2}=8$。</p>
+<p>檢查：角度為 $8,12,16,\dots,52$，總和 $\dfrac{12(8+52)}{2}=360$，符合。最小角的可能最小值是 $8^\circ$。</p>
+ans: $8^\circ$
+hint: 用等差級數的和列出 $2a+11d=60$，再看 $d$ 的奇偶。
 
 === 30.2.17
-zh: 銳角等腰三角形 $ABC$ 內接於圓，過 $B,C$ 作圓的切線，交於 $D$。若 $\angle ABC=\angle ACB=2\angle D$，且 $x$ 為 $\angle A$ 的弧度數，求 $x$。
-sol: 設 $\angle B=\angle C=\beta$，則 $\angle A=180^\circ-2\beta$，而 $\angle D=180^\circ-2\angle A=4\beta-180^\circ$。由 $\beta=2\angle D=8\beta-360^\circ$，得 $\beta=\dfrac{360^\circ}{7}$，$\angle A=\dfrac{540^\circ}{7}=\dfrac{3\pi}{7}$ 弧度。
-ans: $\dfrac{3\pi}{7}$（與原書相同）
+zh: 如圖，銳角等腰三角形 $ABC$ 內接於圓，過 $B,C$ 作圓的切線，兩切線交於 $D$。若 $\angle ABC=\angle ACB=2\angle D$，且 $x$ 為 $\angle A$ 的弧度數，求 $x$。
+sol: <p>設 $\angle D=\delta$，則 $\angle ABC=\angle ACB=2\delta$，$\angle A=180^\circ-4\delta$。</p>
+<p>切線 $BD$ 與弦 $BC$ 的夾角（弦切角）等於弧 $\overset\frown{BC}$ 所對的圓周角，所以 $\angle DBC=\angle A$；在 $C$ 點也有 $\angle DCB=\angle A$。於是 $\triangle DBC$ 的內角和給出</p>
+$$\begin{aligned}\delta+2\angle A&=180^\circ\\ \delta+2(180^\circ-4\delta)&=180^\circ\\ 7\delta&=180^\circ\\ \delta&=\dfrac{180^\circ}{7}\end{aligned}$$
+<p>所以 $\angle A=180^\circ-\dfrac{4\cdot180^\circ}{7}=\dfrac{3\cdot180^\circ}{7}$。$180^\circ$ 就是 $\pi$ 弧度，$x=\dfrac{3\pi}{7}$。</p>
+<p>檢查：$\angle A\approx77.1^\circ$，兩底角約 $51.4^\circ$，確實是銳角三角形。</p>
+ans: $\dfrac{3\pi}{7}$
+hint: 弦切角等於所夾弧的圓周角，$\triangle DBC$ 的兩個底角都等於 $\angle A$。
 
 === 30.2.18
 zh: 三角形 $ABC$ 為等腰三角形，$AC=BC$，$\angle ACB=106^\circ$。點 $M$ 在三角形內部，使 $\angle MAC=7^\circ$、$\angle MCA=23^\circ$。求 $\angle CMB$ 的度數。
-sol: 底角 $\angle A=\angle B=37^\circ$。$\angle MAB=30^\circ$，$\angle MCB=83^\circ$。設 $\angle ABM=y$，由三角形 Ceva 定理 $\dfrac{\sin30^\circ}{\sin7^\circ}\cdot\dfrac{\sin23^\circ}{\sin83^\circ}\cdot\dfrac{\sin(37^\circ-y)}{\sin y}=1$，解得 $y=23^\circ$，故 $\angle MBC=14^\circ$。於是 $\angle CMB=180^\circ-83^\circ-14^\circ=83^\circ$。
-ans: $83$（與原書相同）
+sol: <p><b>想法：</b>圖形 $ABC$ 左右對稱，把 $M$ 對稱過去，會出現正三角形。</p>
+<p>取 $M$ 關於 $\triangle ABC$ 對稱軸（過 $C$ 且垂直 $AB$ 的直線）的對稱點 $N$。則 $CN=CM$，$\angle NCB=\angle MCA=23^\circ$，$\angle NBC=\angle MAC=7^\circ$。</p>
+<p><b>$\triangle CMN$ 是正三角形。</b>$\angle MCN=106^\circ-23^\circ-23^\circ=60^\circ$，又 $CM=CN$，所以 $\triangle CMN$ 是正三角形，$MN=CN$，$\angle CNM=60^\circ$。</p>
+<p><b>$\triangle CNB\cong\triangle MNB$。</b>在 $\triangle CNB$ 中，$\angle CNB=180^\circ-23^\circ-7^\circ=150^\circ$。繞 $N$ 一圈，$\angle MNB=360^\circ-60^\circ-150^\circ=150^\circ$。於是 $NC=NM$、$NB$ 共用、夾角都是 $150^\circ$，兩三角形全等（SAS），得 $BC=BM$。</p>
+<p><b>求角。</b>$\triangle BCM$ 是等腰三角形，$\angle CMB=\angle MCB=106^\circ-23^\circ=83^\circ$。</p>
+ans: $83^\circ$
+hint: 作 $M$ 關於對稱軸的對稱點 $N$，看看 $\triangle CMN$ 是什麼三角形。
 
 === 30.2.19
 zh: 四邊形 $ABCD$ 中，$AB=BC=CD$，$\angle ABC=70^\circ$，$\angle BCD=170^\circ$。求 $\angle BAD$ 的度數。
-sol: 在 $\triangle ABC$ 中 $\angle BCA=\angle BAC=55^\circ$；在 $\triangle BCD$ 中 $\angle CBD=\angle CDB=5^\circ$。取 $B=(0,0)$、$C=(1,0)$、$A=(\cos70^\circ,\sin70^\circ)$、$D=(1+\cos10^\circ,\sin10^\circ)$，計算得 $\cos\angle BAD\approx0.087$，$\angle BAD\approx85^\circ$。
-ans: $85$（與原書相同）
+sol: <p><b>想法：</b>三段等長，$\angle ABC=70^\circ$ 又比 $60^\circ$ 大一點，所以在 $BC$ 上作正三角形，製造更多等長的線段。</p>
+<p>在 $BC$ 的同一側（$A,D$ 所在的那一側）作正三角形 $BCO$，則 $OB=OC=BC=AB=CD$。</p>
+<ul>
+<li>$\angle ABO=70^\circ-60^\circ=10^\circ$，$AB=OB$，所以 $\angle BOA=\angle BAO=\dfrac{180^\circ-10^\circ}{2}=85^\circ$。</li>
+<li>$\angle OCD=170^\circ-60^\circ=110^\circ$，$OC=CD$，所以 $\angle COD=\dfrac{180^\circ-110^\circ}{2}=35^\circ$。</li>
+</ul>
+<p>射線 $OA,OB,OC,OD$ 依序排列，相鄰夾角的和為</p>
+$$\angle BOA+\angle BOC+\angle COD=85^\circ+60^\circ+35^\circ=180^\circ$$
+<p>所以 $A,O,D$ 在同一直線上，$O$ 就在 $AD$ 上。因此 $\angle BAD=\angle BAO=85^\circ$。</p>
+ans: $85^\circ$
+hint: 以 $BC$ 為邊向四邊形內側作正三角形 $BCO$，再檢查 $A,O,D$ 是否共線。
 
 === 30.2.20
-zh: 光線在 $C$ 點射到 $BC$，入射角 $\alpha=19.94^\circ$，之後依「入射角等於反射角」的規則在線段 $AB$、$BC$ 之間反射。已知 $\beta=\alpha/10=1.994^\circ$，且 $AB=BC$。問光線會碰到兩線段多少次？（含 $C$ 點的第一次反射。）
-sol: 每換到另一邊反射一次，入射角增加 $\beta$，第 $k$ 次的入射角為 $\alpha+k\beta$。角度小於 $90^\circ$ 的正向反射共 $36$ 次（$k=0,\dots,35$，$\alpha+35\beta\approx89.7^\circ$）；之後光線折返，沿原路再反射 $35$ 次。合計 $36+35=71$ 次。
-ans: $71$（與原書 071 相同）
+zh: 如圖，一道光線射到線段 $BC$ 的端點 $C$，與 $BC$ 所在直線的夾角為 $\alpha=19.94^\circ$，並以相等的角度反射。之後光線依「入射角等於反射角」的規則，在線段 $AB$ 與 $BC$ 之間來回反射。已知 $\angle ABC=\beta=\dfrac{\alpha}{10}=1.994^\circ$，且 $AB=BC$。問光線總共在這兩條線段上反射幾次？（在 $C$ 點的第一次反射也要算。）
+sol: <p><b>把反射拉直。</b>光線碰到鏡面時，不讓光線轉彎，而是把整個圖形對鏡面作對稱。這樣光線就一直是直線，而線段 $BC$、$AB$ 的像變成從 $B$ 出發、長度都等於 $BC$ 的一根根線段，與 $BC$ 的夾角依序為 $\beta,2\beta,3\beta,\dots$。光線在 $C$ 反射後，沿著與 $CB$ 夾 $\alpha$ 角的直線前進，每穿過一根線段就代表一次反射。</p>
+<p><b>第 $k$ 根線段會不會被穿過？</b>設光線與第 $k$ 根線段所在的射線交於 $X$。$\triangle BCX$ 中，$\angle B=k\beta$，$\angle C=\alpha$，所以 $\angle X=180^\circ-\alpha-k\beta$。</p>
+<p>線段的長度等於 $BC$，所以要真的打到線段，必須 $BX\le BC$。三角形中大角對大邊，$BX$ 對的是 $\angle C$，$BC$ 對的是 $\angle X$，因此條件是 $\angle C\le\angle X$：</p>
+$$\begin{aligned}\alpha&\le180^\circ-\alpha-k\beta\\ k\beta&\le180^\circ-2\alpha=140.12^\circ\\ k&\le\dfrac{140.12}{1.994}\approx70.27\end{aligned}$$
+<p>所以 $k=1,2,\dots,70$ 都會打到，$k=71$ 起不再打到，共 $70$ 次。加上在 $C$ 點的第一次反射，總共 $70+1=71$ 次。</p>
+ans: $71$
+hint: 每次反射時把圖形翻過去，光線就變成一條直線；數它穿過幾根線段。
