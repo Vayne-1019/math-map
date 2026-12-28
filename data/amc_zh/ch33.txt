@@ -35,7 +35,7 @@ sol: <p>設正方形邊長為 $s$，並設 $AP=t$。$BP=BR+RP=13$。</p>
 <p><b>找相似。</b>在直角三角形 $PAB$ 中，$\angle APB=90^\circ-\angle ABP$。又 $\angle ABC=90^\circ$，所以 $\angle RBC=90^\circ-\angle ABP$。兩者相等，再加上 $\angle PAB=\angle BRC=90^\circ$，由 AA 得 $\triangle PAB\sim\triangle BRC$。</p>
 <p>對應邊成比例：
 $$\dfrac{PA}{BR}=\dfrac{PB}{BC}\quad\Rightarrow\quad\dfrac t6=\dfrac{13}s\quad\Rightarrow\quad st=78.$$</p>
-<p>直角三角形 $PAB$ 的勾股定理給 $s^2+t^2=169$。把 $t=\dfrac{78}s$ 代入並乘上 $s^2$：
+<p>直角三角形 $PAB$ 的畢氏定理給 $s^2+t^2=169$。把 $t=\dfrac{78}s$ 代入並乘上 $s^2$：
 $$\begin{aligned} s^4-169s^2+6084&=0\\ (s^2-117)(s^2-52)&=0 \end{aligned}$$</p>
 <p>因為 $P$ 在邊 $AD$ 上，$t\le s$，所以 $s^2\ge t^2$，而 $s^2+t^2=169$，兩個數值中較大的才是 $s^2$。正方形面積為 $s^2=117$。</p>
 ans: $117$
@@ -101,7 +101,7 @@ sol: <p><b>第一步：求 $AB$。</b>$BC=CD$，所以等腰三角形 $BCD$ 的�
 $$\dfrac{CD}{AB}=\dfrac{PD}{DB}=\dfrac12\quad\Rightarrow\quad AB=86.$$</p>
 <p><b>第二步：求 $BD$。</b>$AB\parallel CD$，所以 $\triangle OCD\sim\triangle OAB$，$OD:OB=CD:AB=1:2$，$OD=\dfrac13BD$。而 $PD=\dfrac12BD$，因此
 $$\begin{aligned} OP&=PD-OD=\dfrac12BD-\dfrac13BD=\dfrac16BD\\ BD&=6\cdot11=66 \end{aligned}$$</p>
-<p><b>第三步：勾股定理。</b>在直角三角形 $ADB$ 中
+<p><b>第三步：畢氏定理。</b>在直角三角形 $ADB$ 中
 $$\begin{aligned} AD^2&=86^2-66^2=(86-66)(86+66)\\ &=20\cdot152=3040=16\cdot190 \end{aligned}$$
 $AD=4\sqrt{190}$，而 $190=2\cdot5\cdot19$ 沒有平方因數，所以 $m+n=4+190=194$。</p>
 ans: $194$
@@ -137,7 +137,7 @@ zh: 直角三角形 $ABC$ 在 $C$ 為直角，$D$ 在 $AB$ 內部，$E$ 在 $BC$
 sol: <p>設 $AC=CD=4$，$DE=EB=3$。</p>
 <p><b>先看 $D$ 處的角。</b>$AC=CD$，所以 $\angle ADC=\angle A$；$DE=EB$，所以 $\angle EDB=\angle B$。而 $\angle A+\angle B=90^\circ$，因此
 $$\angle CDE=180^\circ-\angle ADC-\angle EDB=180^\circ-90^\circ=90^\circ.$$
-由勾股定理 $CE=\sqrt{4^2+3^2}=5$，$BC=5+3=8$，$AB=\sqrt{4^2+8^2}=4\sqrt5$。</p>
+由畢氏定理 $CE=\sqrt{4^2+3^2}=5$，$BC=5+3=8$，$AB=\sqrt{4^2+8^2}=4\sqrt5$。</p>
 <p><b>再求 $AD$。</b>作 $CH\perp AB$ 於 $H$。等腰三角形 $ACD$ 中 $H$ 是 $AD$ 的中點。由直角三角形斜邊上的高的性質 $AH\cdot AB=AC^2$：
 $$AH=\dfrac{16}{4\sqrt5}=\dfrac4{\sqrt5},\qquad AD=2AH=\dfrac8{\sqrt5}.$$</p>
 <p>$AB=4\sqrt5=\dfrac{20}{\sqrt5}$，所以 $DB=\dfrac{20}{\sqrt5}-\dfrac8{\sqrt5}=\dfrac{12}{\sqrt5}$，
@@ -198,7 +198,7 @@ ans: （C）$10$
 === 33.2.12
 zh: 圖中有一個邊長 $4$ 與 $8$ 的長方形和一個邊長 $5$ 的正方形，正方形的三個頂點分別落在長方形的上邊、下邊與右邊上。求同時在正方形與長方形內部的區域（陰影部分）的面積。
 sol: <p>設正方形在上邊、下邊、右邊的頂點依序為 $U$、$V$、$W$，$UV=VW=5$，$\angle UVW=90^\circ$。</p>
-<p><b>第一步：找 $W$ 的高度。</b>從 $U$ 向下邊作垂線，垂足 $H$，$UH=4$，由勾股定理 $HV=\sqrt{5^2-4^2}=3$。設長方形右下角為 $K$。$\angle UVH+\angle WVK=90^\circ$，所以 $\angle UVH=\angle VWK$，又 $UV=VW$，因此直角三角形 $UHV$ 與 $VKW$ 全等，$KW=HV=3$，$VK=UH=4$。右邊總長 $4$，所以 $W$ 到右上角 $L$ 的距離是 $4-3=1$。</p>
+<p><b>第一步：找 $W$ 的高度。</b>從 $U$ 向下邊作垂線，垂足 $H$，$UH=4$，由畢氏定理 $HV=\sqrt{5^2-4^2}=3$。設長方形右下角為 $K$。$\angle UVH+\angle WVK=90^\circ$，所以 $\angle UVH=\angle VWK$，又 $UV=VW$，因此直角三角形 $UHV$ 與 $VKW$ 全等，$KW=HV=3$，$VK=UH=4$。右邊總長 $4$，所以 $W$ 到右上角 $L$ 的距離是 $4-3=1$。</p>
 <p><b>第二步：找超出去的部分。</b>正方形在 $W$ 的另一邊往左上方走，與長方形上邊交於 $T$。超出長方形的是正方形的一塊直角三角形，頂點是 $U$、$T$ 與正方形的第四個頂點 $Z$，其中 $\angle Z=90^\circ$，$UZ=5$。</p>
 <p>$\angle VWT=90^\circ$，所以 $\angle TWL=90^\circ-\angle VWK=\angle WVK$，得 $\triangle WLT\sim\triangle VKW$：
 $$\dfrac{WT}{WL}=\dfrac{VW}{VK}=\dfrac54\quad\Rightarrow\quad WT=\dfrac54.$$
@@ -291,7 +291,7 @@ zh: 梯形 $ABCD$ 中，腰 $BC$ 垂直於兩底 $AB$ 與 $CD$，對角線 $AC\p
 sol: <p>設 $BC=x$，$CD=y$。</p>
 <p><b>用對角線垂直找相似。</b>$\angle ABC=90^\circ$，所以 $\angle BAC=90^\circ-\angle ACB$；$AC\perp BD$，在 $BD$ 與 $AC$ 交點和 $B,C$ 構成的直角三角形中，$\angle DBC=90^\circ-\angle ACB$。因此 $\angle BAC=\angle CBD$，再加上 $\angle ABC=\angle BCD=90^\circ$，得 $\triangle ABC\sim\triangle BCD$：
 $$\dfrac{AB}{BC}=\dfrac{BC}{CD}\quad\Rightarrow\quad x^2=\sqrt{11}\,y.$$</p>
-<p><b>用勾股定理。</b>從 $A$ 向 $CD$ 作垂線，垂足 $H$，則 $AH=x$，$HD=y-\sqrt{11}$（取絕對值也可以，平方後相同）：
+<p><b>用畢氏定理。</b>從 $A$ 向 $CD$ 作垂線，垂足 $H$，則 $AH=x$，$HD=y-\sqrt{11}$（取絕對值也可以，平方後相同）：
 $$x^2+(y-\sqrt{11})^2=1001.$$</p>
 <p><b>聯立。</b>因為 $x^2=\sqrt{11}\,y$，令 $y=k\sqrt{11}$，則 $x^2=11k$：
 $$\begin{aligned} 11k+11(k-1)^2&=1001\\ k+(k-1)^2&=91\\ k^2-k-90&=0\\ (k-10)(k+9)&=0 \end{aligned}$$
@@ -300,7 +300,7 @@ ans: $110$
 
 === 33.2.21
 zh: $\triangle ABC$ 中 $AB=13$，$BC=14$，$CA=15$。相異點 $D,E,F$ 分別在線段 $BC$、$CA$、$DE$ 上，使 $AD\perp BC$，$DE\perp AC$，$AF\perp BF$。線段 $DF$ 的長可寫成 $\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。<br>（A）$18$　（B）$21$　（C）$24$　（D）$27$　（E）$30$
-sol: <p>由三邊 $13,14,15$ 可算出 $BD=5$、$DC=9$、$AD=12$（檢查：$5^2+12^2=13^2$，$9^2+12^2=15^2$）。以下只在 $DE$ 上用勾股定理列方程式。</p>
+sol: <p>由三邊 $13,14,15$ 可算出 $BD=5$、$DC=9$、$AD=12$（檢查：$5^2+12^2=13^2$，$9^2+12^2=15^2$）。以下只在 $DE$ 上用畢氏定理列方程式。</p>
 <p>$DE$ 是直角三角形 $ADC$ 斜邊上的高，$DE=\dfrac{12\cdot9}{15}=\dfrac{36}5$，$AE=\dfrac{12^2}{15}=\dfrac{48}5$，$EC=\dfrac{9^2}{15}=\dfrac{27}5$。</p>
 <p>設 $DF=t$。</p>
 <ul>

@@ -57,7 +57,7 @@ sol: <p>$AC=3+1+2=6$。$DX$、$BY$ 分別是 $\triangle ACD$、$\triangle ACB$ �
 <p><b>用平行。</b>$BC\parallel AD$，內錯角 $\angle DAX=\angle BCY$，又都有直角，所以 $\triangle AXD\sim\triangle CYB$：
 $$\dfrac{DX}{BY}=\dfrac{AX}{CY}=\dfrac32.$$
 設 $DX=3k$，$BY=2k$。</p>
-<p><b>用兩腰相等。</b>$AY=4$，$CX=3$，由勾股定理
+<p><b>用兩腰相等。</b>$AY=4$，$CX=3$，由畢氏定理
 $$\begin{aligned} AB^2&=AY^2+BY^2=16+4k^2\\ CD^2&=CX^2+DX^2=9+9k^2 \end{aligned}$$
 兩者相等，$5k^2=7$，$k=\sqrt{\dfrac75}$。</p>
 <p><b>面積。</b>
@@ -68,7 +68,7 @@ ans: $3\sqrt{35}$
 === 34.6.1
 zh: 凸四邊形 $ABCD$ 中 $AB=3$，$BC=4$，$CD=13$，$AD=12$，$\angle ABC=90^\circ$（如圖）。求此四邊形的面積。
 sol: <p>連接 $AC$，把四邊形切成兩個三角形。直角三角形 $ABC$ 給 $AC=\sqrt{3^2+4^2}=5$。</p>
-<p>再看 $\triangle ACD$，三邊為 $5,12,13$，而 $5^2+12^2=25+144=169=13^2$，由勾股定理的逆定理，$\angle CAD=90^\circ$。</p>
+<p>再看 $\triangle ACD$，三邊為 $5,12,13$，而 $5^2+12^2=25+144=169=13^2$，由畢氏定理的逆定理，$\angle CAD=90^\circ$。</p>
 <p>四邊形是凸的，$B$、$D$ 在 $AC$ 的兩側，面積直接相加：
 $$[ABCD]=\dfrac12\cdot3\cdot4+\dfrac12\cdot5\cdot12=6+30=36.$$</p>
 ans: $36$
@@ -152,7 +152,7 @@ zh: 平行四邊形 $ABCD$ 的面積為 $15$。$P,Q$ 分別為 $A,C$ 在直線 $
 sol: <p>設對角線交於 $O$，它是 $AC$、$BD$ 的中點。圖形對 $O$ 點對稱，所以 $O$ 也是 $PQ$、$RS$ 的中點，$OP=3$，$OR=4$。設 $AP=h$，$OB=n$，則 $BD=2n$。</p>
 <p><b>相似。</b>直角三角形 $OPA$ 與 $ORB$ 在 $O$ 處的銳角都等於兩對角線所夾的銳角，所以相似：
 $$\dfrac{BR}{OR}=\dfrac{AP}{OP}\quad\Rightarrow\quad BR=\dfrac{4h}3.$$
-由勾股定理
+由畢氏定理
 $$n^2=OR^2+BR^2=16+\dfrac{16h^2}9.$$</p>
 <p><b>面積。</b>平行四邊形被 $BD$ 分成兩個全等三角形，$15=2\cdot\dfrac12\cdot BD\cdot AP=2nh$，所以 $h=\dfrac{15}{2n}$，$h^2=\dfrac{225}{4n^2}$。</p>
 <p><b>直接對 $d^2$ 列式。</b>$d^2=4n^2$，所以 $h^2=\dfrac{225}{d^2}$。令 $D=d^2$，代入 $4n^2=64+\dfrac{64h^2}9$：
@@ -163,7 +163,7 @@ ans: $81$
 === 34.6.10
 zh: 等腰梯形 $ABCD$ 中 $AD\parallel BC$，$BC\lt AD$，$AB=CD$。平面上有一點 $P$，使 $PA=1$，$PB=2$，$PC=3$，$PD=4$。求 $\dfrac{BC}{AD}$。<br>（A）$\dfrac14$　（B）$\dfrac13$　（C）$\dfrac12$　（D）$\dfrac23$　（E）$\dfrac34$
 sol: <p>等腰梯形左右對稱，設對稱軸為 $\ell$，它是 $AD$ 與 $BC$ 共同的中垂線。設 $P$ 到 $\ell$ 的距離為 $p$。$PA\lt PD$，所以 $P$ 在靠近 $A$、$B$ 的那一側。</p>
-<p><b>比較 $PA$ 與 $PD$。</b>設 $AD=2a$，$P$ 到直線 $AD$ 的距離為 $y$。沿著 $AD$ 的方向量，$P$ 與 $A$ 相差 $|a-p|$，與 $D$ 相差 $a+p$，由勾股定理
+<p><b>比較 $PA$ 與 $PD$。</b>設 $AD=2a$，$P$ 到直線 $AD$ 的距離為 $y$。沿著 $AD$ 的方向量，$P$ 與 $A$ 相差 $|a-p|$，與 $D$ 相差 $a+p$，由畢氏定理
 $$\begin{aligned} PD^2-PA^2&=\left[(a+p)^2+y^2\right]-\left[(a-p)^2+y^2\right]\\ &=4ap \end{aligned}$$
 左邊是 $16-1=15$，所以 $4ap=15$。</p>
 <p><b>比較 $PB$ 與 $PC$。</b>設 $BC=2b$，用一樣的算法（把 $a$ 換成 $b$），$PC^2-PB^2=4bp$，左邊是 $9-4=5$，所以 $4bp=5$。</p>
@@ -263,7 +263,7 @@ ans: $6$
 === 34.6.19
 zh: 矩形 $PQRS$ 中 $PQ=8$，$QR=6$。$A,B$ 在 $PQ$ 上，$C,D$ 在 $QR$ 上，$E,F$ 在 $RS$ 上，$G,H$ 在 $SP$ 上，使 $AP=BQ\lt4$，且凸八邊形 $ABCDEFGH$ 的八邊等長。其邊長可寫為 $k+m\sqrt n$，其中 $k,m,n$ 為整數，且 $n$ 不被任何質數的平方整除。求 $k+m+n$。
 sol: <p>設八邊形邊長為 $s$，$AP=BQ=x$，則 $AB=8-2x=s$，$x=\dfrac{8-s}2$。</p>
-<p><b>說明四個角落都一樣。</b>設 $QC=y$，則 $x^2+y^2=BC^2=s^2$。左上角 $AP=x$、$HA=s$，由勾股定理 $PH=y$。$CD=GH=s$，所以 $DR=SG=6-y-s$。角落 $R$、$S$ 的斜邊 $DE$、$FG$ 都是 $s$，另一股又相等，因此 $ER=FS$；再由 $EF=s$ 得 $ER=FS=\dfrac{8-s}2=x$。於是 $DR=\sqrt{s^2-x^2}=y$。右邊這一條邊給出 $6=y+s+y$，$y=\dfrac{6-s}2$。</p>
+<p><b>說明四個角落都一樣。</b>設 $QC=y$，則 $x^2+y^2=BC^2=s^2$。左上角 $AP=x$、$HA=s$，由畢氏定理 $PH=y$。$CD=GH=s$，所以 $DR=SG=6-y-s$。角落 $R$、$S$ 的斜邊 $DE$、$FG$ 都是 $s$，另一股又相等，因此 $ER=FS$；再由 $EF=s$ 得 $ER=FS=\dfrac{8-s}2=x$。於是 $DR=\sqrt{s^2-x^2}=y$。右邊這一條邊給出 $6=y+s+y$，$y=\dfrac{6-s}2$。</p>
 <p><b>列方程式。</b>角落的直角三角形：
 $$\begin{aligned} \left(\dfrac{8-s}2\right)^2+\left(\dfrac{6-s}2\right)^2&=s^2\\ (64-16s+s^2)+(36-12s+s^2)&=4s^2\\ s^2+14s-50&=0\\ s&=-7\pm\sqrt{99}=-7\pm3\sqrt{11} \end{aligned}$$</p>
 <p>$s\gt0$，所以 $s=-7+3\sqrt{11}$，$k+m+n=-7+3+11=7$。</p>
