@@ -55,13 +55,13 @@ mjx-container[jax=SVG][display=true]{text-align:left!important}
 <body data-page="calculus">
 <main id="main"></main>
 <script src="nav.js?v=4f01e7df06"></script>
-<script src="hub/calc.js?v=fcb8ce6bff"></script>
+<script src="hub/calc.js?v=7e15c5f07b"></script>
 <script>
 {
 const C=window.CALC,$=s=>document.querySelector(s),{monday,friday,md}=CAL;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cls=c=>({'康橋':'k','台北美國學校':'t','IB':'i'}[c.school]),by=Object.fromEntries(C.courses.map(c=>[c.id,c]));
-const EST='<span class="est">月份推估</span>';
+const EST='';
 const head=c=>`<span class="${cls(c)}"><span class="sch">${c.school}</span></span>${esc(c.n)}`;
 const link=(t,u)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
 // 一、課程差別
@@ -75,38 +75,34 @@ const months=k=>`<table class="mon"><thead><tr><th>月份</th>${MSET[k][1].map(i
 const TSET={all:['全部',C.courses.map(c=>c.id)],k:['康橋',['kab','kbc','kc']],t:['台北美國學校',['tab','tbc','tc']],i:['IB',['asl','ahl','isl','ihl']],ap:['兩校 AP',['kab','tab','kbc','tbc']]};
 const IDX=C.courses.map(c=>c.id),days=w=>`<span class="d">${md(monday(w[0]))}–<wbr>${md(friday(w[1]))}</span>`,no='<span class="no" aria-label="沒有">—</span>';
 function cell(id,v){const c=by[id];if(!v)return no;
-  if(c.school==='康橋')return v[0]==='?'?`<span class="part">課表沒寫明（${days(C.units[id][v.slice(1)])} 的單元）</span>`:days(C.units[id][v]);
+  if(c.school==='康橋')return v[0]==='?'?no:days(C.units[id][v]);
   if(c.school==='IB')return v===1?'<b>有</b>':`<span class="part">部分：${v}</span>`;
-  return v==='?'?'<span class="part">學校沒寫明</span>':'約 '+v}
+  return v==='?'?no:'約 '+v}
 const topics=k=>{const ids=TSET[k][1];return `<table class="top2"><thead><tr><th>主題</th>${ids.map(i=>`<th>${head(by[i]).replace('AP Calculus','AP')}${cls(by[i])==='t'?`<br><span class="t">${EST}</span>`:''}</th>`).join('')}</tr></thead>${C.topics.map(([g,l])=>`<tbody><tr class="grp"><th scope="rowgroup" colspan="1">${g}</th>${ids.map(()=>'<th></th>').join('')}</tr>${l.map(t=>`<tr><td><b>${t[0]}</b><br><span class="mut sm">${t[1]}</span></td>${ids.map(i=>`<td>${cell(i,t[2+IDX.indexOf(i)])}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table>`};
 const seg=(id,S,k)=>`<div class="seg" role="group" aria-label="選擇課程" data-seg="${id}">${Object.entries(S).map(([v,[n]])=>`<button type="button" data-v="${v}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>`;
 const small=innerWidth<=820,m0=small?'ab':'all',t0=small?'k':'all';
 $('#main').innerHTML=`<h1>微積分進度整合</h1>
-<p>康橋、台北美國學校、AP、IB 的微積分放在一起看：哪門課教什麼、大約什麼時候教、開始前要先補什麼。2026–27 學年。</p>
+<p>哪門課教什麼、什麼時候教、開始前要先補什麼。</p>
 <ul class="find">
-<li><b>AP 兩校都照同一份大綱，順序幾乎一樣。</b>差在快慢：積分，康橋 AB 要到 2/15 才開始，美國學校推估 1 月中就開始。</li>
-<li><b>康橋 BC 一路比 AB 快。</b>BC 在 11/30 就開始積分，比 AB 早 11 週。中途要從 AB 換到 BC，得先補這一段。</li>
-<li><b>康橋 BC 先教級數，再教參數式和極坐標</b>，和官方大綱的順序相反。兩個主題加起來占 BC 選擇題的 25% 到 35%。</li>
-<li><b>IB 不是「AP 換個名字」。</b>IB 沒有均值定理、弧長和極坐標的微積分；AA HL 有 AP 沒有的積分因子。</li>
+<li><b>AP 兩校範圍一樣，差在快慢。</b>積分：康橋 AB 從 2/15 開始，美國學校約 1 月中。</li>
+<li><b>康橋 BC 比 AB 快。</b>想從 AB 換到 BC，要先補積分。</li>
+<li><b>IB 和 AP 的範圍不同</b>，不能互相代替。</li>
 </ul>
 <div class="jump"><a href="#diff">課程差別</a><a href="#months">逐月對照</a><a href="#topics">主題對照</a><a href="#pre">開始前要會什麼</a><a href="#src">資料來源</a></div>
-<section id="diff"><h2>各課程差在哪</h2>${diff()}
-<p class="mut sm">AP 日期依 College Board。IB 官網還沒放出 2027 年 5 月的考程，表上的日期來自兩所國外學校轉載的考程，請以學校通知為準。2027 年 8 月起，IB 新生改用新大綱；現在的大綱最後一次考試是 2028 年 11 月。</p></section>
+<section id="diff"><h2>各課程差在哪</h2>${diff()}</section>
 <section id="months"><h2>每個月在上什麼</h2>
-<p>康橋的單元起訖依學校公開課程地圖；同一單元內先上哪個主題，是照單元內容排的估計。台北美國學校只公布課程內容，月份全部是推估。</p>
+<p class="mut sm">月份依公開課表估計。</p>
 ${seg('months',MSET,m0)}<div class="box" id="mt">${months(m0)}</div>
 <h3 style="margin:28px 0 8px">IB 什麼時候教微積分</h3>
-<p>IB 是兩年課。兩校都沒有公布哪個月教哪個主題，只查得到整個微積分單元的時間。</p>
+<p>IB 是兩年課。</p>
 <div class="box"><table class="ibt"><tbody>${C.ibTime.map(r=>`<tr><td><b>${link(r[0],r[2])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div></section>
 <section id="topics"><h2>每個主題在哪門課教</h2>
 ${seg('topics',TSET,t0)}<div class="box wrap" tabindex="0" role="region" aria-label="主題對照表" id="tt">${topics(t0)}</div>
-<ul class="leg mut sm"><li>康橋：日期是這個主題所在單元的起訖。</li><li>台北美國學校：「約 10 月」是推估。</li><li>IB：依官方大綱標有沒有教，兩校相同。</li><li>「—」：大綱或課程說明的微積分部分沒有列出。</li></ul></section>
+<p class="mut sm">「—」是課程說明沒有列出。</p></section>
 <section id="pre"><h2>開始前要會什麼</h2>
-<p>照這個順序補：函數 → 因式分解與分式 → 指數與對數 → 三角函數。要上 BC 的學生，再補數列與級數。</p>
+<p>照順序補。要上 BC 的，再補數列與級數。</p>
 ${C.pre.map((p,n)=>`<div class="pre"><div><h3>${n+1}. ${p[0]}</h3></div><div><p>${p[1]}</p><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="mut sm">康橋的時間：${p[3]}</p><p class="chk"><b>自我檢查</b>　${p[4]}</p><details><summary>看答案</summary><div>${p[5]}</div></details></div></div>`).join('')}</section>
-<section id="src"><h2>資料來源</h2><p>查證日期：${C.checked}。</p>
-<p class="sm mut">台北美國學校 AP 的月份這樣推估：取 College Board 建議的各單元節數，按比例分到學校行事曆的上課日，並假設 4/23 前上完、留兩週複習。一般 Calculus 只知道主題順序，月份更不確定。</p>
-${C.sources.map(([t,l])=>`<h3 style="margin:18px 0 4px">${t}</h3><ul class="src">${l.map(([n,u])=>`<li>${link(n,u)}</li>`).join('')}</ul>`).join('')}</section>`;
+<section id="src"><h2>資料來源</h2>${C.sources.map(([t,l])=>`<h3 style="margin:18px 0 4px">${t}</h3><ul class="src">${l.map(([n,u])=>`<li>${link(n,u)}</li>`).join('')}</ul>`).join('')}</section>`;
 const tex=(...e)=>{const M=window.MathJax;if(M?.startup?.promise)M.startup.promise.then(()=>M.typesetPromise(e)).catch(()=>{})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-seg] button');if(!b)return;const g=b.parentElement;
   for(const x of g.children)x.setAttribute('aria-pressed',x===b);

@@ -51,14 +51,19 @@ details.d{border-top:1px solid var(--line)}details.d>summary{padding:12px 0;font
 #view div{display:flex;gap:16px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line)}#view iframe{border:0;width:100%;height:100%;background:#fff}
 @media(max-width:820px){.three,.books{grid-template-columns:minmax(0,1fr)}.schs,.exs,.dom{grid-template-columns:minmax(0,1fr)}.nx{columns:1}}
 @media(max-width:900px){.exs.x3{grid-template-columns:minmax(0,1fr)}}
-.flt{display:grid;gap:8px;margin:16px 0}.flt>div{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center}.flt .seg{margin:0}.flt>div>b{color:var(--mut);font-size:.92rem}
-.d1{--d:var(--g7)}.d2{--d:var(--ct)}.d3{--d:var(--g9)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--d);margin-right:7px}[aria-pressed=true] .dot{outline:2px solid var(--bg)}
-.nxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.nxs a{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--d);border-radius:10px;padding:12px 16px;color:var(--ink);line-height:1.5}.nxs b{font:700 1.45rem/1.3 var(--head);color:var(--d)}.nxs small{display:block;color:var(--mut)}
-.cy .tl{--lw:210px}.lb.one{grid-template-columns:1fr}.gh{min-height:34px;background:var(--soft)}.gh .lb{background:var(--soft)}.gh .tk{background:none}.mo small{font-weight:400}
-.cv{z-index:2;text-align:center;color:var(--surface);background:var(--d);border-right:0;top:9px;bottom:9px}.cv.reg{color:var(--d);background:color-mix(in srgb,var(--d) 18%,var(--surface))}.cv.est{color:var(--d);background:var(--surface);border:1.5px dashed var(--d);font-weight:500}.cv.past{opacity:.5}
-.lg .k1{background:var(--ct)}.lg .k2{background:color-mix(in srgb,var(--ct) 25%,var(--surface))}.lg .k3{border:1.5px dashed var(--ct)}
-.find{padding-left:1.2em;max-width:72ch}.find li{padding:3px 0}.un td:first-child{width:170px}.un td{line-height:1.6}#uni~h3{margin:22px 0 4px}
-@media(max-width:820px){.nxs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.cy .tl{--lw:124px;min-width:1000px}}
+.flt{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0}.flt .seg{margin:0;gap:4px}.flt .seg button{padding:4px 11px;font-size:.92rem}
+.d1{--d:var(--g7)}.d2{--d:var(--ct)}.d3{--d:var(--g9)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--d);margin-right:6px}[aria-pressed=true] .dot{outline:2px solid var(--bg)}
+.soon{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0 0 16px;align-items:baseline}.soon dt{color:var(--mut);font-size:.92rem}.soon dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}.soon a{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--d);border-radius:6px;padding:2px 10px;color:var(--ink);font-size:.95rem}.soon b{color:var(--d)}
+.cy .tl{--lw:92px}.lb.one{grid-template-columns:1fr;align-items:start;padding-top:12px}.cy .lb b{font-size:.92rem}.cy .tk{padding:4px 0}.lane{position:relative;height:44px}
+.cv{z-index:2;top:3px;bottom:3px;border-right:0;text-align:center;color:var(--surface);background:var(--d);line-height:1.25}.cv b,.cv small{display:block;font-size:.84rem}.cv small{font-size:.74rem;font-weight:400}.cv.est{color:var(--d);background:var(--surface);border:1.5px dashed var(--d)}
+.flt .seg button[aria-pressed=true]{background:color-mix(in srgb,var(--ct) 14%,var(--surface));border-color:var(--ct);color:var(--ink);font-weight:700}.flt [aria-pressed=true] .dot{outline:0}.flt [aria-pressed=false] .dot{opacity:.35}
+.pkh{font-size:1.15rem;margin:18px 0 8px}.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.pks a{display:flex;flex-direction:column;border-left:4px solid var(--d);padding:10px 16px;color:var(--ink);line-height:1.6}.pks b{color:var(--d);font-size:1.08rem}.pks small{color:var(--mut)}
+.cv.shut,.mb.shut{color:var(--mut);background:var(--soft);border:1px solid var(--line)}.stt{color:var(--now)}.lg .k4{background:var(--soft);border:1px solid var(--line)}.cym{display:none}
+.mb{display:flex;justify-content:space-between;gap:12px;align-items:baseline;width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--d);background:var(--surface);border-radius:6px;padding:8px 12px;cursor:pointer}.mb.est{border-style:dashed;border-left-style:solid}.mb small{color:var(--mut);text-align:right}
+.lg .k3{border:1.5px dashed var(--ct)}.all th{white-space:nowrap}.all td:nth-child(1){min-width:170px}.all td:nth-child(n+2):nth-child(-n+4){white-space:nowrap}.un td:first-child{width:120px}.un td:nth-child(2){width:230px}
+.xw{float:right;white-space:nowrap;flex:none;color:var(--mut);font-size:.84rem;font-weight:400;padding-left:10px}
+@media(max-width:700px){.cy{display:none}.cym{display:block}.cym h3{margin:16px 0 6px}.cym>div{display:grid;gap:6px}.pks{grid-template-columns:1fr;gap:8px}.soon{grid-template-columns:1fr;gap:4px}.un thead{display:none}.un tr{display:block;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 14px;margin-bottom:10px}.un tbody td,.un tbody td:first-child,.un tbody td:nth-child(2){display:block;width:auto;border:0;padding:2px 0}.all{min-width:760px}}
+.go{display:flex;flex-wrap:wrap;gap:8px;max-width:none}.ur details{width:100%}.ur summary{display:flex;gap:8px;list-style:none}.ur summary::-webkit-details-marker{display:none}.ur summary .xw{margin-left:auto}.ur summary b:not(.un)::after{content:" ▾";color:var(--mut);font-weight:400}
 </style>
 </head>
 <body data-page="index">
@@ -67,13 +72,13 @@ details.d{border-top:1px solid var(--line)}details.d>summary{padding:12px 0;font
 <script src="nav.js?v=4f01e7df06"></script>
 <script src="hub/grades.js?v=0a700fa989"></script>
 <script src="hub/courses.js?v=67dccfa401"></script>
-<script src="progress.js?v=348cf47c23"></script>
+<script src="progress.js?v=1282b95678"></script>
 <script src="hub/tas.js?v=325c6c5017"></script>
 <script src="hub/tw.js?v=1a0a22e9f4"></script>
-<script src="hub/schools.js?v=7c7fbef102"></script>
+<script src="hub/schools.js?v=049dc8867c"></script>
 <script src="hub/contest.js?v=769331b710"></script>
 <script src="hub/usa.js?v=fc3415b8da"></script>
-<script src="hub/contests.js?v=7b82f3589d"></script>
+<script src="hub/contests.js?v=afb50d8424"></script>
 <script src="study/index.js?v=2d125212e5"></script>
 <script>
 {
@@ -82,7 +87,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 // 括號短註和章節範圍不從中間斷行
 const nb=s=>esc(s).replace(/[^\s（）、；，]{1,12}（[^）]{1,6}）|（[^）]{1,8}）|(?:[七八九]下 )?\d+-\d+～(?:[七八九]下 )?\d+-\d+|第 [\d–、]+ [章週]/g,m=>`<span class="nb">${m}</span>`);
 const {week,monday,md,range}=CAL,W=Math.floor(week),isNow=w=>week>=w[0]&&week<w[1]+1,cls=g=>g.toLowerCase();
-const {lessonsAt,lessonLinks,honU,topicsAt}=window.PROGRESS;
+const {lessonsAt,lessonLinks,honU,topicsAt,weeks,wtag}=window.PROGRESS,xw=w=>w?`<span class="xw">${wtag(w)}</span>`:'';
 const study=(g,c)=>`study.html#${g}-${c}`,modsOf=g=>G[g].units.flatMap(u=>u.mods),has=(g,c)=>modsOf(g).some(m=>m[0]===c)||(H[g]?.extra||[]).some(e=>e.code===c);
 const sem=w=>w<=21?`上學期第 ${w} 週`:`下學期第 ${w-21} 週`;
 const sub=(on,c='g7')=>`<div class="sub ${c}">${[['intl','全年進度'],['G7','康橋 G7'],['G8','康橋 G8'],['G9','康橋 G9'],['G10','G10'],['G11','G11'],['G12','G12'],['AP','AP 微積分'],['calculus.html','微積分對照'],['us','美國學制']].map(([h,t])=>`<a href="${h.includes('.')?'':'#'}${h}"${h===on?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</div>`;
@@ -104,111 +109,115 @@ function timeline(){TIP=[];
     ['G7','g7',[gr('G7'),us('G7')]],['G8','g8',[gr('G8'),us('G8')]],['G9','g9',[gr('G9'),us('G9')]],
     ['G10','tw',[co('G10',0),us('G10')]],['G11','tw',[co('G11',0),us('G11')]],['G12','tw',[co('G12',0),us('G12')]],
     ['AP','ct',[co('AP',0),co('AP',1)]]];
-  return `<p class="lg"><span><i class="ex"></i>考試</span><span><i class="off"></i>放假</span><span><i class="on"></i>現在上這裡</span></p><div class="year" tabindex="0" aria-label="全年進度時間軸"><div class="tl"><div class="hd"><span></span><div class="mo">${MO.map(m=>`<span${m===mNow?' class="cur"':''}>${m}月</span>`).join('')}</div></div>
+  return `<p class="lg"><span>滑鼠移到格子上看內容，手機點一下。</span><span><i class="ex"></i>考試</span><span><i class="off"></i>放假</span><span><i class="on"></i>現在上這裡</span></p><div class="year" tabindex="0" aria-label="全年進度時間軸"><div class="tl"><div class="hd"><span></span><div class="mo">${MO.map(m=>`<span${m===mNow?' class="cur"':''}>${m}月</span>`).join('')}</div></div>
   ${B.map(([g,c,R])=>`<div class="gp ${c}">${R.map((r,i)=>`<div class="ln ${r[3]||''}"><div class="lb">${i?'<b></b>':`<b>${g}</b>`}<span>${r[0]}<small>${esc(r[1])}</small></span></div><div class="tk"><i class="nowl" style="left:${pos(new Date).toFixed(2)}%"></i>${r[2]}</div></div>`).join('')}</div>`).join('')}</div></div><div id="tip" role="status" hidden></div>
-  <p class="mut sm">康橋依學校公開的課程地圖，考試和假期依秀岡校區上學期行事曆，下學期考試日期還沒公布。台灣國中依縣市教育局公告的 115 學年度行事曆。美國各州、各學區不同，年級列用紐約市校曆，數學列的是常見順序。</p>${diff()}`}
+  <p class="mut sm">美國的放假和課程以紐約市為例。</p>${diff()}`}
 // 康橋、美國當地、台灣國中的差別
-function diff(){const M=window.USA.math,R=[['開學','8/31','8 月中到 9 月初','8/31'],['寒假','1/21–2/10，三週（暫訂）','12 月下旬起，一到三週','1/21–2/10，三週'],['春假','下學期行事曆還沒公布','有，約一週','沒有，只有清明連假'],['暑假','課排到 6 月下旬','約十週，6 月放到 8 月中或 9 月初','7–8 月，約兩個月'],['段考','G7–G9 一學期兩次','多半由老師安排，各校不同','一學期兩到三次'],['數學課','一年一門，G8、G9 分 Honors 班','一年一門，依程度選課','代數、幾何、統計合在一起教'],
+function diff(){const M=window.USA.math,R=[['開學','8/31','8 月中到 9 月初','8/31'],['寒假','1/21–2/10，三週（暫訂）','12 月下旬起，一到三週','1/21–2/10，三週'],['暑假','課排到 6 月下旬','約十週，6 月放到 8 月中或 9 月初','7–8 月，約兩個月'],['段考','G7–G9 一學期兩次','多半由老師安排，各校不同','一學期兩到三次'],['數學課','一年一門，G8、G9 分 Honors 班','一年一門，依程度選課','代數、幾何、統計合在一起教'],
     ['G7 數學',G.G7.course,M.G7.c,'整數、分數、一次方程式、比例'],['G8 數學',G.G8.course,M.G8.c,'乘法公式、二次方程式、全等三角形'],['G9 數學',G.G9.course,M.G9.c,'相似形、圓、二次函數、機率']];
-  return `<h2>康橋和美國當地差在哪</h2><p>康橋從 G8 起，比美國常見的進度快一年。台灣國中放在最右邊當對照。</p><div class="scroll"><table class="df"><thead><tr><th></th><th>康橋</th><th>美國當地</th><th>台灣國中</th></tr></thead><tbody>${R.map(x=>`<tr><td><b>${x[0]}</b></td>${x.slice(1).map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mut sm"><a href="#us">美國學制與留學</a>　<a href="#tw">國中六冊章節</a></p>`}
+  return `<h2>康橋和美國當地差在哪</h2><p>康橋從 G8 起，比美國常見的進度快一年。</p><div class="scroll"><table class="df"><thead><tr><th></th><th>康橋</th><th>美國當地</th><th>台灣國中</th></tr></thead><tbody>${R.map(x=>`<tr><td><b>${x[0]}</b></td>${x.slice(1).map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mut sm"><a href="#us">美國學制與留學</a>　<a href="#tw">國中六冊章節</a></p>`}
 // 細節小卡：滑過顯示，點一下固定住
 let pin=null,tipT=0;
 const hideTip=()=>{const t=$('#tip');if(t)t.hidden=true;pin?.classList.remove('pin');pin=null};
 function showTip(b){clearTimeout(tipT);const t=$('#tip'),d=TIP[b.dataset.tip];if(!t||!d)return;
-  t.innerHTML=`<b>${esc(d.t)}</b><span class="mut sm">${esc(d.d)}</span>${d.li.length?`<ul>${d.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${d.go?`<a class="sm" href="${d.go[1]}">${d.go[0]}</a>`:''}`;t.hidden=false;
+  t.innerHTML=`<b>${esc(d.t)}</b><span class="mut sm">${esc(d.d)}</span>${d.li.length?`<ul>${d.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${d.go?`<a class="sm" href="${d.go[1]}"${/^http/.test(d.go[1])?' target="_blank" rel="noopener"':''}>${d.go[0]}</a>`:''}`;t.hidden=false;
   const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+'px';t.style.top=(r.bottom+h+10>innerHeight&&r.top-h-6>60?r.top-h-6:r.bottom+6)+'px'}
 const nextU=g=>G[g].units.find(u=>u.w[0]>week);
 function thisWeek(g){const us=G[g].units.filter(u=>isNow(u.w)),q=us.flatMap(u=>window.STUDY_INDEX?.[g]?.[u.id]?.filter(x=>x[1]===W).map(x=>[u,x])||[]);
-  return `<section class="card wkc ${cls(g)}"><h3>${g} ${G[g].course}</h3>${us.length?us.map(u=>`<p class="big">${u.t}</p>${lessonLinks(g,u,W,'')}`).join('<hr>'):`<p>${W===21&&week>W?'寒假':'這週沒有排定單元'}</p>`}
+  return `<section class="card wkc ${cls(g)}"><h3>${g} ${G[g].course}</h3>${us.length?us.map(u=>`<p class="big">${u.t}</p>${lessonLinks(g,u,W,'')}`).join('<hr>'):`<p>${W===21&&week>W?'寒假':'這週複習'}</p>`}
   ${q.length?`<hr>${q.map(([u,x])=>`<a href="study.html#${g}-${u.id}-${x[0]}">${x[0]==='test'?u.n+' 單元考（模擬）':'本週小考（模擬）：'+x[2]}</a>`).join('')}`:''}${nextU(g)?`<p class="mut sm">接下來：${nextU(g).t}，${md(monday(nextU(g).w[0]))} 起</p>`:''}</section>`}
-const intl=()=>`${sub('intl')}<h1>現在學校上到哪裡</h1><p class="mut">${week>=1&&week<41?`${range(W,W)}，${sem(W)}。`:''}週次依康橋秀岡公開課程地圖，每位老師可能差一兩週。</p><div class="three">${Object.keys(G).map(thisWeek).join('')}</div><h2>全年進度：康橋和美國當地對照</h2><p>滑鼠移到格子上，看單元名稱、日期和內容；點一下可以固定住。</p>${timeline()}`;
+const intl=()=>`${sub('intl')}<h1>現在學校上到哪裡</h1><p class="mut">${week>=1&&week<41?`這週是 W${W}（${range(W,W)}）。`:''}依公開課表估計，可能差一兩週。</p><div class="three">${Object.keys(G).map(thisWeek).join('')}</div><h2>全年進度</h2>${timeline()}`;
 // 學期考試：秀岡校區 115-1 官方行事曆（國際部、中學部相同），一學期期中、期末兩次。weeks 是考前上完的週次
 const EXAM={G7:[['期中考','11/9 – 11/13',[1,10]],['期末考','1/14 – 1/20',[11,19]]],G8:[['期中考','10/27 – 10/30',[1,8]],['期末考','1/14 – 1/20',[9,19]]],G9:[['期中考','11/9 – 11/13',[1,10]],['期末考','1/14 – 1/20',[11,19]]]};
-const regTopics=(g,[a,b])=>{const o=new Map;for(let w=a;w<=b;w++)for(const u of G[g].units)if(w>=u.w[0]&&w<=u.w[1])for(const [c] of lessonsAt(u,w))o.set(c,`<a href="${study(g,c)}">${u.mods.find(m=>m[0]===c)[2]}</a>`);return [...o.values()]};
-const honTopics=(g,[a,b])=>{const o=new Set,U=honU(g);for(let w=a;w<=b;w++)for(const u of U)if(w>=u.w[0]&&w<=u.w[1])u.at(w).split('、<').map((x,i)=>i?'<'+x:x).forEach(x=>o.add(x));return [...o]};
+const clip=(r,a,b)=>r&&[Math.max(r[0],a),Math.min(r[1],b)];
+const regTopics=(g,[a,b])=>{const o=new Map;for(let w=a;w<=b;w++)for(const u of G[g].units)if(w>=u.w[0]&&w<=u.w[1])for(const [c] of lessonsAt(u,w))o.set(c,`${xw(clip(weeks(g)[c],a,b))}<a href="${study(g,c)}">${u.mods.find(m=>m[0]===c)[2]}</a>`);return [...o.values()]};
+const honTopics=(g,[a,b])=>{const o=new Map,U=honU(g),add=(w,k)=>{for(const u of U)if(w>=u.w[0]&&w<=u.w[1])u.at(w).split('、<').map((x,i)=>i?'<'+x:x).forEach(x=>k(x))};for(let w=a;w<=b;w++)add(w,x=>o.set(x,null));for(let w=1;w<=40;w++)add(w,x=>{if(o.has(x)){const r=o.get(x);o.set(x,r?[r[0],w]:[w,w])}});return [...o].map(([x,r])=>xw(clip(r,a,b))+x)};
 const exams=(g,top)=>`<div class="exs">${EXAM[g].map(([n,d,w])=>`<section class="card"><h2>${n}</h2><p class="exd">${d}</p><ul>${top(g,w).map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>
-  <details class="d"><summary>下學期的內容<span class="mut sm">學校還沒公布下學期考試日期</span></summary><ul class="nx">${top(g,[22,40]).map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
-const nowLine=L=>L.length?`<p class="nowln"><b>現在上到</b>${L.join('；')}</p>`:'';
-function grade(g){const body=top=>`${nowLine(isNow([W,W])?top(g,[W,W]):[])}${exams(g,top)}`;
+  <details class="d"><summary>下學期上什麼</summary><ul class="nx">${top(g,[22,40]).map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+const nowLine=L=>L.length?`<p class="nowln"><b>現在上到</b>${L.join('；').replace(/<span class="xw">.*?<\/span>/g,'')}<span class="xw">這週 W${W}（${range(W,W)}）</span></p>`:'';
+function grade(g){const body=top=>`${nowLine(isNow([W,W])?[...(top===regTopics?G[g].units.filter(u=>isNow(u.w)&&!lessonsAt(u,W).length).map(u=>`${u.t}（複習與單元考）`):[]),...top(g,[W,W])]:[])}${isNow([W,W])?`<p class="go">${G[g].units.filter(u=>isNow(u.w)).map(u=>`<a class="btn alt" href="study.html#${g}-${u.id}">${u.t}：重點與模擬考</a>`).join('')}</p>`:''}${exams(g,top)}`;
   return `${sub(g,cls(g))}<div class="${cls(g)}"><h1>康橋 ${g}：這學期考什麼</h1>
-  ${H[g]?`<div class="seg" role="group" aria-label="班別"><button data-k="r" aria-pressed="true">${g==='G8'?'一般班／Pre-honor':'一般班'}</button><button data-k="h" aria-pressed="false">Honors 班</button></div><div data-kv="r">${body(regTopics)}</div><div data-kv="h" hidden>${body(honTopics)}</div>`:`<p>學校公開課程裡，G7 只有一套 Pre-Algebra。想提早準備 Honors，看<a href="study.html#G7H">加深四章</a>。</p>${body(regTopics)}`}
-  ${g==='G8'?'<p>G8 期中考比其他年級早約兩週。行事曆上，G8 考完後接著是 11/1–11/6 的合歡群峰登山活動。</p>':''}<p><a href="study.html#week-${g}">每週進度在學習站</a></p><p class="mut sm">考試日期依康橋秀岡校區 115 學年度上學期行事曆。範圍由公開課程地圖的週次推估，請以學校考前公告為準；跨兩次考試的章節，兩邊都會列。</p></div>`}
+  ${H[g]?`<div class="seg" role="group" aria-label="班別"><button data-k="r" aria-pressed="true">Pre-Honors</button><button data-k="h" aria-pressed="false">Honors</button></div><div data-kv="r">${body(regTopics)}</div><div data-kv="h" hidden>${body(honTopics)}</div>`:`${body(regTopics)}<p>想升 G8 Honors：<a href="study.html#G7H">四章加深</a></p>`}
+  <p class="mut sm">範圍依公開課表估計，以學校公告為準。</p></div>`}
 // 高中課程：和 G7–G9 同一套版面，每次考試列單元，底下小字是考前上到的主題
 const EX_HS={G10:[['期中考','11/9 – 11/13',[1,10]],['期末考','1/14 – 1/20',[11,19]]],G12:[['期中考','11/9 – 11/13',[1,10]],['期末考','12/7 – 12/11',[11,14]]]};EX_HS.G11=EX_HS.AP=EX_HS.G10;
 const unitRows=(us,[a,b])=>us.filter(u=>u[1]<=b&&u[2]>=a).map(u=>{const o=new Set;for(let w=Math.max(a,u[1]);w<=Math.min(b,u[2]);w++)topicsAt(u,w).forEach(x=>o.add(x));const m=/^(U\d+|Ch \d+) (.*)$/.exec(u[0]);
-  return `<li class="ur${isNow([u[1],u[2]])?' now':''}">${m?`<b class="un">${m[1]}</b>`:''}<div><b>${esc(m?m[2]:u[0])}</b><small>${[...o].map(esc).join('、')}</small></div></li>`}).join('');
+  return `<li class="ur${isNow([u[1],u[2]])?' now':''}"><details><summary>${m?`<b class="un">${m[1]}</b>`:''}<b>${esc(m?m[2]:u[0])}</b>${xw(clip([u[1],u[2]],a,b))}</summary><small>${[...o].map(esc).join('、')}</small></details></li>`}).join('');
 function course(h){const d=CO[h],E=EX_HS[h],c1=h==='AP'?'ct':'tw',last=E[1][2][1];
   const body=c=>{const now=c.units.filter(u=>isNow([u[1],u[2]]));return `<p class="mut">${esc(c.book)}</p>${nowLine(now.map(u=>`${esc(u[0])}：${topicsAt(u,W).map(esc).join('、')}`))}
-  <div class="exs${c.exam?' x3':''}">${E.map(([n,t,w])=>`<section class="card"><h2>${n}</h2><p class="exd">${t}</p>${h==='AP'&&n==='期末考'?'<p class="mut sm">G12 提早到 12/7 – 12/11</p>':''}<ul>${unitRows(c.units,w)||'<li class="mut">公開課表沒有排</li>'}</ul></section>`).join('')}${c.exam?`<section class="card"><h2>AP 考試</h2><p class="exd">${esc(c.exam.date.replace(/（.*/,'').replace(/^2027 年 /,'').replace(/ 月 /,'/').replace(/ 日.*/,''))}</p><ul>${c.exam.rows.map(x=>`<li>${esc(x[0])}<small>${x.slice(1,4).map(esc).join('，')}</small></li>`).join('')}</ul></section>`:''}</div>
-  <details class="d"><summary>${h==='G12'?'期末考之後的內容':'下學期的內容'}<span class="mut sm">學校還沒公布下學期考試日期</span></summary><ul class="nu">${unitRows(c.units,[last+1,40])}</ul></details>`};
+  <div class="exs${c.exam?' x3':''}">${E.map(([n,t,w])=>`<section class="card"><h2>${n}</h2><p class="exd">${t}</p>${h==='AP'&&n==='期末考'?'<p class="mut sm">G12 提早到 12/7 – 12/11</p>':''}<ul>${unitRows(c.units,w)}</ul></section>`).join('')}${c.exam?`<section class="card"><h2>AP 考試</h2><p class="exd">${esc(c.exam.date.replace(/（.*/,'').replace(/^2027 年 /,'').replace(/ 月 /,'/').replace(/ 日.*/,''))}</p><ul>${c.exam.rows.map(x=>`<li>${esc(x[0])}<small>${x.slice(1,4).map(esc).join('，')}</small></li>`).join('')}</ul></section>`:''}</div>
+  <details class="d"><summary>${h==='G12'?'期末考之後上什麼':'下學期上什麼'}</summary><ul class="nu">${unitRows(c.units,[last+1,40])}</ul></details>`};
   return `${sub(h,c1)}<div class="${c1}"><h1>${h==='AP'?'AP 微積分':'康橋 '+h}：這學期考什麼</h1>
   ${d.list.length>1?`<div class="seg" role="group" aria-label="課程">${d.list.map((c,i)=>`<button data-k="${c.id}" aria-pressed="${!i}">${esc(c.n)}</button>`).join('')}</div>`:''}${d.list.map((c,i)=>`<div data-kv="${c.id}"${i?' hidden':''}>${body(c)}</div>`).join('')}
-  ${h==='AP'||h==='G12'?'<p><a href="calculus.html">微積分進度整合：康橋、台北美國學校、AP、IB 對照</a></p>':''}<p><a href="study.html#week-${h}">每週進度在學習站</a></p><p class="mut sm">考試日期依康橋秀岡校區國際部 115 學年度上學期行事曆。範圍由公開課程地圖的週次推估，請以學校考前公告為準；跨兩次考試的單元，兩邊都會列，小字是各次的主題。</p></div>`}
+  ${h==='AP'||h==='G12'?'<p><a href="calculus.html">AP、IB 微積分差在哪</a></p>':''}<p class="mut sm">範圍依公開課表估計，以學校公告為準。</p></div>`}
 function us(){const D=window.USA,t=(h,R)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:`<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,K={G7:'Pre-Algebra',G8:'Algebra 1',G9:'Geometry',G10:'Algebra 2',G11:'Precalculus',G12:'Calculus'};
-  return `${sub('us')}<h1>美國學制</h1><p>給考慮出國念書的家庭。美國沒有全國統一的學制，由各州和各學區決定，以下是最常見的情形。</p>
-  <h2>年級怎麼分</h2>${t(['學校','年級','年齡','台灣年級'],[['小學 Elementary','K–G5','5–11 歲','幼兒園大班到小五'],['初中 Middle','G6–G8','11–14 歲','小六到國二'],['高中 High','G9–G12','14–18 歲','國三到高三']])}<p>高中是四年，從 G9 開始。申請大學時，G9 到 G12 的成績都會看，所以國三就要認真準備。</p>
-  <h2>一年怎麼過</h2><p>有寒假也有暑假。寒假只有一到三週，暑假約十週，沒有農曆年假。暑假結束就升一個年級。</p>${t(['2026–27 學年','紐約市','洛杉磯'],D.year)}<p>南部和西部多半 8 月開學，東北部常到 9 月初。多數州規定一年上課 180 天左右，和台灣約 200 天相比少一些。</p>
-  <h2>數學怎麼往上修</h2><p>同一個年級的學生會上不同的數學課，看程度，不看年級。康橋 G8 上 Algebra 1、G9 上 Geometry，比美國常見的進度快一年。</p>${t(['年級','常見進度','進度快的學生','康橋'],Object.entries(D.math).map(([g,m])=>[g,m.c,m.f,K[g]]))}
-  <p>美國大約四分之一的學生在 G8 修 Algebra 1（2015–16 學年統計）。想在 G12 修微積分，通常要走這條路。</p><p>多數州要修 3 或 4 年高中數學才能畢業。</p>
-  <h2>申請大學的時間</h2>${t(['時間','要做什麼'],[['G9–G10','顧好每學期成績，數學盡量往上修'],['G11','考 SAT 或 ACT，修 AP 或 IB 課'],['G12 的 8–10 月','準備申請文書和推薦信'],['G12 的 11 月初','提早申請截止，很多學校是 11/1'],['G12 的 1 月初','一般申請截止，很多學校在 1 月上旬'],['G12 的 5 月','AP 考試，並決定要去哪一所']])}<p>2027 年上半年的 SAT 是 3/6、5/1 和 6/5。各大學的截止日不同，也不是每一所都要 SAT。</p>
-  <h2>中學就去美國念</h2>${t(['持 F-1 學生簽證','公立學校','私立學校'],[['K–G8','不能念','可以，學費自付'],['G9–G12','最多 12 個月，要先付清全額費用','沒有 12 個月的限制，學費自付']])}<p>公立高中的 12 個月是合計，換一所公立學校也不會重算，但可以轉到私立高中繼續念。學校要有收國際學生的資格。簽證規定可能修改，決定前請看官方說明。</p>
-  <h2>在台灣念美國學制</h2><p><a href="#tas">台北美國學校的課程和校曆</a></p><p class="mut sm">2026 年 12 月查。校曆取自兩個學區的公告，畢業學分是 2019 年的統計。</p>`}
+  return `${sub('us')}<h1>美國學制</h1><p>各州、各學區不同，以下是最常見的情形。</p>
+  <h2>年級怎麼分</h2>${t(['學校','年級','年齡','台灣年級'],[['小學 Elementary','K–G5','5–11 歲','幼兒園大班到小五'],['初中 Middle','G6–G8','11–14 歲','小六到國二'],['高中 High','G9–G12','14–18 歲','國三到高三']])}<p><b>申請大學看 G9 到 G12 的成績，從國三就開始算。</b></p>
+  <h2>一年怎麼過</h2><p>寒假一到三週，暑假約十週，沒有農曆年假。</p>${t(['2026–27 學年','紐約市','洛杉磯'],D.year)}
+  <h2>數學怎麼往上修</h2><p>數學依程度選課，不看年級。</p>${t(['年級','常見進度','進度快的學生','康橋'],Object.entries(D.math).map(([g,m])=>[g,m.c,m.f,K[g]]))}
+  <p>想在 G12 修微積分，通常 G8 就要修 Algebra 1。</p>
+  <h2>申請大學的時間</h2>${t(['時間','要做什麼'],[['G9–G10','顧好每學期成績，數學盡量往上修'],['G11','考 SAT 或 ACT，修 AP 或 IB 課'],['G12 的 8–10 月','準備申請文書和推薦信'],['G12 的 11 月初','提早申請截止，很多學校是 11/1'],['G12 的 1 月初','一般申請截止，很多學校在 1 月上旬'],['G12 的 5 月','AP 考試，並決定要去哪一所']])}<p>2027 上半年的 SAT：3/6、5/1、6/5。</p>
+  <h2>中學就去美國念</h2>${t(['持 F-1 學生簽證','公立學校','私立學校'],[['K–G8','不能念','可以，學費自付'],['G9–G12','最多 12 個月，要先付清全額費用','沒有 12 個月的限制，學費自付']])}<p>公立高中的 12 個月是合計，換學校不會重算。決定前請看最新的簽證規定。</p>
+  <h2>在台灣念美國學制</h2><p><a href="#tas">台北美國學校的課程和校曆</a></p>`}
 function tas(){const m=mNow+'月',C=window.TAS.courses,lv={MS:'中學部（G6–G8）',HS:'高中部（G9–G12）'},cur=c=>c.months.find(x=>x[0]===m);
   const t=(h,R)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:`<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  return `${sub('us')}<p class="sm"><a href="#us">← 美國學制</a></p><h1>台北美國學校</h1><p>美國學制，從幼兒園到 G12。高中畢業要在 G9 到 G12 修滿 22 學分，其中數學 3 學分。</p>
-  <h2>年級對照</h2>${t(['學部','美國學制','台灣年級'],[['小學部','KA、KB、G1–G5','幼兒園到小五'],['中學部','G6–G8','小六到國二'],['高中部','G9–G12','國三到高三']])}<p class="mut sm">9 月 1 日前滿 6 歲讀 G1，和台灣入學年齡相同。高中部比台灣早一年開始，G9 就算高中學分。</p>
+  return `${sub('us')}<p class="sm"><a href="#us">← 美國學制</a></p><h1>台北美國學校</h1><p>美國學制，從幼兒園到 G12。</p>
   <h2>2026–27 學年</h2>${t(['時間','事項'],[['8/12','開學'],['11/26–27','感恩節'],['12/21–1/4','寒假，1/6 恢復上課'],['2/4–12','農曆年假'],['4/5–9','春假'],['5 月','AP、IB 大考'],['6/4','最後一天上課']])}
-  <h2>數學怎麼往上修</h2><p>高中依程度選課，不照年級分班。同一個年級的學生，可能在上不同的數學課。</p>
+  <h2>數學怎麼往上修</h2><p>高中依程度選課，不看年級。</p>
   <div class="path"><span>Pre-Algebra</span><span>Algebra 1</span><span>Geometry</span><span>Algebra 2</span><span>Precalculus</span><span>Calculus 或 AP</span></div>
   ${t(['年級','可能的課','差別'],[['G6','Integrated Math 6','全年級同一門課'],['G7','Pre-Algebra／Enriched Pre-Algebra','主題相同，Enriched 給基礎穩、喜歡挑戰的學生'],['G8','Algebra Foundations／Algebra 1／Enriched Algebra 1','Foundations 補基礎；Enriched 多上指數函數和二次函數'],['G9 起','一般班／Honors','Honors Geometry 要寫嚴謹證明。一般班之後也能轉 Honors，但要系上同意']])}
-  <p class="mut sm">Honors、AP 和 IB 高階課都要老師推薦。高中數學課一律要用 TI-84 Plus CE 繪圖計算機。</p>
-  <h2>AP 和 IB 的差別</h2>${t(['','AP','IB'],[['修法','一科一科選，一年一科','每科兩年；可以只選單科，也可以修完整文憑'],['數學','Calculus AB、Calculus BC、Statistics','Analysis &amp; Approaches（偏理工）、Applications &amp; Interpretation（偏統計應用），各分 SL、HL'],['考試','修了就要考，每年 5 月','第二年要考，每年 5 月，另交一篇數學報告'],['接在哪門課後','AB、BC 接 Honors Precalculus；Statistics 接 Algebra 2','多數接 Honors Algebra 2；AI SL 接 Algebra 2 即可']])}<p class="mut sm">學校說明：申請美國大學不一定要修 AP 或 IB。想申請美國以外的理工科系，不建議選 AI SL。</p>
-  <h2>${C.some(cur)?m+'各課程在上什麼':'各課程內容'}</h2><p>學校公布課程內容，沒有公布每週進度。以下月份是本站依內容順序推估；AP 依 College Board 大綱的順序。</p>
-  ${C.some(cur)?`<div class="scroll"><table><thead><tr><th>課程</th><th>常見年級</th><th>${m}的主題（推估）</th></tr></thead><tbody>${C.filter(cur).map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="mut sm">${esc(c.zh)}</span></td><td>${esc(c.grades)}</td><td>${cur(c)[1].map(esc).join('、')}</td></tr>`).join('')}</tbody></table></div>`:''}
-  ${['MS','HS'].map(l=>`<h2>${lv[l]}全年安排</h2>${C.filter(c=>c.level===l).map(c=>`<details class="d"><summary>${esc(c.name)} ${esc(c.zh)}<span class="mut sm">${esc(c.grades)}</span></summary><div class="ms">${c.months.map(x=>`<div class="${x[0]===m?'on':''}"><b>${x[0]}</b>${x[1].map(esc).join('、')}</div>`).join('')}</div></details>`).join('')}`).join('')}<p class="mut sm">${window.TAS.checked} 查自學校官網。高中各課的常見年級依先修順序推算。</p>`}
+  <p>Honors、AP 和 IB 高階課都要老師推薦。</p>
+  <h2>AP 和 IB 的差別</h2>${t(['','AP','IB'],[['修法','一科一科選，一年一科','每科兩年；可以只選單科，也可以修完整文憑'],['數學','Calculus AB、Calculus BC、Statistics','Analysis &amp; Approaches（偏理工）、Applications &amp; Interpretation（偏統計應用），各分 SL、HL'],['考試','修了就要考，每年 5 月','第二年要考，每年 5 月，另交一篇數學報告'],['接在哪門課後','AB、BC 接 Honors Precalculus；Statistics 接 Algebra 2','多數接 Honors Algebra 2；AI SL 接 Algebra 2 即可']])}<p>申請美國大學不一定要修 AP 或 IB。</p>
+  <h2>${C.some(cur)?m+'各課程在上什麼':'各課程內容'}</h2><p class="mut sm">月份依課程順序估計。</p>
+  ${C.some(cur)?`<div class="scroll"><table><thead><tr><th>課程</th><th>常見年級</th><th>${m}的主題</th></tr></thead><tbody>${C.filter(cur).map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="mut sm">${esc(c.zh)}</span></td><td>${esc(c.grades)}</td><td>${cur(c)[1].map(esc).join('、')}</td></tr>`).join('')}</tbody></table></div>`:''}
+  ${['MS','HS'].map(l=>`<h2>${lv[l]}全年安排</h2>${C.filter(c=>c.level===l).map(c=>`<details class="d"><summary>${esc(c.name)} ${esc(c.zh)}<span class="mut sm">${esc(c.grades)}</span></summary><div class="ms">${c.months.map(x=>`<div class="${x[0]===m?'on':''}"><b>${x[0]}</b>${x[1].map(esc).join('、')}</div>`).join('')}</div></details>`).join('')}`).join('')}`}
 const subTw=on=>`<div class="sub tw">${[['tw','國中六冊'],['fuhsing','復興'],['schools','各校比較']].map(([h,t])=>`<a href="#${h}"${h===on?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</div>`;
-const tw=()=>`${subTw('tw')}<div class="tw"><h1>國中數學六冊</h1><p>點一章看各節、月份和段考範圍。各校版本不同，實際範圍常差一節。</p><div class="books">${window.TW.books.map(b=>`<section class="card" id="tw-${b.id}"><h3>${b.name}</h3>${b.chapters.map(c=>`<details><summary>第 ${c.n} 章　${esc(c.t)}</summary><ul>${c.secs.map(s=>`<li><span>${s[0]} ${esc(s[1])}</span><span>${s[2]}　${s[3].replace('第','').replace('次段考','段')}</span></li>`).join('')}</ul></details>`).join('')}</section>`).join('')}</div><h2>會考</h2><p>國三五月中考數學，80 分鐘：選擇題 23 到 28 題，加 2 題要寫過程的非選擇題。</p></div>`;
+const tw=()=>`${subTw('tw')}<div class="tw"><h1>國中數學六冊</h1><p>點一章看各節和段考範圍，各校常差一節。</p><div class="books">${window.TW.books.map(b=>`<section class="card" id="tw-${b.id}"><h3>${b.name}</h3>${b.chapters.map(c=>`<details><summary>第 ${c.n} 章　${esc(c.t)}</summary><ul>${c.secs.map(s=>`<li><span>${s[0]} ${esc(s[1])}</span><span>${s[2]}　${s[3].replace('第','').replace('次段考','段')}</span></li>`).join('')}</ul></details>`).join('')}</section>`).join('')}</div><h2>會考</h2><p>國三五月中考數學，80 分鐘：選擇題 23 到 28 題，加 2 題要寫過程的非選擇題。</p></div>`;
 function fuhsing(){const F=window.FUHSING,nm={G7:'七年級',G8:'八年級',G9:'九年級'};
-  return `${subTw('fuhsing')}<div class="tw"><h1>復興：段考比課程計畫快約一個月</h1><p>校本部國中每週 4 節，一學期三次段考。七下結束時已經進到八上第 2 章，準備段考請看下面的範圍。</p>
+  return `${subTw('fuhsing')}<div class="tw"><h1>復興：段考比課程計畫快約一個月</h1><p>一學期三次段考。</p>
   ${Object.entries(F.exams).map(([g,rows])=>`<h2>${nm[g]}</h2><div class="scroll"><table><thead><tr><th>段考</th><th>範圍</th><th>依據</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${r[3]==='官方'?'學校考程表':'推估'} <span class="mut sm">${esc(r[4])}</span></td></tr>`).join('')}</tbody></table></div>
   <details class="d"><summary>學校課程計畫的每週進度<span class="mut sm">115 學年度</span></summary><div class="scroll"><table><thead><tr><th>週</th><th>章</th><th>節</th></tr></thead><tbody>${F.plan[g].map(r=>`<tr><td><b>${r[0]}學期 ${r[1]===r[2]?r[1]:r[1]+'–'+r[2]}</b></td><td>${esc(r[3])}</td><td>${esc(r[4])}${r[5]?` <span class="tag c">${esc(r[5])}</span>`:''}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}
-  <p class="mut sm">考程表是 112 和 114 學年度的，今年可能不同。標「推估」的由前後兩次範圍推出。</p><h2>復興雙語部</h2><p>國中數學和校本部進度相同。高中 G10 上代數 II、G11 上 Precalculus，AP 開 Precalculus、Calculus BC 和 Statistics。</p></div>`}
+  <p class="mut sm">依 112、114 學年度考程表，今年可能不同。</p><h2>復興雙語部</h2><p>國中數學和校本部進度相同。高中 G10 上代數 II、G11 上 Precalculus，AP 開 Precalculus、Calculus BC 和 Statistics。</p></div>`}
 function schools(){const D=window.SCHOOLS;
   const card=(n,sub,rows,href,ext)=>`<details class="sch"><summary><b>${nb(n)}</b><span class="mut sm">${nb(sub)}</span></summary><dl>${rows.filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${href?`<a class="sm" href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>${ext?'學校公開資料':'看這所學校的進度'}</a>`:''}</details>`;
   const lines=t=>{const [,h,r]=t.match(/^([^：；]*)：(.*)$/)||[,'',t];return (h?`<span class="mut sm">${nb(h)}</span>`:'')+`<ul>${r.split('；').map(x=>`<li>${nb(x)}</li>`).join('')}</ul>`},steps=t=>t.split('；').map(x=>x.includes('→')?`<span class="steps">${x.split('→').map(y=>`<span>${esc(y.trim())}</span>`).join('')}</span>`:nb(x)).join('<br>');
-  return `${subTw('schools')}<div class="tw"><h1>北台灣各校的數學進度</h1><p>點學校名稱看細節。2026 年 12 月查，只列學校公開的資料。</p>
-  <h2>康橋、台北美國學校、復興</h2><div class="schs">${D.three.map(r=>card(r[0],r[1],[['數學順序',steps(r[2])],['分班',nb(r[3])],['進度資料',nb(r[4])]],r[5])).join('')}</div>
+  return `${subTw('schools')}<div class="tw"><h1>北台灣各校的數學進度</h1><p>點學校名稱看細節。</p>
   <h2>國內課綱的私校</h2><div class="schs">${D.local.map(r=>card(r[0],r[1],[['公開的進度',lines(r[2])],['備註',nb(r[3])]],r[4],1)).join('')}</div>
   <h2>國際與雙語學校</h2><div class="schs">${D.intl.map(r=>card(r[0],r[2],[['數學順序',steps(r[1])]],r[3],1)).join('')}</div></div>`}
-// 競賽日曆：先看接下來每個月有什麼考試，再點競賽看細節
 const WD='日一二三四五六';
-// 考試日曆：每個考試一列的時間軸，從這個月起排 12 個月。圖層、難度、年級可以開關
-let cf=0;const LY={amc:'AMC 系列',tw:'國內考試與競賽',intl:'其他國外競賽'},DF={1:'低',2:'中',3:'高'},onL=new Set(['amc','tw']),onD=new Set([1,2,3]);
+// 考試日曆：同一類考試排進同幾列，格子只寫名稱和日期，細節滑過看。從這個月起排 12 個月
+let cf=0;const LY={amc:'AMC 系列',intl:'國際競賽',tw:'國內考試'},DF={1:'低',2:'中',3:'高'},onL=new Set(Object.keys(LY)),onD=new Set([1,2,3]);
 function calendar(){const t=new Date();t.setHours(0,0,0,0);const y0=t.getFullYear(),m0=t.getMonth(),A=new Date(y0,m0,1),Z=new Date(y0,m0+12,1),TIPN=[];TIP=TIPN;
   const at=d=>{const k=(d.getFullYear()-y0)*12+d.getMonth()-m0;return Math.max(0,Math.min(100,(k+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12*100))};
-  const all=window.CONTESTS.items,I=all.filter(i=>onL.has(i.layer)&&onD.has(i.diff)&&(!cf||(i.gmin<=cf&&i.gmax>=cf)));
-  // 往年時間：同一屆還沒公布日期才畫虛線
+  const I=window.CONTESTS.items.filter(i=>onL.has(i.layer)&&onD.has(i.diff)&&(!cf||(i.gmin<=cf&&i.gmax>=cf)));
+  // 往年時間：同一屆還沒有正式日期才畫虛線
   const evs=i=>{const S=i.dates.filter(d=>d.sure).map(d=>({a:dd(d.d),b:dd(d.end||d.d),what:d.what,k:d.reg?'reg':'exam'})),E=(i.est||[]).flatMap(([a,b,what,k])=>[y0,y0+1].map(y=>({a:dd(y+'-'+a),b:dd(y+'-'+b),what,k:k||'exam',est:true}))).filter(e=>!S.some(x=>x.k===e.k&&Math.abs(x.a-e.a)<60*DAY));
-    return [...S,...E].filter(e=>e.b>=A&&e.a<Z).sort((p,q)=>p.a-q.a)};
-  const lab=e=>e.k==='reg'?'報名':e.est?`約 ${e.a.getMonth()+1} 月`:+e.a===+e.b?md(e.a):`${md(e.a)}–${e.a.getMonth()===e.b.getMonth()?e.b.getDate():md(e.b)}`,dt=e=>e.est?`往年約 ${md(e.a)}–${md(e.b)}，今年還沒公布`:+e.a===+e.b?`${e.a.getFullYear()}/${md(e.a)}（${WD[e.a.getDay()]}）`:`${e.a.getFullYear()}/${md(e.a)} – ${md(e.b)}`;
-  const wOf=e=>Math.max([...lab(e)].reduce((n,c)=>n+(c>'\u2fff'?1.75:.98),1.4),at(new Date(+e.b+DAY))-at(e.a));
-  const row=i=>{const P=[];for(const e of evs(i)){const w=wOf(e),l=Math.min(at(e.a),100-w),p=P.at(-1);
-      if(p&&l<p.l+p.w){if(p.k===e.k&&!p.est&&!e.est){p.L.push(e);p.b=e.b>p.b?e.b:p.b;p.w=Math.max(p.w,wOf(p),at(new Date(+p.b+DAY))-p.l);continue}P.push({...e,l:p.l+p.w,w,L:[e]})}else P.push({...e,l,w,L:[e]})}
-    return P.map(p=>`<button class="tbar cv ${p.est?'est':p.k}${p.b<t?' past':''}" style="left:${Math.min(p.l,100-p.w).toFixed(2)}%;width:${p.w.toFixed(2)}%" data-tip="${TIPN.push({t:i.short,d:i.who+'　難度'+DF[i.diff],li:p.L.map(e=>`<b>${dt(e)}</b>　${esc(e.what)}`),go:['看形式和報名方式','#x-'+i.id]})-1}" aria-label="${esc(i.short)}，${p.L.map(e=>dt(e)+esc(e.what)).join('、')}">${lab(p)}</button>`).join('')};
-  const mos=Array.from({length:12},(_,k)=>new Date(y0,m0+k,1)),grp=k=>{const L=I.filter(i=>i.layer===k);return L.length?`<div class="gp"><div class="ln gh"><div class="lb one"><b>${LY[k]}</b></div><div class="tk"></div></div>${L.map(i=>`<div class="ln d${i.diff}"><div class="lb one"><span>${esc(i.label||i.short)}<small>${esc(i.who)}</small></span></div><div class="tk"><i class="nowl" style="left:${at(t).toFixed(2)}%"></i>${row(i)}</div></div>`).join('')}</div>`:''};
-  const next=I.flatMap(i=>evs(i).filter(e=>!e.est&&e.a>=t).map(e=>[i,e])).sort((a,b)=>a[1].a-b[1].a).filter((x,k,L)=>L.findIndex(y=>y[0]===x[0])===k).slice(0,4);
-  const tog=(n,k,on,h)=>`<button data-${n}="${k}" aria-pressed="${on}">${h}</button>`;
-  const tile=i=>`<details class="sch" id="x-${i.id}"><summary><b>${esc(i.short)}</b><span class="mut sm">${esc(i.when)}　${esc(i.who)}　難度${DF[i.diff]}</span></summary><dl><dt>形式</dt><dd>${esc(i.format)}</dd>${i.tw?`<dt>報名</dt><dd>${esc(i.tw)}</dd>`:''}${i.next&&!/^無/.test(i.next)?`<dt>晉級</dt><dd>${esc(i.next)}</dd>`:''}${i.note?`<dt>備註</dt><dd>${esc(i.note)}</dd>`:''}</dl><p class="sm">${i.src.map((u,k)=>`<a href="${esc(u)}" target="_blank" rel="noopener">官方資料${i.src.length>1?k+1:''}</a>`).join('　')}</p></details>`;
+    return [...S,...E].filter(e=>e.b>=t&&e.a<Z).sort((p,q)=>p.a-q.a)};
+  // 這一場的報名狀態：找考前半年內、最晚截止的那次報名
+  const st=e=>{if(e.est)return '';const r=e.i.dates.filter(d=>d.reg).map(d=>dd(d.end||d.d)).filter(b=>b<=e.b&&e.a-b<200*DAY).sort((p,q)=>q-p)[0];return r?r<t?'報名已截止':`報名到 ${md(r)}`:''};
+  const sp=e=>+e.a===+e.b?md(e.a):`${md(e.a)}–${e.a.getMonth()===e.b.getMonth()?e.b.getDate():md(e.b)}`,lab=e=>e.est?`約 ${e.a.getMonth()+1} 月`:sp(e),nm=i=>i.label||i.short,dt=e=>e.est?`往年 ${sp(e)}`:e.k==='reg'?`${md(e.b)} 前`:sp(e)+(+e.a===+e.b?`（${WD[e.a.getDay()]}）`:'');
+  const wide=s=>[...s].reduce((n,c)=>n+(c>'\u2fff'?1.62:.92),1.7);
+  // 同一個考試兩週內的幾場併成一格，再依序塞進第一個有空位的列
+  const bars=i=>{const P=[];for(const e of evs(i).filter(e=>e.k==='exam')){const p=P.at(-1);if(p&&!p.est&&!e.est&&e.a-p.b<14*DAY)p.b=e.b>p.b?e.b:p.b;else P.push({...e,i})}return P};
+  const pack=L=>{const R=[];for(const e of L.flatMap(bars).sort((p,q)=>p.a-q.a)){e.w=Math.max(wide(nm(e.i)),wide(lab(e))*.82,at(new Date(+e.b+DAY))-at(e.a));e.l=Math.min(at(e.a),100-e.w);const r=R.find(r=>r.at(-1).l+r.at(-1).w+.3<=e.l);r?r.push(e):R.push([e])}return R};
+  const bar=(e,m)=>{const i=e.i,E=evs(i),tip={t:i.short,d:`${i.who}　難度${DF[i.diff]}`,li:[...(st(e)?[`<b class="stt">${st(e)}</b>`]:[]),...E.map(z=>`<b>${dt(z)}</b>　${esc(z.what)}`),esc(i.how)],go:['官方網站',i.src[0]]};
+    return `<button class="${m===true?'mb':'tbar cv'} d${i.diff}${e.est?' est':''}${st(e)==='報名已截止'?' shut':''}"${m===true?'':` style="left:${e.l.toFixed(2)}%;width:${e.w.toFixed(2)}%"`} data-tip="${TIPN.push(tip)-1}" aria-label="${esc(i.short)}，${dt(e)}，${esc(i.how)}"><b>${esc(nm(i))}</b><small>${lab(e)}${m===true&&st(e)?'　'+st(e):''}</small></button>`};
+  const mos=Array.from({length:12},(_,k)=>new Date(y0,m0+k,1)),now=`<i class="nowl" style="left:${at(t).toFixed(2)}%"></i>`;
+  const grp=k=>{const R=pack(I.filter(i=>i.layer===k));return R.length?`<div class="gp"><div class="ln"><div class="lb one"><b>${LY[k]}</b></div><div class="tk">${now}${R.map(r=>`<div class="lane">${r.map(e=>bar(e)).join('')}</div>`).join('')}</div></div></div>`:''};
+  const flat=k=>I.flatMap(i=>evs(i).filter(e=>!e.est&&e.k===k).map(e=>[i,e])),chip=([i,e],d)=>`<a href="${i.src[0]}" target="_blank" rel="noopener" class="d${i.diff}"><b>${md(d)}</b> ${esc(nm(i))}</a>`;
+  const reg=flat('reg').sort((a,b)=>a[1].b-b[1].b).filter(z=>z[1].b-t<75*DAY);
+  const PK=window.CONTESTS.pick[cf],by=id=>window.CONTESTS.items.find(i=>i.id===id),pk=([id,why])=>{const i=by(id),e=bars(i)[0],s=e&&st(e);return `<a class="card d${i.diff}" href="${i.src[0]}" target="_blank" rel="noopener"><b>${esc(nm(i))}</b><span>${esc(why)}</span><small>${e?lab(e)+' 考':''}${s?'，'+s:''}</small></a>`};
+  const mob=mos=>mos.map(m=>{const L=I.flatMap(bars).filter(e=>{const a=e.a<A?A:e.a;return a.getMonth()===m.getMonth()&&a.getFullYear()===m.getFullYear()}).sort((p,q)=>p.a-q.a);return L.length?`<h3>${m.getMonth()+1} 月</h3><div>${L.map(e=>bar(e,true)).join('')}</div>`:''}).join('');
+  const tog=(n,k,on,h)=>`<button data-${n}="${k}" aria-pressed="${on}">${h}</button>`,seg=(n,h)=>`<div class="seg" role="group" aria-label="${n}">${h}</div>`;
   return `<div class="ct"><h1>數學考試日曆</h1>
-  <div class="flt"><div><b>圖層</b><div class="seg" role="group" aria-label="圖層">${Object.entries(LY).map(([k,n])=>tog('ly',k,onL.has(k),n)).join('')}</div></div><div><b>難度</b><div class="seg" role="group" aria-label="難度">${[1,2,3].map(k=>tog('df',k,onD.has(k),`<i class="dot d${k}"></i>${DF[k]}`)).join('')}</div></div><div><b>年級</b><div class="seg" role="group" aria-label="年級">${tog('g',0,!cf,'全部')}${[7,8,9,10,11,12].map(g=>tog('g',g,cf===g,'G'+g)).join('')}</div></div></div>
-  ${next.length?`<div class="nxs">${next.map(([i,e])=>`<a href="#x-${i.id}" class="d${i.diff}"><b>${lab({...e,k:'exam'})}</b><span>${esc(i.label||i.short)}<small>${esc(e.what.replace(/（.*/,''))}</small></span></a>`).join('')}</div>`:''}
-  <p class="lg"><span><i class="k1"></i>考試</span><span><i class="k2"></i>報名</span><span><i class="k3"></i>往年時間，今年還沒公布</span></p>
-  ${I.length?`<div class="year cy" tabindex="0" aria-label="考試時間軸"><div class="tl"><div class="hd"><span></span><div class="mo">${mos.map((d,k)=>`<span${k?'':' class="cur"'}>${d.getMonth()||!k?'':`<small>${d.getFullYear()}</small> `}${d.getMonth()+1}月</span>`).join('')}</div></div>${Object.keys(LY).map(grp).join('')}</div></div>`:'<p>沒有符合的考試，請多開一個圖層或難度。</p>'}<div id="tip" role="status" hidden></div>
-  <h2>各考試的形式和報名</h2><div class="schs">${I.map(tile).join('')}</div>${uni()}
-  <p class="mut sm">日期查自主辦單位，最後更新 ${window.CONTESTS.checked}；報名前請再看一次官方公告。難度由本站估計。</p></div>`}
-// 大學看哪些競賽：只寫簡章或官網上查得到的
-function uni(){const U=window.CONTESTS.uni,tb=L=>`<div class="scroll"><table class="un"><thead><tr><th>學校</th><th>看哪些競賽或考試</th><th>怎麼用</th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}　<a class="sm nb" href="${esc(x[3])}" target="_blank" rel="noopener">來源</a></td></tr>`).join('')}</tbody></table></div>`;
-  return `<h2 id="uni">大學看哪些競賽</h2><ul class="find">${U.sum.map(x=>`<li>${x}</li>`).join('')}</ul><h3>台灣</h3>${tb(U.tw)}<h3>國外</h3>${tb(U.intl)}<p class="mut sm">競賽多半是加分或參考，不能取代成績。簡章每年會改，報名前請看當年度版本。</p>`}
+  <div class="flt">${seg('類別',Object.entries(LY).map(([k,n])=>tog('ly',k,onL.has(k),n)).join(''))}${seg('難度',[1,2,3].map(k=>tog('df',k,onD.has(k),`<i class="dot d${k}"></i>難度${DF[k]}`)).join(''))}${seg('年級',tog('g',0,!cf,'全部年級')+[6,7,8,9,10,11,12].map(g=>tog('g',g,cf===g,g===6?'G6 以下':'G'+g)).join(''))}</div>
+  <h2 class="pkh">${cf?(cf===6?'G6 以下':'G'+cf)+' ':''}建議先考</h2><div class="pks">${PK.map(pk).join('')}</div>
+  ${reg.length?`<dl class="soon"><dt>快截止的報名</dt><dd>${reg.map(z=>chip(z,z[1].b)).join('')}</dd></dl>`:''}
+  ${I.length?`<p class="lg"><span>滑鼠移到格子上看報名方式，手機點一下。</span><span><i class="k3"></i>往年時間</span><span><i class="k4"></i>報名已截止</span></p><div class="cym">${mob(mos)}</div><div class="year cy" tabindex="0" aria-label="考試時間軸"><div class="tl"><div class="hd"><span></span><div class="mo">${mos.map((d,k)=>`<span${k?'':' class="cur"'}>${d.getMonth()+1}月</span>`).join('')}</div></div>${Object.keys(LY).map(grp).join('')}</div></div>`:'<p>沒有符合的考試，請多選一個類別或難度。</p>'}<div id="tip" role="status" hidden></div>
+  <details class="d"><summary>全部比賽列表</summary><div class="scroll"><table class="all"><thead><tr><th>比賽</th><th>對象</th><th>時間</th><th>難度</th><th>怎麼報名</th></tr></thead><tbody>${I.map(i=>`<tr><td><a href="${i.src[0]}" target="_blank" rel="noopener">${esc(i.short)}</a></td><td>${esc(i.who)}</td><td>${esc(i.when)}</td><td>${DF[i.diff]}</td><td>${esc(i.how)}</td></tr>`).join('')}</tbody></table></div></details>${uni()}
+  <p class="mut sm">報名前請看官網。難度由本站估計。${window.CONTESTS.checked} 更新。</p></div>`}
+// 申請大學看哪些競賽：只寫官網上查得到的
+const uni=()=>`<h2 id="uni">申請大學，哪些比賽有幫助</h2><div class="scroll"><table class="un"><thead><tr><th>想去</th><th>考什麼</th><th>學校怎麼看</th></tr></thead><tbody>${window.CONTESTS.uni.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}　${x[3].map(([n,u])=>`<a class="sm nb" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('　')}</td></tr>`).join('')}</tbody></table></div><p>成績和修課最重要，比賽是加分。</p>`;
 function contest(){const nm={A:'代數',C:'組合',G:'幾何',N:'數論'},a={A:[30,21,5],C:[10,16,12],G:[13,13,8],N:[7,10,5]},c=window.CONTESTS.items.find(i=>i.id==='amc8'),I=c.amc;
   return `<div class="ct"><h1>AMC 8</h1><p>給八年級以下的學生，多半從 G6 到 G8 開始準備。考完接 <a href="../math-map.html#amc">AMC 10</a>。</p>
   <section class="card inf"><dl><dt>考試</dt><dd>${I.rule}</dd><dt>計分</dt><dd><b>${I.score}</b></dd><dt>考試日期</dt><dd>${I.exam}</dd><dt>報名</dt><dd>${I.reg}</dd><dt>往年時間</dt><dd>${I.usual}</dd><dt>費用</dt><dd>${I.fee}</dd></dl><p class="sm"><a href="${c.src[0]}" target="_blank" rel="noopener">九九文教基金會公告</a></p></section>

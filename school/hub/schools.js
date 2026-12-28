@@ -547,8 +547,8 @@ window.SCHOOLS = {
    "康橋秀岡",
    "G7–G10 是 IB MYP，G11–G12 分 AP、IB 文憑和一般課程",
    "G7 Pre-Algebra → G8 Algebra 1 → G9 Geometry → G10 Algebra 2 → G11 Precalculus → G12 Calculus",
-   "G8–G10 有 Honors。Pre-honor 沒有公開說明，考卷範圍和一般班相同",
-   "每週進度完整",
+   "G8–G10 有 Honors 班",
+   "每週進度",
    "#intl"
   ],
   [
@@ -556,20 +556,26 @@ window.SCHOOLS = {
    "美國學制，高中有 AP 和 IB 文憑",
    "G7 Pre-Algebra → G8 Algebra 1 → Geometry → Algebra 2 → Precalculus → Calculus",
    "G7、G8 有 Enriched 加深班；高中從 Honors Geometry 起分 Honors",
-   "有課程內容，沒有每週進度",
+   "課程內容和順序",
    "#tas"
   ],
   [
    "復興",
    "校本部走國內課綱；雙語部國中數學用相同教材，高中改美國課程加 AP",
    "國一下已考到八上第 2 章，國三上第二次段考已考到九下",
-   "公開資料沒有分級說明；有自編教材和補充",
+   "有自編教材和補充",
    "有每週計畫和三份考程表",
    "#fuhsing"
   ]
  ],
  "local": [
-  ["康橋秀岡中學部（新北市）", "高中部，走國內課綱", "115 上段考：第一次 10/12–10/16；第二次 11/30–12/4；第三次 G10、G11 是 1/14–1/20，G12 是 12/21–12/24", "G10、G11 每週 4 節數學，依程度分組。G12 分數學甲和數學乙，下學期可選微積分。國際教育實驗班另外開 AP 微積分和 IB 數學。學校公開的是課程計畫，沒有必修數學的每週進度。", "https://www.kcis.ntpc.edu.tw/_XiugangCampus/zh/KCBS/SH/115%E8%AA%B2%E7%A8%8B%E8%A8%88%E7%95%AB.pdf"],
+  [
+   "康橋秀岡中學部（新北市）",
+   "高中部，走國內課綱",
+   "115 上段考：第一次 10/12–10/16；第二次 11/30–12/4；第三次 G10、G11 是 1/14–1/20，G12 是 12/21–12/24",
+   "G10、G11 每週 4 節數學，依程度分組。G12 分數學甲和數學乙，下學期可選微積分。國際教育實驗班另外開 AP 微積分和 IB 數學。",
+   "https://www.kcis.ntpc.edu.tw/_XiugangCampus/zh/KCBS/SH/115%E8%AA%B2%E7%A8%8B%E8%A8%88%E7%95%AB.pdf"
+  ],
   [
    "光復（新竹市）",
    "七康軒、八翰林、九南一",
@@ -579,7 +585,7 @@ window.SCHOOLS = {
   ],
   [
    "曙光女中（新竹市）",
-   "公開範圍表沒寫版本",
+   "115 學年度",
    "115 上前兩次：七年級 1-3～2-1、2-2～3-1；八年級 2-2～3-2、4-1～5-1；九年級 1-2～2-1、2-1～3-2",
    "八年級第二次段考已到第 5 章，比一般進度快約一個月",
    "https://www.sggs.hc.edu.tw/wp-content/uploads/doc/ihsuanchiu/115-1%E5%9C%8B%E4%B8%AD%E9%83%A8%E7%AC%AC%E4%BA%8C%E6%AC%A1%E6%AE%B5%E8%80%83%E7%AF%84%E5%9C%8D%E8%A1%A8%28%E6%9B%B4%E6%96%B0%29.pdf"
@@ -588,80 +594,28 @@ window.SCHOOLS = {
    "衛理女中（台北）",
    "114：七翰林、八南一、九康軒",
    "113 七年級計畫：第 1–7 週整數、8–14 週因數分解與分數、15–20 週一元一次方程式",
-   "計畫是正常速度；段考範圍查不到",
+   "",
    "https://www.wlgsh.tp.edu.tw/uploads/172561427238422tkhNoQ.pdf"
-  ],
-  [
-   "華興（台北）",
-   "查不到版本",
-   "111 上第一次段考：七年級 1-1～2-1；八年級 1-1～2-2；九年級 1-1～2-1",
-   "資料較舊",
-   "https://www.hhhs.tp.edu.tw/uploads/1663634479466VhibZZaZ.pdf"
-  ],
-  [
-   "延平（台北）",
-   "113：三個年級都是康軒，每週 4 節",
-   "查不到段考範圍",
-   "論壇上的家長說進度快，沒有官方資料",
-   "https://www.yphs.tp.edu.tw/wp-content/uploads/doc/yp1531/113%E5%AD%B8%E5%B9%B4%E5%BA%A6%E5%AD%B8%E6%A0%A1%E8%AA%B2%E7%A8%8B%E8%A8%88%E7%95%AB(%E7%B8%BD%E9%AB%94%E8%AA%B2%E7%A8%8B%E8%A8%88%E7%95%AB).pdf"
-  ],
-  [
-   "南山（新北）",
-   "還沒確認",
-   "115 上第一、二次段考範圍都有公開 PDF，還沒整理",
-   "要下載檔案才能看",
-   "https://www.nssh.ntpc.edu.tw/p/403-1000-165-1.php"
-  ],
-  [
-   "新興（桃園）",
-   "還沒確認",
-   "114 七年級計畫：第 1–7 週第 1 章，8–11 週 2-1、2-2",
-   "只看過七年級前半",
-   "https://learn.hshs.tyc.edu.tw/ischool/wr/file/1/10893/58e6b5cebc2ed1485d65aecaa25266a6.pdf"
   ]
  ],
  "intl": [
   [
    "道明 Dominican（台北）",
    "G7 Math 7 → G8 Algebra 1 → G9 Geometry → G10 Algebra 2 → G11 Precalculus → G12 Calculus；有 AP Calculus AB／BC、AP Statistics",
-   "Big Ideas Learning（G8、G9）。課綱文件有每週進度",
+   "教材 Big Ideas Learning（G8、G9）",
    "https://www.dishs.tp.edu.tw/academics/syllabus.html"
   ],
   [
    "馬禮遜 Morrison（台北）",
    "G8 Pre-Algebra 或 Algebra 1 → Geometry → Algebra 2 → Precalculus → AP Calculus AB；有 AP Statistics",
-   "目錄是 2022–23 年版。G8 上 Algebra 1 要七年級 90% 以上，分班考 85% 以上",
+   "G8 上 Algebra 1 要七年級 90% 以上，分班考 85% 以上",
    "https://taipei.ma.org.tw/academics/middle-school/mathematics/"
   ],
   [
    "竹科實中雙語部 IBSH（新竹）",
    "Geometry → Algebra 2 → Precalculus → AP Calculus；G9–G11 有 Honors",
-   "國中課名查不到。這所是公立學校",
+   "公立學校",
    "https://www.ibsh.tw/p/412-1001-157.php"
-  ],
-  [
-   "台北歐洲學校 TES",
-   "英國部國中走 IB MYP，高中走 IB 文憑",
-   "數學分級查不到",
-   "https://www.tes.tp.edu.tw/the-british-section/british-secondary-ib-middle-years-programme-myp"
-  ]
- ],
- "missing": [
-  [
-   "有名但找不到數學進度",
-   "薇閣、再興、靜心、東山（台北）；復旦、六和、振聲（桃園）；奎山、裕德、台北復臨、新竹美國學校、亞太美國學校；康橋林口與新竹校區"
-  ],
-  [
-   "還沒逐校查",
-   "立人、達人、金甌、文德（台北）；恆毅、竹林、聖心、辭修、時雨、格致（新北）；大華、治平、有得（桃園）；磐石（新竹）"
-  ],
-  [
-   "台北美國學校缺的",
-   "每週進度、考試時間和範圍"
-  ],
-  [
-   "復興缺的",
-   "115 學年度的段考範圍、自編補充講義"
   ]
  ]
 };

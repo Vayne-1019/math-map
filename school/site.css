@@ -31,3 +31,5 @@ th{font-size:.88rem;color:var(--mut)}
 .tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:5px;padding:0 7px;color:var(--mut);white-space:nowrap}
 .tag.c{border-color:var(--c);color:var(--c)}
 details>summary{cursor:pointer}
+
+@media(max-width:480px){#site{flex-wrap:nowrap;gap:9px;font-size:.92rem}#site a{white-space:nowrap}}
