@@ -55,7 +55,7 @@ h1 { font-size: 1.9rem; } h2 { font-size: 1.4rem; } h3 { font-size: 1.1rem; }
 /* 第一列是全站主選單（和 school/index.html 相同），第二列是競賽數學的分頁 */
 .nav.site { font-size: 1.02rem; }
 .nav.site a { color: var(--fg); }
-.nav.sub { flex-basis: 100%; }
+.nav.sub { flex-basis: 100%; } .amcs { white-space: nowrap; color: var(--muted); padding: 2px 0; } .amcs a { padding: 2px 3px; }
 
 main { max-width: 920px; margin: 0 auto; padding-block: 24px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -347,9 +347,7 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
   <nav class="nav sub" id="nav" aria-label="競賽數學">
     <a href="#map" data-k="map">單元地圖</a>
     <a href="#books" data-k="books">書本/專題</a>
-    <a href="school/index.html#contest">AMC 8</a>
-    <a href="#amc" data-k="amc">AMC 10</a>
-    <a href="#amc12" data-k="amc12">AMC 12</a>
+    <span class="amcs">AMC <a href="school/index.html#contest" aria-label="AMC 8">8</a>／<a href="#amc" data-k="amc" aria-label="AMC 10">10</a>／<a href="#amc12" data-k="amc12" aria-label="AMC 12">12</a></span>
     <a href="#exams" data-k="exams">依考卷</a>
     <a href="#board" data-k="board">畫板</a>
     <a href="#sources" data-k="sources">資料來源</a>
@@ -991,7 +989,7 @@ function viewHome() {
   ${resumeBox()}
   <div class="doors">
     <section class="gate" style="--dc:var(--dA)"><h2><a href="#map">競賽數學</a></h2><p>代數、數論、組合、幾何，從 AMC 8 到 IMO。</p>
-      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="school/index.html#contest">AMC 8</a>、<a href="#amc">AMC 10</a>、<a href="#amc12">AMC 12</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
+      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="own/angle-c.html">一題多解：求角 C 的六種作法</a></li><li><a href="school/index.html#contest">AMC 8</a>、<a href="#amc">AMC 10</a>、<a href="#amc12">AMC 12</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
     <section class="gate" style="--dc:var(--dG)"><h2><a href="school/index.html#intl">國際學校</a></h2><p>學校現在上到哪裡，每章重點與模擬考。</p>
       <ul><li><a href="school/index.html#intl">全年進度總覽</a></li><li><a href="school/study.html">G7 到 G9 學習站</a></li><li><a href="school/index.html#G10">康橋 G10 到 G12</a></li><li><a href="school/index.html#AP">AP 微積分 AB／BC</a></li><li><a href="school/index.html#us">台北美國學校</a></li></ul></section>
     <section class="gate" style="--dc:var(--dC)"><h2><a href="school/index.html#tw">國內學校</a></h2><p>國中六冊章節、段考範圍、各校進度。</p>
@@ -1424,7 +1422,7 @@ function viewAmcChapter(no) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "ed9fc984db", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "e5ad6050fa", "school/hub/contests.js": "976fd982d6"};
+const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "ed9fc984db", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "0c89f516be", "school/hub/contests.js": "976fd982d6"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
@@ -1488,9 +1486,15 @@ function entries(on) {
 }
 function bookReady(id) { return need(`books/${id}.js`, () => window.BOOK_DATA && window.BOOK_DATA[id]); }
 
+/* 一題多解專題：有獨立圖解頁（page）且不只一種解法的題目 */
+function multiSol() {
+  const L = PROBLEMS.filter(p => p.page && p.sols.length > 1);
+  return L.length ? `<section class="panel"><h2>一題多解</h2>${L.map(p => `<p style="margin:0 0 6px"><a href="${p.page}" style="font-weight:700">${esc(p.title)}</a>（${p.sols.length} 種解法）　<a href="#p-${p.id}">看提示與詳解</a></p>
+    <div class="chips">${p.sols.map(x => `<span class="chip">${esc(x.name)}</span>`).join('')}</div>`).join('')}</section>` : '';
+}
 function viewBooks() {
   const ids = Object.keys(BOOKS), ready = ids.map(bookReady).every(Boolean);
-  const head = `<div><h1>書本/專題</h1><p class="lead">把競賽教程「解壓縮」：保留原書的講次順序，補上省略的步驟與附圖，數學式全部重新排版。講解與詳解由本站重寫，題目標明原書出處。</p></div>${BOOK_SITE ? '' : entries('books')}${resumeBox()}`;
+  const head = `<div><h1>書本/專題</h1><p class="lead">把競賽教程「解壓縮」：保留原書的講次順序，補上省略的步驟與附圖，數學式全部重新排版。講解與詳解由本站重寫，題目標明原書出處。</p></div>${BOOK_SITE ? '' : entries('books')}${resumeBox()}${BOOK_SITE ? '' : multiSol()}`;
   if (!ready) return head + waitMsg(`books/${ids.find(i => !(window.BOOK_DATA && window.BOOK_DATA[i]))}.js`);
   return head + myMarks() + ids.map(id => { const B = window.BOOK_DATA[id], r = readLog(), n = B.lectures.filter(l => r.done[`${id}-${l.no}`]).length;
     return `<section class="panel"><div class="bankhead"><h2><a href="#book-${id}">${esc(B.title)}</a></h2><span class="note">${n ? `你已看完 ${n}／${B.lectures.length} 講` : `共 ${B.lectures.length} 講`}</span></div>

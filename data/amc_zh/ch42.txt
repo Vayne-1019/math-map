@@ -163,7 +163,7 @@ $$\begin{aligned} p+q+\dfrac{p^2}2+\dfrac{q^2}2&=100\\ (p^2+2p)+(q^2+2q)&=200\\ 
 ans: $10^{164}$（選 (D)）
 
 === 42.3.9 | 練習題 42.3.9
-zh: 下列何者等於 $\sqrt{\log_26+\log_36}$？(A) $1$ (B) $\sqrt{\log_56}$ (C) $2$ (D) $\sqrt{\log_23}+\sqrt{\log_32}$ (E) $\sqrt{\log_26}+\sqrt{\log_36}$
+zh: 下列何者等於 $\sqrt{\log_26+\log_36}$？(A) $1$ (B) $\sqrt{\log_56}$ (C) $2$ (D) $\sqrt{\log_23}+\sqrt{\log_32}$ (E) $\sqrt{\log_26}+\sqrt{\log_36}$<br><small>（原書沒有印選項，這裡的選項是本站補上的，還沒有對照官方試題。）</small>
 sol: <p>把 $6$ 拆成 $2\cdot3$：$\log_26=1+\log_23$，$\log_36=1+\log_32$。令 $t=\log_23$，$t>0$。把底數和真數對調會得到倒數，所以 $\log_32=\dfrac1t$。</p>
 <p>根號內是</p>
 $$\begin{aligned} \log_26+\log_36&=t+2+\dfrac1t\\ &=(\sqrt t)^2+2\cdot\sqrt t\cdot\dfrac1{\sqrt t}+\left(\dfrac1{\sqrt t}\right)^2\\ &=\left(\sqrt t+\dfrac1{\sqrt t}\right)^2 \end{aligned}$$
@@ -214,7 +214,7 @@ $$\begin{aligned} \dfrac1{(p+t)(q+t)}&=\dfrac1{1+t}\\ 1+t&=pq+(p+q)t+t^2\\ 1+t&=
 ans: $1$
 
 === 42.3.15 | 練習題 42.3.15
-zh: 設 $S$ 為所有滿足 $x^{2^{\sqrt2}}=\sqrt2^{\,2^x}$ 的正實數 $x$ 之和。下列何者正確？(A) $S\lt\sqrt2$ (B) $S=\sqrt2$ (C) $\sqrt2\lt S\lt2$ (D) $2\le S\lt6$ (E) $S\ge6$
+zh: 設 $S$ 為所有滿足 $x^{2^{\sqrt2}}=\sqrt2^{\,2^x}$ 的正實數 $x$ 之和。下列何者正確？(A) $S\lt\sqrt2$ (B) $S=\sqrt2$ (C) $\sqrt2\lt S\lt2$ (D) $2\le S\lt6$ (E) $S\ge6$<br><small>（原書沒有印選項，這裡的選項是本站補上的，還沒有對照官方試題。）</small>
 sol: <p><b>一個解看得出來。</b>把 $x=\sqrt2$ 代入，兩邊都是 $\sqrt2^{\,2^{\sqrt2}}$，所以 $\sqrt2$ 是解。問題是還有沒有別的解。</p>
 <p><b>取對數。</b>兩邊取以 $2$ 為底的對數，右邊的 $\log_2\sqrt2=\dfrac12$，得</p>
 $$2^{\sqrt2}\log_2x=\dfrac12\cdot2^x=2^{x-1}.$$
