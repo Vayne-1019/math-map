@@ -3,8 +3,8 @@
 <ul>
 <li><b>先認形狀</b>：正方形、長方形、菱形、平行四邊形、梯形的邊與對角線關係不同，公式也不同。</li>
 <li><b>對角線是關鍵</b>：菱形與平行四邊形的面積可用對角線與夾角表示。</li>
-<li><b>平行線給比例</b>：梯形的兩底平行，對角線交點把它們依底的比切開。</li>
-<li><b>摺疊問題</b>：摺痕是對應點的中垂線，利用「摺後長度不變」列式。</li>
+<li><b>平行線給比例</b>：梯形的兩底平行，對角線交點把兩條對角線都依兩底的比切開。</li>
+<li><b>摺疊問題</b>：摺痕是對應點連線的中垂線，利用「摺後長度不變」列式。</li>
 <li><b>坐標法</b>適合驗證，尤其是摺疊與旋轉題。</li>
 </ul>
 
@@ -16,16 +16,16 @@ zh: 底為 $b$、高為 $h$ 的長方形，面積為 $bh$，周長為 $2b+2h$。
 
 === 34.1
 zh: 正方形 $ABCD$ 中，$E,F$ 分別在 $AB,BC$ 上。過 $E$ 平行於 $BC$ 的直線與過 $F$ 平行於 $AB$ 的直線，把正方形切成兩個正方形與兩個非正方形的長方形。兩個正方形的面積和是正方形 $ABCD$ 面積的 $\dfrac{9}{10}$。求 $\dfrac{AE}{EB}+\dfrac{EB}{AE}$。
-sol: 設正方形邊長為 $1$，$EB=a$，$BF=a$（為使其中兩塊為正方形，兩個角落的正方形須邊長一致）。兩個正方形面積為 $a^2+(1-a)^2=\dfrac9{10}$，化為 $a(1-a)=\dfrac1{20}$。令 $t=\dfrac{AE}{EB}=\dfrac{1-a}{a}$，則 $t+\dfrac1t=\dfrac{(AE)^2+(EB)^2}{AE\cdot EB}=\dfrac{1-2a(1-a)}{a(1-a)}=\dfrac{1-\frac1{10}}{\frac1{20}}=18$。
-ans: $18$（與原書相同）
-
-=== 34.2
-zh: $\triangle ABC$ 中 $AB=425$，$BC=450$，$AC=510$。在三角形內部取一點 $P$，過 $P$ 作三邊的平行線，這三條線段長都等於 $d$。求 $d$。
-sol: 對內部一點，過 $P$ 且平行於三邊的三條線段等長時，$d=\dfrac{2abc}{ab+bc+ca}$（已用正三角形驗證：中心的對應值為 $\dfrac23$）。代入 $a=425,\ b=450,\ c=510$：$abc=97537500$，$ab+bc+ca=637500$，$d=\dfrac{2\cdot97537500}{637500}=306$。
-ans: $306$（與原書相同）
+sol: <p>設 $AE=x$，$EB=y$，則大正方形邊長為 $x+y$。</p>
+<p>切出的四塊，水平方向的長度是 $x$ 或 $y$。其中一塊是正方形，表示鉛直方向的兩段也是 $x$ 與 $y$（順序可能不同）。所以兩個小正方形的面積是 $x^2$ 與 $y^2$，兩個長方形的面積都是 $xy$。</p>
+<p>兩個正方形佔 $\dfrac9{10}$，兩個長方形就佔 $\dfrac1{10}$。把兩者相除：
+$$\dfrac{x^2+y^2}{2xy}=\dfrac{9/10}{1/10}=9\quad\Rightarrow\quad\dfrac{x^2+y^2}{xy}=18.$$</p>
+<p>而要求的正是
+$$\dfrac{AE}{EB}+\dfrac{EB}{AE}=\dfrac xy+\dfrac yx=\dfrac{x^2+y^2}{xy}=18.$$</p>
+ans: $18$
 
 === 34.3.1 | 菱形的面積與周長
-zh: 對角線為 $d_1,d_2$ 的菱形，面積為 $\dfrac12d_1d_2$，周長為 $2\sqrt{d_1^2+d_2^2}\cdot\dfrac{}{}$（即每邊長為 $\sqrt{\left(\tfrac{d_1}2\right)^2+\left(\tfrac{d_2}2\right)^2}$，周長為其 $4$ 倍）。
+zh: 對角線長為 $d_1,d_2$ 的菱形，面積為 $\dfrac12d_1d_2$，周長為 $2\sqrt{d_1^2+d_2^2}$。（對角線互相垂直平分，所以每邊長為 $\sqrt{\left(\dfrac{d_1}2\right)^2+\left(\dfrac{d_2}2\right)^2}=\dfrac12\sqrt{d_1^2+d_2^2}$，再乘以 $4$。）
 
 === 34.3.2 | 菱形的性質
 zh: (1) 四邊等長；(2) 對角相等；(3) 對角線互相垂直平分。
@@ -37,157 +37,350 @@ zh: 底為 $b$、高為 $h$ 的平行四邊形，面積為 $bh$。若兩對角�
 zh: (1) 對角線互相平分；(2) 對邊相等；(3) 對角相等；(4) 鄰角互補。
 
 === 34.2
-zh: 同 34.2 所示之三角形。（見上方例題。）
+zh: $\triangle ABC$ 中 $AB=425$，$BC=450$，$AC=510$。在三角形內部取一點 $P$，過 $P$ 分別作三邊的平行線，夾在三角形內的三條線段長度都等於 $d$。求 $d$。
+sol: <p><b>把線段長換成 $P$ 到邊的距離。</b>先看平行於 $BC$ 的那條線段，它和頂點 $A$ 圍成一個與 $\triangle ABC$ 相似的三角形，邊長比是 $\dfrac d{BC}$。所以 $A$ 到這條線段的距離佔整條高的 $\dfrac d{BC}$，剩下的 $1-\dfrac d{BC}$ 就是 $P$ 到 $BC$ 的距離佔高的比例。$\triangle PBC$ 與 $\triangle ABC$ 同底，因此
+$$\dfrac{[PBC]}{[ABC]}=1-\dfrac d{BC}.$$</p>
+<p>對另外兩邊做一樣的事，得到 $\dfrac{[PCA]}{[ABC]}=1-\dfrac d{AC}$，$\dfrac{[PAB]}{[ABC]}=1-\dfrac d{AB}$。</p>
+<p><b>三塊拼成整體。</b>三個比值加起來是 $1$：
+$$\begin{aligned} 3-d\left(\dfrac1{450}+\dfrac1{510}+\dfrac1{425}\right)&=1\\ d\left(\dfrac1{450}+\dfrac1{510}+\dfrac1{425}\right)&=2 \end{aligned}$$</p>
+<p>$450,510,425$ 的最小公倍數是 $7650$：
+$$\dfrac1{450}+\dfrac1{510}+\dfrac1{425}=\dfrac{17+15+18}{7650}=\dfrac{50}{7650}=\dfrac1{153}.$$
+所以 $d=2\cdot153=306$。</p>
+ans: $306$
 
 === 34.5.1 | 梯形的面積
 zh: 兩底為 $b_1,b_2$、高為 $h$ 的梯形，面積為 $\dfrac{b_1+b_2}{2}\cdot h$。
 
 === 34.3
-zh: 等腰梯形 $ABCD$ 中 $BC\parallel AD$，$AB=CD$。$X,Y$ 在對角線 $AC$ 上，$X$ 在 $A$ 與 $Y$ 之間，且 $\angle AXD=\angle BYC=90^\circ$，$AX=3$，$XY=1$，$YC=2$。求 $ABCD$ 的面積。
-sol: 取 $A=(0,0)$、$C=(6,0)$、$X=(3,0)$、$Y=(4,0)$。$D=(3,d)$，$B=(4,b)$。由 $BC\parallel AD$ 得 $d=-\dfrac{3b}{2}$；由 $AB=CD$ 得 $16+b^2=9+d^2$，解得 $b^2=\dfrac{28}{5}$。鞋帶公式得面積 $=\dfrac12|6b-6d|\cdot$（依符號取絕對值）$=\dfrac{15}{2}|b|=\dfrac{15}{2}\sqrt{\dfrac{28}{5}}=3\sqrt{35}$。
-ans: $3\sqrt{35}$（與原書相同；題目寫作 $\sqrt{35}$ 的係數 $3$）
+zh: 等腰梯形 $ABCD$ 中 $BC\parallel AD$，$AB=CD$。$X,Y$ 在對角線 $AC$ 上，$X$ 在 $A$ 與 $Y$ 之間（如圖），且 $\angle AXD=\angle BYC=90^\circ$，$AX=3$，$XY=1$，$YC=2$。求 $ABCD$ 的面積。
+sol: <p>$AC=3+1+2=6$。$DX$、$BY$ 分別是 $\triangle ACD$、$\triangle ACB$ 在底邊 $AC$ 上的高，只要求出 $DX+BY$ 就有面積。</p>
+<p><b>用平行。</b>$BC\parallel AD$，內錯角 $\angle DAX=\angle BCY$，又都有直角，所以 $\triangle AXD\sim\triangle CYB$：
+$$\dfrac{DX}{BY}=\dfrac{AX}{CY}=\dfrac32.$$
+設 $DX=3k$，$BY=2k$。</p>
+<p><b>用兩腰相等。</b>$AY=4$，$CX=3$，由勾股定理
+$$\begin{aligned} AB^2&=AY^2+BY^2=16+4k^2\\ CD^2&=CX^2+DX^2=9+9k^2 \end{aligned}$$
+兩者相等，$5k^2=7$，$k=\sqrt{\dfrac75}$。</p>
+<p><b>面積。</b>
+$$[ABCD]=\dfrac12\cdot AC\cdot(DX+BY)=\dfrac12\cdot6\cdot5k=15\sqrt{\dfrac75}=3\sqrt{35}.$$
+（$15\sqrt{\frac75}=\sqrt{225\cdot\frac75}=\sqrt{315}=3\sqrt{35}$。）</p>
+ans: $3\sqrt{35}$
 
 === 34.6.1
-zh: 凸四邊形 $ABCD$ 中 $AB=3$，$BC=4$，$CD=13$，$AD=12$，$\angle ABC=90^\circ$。求其面積。
-sol: $AC=5$。在 $\triangle ACD$ 中，$AC^2+AD^2=25+144=169=CD^2$，故 $\angle CAD=90^\circ$。面積 $=\tfrac12\cdot3\cdot4+\tfrac12\cdot5\cdot12=6+30=36$。
-ans: $36$（與原書相同）
+zh: 凸四邊形 $ABCD$ 中 $AB=3$，$BC=4$，$CD=13$，$AD=12$，$\angle ABC=90^\circ$（如圖）。求此四邊形的面積。
+sol: <p>連接 $AC$，把四邊形切成兩個三角形。直角三角形 $ABC$ 給 $AC=\sqrt{3^2+4^2}=5$。</p>
+<p>再看 $\triangle ACD$，三邊為 $5,12,13$，而 $5^2+12^2=25+144=169=13^2$，由勾股定理的逆定理，$\angle CAD=90^\circ$。</p>
+<p>四邊形是凸的，$B$、$D$ 在 $AC$ 的兩側，面積直接相加：
+$$[ABCD]=\dfrac12\cdot3\cdot4+\dfrac12\cdot5\cdot12=6+30=36.$$</p>
+ans: $36$
 
 === 34.6.2
-zh: 單位正方形內有五個全等的小正方形（互不重疊），中央正方形每邊中點恰與其他四個小正方形的一個頂點重合。小正方形邊長為 $\dfrac{a-\sqrt2}{b}$，$a,b$ 為正整數。求 $a+b$。
-sol: 本題依賴圖形（中央正方形為斜放），文字無法唯一重建，本人未能獨立核對。依原書答案為 $a+b=11$。
-ans: $11$（依原書；未獨立核對）
+zh: 單位正方形內有五個全等的小正方形，內部互不重疊：四個放在四個角落，第五個斜放在正中央（對角線平行於單位正方形的邊），它每邊的中點恰好是角落那四個小正方形的一個頂點（如圖）。小正方形的邊長為 $\dfrac{a-\sqrt2}{b}$，$a,b$ 為正整數。求 $a+b$。
+sol: <p>設小正方形邊長為 $s$，沿著單位正方形的對角線來量。</p>
+<p>從一個角落到單位正方形的中心，長度是對角線的一半 $\dfrac{\sqrt2}2$。這一段由兩部分組成：</p>
+<ul>
+<li>角落小正方形的對角線，長 $s\sqrt2$，終點是它靠近中央的頂點，也就是中央正方形一邊的中點。</li>
+<li>從這個邊的中點到中央正方形的中心，長 $\dfrac s2$，而且垂直於那條邊。中央正方形斜放 $45^\circ$，這個方向正好也是單位正方形對角線的方向。</li>
+</ul>
+<p>所以
+$$\begin{aligned} s\sqrt2+\dfrac s2&=\dfrac{\sqrt2}2\\ s(2\sqrt2+1)&=\sqrt2\\ s&=\dfrac{\sqrt2(2\sqrt2-1)}{(2\sqrt2+1)(2\sqrt2-1)}=\dfrac{4-\sqrt2}7 \end{aligned}$$</p>
+<p>$a=4$，$b=7$，$a+b=11$。</p>
+ans: $11$
 
 === 34.6.3
-zh: 正方形 $EFGH$ 的四個頂點分別在正方形 $ABCD$ 的四邊上，$E$ 在 $AB$ 上，$AE=7\cdot EB$。求 $EFGH$ 與 $ABCD$ 的面積比。
-sol: 取 $ABCD$ 邊長 $1$，$E=\left(\tfrac78,0\right)$。設 $F=(1,f)$、$G=(g,1)$，由正方形條件（$FG$ 為 $EF$ 旋轉 $90^\circ$）得 $f=\tfrac78$，$g=\tfrac18$。$EF^2=\tfrac1{64}+\tfrac{49}{64}=\tfrac{25}{32}$。
-ans: $\dfrac{25}{32}$（與原書相同）
+zh: 正方形 $EFGH$ 的四個頂點分別在正方形 $ABCD$ 的四邊上，$E$ 在 $AB$ 上，且 $AE=7\cdot EB$。求 $EFGH$ 與 $ABCD$ 的面積比。
+sol: <p>設 $EB=1$，則 $AE=7$，大正方形邊長為 $8$。令 $F$ 在 $BC$ 上、$H$ 在 $DA$ 上。</p>
+<p><b>四個角落的直角三角形全等。</b>$\angle HEF=90^\circ$，所以 $\angle AEH+\angle BEF=90^\circ$，而 $\angle AEH+\angle AHE=90^\circ$，因此 $\angle BEF=\angle AHE$。又 $EF=HE$、$\angle B=\angle A=90^\circ$，得 $\triangle BEF\cong\triangle AHE$，$BF=AE=7$。</p>
+<p>在直角三角形 $BEF$ 中
+$$EF^2=EB^2+BF^2=1+49=50,$$
+這就是正方形 $EFGH$ 的面積。大正方形面積為 $64$，比值為 $\dfrac{50}{64}=\dfrac{25}{32}$。</p>
+ans: $\dfrac{25}{32}$
 
 === 34.6.4
 zh: 矩形 $ABCD$ 中 $AB=3$，$BC=4$。$E$ 為從 $B$ 到對角線 $AC$ 的垂足。求 $\triangle AED$ 的面積。
-sol: 與 33.2.24 相同，$[AED]=\dfrac{54}{25}$。
-ans: $\dfrac{54}{25}$（與原書相同）
+sol: <p>以 $AE$ 為底，高就是 $D$ 到 $AC$ 的距離。</p>
+<p>$AC=\sqrt{3^2+4^2}=5$。矩形被 $AC$ 分成兩個全等的直角三角形，所以 $D$ 到 $AC$ 的距離和 $B$ 到 $AC$ 的距離一樣，都是
+$$BE=\dfrac{AB\cdot BC}{AC}=\dfrac{12}5.$$</p>
+<p>在直角三角形 $AEB$ 中，$AE=\sqrt{3^2-\left(\dfrac{12}5\right)^2}=\sqrt{\dfrac{81}{25}}=\dfrac95$。</p>
+<p>$[AED]=\dfrac12\cdot\dfrac95\cdot\dfrac{12}5=\dfrac{54}{25}$。</p>
+ans: $\dfrac{54}{25}$
 
 === 34.6.5
-zh: 邊長 $1$ 的正方形紙片 $ABCD$，摺疊使 $C$ 落在邊 $AD$ 上的點 $C'$，且 $C'D=\dfrac13$。摺痕與 $AB$ 交於 $E$。求 $\triangle AEC'$ 的周長。
-sol: 取 $A=(0,0)$、$B=(1,0)$、$C=(1,1)$、$D=(0,1)$，$C'=\left(0,\tfrac23\right)$。$C$ 的像 $C'$ 與摺痕之關係得摺痕與 $AB$ 交於 $E$，求得 $E=\left(\tfrac12,0\right)$。$AE=\tfrac12$，$EC'=\tfrac56$（與 $EC$ 相等），$AC'=\tfrac23$。周長 $=\tfrac12+\tfrac56+\tfrac23=2$。
-ans: $2$（與原書相同）
+zh: 邊長為 $1$ 的正方形紙片，頂點依序為 $A,B,C,D$。如圖摺疊，使頂點 $C$ 落在邊 $AD$ 上的點 $C'$，此時摺過去的邊 $BC$ 與邊 $AB$ 交於點 $E$。已知 $C'D=\dfrac13$，求 $\triangle AEC'$ 的周長。
+sol: <p>設摺痕與 $CD$ 交於 $F$。摺疊不改變長度與角度，所以 $FC'=FC$，而 $\angle EC'F$ 就是原來的 $\angle BCD=90^\circ$。</p>
+<p><b>先解右邊的小三角形。</b>設 $DF=x$，則 $FC'=FC=1-x$。在直角三角形 $C'DF$ 中
+$$\begin{aligned} x^2+\left(\dfrac13\right)^2&=(1-x)^2\\ \dfrac19&=1-2x\\ x&=\dfrac49 \end{aligned}$$
+它的周長是 $C'D+DF+FC'=\dfrac13+x+(1-x)=\dfrac43$。</p>
+<p><b>找相似。</b>$A,C',D$ 共線，$\angle AC'E+90^\circ+\angle DC'F=180^\circ$，所以 $\angle AC'E=90^\circ-\angle DC'F=\angle DFC'$。又 $\angle A=\angle D=90^\circ$，因此 $\triangle AEC'\sim\triangle DC'F$，其中 $AC'$ 對應 $DF$。</p>
+<p>$AC'=1-\dfrac13=\dfrac23$，相似比為 $\dfrac{AC'}{DF}=\dfrac{2/3}{4/9}=\dfrac32$，周長比也是 $\dfrac32$：
+$$\dfrac32\cdot\dfrac43=2.$$</p>
+ans: $2$
 
 === 34.6.6
-zh: 正方形 $ABCD$ 之外，以各邊為底向外作正三角形，$E,F,G,H$ 分別為四個正三角形的重心（外心）。求正方形 $EFGH$ 與 $ABCD$ 的面積比。
-sol: 取 $ABCD$ 邊長 $1$，中心在 $\left(\tfrac12,\tfrac12\right)$。正三角形重心到底邊的距離為 $\dfrac{1}{2\sqrt3}$，故 $E$ 到中心的距離為 $d=\dfrac12+\dfrac1{2\sqrt3}$，$EFGH$ 面積 $=2d^2=\dfrac{2+\sqrt3}{3}$。
-ans: $\dfrac{2+\sqrt3}{3}$（與原書相同）
+zh: 在正方形 $ABCD$ 的外側，分別以 $AB,BC,CD,DA$ 為底作正三角形，$E,F,G,H$ 依序為這四個正三角形的中心。求正方形 $EFGH$ 與正方形 $ABCD$ 的面積比。
+sol: <p>設 $ABCD$ 邊長為 $1$，中心為 $O$。</p>
+<p>正三角形的中心也是重心，到底邊的距離是高的 $\dfrac13$，即 $\dfrac13\cdot\dfrac{\sqrt3}2=\dfrac{\sqrt3}6$。$O$ 到每邊的距離是 $\dfrac12$，而且 $O$、邊的中點、三角形的中心都在那條邊的中垂線上，所以
+$$OE=OF=OG=OH=\dfrac12+\dfrac{\sqrt3}6=\dfrac{3+\sqrt3}6.$$</p>
+<p>$E$、$G$ 在 $O$ 的相反兩側，所以正方形 $EFGH$ 的對角線長為 $EG=2OE=\dfrac{3+\sqrt3}3$。正方形面積是對角線平方的一半：
+$$[EFGH]=\dfrac12\cdot\left(\dfrac{3+\sqrt3}3\right)^2=\dfrac{12+6\sqrt3}{18}=\dfrac{2+\sqrt3}3.$$</p>
+<p>$[ABCD]=1$，所以這就是面積比。</p>
+ans: $\dfrac{2+\sqrt3}{3}$
 
 === 34.6.7
-zh: 與 33.2.3 相同的題目：梯形 $ABCD$ 中 $AB\parallel CD$，$BC=CD=43$，$AD\perp BD$，$OP=11$，$AD=m\sqrt n$，求 $m+n$。
-sol: 同 33.2.3，$m+n=194$。
-ans: $194$（與原書相同）
+zh: 梯形 $ABCD$ 中 $AB\parallel CD$，$BC=CD=43$，$AD\perp BD$。令 $O$ 為對角線 $AC$ 與 $BD$ 的交點，$P$ 為 $BD$ 的中點，已知 $OP=11$。$AD$ 的長可寫成 $m\sqrt n$，其中 $m,n$ 為正整數，且 $n$ 不被任何質數的平方整除。求 $m+n$。
+sol: <p>設 $AD=x$，並利用 $CP$ 與 $AD$ 平行。</p>
+<p><b>$CP$ 與 $AD$ 平行。</b>$BC=CD$，$P$ 是 $BD$ 中點，所以 $CP\perp BD$；又 $AD\perp BD$，因此 $CP\parallel AD$。</p>
+<p><b>第一組相似。</b>$\angle CPD=\angle ADB=90^\circ$，且 $AB\parallel CD$ 給 $\angle CDP=\angle ABD$，所以 $\triangle CPD\sim\triangle ADB$，相似比 $PD:DB=1:2$。於是 $AB=2CD=86$，$CP=\dfrac12AD=\dfrac x2$。</p>
+<p><b>第二組相似。</b>$CP\parallel AD$，所以 $\triangle OPC\sim\triangle ODA$，$OP:OD=CP:AD=1:2$，$OD=22$。因此 $PD=OP+OD=33$，$BD=66$。</p>
+<p>在直角三角形 $ADB$ 中
+$$x=\sqrt{86^2-66^2}=\sqrt{20\cdot152}=\sqrt{3040}=4\sqrt{190}.$$
+$190=2\cdot5\cdot19$ 沒有平方因數，$m+n=4+190=194$。</p>
+ans: $194$
 
 === 34.6.8
-zh: 等腰梯形 $ABCD$ 中兩底 $AB\parallel CD$ 且 $AB>CD$。由梯形內一點連到四頂點，把梯形分成四個三角形，依從底邊 $CD$ 開始順時針的面積分別為 $2,3,4,5$。求 $\dfrac{AB}{CD}$。
-sol: 本題需解含兩底與高的方程組，本人未能獨立核對。依原書答案為 $2+\sqrt2$。
-ans: $2+\sqrt2$（依原書；未獨立核對）
+zh: 等腰梯形 $ABCD$ 中兩底 $AB\parallel CD$ 且 $AB\gt CD$。從梯形內一點連到四個頂點，把梯形分成四個三角形。從以 $CD$ 為底的三角形開始，依順時針方向，四個面積為 $2,3,4,5$（如圖）。求 $\dfrac{AB}{CD}$。
+sol: <p>設 $CD=a$，$AB=b$。以 $CD$ 為底的三角形面積是 $2$，以 $AB$ 為底的（順時針第三個）面積是 $4$。內部那一點到 $CD$、$AB$ 的距離分別為
+$$h_1=\dfrac{2\cdot2}a=\dfrac4a,\qquad h_2=\dfrac{2\cdot4}b=\dfrac8b.$$</p>
+<p>梯形的高是 $h_1+h_2$，總面積是 $2+3+4+5=14$：
+$$\begin{aligned} \dfrac12(a+b)\left(\dfrac4a+\dfrac8b\right)&=14\\ 4+\dfrac{8a}b+\dfrac{4b}a+8&=28\\ \dfrac{4b}a+\dfrac{8a}b&=16 \end{aligned}$$</p>
+<p>令 $r=\dfrac ba$，除以 $4$：
+$$\begin{aligned} r+\dfrac2r&=4\\ r^2-4r+2&=0\\ r&=2\pm\sqrt2 \end{aligned}$$
+$AB\gt CD$ 表示 $r\gt1$，而 $2-\sqrt2\lt1$，所以 $\dfrac{AB}{CD}=2+\sqrt2$。</p>
+ans: $2+\sqrt2$
 
 === 34.6.9
-zh: 平行四邊形 $ABCD$ 面積為 $15$。$P,Q$ 分別為 $A,C$ 在直線 $BD$ 上的投影，$R,S$ 分別為 $B,D$ 在直線 $AC$ 上的投影。已知 $PQ=6$，$RS=8$，$d=BD$。$d^2=m+n\sqrt p$，求 $m+n+p$。
-sol: 本人未能獨立核對本題的代數計算。依原書答案為 $81$。
-ans: $81$（依原書；未獨立核對）
+zh: 平行四邊形 $ABCD$ 的面積為 $15$。$P,Q$ 分別為 $A,C$ 在直線 $BD$ 上的投影，$R,S$ 分別為 $B,D$ 在直線 $AC$ 上的投影（相對位置如圖）。已知 $PQ=6$，$RS=8$，$d$ 為較長的對角線 $BD$ 的長。$d^2$ 可寫成 $m+n\sqrt p$，其中 $m,n,p$ 為正整數，且 $p$ 不被任何質數的平方整除。求 $m+n+p$。
+sol: <p>設對角線交於 $O$，它是 $AC$、$BD$ 的中點。圖形對 $O$ 點對稱，所以 $O$ 也是 $PQ$、$RS$ 的中點，$OP=3$，$OR=4$。設 $AP=h$，$OB=n$，則 $BD=2n$。</p>
+<p><b>相似。</b>直角三角形 $OPA$ 與 $ORB$ 在 $O$ 處的銳角都等於兩對角線所夾的銳角，所以相似：
+$$\dfrac{BR}{OR}=\dfrac{AP}{OP}\quad\Rightarrow\quad BR=\dfrac{4h}3.$$
+由勾股定理
+$$n^2=OR^2+BR^2=16+\dfrac{16h^2}9.$$</p>
+<p><b>面積。</b>平行四邊形被 $BD$ 分成兩個全等三角形，$15=2\cdot\dfrac12\cdot BD\cdot AP=2nh$，所以 $h=\dfrac{15}{2n}$，$h^2=\dfrac{225}{4n^2}$。</p>
+<p><b>直接對 $d^2$ 列式。</b>$d^2=4n^2$，所以 $h^2=\dfrac{225}{d^2}$。令 $D=d^2$，代入 $4n^2=64+\dfrac{64h^2}9$：
+$$\begin{aligned} D&=64+\dfrac{64}9\cdot\dfrac{225}D=64+\dfrac{1600}D\\ D^2-64D-1600&=0\\ D&=32\pm\sqrt{1024+1600}=32\pm\sqrt{2624}=32\pm8\sqrt{41} \end{aligned}$$</p>
+<p>$D\gt0$，取正號，$d^2=32+8\sqrt{41}$，$m+n+p=32+8+41=81$。</p>
+ans: $81$
 
 === 34.6.10
-zh: 等腰梯形 $ABCD$ 中 $AD\parallel BC$，$BC<AD$，$AB=CD$。平面上有一點 $P$，使 $PA=1$，$PB=2$，$PC=3$，$PD=4$。求 $\dfrac{BC}{AD}$。（（A）$\tfrac14$（B）$\tfrac13$（C）$\tfrac12$（D）$\tfrac23$（E）$\tfrac34$）
-sol: 本人未能在此獨立核對。依原書答案為 (B) $\dfrac13$。
-ans: (B) $\dfrac13$（依原書；未獨立核對）
+zh: 等腰梯形 $ABCD$ 中 $AD\parallel BC$，$BC\lt AD$，$AB=CD$。平面上有一點 $P$，使 $PA=1$，$PB=2$，$PC=3$，$PD=4$。求 $\dfrac{BC}{AD}$。<br>（A）$\dfrac14$　（B）$\dfrac13$　（C）$\dfrac12$　（D）$\dfrac23$　（E）$\dfrac34$
+sol: <p>等腰梯形左右對稱，設對稱軸為 $\ell$，它是 $AD$ 與 $BC$ 共同的中垂線。設 $P$ 到 $\ell$ 的距離為 $p$。$PA\lt PD$，所以 $P$ 在靠近 $A$、$B$ 的那一側。</p>
+<p><b>比較 $PA$ 與 $PD$。</b>設 $AD=2a$，$P$ 到直線 $AD$ 的距離為 $y$。沿著 $AD$ 的方向量，$P$ 與 $A$ 相差 $|a-p|$，與 $D$ 相差 $a+p$，由勾股定理
+$$\begin{aligned} PD^2-PA^2&=\left[(a+p)^2+y^2\right]-\left[(a-p)^2+y^2\right]\\ &=4ap \end{aligned}$$
+左邊是 $16-1=15$，所以 $4ap=15$。</p>
+<p><b>比較 $PB$ 與 $PC$。</b>設 $BC=2b$，用一樣的算法（把 $a$ 換成 $b$），$PC^2-PB^2=4bp$，左邊是 $9-4=5$，所以 $4bp=5$。</p>
+<p>兩式相除：
+$$\dfrac{BC}{AD}=\dfrac{2b}{2a}=\dfrac{4bp}{4ap}=\dfrac5{15}=\dfrac13.$$</p>
+ans: （B）$\dfrac13$
 
 === 34.6.11
-zh: 四個全等的長方形如圖擺放，外層正方形面積是內層正方形面積的 $4$ 倍。求每個長方形長邊與短邊的比。
-sol: 設長方形長為 $x$、短為 $y$，外正方形邊長 $x+y$，內正方形邊長 $x-y$。$(x+y)^2=4(x-y)^2$，得 $x+y=2(x-y)$，即 $x=3y$。比為 $3$。
-ans: $3$（與原書相同）
+zh: 四個全等的長方形如圖擺放，圍成一個大正方形，中間空出一個小正方形。外層正方形的面積是內層正方形面積的 $4$ 倍。求每個長方形的長邊與短邊的比值。
+sol: <p>設長方形長邊為 $x$、短邊為 $y$。</p>
+<p>看外層正方形的一邊：它由一個長方形的長邊和另一個長方形的短邊接成，長 $x+y$。看內層正方形的一邊：它是一個長方形的長邊扣掉相鄰長方形的短邊，長 $x-y$。</p>
+<p>面積是 $4$ 倍，邊長就是 $2$ 倍：
+$$\begin{aligned} x+y&=2(x-y)\\ 3y&=x \end{aligned}$$
+所以長邊與短邊的比值為 $3$。</p>
+ans: $3$
 
 === 34.6.12
-zh: 正方形 $ABCD$ 中 $E,H$ 分別在 $AB,DA$ 上使 $AE=AH$；$F,G$ 分別在 $BC,CD$ 上；$I,J$ 在 $EH$ 上，且 $FI\perp EH$，$GJ\perp EH$。$\triangle AEH$、四邊形 $BFIE$、四邊形 $DHJG$、五邊形 $FCGJI$ 的面積都是 $1$。求 $FI^2$。
-sol: 四個區域面積和為正方形面積，故正方形邊長 $s=2$。$AE=AH=\sqrt2$，$EH=2$，直線 $EH$ 為 $x+y=\sqrt2$。設 $F=(2,f)$，由 $[BFIE]=1$ 解得 $f$ 滿足 $f^2+2(2-\sqrt2)f+4(\sqrt2)-10=0$ 的合理根 $f\approx1.579$。$FI$ 為 $F$ 到 $EH$ 的距離，$FI^2\approx2.343=8-4\sqrt2$。
-ans: $8-4\sqrt2$（與原書相同）
+zh: 正方形 $ABCD$ 中 $E,H$ 分別在 $AB,DA$ 上，使 $AE=AH$；$F,G$ 分別在 $BC,CD$ 上；$I,J$ 在 $EH$ 上，且 $FI\perp EH$，$GJ\perp EH$（如圖）。$\triangle AEH$、四邊形 $BFIE$、四邊形 $DHJG$、五邊形 $FCGJI$ 的面積都是 $1$。求 $FI^2$。
+sol: <p>四塊面積和是 $4$，所以正方形邊長為 $2$。$\dfrac12AE^2=1$，$AE=\sqrt2$，$BE=2-\sqrt2$。</p>
+<p><b>補成等腰直角三角形。</b>把 $HE$ 往 $E$ 外延長，與 $CB$ 的延長線交於 $M$。$AE=AH$，所以 $\angle AEH=45^\circ$，對頂角 $\angle BEM=45^\circ$。於是：</p>
+<ul>
+<li>$\triangle EBM$ 在 $B$ 為直角、有一角 $45^\circ$，是等腰直角三角形，$BM=BE=2-\sqrt2$。</li>
+<li>$\triangle FIM$ 在 $I$ 為直角，$\angle M=45^\circ$，也是等腰直角三角形，$IM=FI$，面積為 $\dfrac12FI^2$。</li>
+</ul>
+<p><b>比較面積。</b>$\triangle FIM$ 由四邊形 $BFIE$ 與 $\triangle EBM$ 拼成：
+$$\begin{aligned} \dfrac12FI^2&=1+\dfrac12(2-\sqrt2)^2\\ FI^2&=2+(6-4\sqrt2)=8-4\sqrt2 \end{aligned}$$</p>
+ans: $8-4\sqrt2$
 
 === 34.6.13
-zh: 一個底為正方形的封閉盒子，要用正方形包裝紙包起來。盒子置中，底的四個頂點落在包裝紙的中線上；四角向上摺起，於盒頂中心 $A$ 相接（如圖）。盒子底邊長為 $w$、高為 $h$，求包裝紙面積。
-sol: 包裝紙的正方形邊長為 $L$，由摺疊長度關係得 $L^2=2(w+h)^2$（取 $w=h=1$ 驗證，$L^2=8$ 與摺疊路徑一致）。
-ans: $2(w+h)^2$（與原書相同）
+zh: 一個底面為正方形的封閉盒子，要用一張正方形包裝紙包起來。盒子放在包裝紙正中央，底面的四個頂點落在包裝紙的兩條中線（對邊中點的連線）上，如左圖。把包裝紙的四個角沿盒子側面向上摺，在盒頂的中心相接，也就是右圖的點 $A$。盒子底邊長為 $w$、高為 $h$，求包裝紙的面積。
+sol: <p>追蹤包裝紙的一個角 $A$：從包裝紙中心沿對角線走到這個角，看這一段紙貼在盒子的哪些地方。</p>
+<p>底面的頂點落在兩條中線上，所以底面的邊和中線夾 $45^\circ$，包裝紙的對角線會垂直穿過底面的邊，而且通過邊的中點。摺起來以後，這一段紙依序貼著：</p>
+<ul>
+<li>底面，從中心到底邊中點，長 $\dfrac w2$；</li>
+<li>側面，從底邊直直往上到頂邊，長 $h$；</li>
+<li>頂面，從頂邊中點到頂面中心，長 $\dfrac w2$。</li>
+</ul>
+<p>合計 $\dfrac w2+h+\dfrac w2=w+h$，這是包裝紙對角線的一半。所以對角線長 $2(w+h)$，正方形面積是對角線平方的一半：
+$$\dfrac12\left[2(w+h)\right]^2=2(w+h)^2.$$</p>
+ans: $2(w+h)^2$
 
 === 34.6.14
-zh: 與 34.6.4 相同：矩形 $ABCD$ 中 $AB=3$，$BC=4$，$E$ 為 $B$ 到 $AC$ 的垂足，求 $\triangle AED$ 面積。
-sol: 同 34.6.4，$\dfrac{54}{25}$。
-ans: $\dfrac{54}{25}$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=3$，$BC=4$。從 $B$ 向對角線 $AC$ 作垂線，垂足為 $E$。求 $\triangle AED$ 的面積。
+sol: <p>這次以 $AD$ 為底，$AD=BC=4$，高是 $E$ 到 $AD$ 的距離。</p>
+<p>$AC=5$。$BE$ 是直角三角形 $ABC$ 斜邊上的高，$AE=\dfrac{AB^2}{AC}=\dfrac95$。</p>
+<p>從 $E$ 作 $EK\perp AD$ 於 $K$。$EK\parallel CD$，所以 $\triangle AEK\sim\triangle ACD$：
+$$\dfrac{EK}{CD}=\dfrac{AE}{AC}=\dfrac{9/5}5=\dfrac9{25}\quad\Rightarrow\quad EK=\dfrac{27}{25}.$$</p>
+<p>$[AED]=\dfrac12\cdot4\cdot\dfrac{27}{25}=\dfrac{54}{25}$。</p>
+ans: $\dfrac{54}{25}$
 
 === 34.6.15
-zh: 四邊形 $ABCD$ 的內角成等差數列。$\triangle ABD$ 與 $\triangle DCB$ 相似，且 $\angle DBA=\angle DCB$，$\angle ADB=\angle CBD$，且這兩個三角形各自的內角也成等差數列。以度數計，$ABCD$ 中兩個最大角之和的最大可能值為何？
-sol: 本人未能獨立核對本題。依原書答案為 $240$。
-ans: $240$（依原書；未獨立核對）
+zh: 四邊形 $ABCD$ 的四個內角（由小到大排列）成等差數列。$\triangle ABD$ 與 $\triangle DCB$ 相似，其中 $\angle DBA=\angle DCB$，$\angle ADB=\angle CBD$，且這兩個三角形各自的三個內角也成等差數列。以度數計，$ABCD$ 中兩個最大角之和的最大可能值為何？
+sol: <p><b>設角。</b>令 $\angle DBA=\angle DCB=\beta$，$\angle ADB=\angle CBD=\gamma$，$\angle A=\angle BDC=\alpha$，$\alpha+\beta+\gamma=180^\circ$。四邊形的內角為
+$$\begin{aligned} \angle A&=\alpha, & \angle ABC&=\beta+\gamma=180^\circ-\alpha,\\ \angle C&=\beta, & \angle CDA&=\gamma+\alpha=180^\circ-\beta. \end{aligned}$$</p>
+<p><b>用等差數列。</b>三角形的三個角成等差，中間那個是平均數 $60^\circ$，所以 $\alpha,\beta,\gamma$ 中有一個是 $60^\circ$。</p>
+<p>四邊形的四個角平均是 $90^\circ$，成等差時可寫成 $90^\circ-3t,\ 90^\circ-t,\ 90^\circ+t,\ 90^\circ+3t$（$t\ge0$）。$\alpha$ 與 $180^\circ-\alpha$ 對 $90^\circ$ 對稱，$\beta$ 與 $180^\circ-\beta$ 也是，所以 $\alpha,\beta$ 之中一個和 $90^\circ$ 相差 $t$，另一個相差 $3t$。兩個最大角的和是 $180^\circ+4t$，要讓 $t$ 盡量大。題目條件把 $\alpha,\beta$ 互換後形式不變，所以只需看下面兩類。</p>
+<p><b>第一類：$\alpha,\beta$ 中有一個是 $60^\circ$</b>，它和 $90^\circ$ 相差 $30^\circ$。</p>
+<ul>
+<li>若 $t=30^\circ$，則 $3t=90^\circ$，會出現 $0^\circ$ 與 $180^\circ$ 的角，不合。</li>
+<li>若 $3t=30^\circ$，則 $t=10^\circ$，兩個最大角的和是 $220^\circ$。</li>
+</ul>
+<p><b>第二類：$\gamma=60^\circ$</b>，則 $\alpha+\beta=120^\circ$，兩角與 $90^\circ$ 的差（帶正負號）加起來是 $-60^\circ$。</p>
+<ul>
+<li>兩個都小於 $90^\circ$：$t+3t=60^\circ$，$t=15^\circ$，兩個最大角的和是 $180^\circ+60^\circ=240^\circ$。</li>
+<li>一大一小：$3t-t=60^\circ$，$t=30^\circ$，又出現 $0^\circ$ 的角，不合。</li>
+</ul>
+<p><b>檢查 $240^\circ$ 做得到。</b>$t=15^\circ$ 時取 $\alpha=75^\circ$、$\beta=45^\circ$、$\gamma=60^\circ$，三角形的角 $45^\circ,60^\circ,75^\circ$ 成等差；四邊形的角為 $75^\circ,105^\circ,45^\circ,135^\circ$，排序後 $45^\circ,75^\circ,105^\circ,135^\circ$ 也成等差。最大兩角和為 $105^\circ+135^\circ=240^\circ$。</p>
+ans: $240$（度）
 
 === 34.6.16
-zh: 十二邊形 $ABCDEFGHIJKL$ 每邊長為 $4$，相鄰兩邊成直角（如圖）。$AG$ 與 $CH$ 交於 $M$。求四邊形 $ABCM$ 的面積。
-sol: 本人未能獨立核對本題（依賴圖形之頂點安排）。依原書答案為 $\dfrac{88}{5}$。
-ans: $\dfrac{88}5$（依原書；未獨立核對）
+zh: 十二邊形 $ABCDEFGHIJKL$ 每邊長為 $4$，相鄰兩邊互相垂直，形狀是一個十字（如圖）。$AG$ 與 $CH$ 交於 $M$。求四邊形 $ABCM$ 的面積。
+sol: <p>圖中 $B,C,F,G$ 在同一條鉛直線上，$A,L,I,H$ 在另一條鉛直線上，兩線相距 $4$。$BC=CF=FG=4$，所以 $BG=12$，$CG=8$；$AH$ 也是 $12$。</p>
+<p>四邊形 $ABCM$ 就是 $\triangle ABG$ 去掉 $\triangle CMG$。</p>
+<p>$[ABG]=\dfrac12\cdot AB\cdot BG=\dfrac12\cdot4\cdot12=24$。</p>
+<p><b>求 $M$ 到 $CG$ 的距離。</b>$AH\parallel CG$，所以 $\triangle MAH\sim\triangle MGC$，邊長比 $AH:GC=12:8=3:2$。$M$ 到兩條鉛直線的距離也是 $3:2$，兩距離的和是 $4$，所以 $M$ 到 $CG$ 的距離為 $\dfrac25\cdot4=\dfrac85$。
+$$[CMG]=\dfrac12\cdot8\cdot\dfrac85=\dfrac{32}5.$$</p>
+<p>$[ABCM]=24-\dfrac{32}5=\dfrac{88}5$。</p>
+ans: $\dfrac{88}5$
 
 === 34.6.17
-zh: 與 34.1 相同：正方形 $ABCD$ 中 $E,F$ 分別在 $AB,BC$ 上，切出兩個正方形與兩個非正方形長方形，兩正方形面積和為 $\tfrac{9}{10}$，求 $\dfrac{AE}{EB}+\dfrac{EB}{AE}$。
-sol: 同 34.1，答案 $18$。
-ans: $18$（與原書相同）
+zh: 正方形 $ABCD$ 中 $E$、$F$ 分別為 $AB$、$BC$ 上的點。過 $E$ 且平行於 $BC$ 的直線，與過 $F$ 且平行於 $AB$ 的直線，把 $ABCD$ 分成兩個正方形和兩個非正方形的長方形。兩個正方形的面積和是正方形 $ABCD$ 面積的 $\dfrac9{10}$。求 $\dfrac{AE}{EB}+\dfrac{EB}{AE}$。
+sol: <p>設大正方形邊長為 $1$，$AE=x$，則 $EB=1-x$。切出來的兩個小正方形邊長就是 $x$ 與 $1-x$，兩個長方形都是 $x$ 乘 $1-x$。</p>
+<p>長方形的總面積是 $1-\dfrac9{10}=\dfrac1{10}$，所以 $2x(1-x)=\dfrac1{10}$，$x(1-x)=\dfrac1{20}$。</p>
+<p>把要求的式子通分，分子正好是兩個小正方形的面積和：
+$$\dfrac x{1-x}+\dfrac{1-x}x=\dfrac{x^2+(1-x)^2}{x(1-x)}=\dfrac{9/10}{1/20}=18.$$</p>
+ans: $18$
 
 === 34.6.18
 zh: 凸四邊形 $ABCD$ 中 $AB=9$，$CD=12$。對角線 $AC,BD$ 交於 $E$，$AC=14$，且 $\triangle AED$ 與 $\triangle BEC$ 面積相等。求 $AE$。
-sol: 若 $AB\parallel CD$，則 $\dfrac{AE}{EC}=\dfrac{AB}{CD}=\dfrac34$，故 $AE=14\cdot\dfrac{3}{7}=6$。梯形中 $[AED]=[BEC]$ 恆成立，此為原題的情形。（此處以 $AB\parallel CD$ 核對，與原書答案一致。）
-ans: $6$（與原書相同）
+sol: <p><b>由面積相等推出平行。</b>在 $\triangle AED$ 與 $\triangle BEC$ 上各補上 $\triangle AEB$：
+$$[ABD]=[AED]+[AEB]=[BEC]+[AEB]=[ABC].$$
+$\triangle ABD$ 與 $\triangle ABC$ 有共同底邊 $AB$，面積相等表示 $D$、$C$ 到直線 $AB$ 的距離相等；四邊形是凸的，$C$、$D$ 在 $AB$ 的同一側，所以 $CD\parallel AB$。</p>
+<p><b>用相似。</b>$\triangle AEB\sim\triangle CED$，$AE:EC=AB:CD=9:12=3:4$。而 $AE+EC=14$，所以
+$$AE=\dfrac37\cdot14=6.$$</p>
+ans: $6$
 
 === 34.6.19
-zh: 矩形 $PQRS$ 中 $PQ=8$，$QR=6$。$A,B$ 在 $PQ$ 上，$C,D$ 在 $QR$ 上，$E,F$ 在 $RS$ 上，$G,H$ 在 $SP$ 上，使 $AP=BQ<4$，且凸八邊形 $ABCDEFGH$ 為等邊。其邊長可寫為 $k+m\sqrt n$，求 $k+m+n$。
-sol: 設 $AP=BQ=x$，則上邊 $AB=8-2x=s$；右邊 $CD=6-2y$，角切割 $BC=\sqrt{x^2+y^2}=s$，且 $y=x-1$（由 $8-2x=6-2y$）。解得 $x=\dfrac{15-3\sqrt{11}}{2}$，$s=3\sqrt{11}-7$，故 $k+m+n=-7+3+11=7$。
-ans: $7$（與原書相同）
+zh: 矩形 $PQRS$ 中 $PQ=8$，$QR=6$。$A,B$ 在 $PQ$ 上，$C,D$ 在 $QR$ 上，$E,F$ 在 $RS$ 上，$G,H$ 在 $SP$ 上，使 $AP=BQ\lt4$，且凸八邊形 $ABCDEFGH$ 的八邊等長。其邊長可寫為 $k+m\sqrt n$，其中 $k,m,n$ 為整數，且 $n$ 不被任何質數的平方整除。求 $k+m+n$。
+sol: <p>設八邊形邊長為 $s$，$AP=BQ=x$，則 $AB=8-2x=s$，$x=\dfrac{8-s}2$。</p>
+<p><b>說明四個角落都一樣。</b>設 $QC=y$，則 $x^2+y^2=BC^2=s^2$。左上角 $AP=x$、$HA=s$，由勾股定理 $PH=y$。$CD=GH=s$，所以 $DR=SG=6-y-s$。角落 $R$、$S$ 的斜邊 $DE$、$FG$ 都是 $s$，另一股又相等，因此 $ER=FS$；再由 $EF=s$ 得 $ER=FS=\dfrac{8-s}2=x$。於是 $DR=\sqrt{s^2-x^2}=y$。右邊這一條邊給出 $6=y+s+y$，$y=\dfrac{6-s}2$。</p>
+<p><b>列方程式。</b>角落的直角三角形：
+$$\begin{aligned} \left(\dfrac{8-s}2\right)^2+\left(\dfrac{6-s}2\right)^2&=s^2\\ (64-16s+s^2)+(36-12s+s^2)&=4s^2\\ s^2+14s-50&=0\\ s&=-7\pm\sqrt{99}=-7\pm3\sqrt{11} \end{aligned}$$</p>
+<p>$s\gt0$，所以 $s=-7+3\sqrt{11}$，$k+m+n=-7+3+11=7$。</p>
+ans: $7$
 
 === 34.6.20
-zh: 矩形 $ABCD$ 中 $DC=2\cdot CB$，$E,F$ 在 $AB$ 上，使 $ED,FD$ 三等分 $\angle ADC$。求 $\triangle DEF$ 與矩形面積之比。
-sol: 取 $CB=1$、$DC=2$，$D=(0,0)$，$C=(2,0)$，$A=(0,1)$、$B=(2,1)$。$ED,FD$ 與 $AB$ 的交點為 $x=\sqrt3$ 與 $x=\tfrac1{\sqrt3}$，$EF=\dfrac2{\sqrt3}$，$[DEF]=\dfrac1{\sqrt3}$，矩形面積 $2$，比為 $\dfrac{\sqrt3}{6}$。
-ans: $\dfrac{\sqrt3}6$（與原書相同）
+zh: 矩形 $ABCD$ 中 $DC=2\cdot CB$，$E,F$ 在 $AB$ 上，使 $ED,FD$ 三等分 $\angle ADC$（如圖）。求 $\triangle DEF$ 與矩形 $ABCD$ 的面積比。
+sol: <p>設 $CB=AD=1$，$DC=2$，矩形面積為 $2$。</p>
+<p>$\angle ADC=90^\circ$ 被三等分，每份 $30^\circ$，所以 $\angle ADE=30^\circ$，$\angle ADF=60^\circ$。在 $30^\circ$–$60^\circ$–$90^\circ$ 三角形中，短股、長股的比是 $1:\sqrt3$：</p>
+<ul>
+<li>$\triangle ADE$：$AD=1$ 是長股，$AE=\dfrac1{\sqrt3}=\dfrac{\sqrt3}3$。</li>
+<li>$\triangle ADF$：$AD=1$ 是短股，$AF=\sqrt3$。</li>
+</ul>
+<p>$EF=\sqrt3-\dfrac{\sqrt3}3=\dfrac{2\sqrt3}3$。以 $EF$ 為底，$D$ 到 $AB$ 的高是 $1$：
+$$[DEF]=\dfrac12\cdot\dfrac{2\sqrt3}3\cdot1=\dfrac{\sqrt3}3.$$</p>
+<p>比值為 $\dfrac{\sqrt3}3\div2=\dfrac{\sqrt3}6$。</p>
+ans: $\dfrac{\sqrt3}6$
 
 === 34.6.21
-zh: 梯形 $ABCD$ 的兩平行邊 $AB=33$，$CD=21$，其餘兩邊長為 $10$ 與 $14$，$\angle A,\angle B$ 為銳角。求較短對角線的長。
-sol: 取 $A=(0,0)$、$B=(33,0)$、$D=(10,h)$、$C=(31,h)$，由 $AD=14$、$BC=10$ 解得 $h^2=96$。$AC=\sqrt{31^2+96}=\sqrt{1057}$，$BD=\sqrt{23^2+96}=25$。較短者為 $25$。
-ans: $25$（與原書相同）
+zh: 梯形 $ABCD$ 的兩平行邊為 $AB=33$ 與 $CD=21$，另外兩邊長為 $10$ 與 $14$，$\angle A,\angle B$ 都是銳角。求較短的那條對角線的長。
+sol: <p>設 $AD=10$，$BC=14$（交換兩腰只是把圖形左右翻轉，不影響對角線長）。從 $D$、$C$ 向 $AB$ 作垂線，垂足為 $E$、$F$。$\angle A,\angle B$ 是銳角，所以 $E,F$ 都在 $AB$ 上，$EF=21$，$AE+FB=33-21=12$。</p>
+<p>設 $AE=p$，高為 $h$，則 $FB=12-p$：
+$$\begin{aligned} h^2=10^2-p^2&=14^2-(12-p)^2\\ 100-p^2&=52+24p-p^2\\ p&=2 \end{aligned}$$
+所以 $h^2=96$，$AE=2$，$FB=10$。</p>
+<p>兩條對角線：
+$$\begin{aligned} AC^2&=AF^2+h^2=(2+21)^2+96=625\\ BD^2&=BE^2+h^2=(10+21)^2+96=1057 \end{aligned}$$
+較短的是 $AC=25$。</p>
+ans: $25$
 
 === 34.6.22
 zh: 矩形 $ABCD$ 中 $AB=6$，$AD=30$，$G$ 為 $AD$ 中點。把 $AB$ 向 $B$ 外延長 $2$ 單位至 $E$，$F$ 為 $ED$ 與 $BC$ 的交點。求四邊形 $BFDG$ 的面積。
-sol: 取 $A=(0,0)$、$B=(6,0)$、$D=(0,30)$、$G=(0,15)$、$E=(8,0)$。$F=(6,\tfrac{15}2)$。鞋帶公式得面積 $=\dfrac{135}{2}$。
-ans: $\dfrac{135}{2}$（與原書相同）
+sol: <p>$BF$ 在 $BC$ 上、$GD$ 在 $AD$ 上，$BC\parallel AD$，所以 $BFDG$ 是梯形，兩底為 $BF$ 與 $GD$，高為 $AB=6$。$GD=15$，只要求 $BF$。</p>
+<p>$BF\parallel AD$，所以 $\triangle EBF\sim\triangle EAD$：
+$$\dfrac{BF}{AD}=\dfrac{EB}{EA}=\dfrac2{2+6}=\dfrac14\quad\Rightarrow\quad BF=\dfrac{30}4=\dfrac{15}2.$$</p>
+<p>梯形面積為
+$$\dfrac12\left(\dfrac{15}2+15\right)\cdot6=\dfrac{135}2.$$</p>
+ans: $\dfrac{135}{2}$
 
 === 34.6.23
-zh: 梯形 $ABCD$ 的底為 $AB$、$CD$，對角線交於 $K$。已知 $AB=9$，$DC=12$，$[\triangle AKD]=24$。求梯形面積。
-sol: 由相似三角形 $\dfrac{KD}{KB}=\dfrac{KC}{KA}=\dfrac43$，得 $[AKB]=18$，$[BKC]=24$，$[CKD]=32$。梯形面積為 $24+18+24+32=98$。
-ans: $98$（與原書相同）
+zh: 梯形 $ABCD$ 的兩底為 $AB$、$CD$，對角線交於 $K$。已知 $AB=9$，$DC=12$，$\triangle AKD$ 的面積為 $24$。求梯形 $ABCD$ 的面積。
+sol: <p>$AB\parallel CD$，所以 $\triangle AKB\sim\triangle CKD$，$BK:KD=AK:KC=9:12=3:4$。</p>
+<p>接下來都用「高相同，面積比等於底的比」：</p>
+<ul>
+<li>$\triangle AKB$ 與 $\triangle AKD$ 的底 $BK$、$KD$ 在同一直線上，$[AKB]=\dfrac34\cdot24=18$。</li>
+<li>$\triangle CKD$ 與 $\triangle AKD$ 的底 $KC$、$AK$ 在同一直線上，$[CKD]=\dfrac43\cdot24=32$。</li>
+<li>$\triangle BKC$ 與 $\triangle AKB$ 的底 $KC$、$AK$ 在同一直線上，$[BKC]=\dfrac43\cdot18=24$。</li>
+</ul>
+<p>梯形面積為 $24+18+32+24=98$。</p>
+ans: $98$
 
 === 34.6.24
-zh: 矩形 $ABCD$ 中 $AB=3$，$BC=11$。矩形 $AECF$ 中 $AF=7$，$FC=9$，兩矩形共用對角線 $AC$（如圖）。兩矩形內部共同的陰影區域面積為 $\dfrac mn$（既約），求 $m+n$。
-sol: 取 $A=(0,0)$、$C=(3,11)$，解得 $F=\left(\dfrac{84}{13},\dfrac{35}{13}\right)$、$E=\left(-\dfrac{45}{13},\dfrac{108}{13}\right)$。$AF\parallel EC$，斜率 $\tfrac5{12}$；兩平行線在 $0\le x\le3$ 間的鉛直距離為 $\dfrac{39}{4}$。故陰影面積 $=3\cdot\dfrac{39}4=\dfrac{117}4$，$m+n=121$。
-ans: $121$（本人計算；原書答案為 $109$，兩者不一致，請再核對原書圖形與題意）
+zh: 矩形 $ABCD$ 中 $AB=3$，$BC=11$。矩形 $AECF$ 中 $AF=7$，$FC=9$，兩矩形共用對角線 $AC$，其中 $F$ 與 $D$ 在直線 $AC$ 的同一側，$E$ 與 $B$ 在另一側。兩矩形內部共同區域的面積為 $\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。
+sol: <p>設 $FC$ 與 $AD$ 交於 $H$，$AE$ 與 $BC$ 交於 $K$。$AD\parallel BC$，$FC\parallel AE$，所以共同區域 $AKCH$ 是平行四邊形；以 $AH$ 為底，高為 $AB=3$。只要求 $AH$。</p>
+<p><b>找相似。</b>$\triangle AFH$ 在 $F$ 為直角，$\triangle CDH$ 在 $D$ 為直角，$H$ 處是對頂角，所以 $\triangle AFH\sim\triangle CDH$，
+$$\dfrac{AH}{CH}=\dfrac{FH}{DH}=\dfrac{AF}{CD}=\dfrac73.$$</p>
+<p><b>設未知數。</b>令 $CH=3u$，$DH=3v$，則 $AH=7u$，$FH=7v$。
+$$\begin{aligned} AD&=AH+HD: & 7u+3v&=11\\ FC&=FH+HC: & 3u+7v&=9 \end{aligned}$$
+第一式乘 $7$ 減去第二式乘 $3$：$40u=77-27=50$，$u=\dfrac54$，所以 $AH=\dfrac{35}4$。（$v=\dfrac34$，$DH=\dfrac94$，$CH=\dfrac{15}4$，符合 $CD^2+DH^2=9+\dfrac{81}{16}=\dfrac{225}{16}=CH^2$。）</p>
+<p>共同區域面積為 $\dfrac{35}4\cdot3=\dfrac{105}4$，$m+n=105+4=109$。</p>
+ans: $109$
 
 === 34.6.25
-zh: 矩形地板長寬為整數 $a,b$，$b>a$。畫家在地板上畫一個矩形，邊與地板平行；未被畫的部分形成寬 $1$ 呎的邊框，且佔地板面積的一半。有幾組有序數對 $(a,b)$？
-sol: 由 $ab=2(a-2)(b-2)$ 化為 $(a-4)(b-4)=8$。因 $b>a$ 且 $a\ge5$，得 $(a,b)=(5,12)$、$(6,8)$，共 $2$ 組。
-ans: $2$（與原書相同）
+zh: 一塊長方形地板的兩邊長為 $a$ 呎與 $b$ 呎，$a,b$ 為正整數且 $b\gt a$。畫家在地板上塗一個長方形，它的邊與地板的邊平行；沒塗到的部分是圍在四周、寬 $1$ 呎的邊框，面積佔整個地板的一半。有序數對 $(a,b)$ 有幾種可能？
+sol: <p>四周各留 $1$ 呎，所以塗色的長方形是 $a-2$ 乘 $b-2$，面積佔一半：
+$$\begin{aligned} ab&=2(a-2)(b-2)\\ ab&=2ab-4a-4b+8\\ ab-4a-4b+8&=0\\ (a-4)(b-4)&=8 \end{aligned}$$
+（最後一步是兩邊加 $8$，因為 $(a-4)(b-4)=ab-4a-4b+16$。）</p>
+<p>塗色部分存在，$a\gt2$ 且 $b\gt2$，所以 $a-4$、$b-4$ 都大於 $-2$。若兩數都是負的，只能都是 $-1$，乘積是 $1$ 不是 $8$。因此兩數都是正的，又 $a-4\lt b-4$：</p>
+<ul>
+<li>$1\times8$：$(a,b)=(5,12)$；</li>
+<li>$2\times4$：$(a,b)=(6,8)$。</li>
+</ul>
+<p>共 $2$ 種。</p>
+ans: $2$
 
 === 34.6.26
-zh: 梯形 $ABCD$ 中 $AB\parallel DC$，$E$ 為 $BC$ 中點，$F$ 為 $DA$ 中點，四邊形 $ABEF$ 面積是 $FECD$ 的兩倍。求 $\dfrac{AB}{DC}$。
-sol: 設 $AB=p$、$DC=q$、高為 $h$。$[ABEF]=\dfrac{(3p+q)h}{8}$，$[FECD]=\dfrac{(p+3q)h}{8}$。由 $3p+q=2(p+3q)$，得 $p=5q$。
-ans: $5$（與原書相同）
+zh: 梯形 $ABCD$ 中 $AB\parallel DC$，$E$ 為 $BC$ 中點，$F$ 為 $DA$ 中點，四邊形 $ABEF$ 的面積是 $FECD$ 的兩倍。求 $\dfrac{AB}{DC}$。
+sol: <p>設 $AB=p$，$DC=q$。$FE$ 是兩腰中點的連線（梯形的中線），所以 $FE$ 平行於兩底，$FE=\dfrac{p+q}2$，並且把梯形的高平分成相等的兩段，設每段為 $h$。</p>
+<p>$ABEF$ 與 $FECD$ 都是高為 $h$ 的梯形，高相同時面積比就是「上底加下底」的比：
+$$\begin{aligned} p+\dfrac{p+q}2&=2\left(\dfrac{p+q}2+q\right)\\ 3p+q&=2p+6q\\ p&=5q \end{aligned}$$</p>
+<p>所以 $\dfrac{AB}{DC}=5$。</p>
+ans: $5$
 
 === 34.6.27
-zh: 矩形紙片 $ABCD$ 摺疊，使角 $B$ 落在 $AD$ 上的點 $B'$，摺痕為 $EF$（$E$ 在 $AB$ 上，$F$ 在 $CD$ 上）。已知 $AE=8$，$BE=17$，$CF=3$。矩形周長為 $\dfrac mn$（既約），求 $m+n$。
-sol: $AB=25$。$EB'=EB=17$，故 $AB'=\sqrt{17^2-8^2}=15$。設 $BC=h$，$F=(22,h)$（$CF=3$）。由 $FB=FB'$ 得 $h=\dfrac{70}{3}$，周長 $=2(25+\tfrac{70}3)=\dfrac{290}3$，$m+n=293$。
-ans: $293$（與原書相同）
+zh: 矩形紙片 $ABCD$ 摺疊後，角 $B$ 落在邊 $AD$ 上的點 $B'$，摺痕為 $EF$，$E$ 在 $AB$ 上，$F$ 在 $CD$ 上。已知 $AE=8$，$BE=17$，$CF=3$。矩形 $ABCD$ 的周長為 $\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。
+sol: <p>$AB=8+17=25$，只差另一邊 $AD$。</p>
+<p><b>求 $AB'$。</b>摺疊後長度不變，$EB'=EB=17$。直角三角形 $AEB'$ 中，$AB'=\sqrt{17^2-8^2}=15$。</p>
+<p><b>用 $F$ 列式。</b>$F$ 在摺痕上，所以 $FB=FB'$。設 $BC=AD=y$。</p>
+<ul>
+<li>直角三角形 $BCF$：$FB^2=y^2+3^2$。</li>
+<li>直角三角形 $B'DF$：$DF=25-3=22$，$DB'=y-15$，$FB'^2=22^2+(y-15)^2$。</li>
+</ul>
+<p>兩者相等：
+$$\begin{aligned} y^2+9&=484+y^2-30y+225\\ 30y&=700\\ y&=\dfrac{70}3 \end{aligned}$$</p>
+<p>周長為 $2\left(25+\dfrac{70}3\right)=\dfrac{290}3$，$m+n=290+3=293$。</p>
+ans: $293$
 
 === 34.6.28
-zh: 凸四邊形 $KLMN$ 中 $MN\perp KM$，$KL\perp LN$，$MN=65$，$KL=28$。過 $L$ 且垂直於 $KN$ 的直線與對角線 $KM$ 交於 $O$，$KO=8$。求 $MO$。
-sol: $K,L,M$ 皆在以 $KN$ 為直徑的圓上。由 $O$ 的坐標與 $KM$ 的長度 $p$ 之關係，得 $p=KM=98$。故 $MO=KM-KO=98-8=90$。
-ans: $90$（與原書相同）
+zh: 凸四邊形 $KLMN$ 中，邊 $MN$ 垂直於對角線 $KM$，邊 $KL$ 垂直於對角線 $LN$，$MN=65$，$KL=28$。過 $L$ 且垂直於 $KN$ 的直線與對角線 $KM$ 交於 $O$，$KO=8$。求 $MO$。
+sol: <p>設過 $L$ 的垂線與 $KN$ 交於 $H$。關鍵是把 $KH\cdot KN$ 用兩種方法表示。</p>
+<p><b>第一種。</b>$\triangle KLN$ 在 $L$ 為直角，$LH$ 是斜邊 $KN$ 上的高，所以
+$$KH\cdot KN=KL^2=28^2=784.$$</p>
+<p><b>第二種。</b>$O$ 在 $LH$ 上，$\triangle KHO$ 在 $H$ 為直角；$\triangle KMN$ 在 $M$ 為直角；兩者共用 $\angle MKN$，所以 $\triangle KHO\sim\triangle KMN$：
+$$\dfrac{KH}{KM}=\dfrac{KO}{KN}\quad\Rightarrow\quad KH\cdot KN=KO\cdot KM=8\,KM.$$</p>
+<p>兩式相等，$8\,KM=784$，$KM=98$，所以 $MO=KM-KO=98-8=90$。（$MN=65$ 用不到。）</p>
+ans: $90$
 
 === 34.6.29
-zh: 正方形 $ABCD$ 邊長為 $1$。矩形 $JKHG$ 與 $EBCF$ 全等。求 $BE$。
-sol: 本題依賴圖形，文字無法唯一重建，本人未能獨立核對。依原書答案為 $2-\sqrt3$。
-ans: $2-\sqrt3$（依原書；未獨立核對）
+zh: 正方形 $ABCD$ 邊長為 $1$。$E$ 在 $AB$ 上、$F$ 在 $CD$ 上，$EBCF$ 是矩形。另一個矩形 $JKHG$ 斜放在矩形 $AEFD$ 內，$J$ 在 $AE$ 上，$K$ 在 $EF$ 上，$H$ 在 $FD$ 上，$G$ 在 $DA$ 上（如圖），其中 $JK$ 是短邊。已知矩形 $JKHG$ 與 $EBCF$ 全等，求 $BE$。
+sol: <p>設 $BE=x$。矩形 $EBCF$ 的兩邊是 $x$ 與 $1$，所以全等的矩形 $JKHG$ 中 $JK=GH=x$，$JG=KH=1$。再設 $AJ=p$，$AG=q$。</p>
+<p><b>找相似。</b>$\angle KJG=90^\circ$，所以 $\angle EJK=90^\circ-\angle AJG=\angle AGJ$，又 $\angle E=\angle A=90^\circ$，因此 $\triangle EJK\sim\triangle AGJ$，相似比是 $JK:GJ=x:1$，得 $EJ=xq$，$EK=xp$。</p>
+<p>角落 $D$ 的 $\triangle DGH$ 也是如此：$\angle JGH=90^\circ$，所以 $\angle DGH=90^\circ-\angle AGJ=\angle AJG$，$\triangle DGH\sim\triangle AJG$，相似比 $GH:JG=x:1$，得 $DG=xp$。</p>
+<p><b>用正方形的兩邊列式。</b>
+$$\begin{aligned} AD&=AG+GD: & q+xp&=1\\ AB&=AJ+JE+EB: & p+xq+x&=1 \end{aligned}$$
+再加上直角三角形 $AJG$ 的 $p^2+q^2=1$。</p>
+<p><b>解方程。</b>第一式給 $xp=1-q$，兩邊乘 $(1+q)$：
+$$xp(1+q)=1-q^2=p^2\quad\Rightarrow\quad x(1+q)=p.$$
+第二式就是 $p+x(1+q)=1$，代入得 $p+p=1$，$p=\dfrac12$。</p>
+<p>於是 $q=\sqrt{1-\dfrac14}=\dfrac{\sqrt3}2$，
+$$x=\dfrac{1-q}p=2\left(1-\dfrac{\sqrt3}2\right)=2-\sqrt3.$$</p>
+ans: $2-\sqrt3$
