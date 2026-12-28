@@ -93,7 +93,7 @@ sol: <p><b>邊長 $\sqrt5$ 是怎麼來的。</b>若一條邊橫向走 $a$ 格�
 ans: $8$
 
 === 8.8
-zh: $5\times5$ 的方格表正中央的一格（第 $3$ 列第 $3$ 行）塗成黑色，如下圖。由格線圍成的正方形有 $1\times1$ 到 $5\times5$ 各種大小，其中有多少個包含中央的黑色方格？<br><svg width="152" height="152" viewBox="-1 -1 152 152"><rect x="60" y="60" width="30" height="30" fill="currentColor"/><path d="M0 0H150M0 30H150M0 60H150M0 90H150M0 120H150M0 150H150M0 0V150M30 0V150M60 0V150M90 0V150M120 0V150M150 0V150" stroke="currentColor" fill="none"/></svg>
+zh: $5\times5$ 的方格表正中央的一格（第 $3$ 列第 $3$ 行）塗成黑色，如下圖。由格線圍成的正方形有 $1\times1$ 到 $5\times5$ 各種大小，其中有多少個包含中央的黑色方格？<br><svg width="152" height="152" style="background:#fff" viewBox="-1 -1 152 152"><rect x="60" y="60" width="30" height="30" fill="#000"/><path d="M0 0H150M0 30H150M0 60H150M0 90H150M0 120H150M0 150H150M0 0V150M30 0V150M60 0V150M90 0V150M120 0V150M150 0V150" stroke="#333" fill="none"/></svg>
 sol: <p>依邊長 $k$ 分類，先只看橫向：正方形佔連續的 $k$ 行，而且要包含第 $3$ 行。</p>
 <ul>
 <li>$k=1$：只有第 $3$ 行，$1$ 種。</li>
@@ -107,7 +107,7 @@ $$1^2+2^2+3^2+2^2+1^2=19 .$$
 ans: $19$
 
 === 8.9
-zh: $5\times5$ 的方格表正中央的一格（第 $3$ 列第 $3$ 行）塗成黑色，如下圖。由格線圍成的矩形（包含正方形）中，有多少個包含中央的黑色方格？<br><svg width="152" height="152" viewBox="-1 -1 152 152"><rect x="60" y="60" width="30" height="30" fill="currentColor"/><path d="M0 0H150M0 30H150M0 60H150M0 90H150M0 120H150M0 150H150M0 0V150M30 0V150M60 0V150M90 0V150M120 0V150M150 0V150" stroke="currentColor" fill="none"/></svg>
+zh: $5\times5$ 的方格表正中央的一格（第 $3$ 列第 $3$ 行）塗成黑色，如下圖。由格線圍成的矩形（包含正方形）中，有多少個包含中央的黑色方格？<br><svg width="152" height="152" style="background:#fff" viewBox="-1 -1 152 152"><rect x="60" y="60" width="30" height="30" fill="#000"/><path d="M0 0H150M0 30H150M0 60H150M0 90H150M0 120H150M0 150H150M0 0V150M30 0V150M60 0V150M90 0V150M120 0V150M150 0V150" stroke="#333" fill="none"/></svg>
 sol: <p>矩形由左、右兩條垂直格線與上、下兩條水平格線決定。</p>
 <p>垂直格線共有 $6$ 條，中央那一格的左側有 $3$ 條（包含它的左邊界），右側也有 $3$ 條。矩形要包含中央格，左邊界必須取左側 $3$ 條之一，右邊界必須取右側 $3$ 條之一，共 $3\times3=9$ 種。</p>
 <p>水平格線也是上面 $3$ 條、下面 $3$ 條，上、下邊界共有 $3\times3=9$ 種。兩個方向可以各自選擇，所以共有 $9\times9=81$ 個。</p>
