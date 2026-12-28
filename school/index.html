@@ -17,9 +17,9 @@
 .gp{border-top:2px solid var(--c);overflow:visible}.ln{min-height:46px}.ln+.ln{border-top:1px solid var(--line)}
 .hd>span,.lb{position:sticky;left:0;z-index:3;background:var(--surface)}.lb{display:grid;grid-template-columns:44px 1fr;align-items:center;padding:4px 8px 4px 14px;font-size:.88rem;line-height:1.35}.lb b{color:var(--c);font-size:1.05rem}.lb small{display:block;color:var(--mut)}
 .tk{position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/12))}
-.bar{position:absolute;top:7px;bottom:7px;border:0;border-right:2px solid var(--surface);border-radius:5px;padding:0;font:700 .86rem/1 inherit;font-family:inherit;color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface));cursor:pointer;overflow:hidden;white-space:nowrap}
-.us .bar{color:var(--mut);background:var(--soft);font-weight:500;font-size:.82rem}.bar:hover,.bar:focus-visible,.bar.pin{outline:2px solid var(--c);outline-offset:-1px;z-index:2}.bar.on{background:var(--now);color:var(--surface)}.bar.wd{text-indent:6px}.bar.nr{overflow:visible}
-.bar.ex,.lg .ex{background:var(--c)}.bar.off,.us .bar.off,.lg .off{background:repeating-linear-gradient(135deg,var(--line) 0 4px,var(--soft) 4px 8px)}.nowl{position:absolute;top:0;bottom:0;width:2px;background:var(--now);z-index:2;pointer-events:none}
+.tbar{position:absolute;top:7px;bottom:7px;border:0;border-right:2px solid var(--surface);border-radius:5px;padding:0;font:700 .86rem/1 inherit;font-family:inherit;color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface));cursor:pointer;overflow:hidden;white-space:nowrap}
+.us .tbar{color:var(--mut);background:var(--soft);font-weight:500;font-size:.82rem}.tbar:hover,.tbar:focus-visible,.tbar.pin{outline:2px solid var(--c);outline-offset:-1px;z-index:2}.tbar.on{background:var(--now);color:var(--surface)}.tbar.wd{text-indent:6px}.tbar.nr{overflow:visible}
+.tbar.ex,.lg .ex{background:var(--c)}.tbar.off,.us .tbar.off,.lg .off{background:repeating-linear-gradient(135deg,var(--line) 0 4px,var(--soft) 4px 8px)}.nowl{position:absolute;top:0;bottom:0;width:2px;background:var(--now);z-index:2;pointer-events:none}
 .lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.88rem;color:var(--mut)}.lg i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.lg .ex{background:var(--tw)}.lg .on{background:var(--now)}
 #tip{position:fixed;z-index:50;width:max-content;max-width:min(320px,calc(100vw - 16px));background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgb(0 0 0/.22);padding:12px 16px;line-height:1.55}#tip>*{display:block}#tip[hidden]{display:none}#tip ul{margin:6px 0;padding:0;list-style:none}
 @media(max-width:700px){.tl{min-width:900px;--lw:128px}.lb{grid-template-columns:36px 1fr;padding-left:8px}}
@@ -82,7 +82,7 @@ const pos=d=>{const i=MO.indexOf(d.getMonth()+1);return d>=new Date(2027,7,1)?10
 const dd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 let TIP=[];
 function timeline(){TIP=[];
-  const USA=window.USA,box=(l,w,t,on,tip,c='')=>`<button class="bar ${c}${on?' on':''}${w<2?' nr':w>=4?' wd':''}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" data-tip="${TIP.push(tip)-1}" aria-label="${esc(tip.t)}，${esc(tip.d)}">${t}</button>`;
+  const USA=window.USA,box=(l,w,t,on,tip,c='')=>`<button class="tbar ${c}${on?' on':''}${w<2?' nr':w>=4?' wd':''}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" data-tip="${TIP.push(tip)-1}" aria-label="${esc(tip.t)}，${esc(tip.d)}">${t}</button>`;
   const kc=U=>U.map((u,i)=>{const n=U[i+1],l=pos(monday(u.w[0])),r=n&&n.w[0]<=u.w[1]?pos(monday(n.w[0])):pos(new Date(+CAL.friday(u.w[1])+DAY));return box(l,r-l,u.n,isNow(u.w),u)}).join('');
   const gr=g=>['康橋',G[g].course,kc(G[g].units.map(u=>({n:u.n.replace('Unit ','U'),w:u.w,t:u.n+' '+u.t,d:range(...u.w),li:u.mods.map(m=>`<a href="${study(g,m[0])}">${m[2]}</a>`),go:['小考與單元考',`study.html#${g}-${u.id}`]})))];
   const co=(h,i)=>{const x=CO[h].list[i];return ['康橋',x.n,kc(x.units.map(u=>({n:(u[0].match(/^(U|Ch )[\d–/]+/)||['複習'])[0].replace('Ch ','Ch'),w:[u[1],u[2]],t:u[0],d:range(u[1],u[2]),li:u[3].map(esc)})))]};
@@ -213,12 +213,12 @@ function show(){
   document.title=($('#main h1')?.textContent||'進度總覽')+'｜數學教學網頁';
   const el=document.getElementById(h);scrollTo(0,el?el.getBoundingClientRect().top+scrollY-90:0);
   pin=null;const y=$('.year'),n=$('.mo .cur');if(n)y.scrollLeft=Math.max(0,n.offsetLeft-(innerWidth<700?135:y.clientWidth*.45))}
-for(const ev of ['mouseover','focusin'])document.addEventListener(ev,e=>{if(pin)return;const b=e.target.closest('.bar');if(b)showTip(b);else if(e.target.closest('#tip'))clearTimeout(tipT);else{clearTimeout(tipT);tipT=setTimeout(hideTip,180)}});
+for(const ev of ['mouseover','focusin'])document.addEventListener(ev,e=>{if(pin)return;const b=e.target.closest('.tbar');if(b)showTip(b);else if(e.target.closest('#tip'))clearTimeout(tipT);else{clearTimeout(tipT);tipT=setTimeout(hideTip,180)}});
 addEventListener('scroll',()=>hideTip(),{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
 const close=()=>{if(!$('#view').classList.contains('on'))return;$('#view').classList.remove('on');$('#vf').contentWindow.location.replace('about:blank');document.body.style.overflow=''},back=()=>history.state?.v?history.back():close();
 addEventListener('popstate',close);addEventListener('hashchange',()=>{close();show()});$('#back').onclick=back;addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#view').classList.contains('on'))back()});
 document.addEventListener('click',e=>{
-  const bar=e.target.closest('.bar');if(bar){const same=pin===bar;hideTip();if(!same){showTip(bar);pin=bar;bar.classList.add('pin')}return}if(!e.target.closest('#tip'))hideTip();
+  const bar=e.target.closest('.tbar');if(bar){const same=pin===bar;hideTip();if(!same){showTip(bar);pin=bar;bar.classList.add('pin')}return}if(!e.target.closest('#tip'))hideTip();
   const g=e.target.closest('[data-g]');if(g){cf=+g.dataset.g;const y=scrollY;show();scrollTo(0,y);return}
   const k=e.target.closest('[data-k]');if(k){const p=k.parentElement.parentElement;p.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b===k));p.querySelectorAll('[data-kv]').forEach(v=>v.hidden=v.dataset.kv!==k.dataset.k);return}
   const a=e.target.closest('a[data-v]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();document.documentElement.style.setProperty('--hd',$('header.top').getBoundingClientRect().bottom+'px');$('#vt').textContent=a.dataset.v;$('#vf').contentWindow.location.replace(a.href);$('#view').classList.add('on');document.body.style.overflow='hidden';if(!history.state?.v)history.pushState({v:1},'');$('#back').focus()}});

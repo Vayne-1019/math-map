@@ -91,7 +91,7 @@ mjx-container.mwide { display: block; max-width: 100%; overflow-x: auto; overflo
 .gate p { margin: 0; color: var(--muted); font-size: .95rem; }
 .gate ul { list-style: none; margin: 0; padding: 0; }
 .gate li { border-top: 1px solid var(--line); }
-.gate li a { display: block; padding: 9px 0; }
+.gate li a { display: block; padding: 9px 0; } .gate li.ln3 { display: flex; gap: 18px; }
 @media (min-width: 880px) { /* 三塊共用同一組列高，分隔線才會對齊 */
   .doors:has(.gate) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 0 16px; }
   .gate { display: grid; grid-row: span 8; grid-template-rows: subgrid; gap: 0; align-content: start; }
@@ -989,7 +989,7 @@ function viewHome() {
   ${resumeBox()}
   <div class="doors">
     <section class="gate" style="--dc:var(--dA)"><h2><a href="#map">競賽數學</a></h2><p>代數、數論、組合、幾何，從 AMC 8 到 IMO。</p>
-      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="own/angle-c.html">一題多解：求角 C 的六種作法</a></li><li><a href="school/index.html#contest">AMC 8</a>、<a href="#amc">AMC 10</a>、<a href="#amc12">AMC 12</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
+      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="own/angle-c.html">一題多解：求角 C 的六種作法</a></li><li class="ln3"><a href="school/index.html#contest">AMC 8</a><a href="#amc">AMC 10</a><a href="#amc12">AMC 12</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
     <section class="gate" style="--dc:var(--dG)"><h2><a href="school/index.html#intl">國際學校</a></h2><p>學校現在上到哪裡，每章重點與模擬考。</p>
       <ul><li><a href="school/index.html#intl">全年進度總覽</a></li><li><a href="school/study.html">G7 到 G9 學習站</a></li><li><a href="school/index.html#G10">康橋 G10 到 G12</a></li><li><a href="school/index.html#AP">AP 微積分 AB／BC</a></li><li><a href="school/index.html#us">台北美國學校</a></li></ul></section>
     <section class="gate" style="--dc:var(--dC)"><h2><a href="school/index.html#tw">國內學校</a></h2><p>國中六冊章節、段考範圍、各校進度。</p>
