@@ -1,0 +1,54 @@
+# H1 | Patterns with Rational Numbers | 有理數加深：循環小數與巧算
+> 把有理數算得又快又準：循環小數換回分數、一長串分數相加時找出可以抵消的部分。
+@voc
+repeating decimal | 循環小數
+terminating decimal | 有限小數
+prime factorization | 質因數分解
+telescoping sum | 裂項相消
+@les H1.1 | Repeating Decimals as Fractions | 循環小數化成分數
+- 先看一位循環：$x=0.777\ldots$，乘以 $10$ 得 $10x=7.777\ldots$。兩式相減，小數部分抵消，$9x=7$，所以 $x=\dfrac79$。
+- 兩位循環就乘以 $100$，相減後得到 $99x$；三位循環乘以 $1000$，得到 $999x$。
+- 小數點後先有不循環的數字時，先讓兩式的循環部分對齊再相減。
+? 把 $0.2454545\ldots$ 化成最簡分數。
+= 設 $x=0.2454545\ldots$。$10x=2.454545\ldots$，$1000x=245.454545\ldots$
+= 循環部分對齊了，相減：$990x=243$
+= $x=\dfrac{243}{990}=\dfrac{27}{110}$
+~ R(243,990) == R(27,110)
+~ R(2,10)+R(45,990) == R(27,110)
+@les H1.2 | Terminating or Repeating? | 不用除就知道會不會循環
+- 有限小數可以寫成分母是 $10,100,1000,\ldots$ 的分數。這些分母的質因數只有 $2$ 和 $5$。
+- 所以先約成最簡分數，再看分母：質因數只有 $2$、$5$ 就是有限小數；有其他質因數就會循環。
+- 有限小數的位數，等於分母中 $2$ 和 $5$ 的次數裡較大的那個。
+? $\dfrac{21}{120}$ 是有限小數還是循環小數？如果是有限小數，有幾位？
+= 先約分：$\dfrac{21}{120}=\dfrac{7}{40}$
+= $40=2^3\times5$，只有 $2$ 和 $5$，所以是有限小數。
+= 次數是 $3$ 和 $1$，較大的是 $3$，所以有三位：$\dfrac7{40}=0.175$。
+~ R(21,120) == R(7,40)
+~ R(7,40) == R(175,1000)
+@les H1.3 | Telescoping Sums | 裂項相消
+- 從最小的例子看：$\dfrac12-\dfrac13=\dfrac{3-2}{2\times3}=\dfrac1{2\times3}$。反過來用，就能把一個分數拆成兩個分數相減。
+- 一般的寫法是 $\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}$。
+- 分母的兩個數差 $2$ 時，$\dfrac11-\dfrac13=\dfrac{2}{1\times3}$，分子多了 $2$，所以要再乘 $\dfrac12$。
+? 計算 $\dfrac1{1\times2}+\dfrac1{2\times3}+\dfrac1{3\times4}+\cdots+\dfrac1{19\times20}$。
+= 每一項拆開：$\left(1-\dfrac12\right)+\left(\dfrac12-\dfrac13\right)+\cdots+\left(\dfrac1{19}-\dfrac1{20}\right)$
+= 中間的 $-\dfrac12$ 和 $+\dfrac12$ 等等兩兩抵消，只留下頭和尾。
+= $1-\dfrac1{20}=\dfrac{19}{20}$
+~ sum(R(1,i*(i+1)) for i in range(1,20)) == R(19,20)
+@err
+- $0.3666\ldots=\dfrac{36}{99}$ => 只有 $6$ 循環，要先對齊：$100x-10x=33$，$x=\dfrac{33}{90}=\dfrac{11}{30}$
+- $\dfrac{6}{15}$ 的分母有 $3$，所以循環 => 要先約分：$\dfrac6{15}=\dfrac25=0.4$，是有限小數
+- $\dfrac1{3\times5}=\dfrac13-\dfrac15$ => $\dfrac13-\dfrac15=\dfrac2{15}$，所以要乘 $\dfrac12$
+@ext
+#0 計算 $\dfrac1{1\times3}+\dfrac1{3\times5}+\dfrac1{5\times7}+\cdots+\dfrac1{17\times19}$。
+! $\dfrac9{19}$
+! 每一項是 $\dfrac12\left(\dfrac1n-\dfrac1{n+2}\right)$。相加後只留頭尾：$\dfrac12\left(1-\dfrac1{19}\right)=\dfrac9{19}$。
+~ sum(R(1,i*(i+2)) for i in range(1,18,2)) == R(9,19)
+#0 把 $\dfrac37$ 寫成小數，小數點後第 $100$ 位是多少？
+! $5$
+! $\dfrac37=0.428571428571\ldots$，每 $6$ 位循環一次。$100=6\times16+4$，所以看循環節的第 $4$ 位，是 $5$。
+~ (3*10**100//7) % 10 == 5
+#0 最簡分數 $\dfrac{n}{30}$（$n$ 是 $1$ 到 $29$ 的整數）中，有幾個可以化成有限小數？
+! $0$ 個
+! 最簡分數的分母就是 $30=2\times3\times5$，有質因數 $3$，一定循環。如果不要求 $\dfrac n{30}$ 已經最簡，$n$ 是 $3$ 的倍數時才能約掉 $3$，那樣有 $9$ 個。
+~ len([i for i in range(1,30) if gcd(i,30)==1 and 30%3!=0]) == 0
+~ len([i for i in range(1,30) if set(factorint(R(i,30).q)) <= {2,5}]) == 9

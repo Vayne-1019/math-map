@@ -19,7 +19,7 @@ import sys
 PAGE = "math-map.html"
 STATIC = ["curric.js", "board.js"]
 SCHOOL = ["school/index.html", "school/study.html"]
-LAZY = sorted(glob.glob("books/*.js")) + ["bank/zh.js", "amc/course.js"]
+LAZY = sorted(glob.glob("books/*.js")) + ["bank/zh.js", "amc/course.js", "school/hub/contests.js"]
 
 
 def short_hash(path):

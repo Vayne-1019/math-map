@@ -1,4 +1,4 @@
-/* 畫板：工具分組仿動態幾何軟體的做法（點／線／作圖／圓／變換／量測／顯示），
+/* 畫板：工具分組仿動態幾何軟體的做法（手寫／點／線／作圖／圓與曲線／函數／變換／量測／顯示），
    支援滾輪與雙指縮放、拖曳空白處平移；可以把書上的 SVG 附圖匯入成可拖動的圖。
    GeoBoard.mount(container, { svg })  → 回傳 { board, destroy } */
 (function () {
@@ -8,15 +8,51 @@
 
   const GROUPS = [
     { g: '移動', tools: [['move', '移動', '拖動點；拖空白處可移動畫面，Ctrl＋滾輪或雙指縮放。']] },
+    { g: '手寫', tools: [['pen', '筆', '按住滑鼠左鍵寫字；平板可以用觸控筆或手指。'], ['marker', '螢光筆', '按住拖動，畫半透明的粗線。'], ['eraser', '橡皮擦', '按住拖過筆跡，一次擦掉一整筆。'], ['inksel', '選取移動', '框住筆跡或點一筆，再拖動它；按 Delete 刪除，點顏色可以換色。']] },
     { g: '點', tools: [['point', '點', '點一下放一個點；點在線或圓上會黏在上面。'], ['intersect', '交點', '點兩個物件（線、圓）。'], ['midpoint', '中點', '點兩個點。']] },
-    { g: '線', tools: [['segment', '線段', '點兩個點。'], ['line', '直線', '點兩個點。'], ['ray', '射線', '先點起點，再點方向上的一點。'], ['polygon', '多邊形', '依序點頂點，最後再點一次第一個頂點。']] },
+    { g: '線', tools: [['segment', '線段', '點兩個點。'], ['line', '直線', '點兩個點。'], ['ray', '射線', '先點起點，再點方向上的一點。'], ['polygon', '多邊形', '依序點頂點，最後再點一次第一個頂點。'], ['regpoly', '正多邊形', '點兩個點當作一條邊，再輸入邊數。']] },
     { g: '作圖', tools: [['perp', '垂線', '先點一個點，再點一條線。'], ['parallel', '平行線', '先點一個點，再點一條線。'], ['pbis', '中垂線', '點兩個點。'], ['abis', '角平分線', '依序點三個點，中間那個是頂點。'], ['tangent', '切線', '先點圓外一點，再點圓。']] },
-    { g: '圓', tools: [['circle', '圓：圓心與圓上一點', '先點圓心，再點圓上一點。'], ['circle3', '圓：過三點', '點三個點。'], ['circler', '圓：圓心與半徑', '點圓心，再輸入半徑。']] },
+    { g: '圓與曲線', tools: [['circle', '圓：圓心與圓上一點', '先點圓心，再點圓上一點。'], ['circle3', '圓：過三點', '點三個點。'], ['circler', '圓：圓心與半徑', '點圓心，再輸入半徑。'], ['ellipse', '橢圓', '先點兩個焦點，再點橢圓上一點。'], ['parabola', '拋物線', '先點焦點，再點準線。'], ['hyperbola', '雙曲線', '先點兩個焦點，再點雙曲線上一點。'], ['conic', '過五點的圓錐曲線', '點五個點。']] },
+    { g: '函數', tools: [['func', '函數圖形', '輸入 x 的式子，例如 x^2-2x、sin(x)、abs(x)。用到 a、b、k 這類字母，會自動出現滑桿。']] },
     { g: '變換', tools: [['reflectL', '對直線鏡射', '先點要鏡射的物件，再點對稱軸。'], ['reflectP', '點對稱', '先點要對稱的物件，再點對稱中心。'], ['rotate', '旋轉', '先點要旋轉的物件，再點旋轉中心，然後輸入角度。'], ['dilate', '位似', '先點物件，再點位似中心，然後輸入倍數。'], ['invert', '反演', '先點要反演的物件，再點反演圓。']] },
-    { g: '量測', tools: [['dist', '距離', '點兩個點。'], ['angle', '角度', '依序點三個點，中間那個是頂點。']] },
-    { g: '顯示', tools: [['hide', '隱藏', '點物件把它藏起來；「物件」清單裡可以再打開。'], ['label', '名稱', '點物件切換顯示名稱。']] },
+    { g: '量測', tools: [['dist', '距離', '點兩個點。'], ['angle', '角度', '依序點三個點，中間那個是頂點。'], ['area', '面積', '點多邊形或圓的內部。']] },
+    { g: '顯示', tools: [['text', '文字', '點一下要放文字的位置。'], ['del', '刪除', '點物件刪掉它，靠它做出來的物件會一起刪掉。'], ['hide', '隱藏', '點物件把它藏起來；「物件」清單裡可以再打開。'], ['label', '名稱', '點物件切換顯示名稱。']] },
   ];
   const TOOL = {}; GROUPS.forEach(g => g.tools.forEach(([k, n, h]) => { TOOL[k] = { name: n, hint: h, group: g.g }; }));
+
+  const INK = ['pen', 'marker', 'eraser', 'inksel'];
+
+  /* 函數式解析：只認數字、變數、四則、次方、絕對值與常用函數，不執行任意程式碼 */
+  const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, sqrt: Math.sqrt, abs: Math.abs, ln: Math.log, log: Math.log10, exp: Math.exp, floor: Math.floor, ceil: Math.ceil };
+  function parseFn(src) {
+    const t = src.replace(/^\s*(y|f\(x\))\s*=/, '').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/√/g, 'sqrt');
+    const tk = t.match(/\d+\.?\d*|\.\d+|[a-z]+|[-+*/^()|]|\S/gi) || [], vars = new Set(); let i = 0, bar = 0;
+    // 連在一起的字母拆成函數名或單一變數：xsin → x、sin
+    for (let k = 0; k < tk.length; k++) if (/^[a-z]{2,}$/i.test(tk[k]) && !FN[tk[k]] && tk[k] !== 'pi') { const m = tk[k].match(/^(asin|acos|atan|sin|cos|tan|sqrt|abs|ln|log|exp|floor|ceil|pi|[a-z])(.*)$/i); tk.splice(k, 1, m[1], m[2]); }
+    if (/[a-z]{4,}/i.test(t.replace(/asin|acos|atan|sin|cos|tan|sqrt|abs|ln|log|exp|floor|ceil|pi/gi, ' '))) throw new Error('看不懂這個式子');
+    const fail = () => { throw new Error('看不懂這個式子'); };
+    const starts = () => i < tk.length && (/^[\d.a-z(]/i.test(tk[i]) || (tk[i] === '|' && !bar));
+    const sum = () => { let a = prod(); while (tk[i] === '+' || tk[i] === '-') { const o = tk[i++], l = a, q = prod(); a = o === '+' ? v => l(v) + q(v) : v => l(v) - q(v); } return a; };
+    const prod = () => { let a = neg(); for (;;) { const o = tk[i]; if (o === '*' || o === '/') { i++; const l = a, q = neg(); a = o === '*' ? v => l(v) * q(v) : v => l(v) / q(v); } else if (starts()) { const l = a, q = pow(); a = v => l(v) * q(v); } else return a; } };
+    const neg = () => { if (tk[i] === '-') { i++; const q = neg(); return v => -q(v); } if (tk[i] === '+') { i++; return neg(); } return pow(); };
+    const pow = () => { const a = atom(); if (tk[i] === '^') { i++; const q = neg(); return v => Math.pow(a(v), q(v)); } return a; };
+    const group = () => { if (tk[i++] !== '(') fail(); const sv = bar; bar = 0; const q = sum(); bar = sv; if (tk[i++] !== ')') fail(); return q; };
+    const atom = () => {
+      const x = tk[i];
+      if (x === undefined) fail();
+      if (x === '(') return group();
+      if (x === '|') { i++; bar++; const q = sum(); bar--; if (tk[i++] !== '|') fail(); return v => Math.abs(q(v)); }
+      i++;
+      if (/^[\d.]/.test(x)) { const n = parseFloat(x); return () => n; }
+      if (FN[x]) { const f = FN[x]; if (tk[i] === '^') { i++; const n = atom(), q = tk[i] === '(' ? group() : atom(); return v => Math.pow(f(q(v)), n(v)); } const q = tk[i] === '(' ? group() : pow(); return v => f(q(v)); }
+      if (x === 'pi') return () => Math.PI;
+      if (x === 'e') return () => Math.E;
+      if (/^[a-z]$/i.test(x)) { if (x !== 'x') vars.add(x); return v => v[x]; }
+      return fail();
+    };
+    const f = sum(); if (i < tk.length) fail();
+    return { f, vars: [...vars], text: t.trim() };
+  }
 
   let uid = 0;
   function mount(host, opt) {
@@ -26,10 +62,11 @@
     host.innerHTML = `
       <div class="gb-groups" role="tablist">${GROUPS.map((g, i) => `<button type="button" role="tab" data-g="${i}"${i === 0 ? ' class="on"' : ''}>${g.g}</button>`).join('')}</div>
       <div class="gb-tools"></div>
+      <div class="gb-opt" hidden></div>
       <div class="gb-status" aria-live="polite"></div>
       <div class="gb-stage"><div class="gb-box"></div>
         <div class="gb-view"><button type="button" data-v="in" title="放大">＋</button><button type="button" data-v="out" title="縮小">－</button><button type="button" data-v="fit" title="回到原本的範圍">⤢</button></div></div>
-      <div class="gb-foot"><button type="button" data-a="undo">復原</button><button type="button" data-a="clear">清除</button><button type="button" data-a="list" aria-expanded="false">物件</button></div>
+      <div class="gb-foot"><button type="button" data-a="undo">復原</button><button type="button" data-a="redo">重做</button><button type="button" data-a="clear">清除</button><button type="button" data-a="list" aria-expanded="false">物件</button><button type="button" data-a="axes" aria-pressed="false">座標軸</button><button type="button" data-a="grid" aria-pressed="false">格線</button><button type="button" data-a="png">存成圖片</button></div>
       <div class="gb-list" hidden></div>`;
     const $ = s => host.querySelector(s);
     const box = $('.gb-box'); box.id = 'gbx' + (++uid);
@@ -58,7 +95,7 @@
     if (window.ResizeObserver) { ro = new ResizeObserver(resize); ro.observe(box); }
     requestAnimationFrame(resize);
 
-    let mode = 'move', picks = [], hist = [], letter = 0;
+    let mode = 'move', picks = [], hist = [], redo = [], letter = 0;
     const used = new Set();
     const nextName = () => { const s = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; for (;;) { const n = s[letter % 26] + (letter >= 26 ? Math.floor(letter / 26) : ''); letter++; if (!used.has(n)) { used.add(n); return n; } } };
     const PT = (name, col) => ({ name, size: 3.5, strokeColor: col || c.fg, fillColor: col || c.fg, label: { strokeColor: col || c.fg, fontSize: 15, cssStyle: 'font-style:italic;font-family:"Times New Roman",serif' } });
@@ -73,16 +110,126 @@
       host.querySelectorAll('.gb-groups button').forEach(x => x.classList.toggle('on', +x.dataset.g === gi));
       $('.gb-tools').innerHTML = GROUPS[gi].tools.map(([k, n]) => `<button type="button" data-m="${k}"${k === mode ? ' class="on"' : ''}>${n}</button>`).join('');
     };
-    const setMode = m => { mode = m; picks = []; host.querySelectorAll('.gb-tools button').forEach(x => x.classList.toggle('on', x.dataset.m === m)); setStatus(); };
+    const setMode = m => { mode = m; picks = []; select([]); options(); box.classList.toggle('ink', INK.includes(m)); host.querySelectorAll('.gb-tools button').forEach(x => x.classList.toggle('on', x.dataset.m === m)); setStatus(); };
 
     const isPt = o => o.elementClass === JXG.OBJECT_CLASS_POINT;
     const isLine = o => o.elementClass === JXG.OBJECT_CLASS_LINE;
     const isCirc = o => o.elementClass === JXG.OBJECT_CLASS_CIRCLE;
-    const isCurve = o => o.elementClass === JXG.OBJECT_CLASS_CURVE && o.type !== JXG.OBJECT_TYPE_ANGLE;
+    const isCurve = o => o.elementClass === JXG.OBJECT_CLASS_CURVE && o.type !== JXG.OBJECT_TYPE_ANGLE && !o.gbInk;
     const visible = o => o.visPropCalc && o.visPropCalc.visible;
     const hit = (pos, test) => { const os = Object.values(b.objects).filter(o => test(o) && visible(o) && o.hasPoint && o.hasPoint(pos[0], pos[1])); return os.find(isPt) || os[0]; };
-    const commit = els => { hist.push(els.filter(Boolean)); picks = []; setStatus(); refreshList(); };
+    const push = h => { hist.push(h); redo = []; };
+    const commit = els => { push(els.filter(Boolean)); picks = []; setStatus(); refreshList(); };
     const ask = (q, d) => { const v = window.prompt(q, d); if (v === null) return null; const x = parseFloat(String(v).replace('°', '')); return isFinite(x) ? x : null; };
+
+    /* 復原、重做：物件只是藏起來，重做時再顯示；移動類的動作自己帶 undo／redo */
+    const parts = o => [o].concat(o.borders || []);
+    const gone = os => { const was = []; os.forEach(o => parts(o).forEach(q => { was.push([q, q.visProp.visible]); q.setAttribute({ visible: false }); q.gbGone = true; })); return () => { was.forEach(([q, v]) => { q.gbGone = false; q.setAttribute({ visible: v }); }); b.update(); }; };
+    const undo1 = () => { const h = hist.pop(); if (!h) return; select([]); if (Array.isArray(h)) h.back = gone(h); else h.undo(); redo.push(h); picks = []; b.update(); setStatus(); refreshList(); };
+    const redo1 = () => { const h = redo.pop(); if (!h) return; select([]); if (Array.isArray(h)) h.back(); else h.redo(); hist.push(h); picks = []; b.update(); setStatus(); refreshList(); };
+    const erase = os => { let back = gone(os); push({ undo: () => back(), redo: () => { back = gone(os); } }); refreshList(); };
+    const withChildren = o => { const S = new Set(), go = q => { if (S.has(q) || q.elType === 'label') return; S.add(q); Object.values(q.childElements || {}).forEach(go); }; go(o); return [...S]; };
+
+    /* 手寫：書寫時先畫在最上層的 SVG，放開後變成畫板上的曲線，會跟著縮放和平移 */
+    const NS = 'http://www.w3.org/2000/svg', ink = document.createElementNS(NS, 'svg'); ink.setAttribute('class', 'gb-ink'); box.parentNode.appendChild(ink);
+    const COLORS = [['深色', c.fg], ['藍', c.accent], ['紅', '#c8322f'], ['綠', '#1f8a4c'], ['橘', '#e08a00']];
+    let color = c.fg, width = 3, sel = [], cur = null, penSeen = false;
+    const at = e => { const q = box.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; };
+    const toU = q => new JXG.Coords(JXG.COORDS_BY_SCREEN, q, b).usrCoords.slice(1);
+    const toS = (x, y) => new JXG.Coords(JXG.COORDS_BY_USER, [x, y], b).scrCoords.slice(1);
+    const strokes = () => hist.filter(Array.isArray).flat().filter(o => o && o.gbInk && !o.gbGone);
+    const scr = o => o.dataX.map((x, i) => toS(x, o.dataY[i]));
+    const segD = (q, a, z) => { const dx = z[0] - a[0], dy = z[1] - a[1], t = Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy); };
+    const near = (o, q, tol) => { const P = scr(o); return P.some((a, i) => segD(q, a, P[Math.min(i + 1, P.length - 1)]) <= tol + o.visProp.strokewidth / 2); };
+    const addStroke = (P, st) => {
+      const Q = P.map((p, i) => i && i < P.length - 1 ? [(P[i - 1][0] + 2 * p[0] + P[i + 1][0]) / 4, (P[i - 1][1] + 2 * p[1] + P[i + 1][1]) / 4] : p); if (Q.length === 1) Q.push([Q[0][0] + 0.5, Q[0][1]]);
+      const U = Q.map(toU), o = b.create('curve', [U.map(u => u[0]), U.map(u => u[1])], { strokeColor: st.color, strokeWidth: st.width, strokeOpacity: st.op, lineCap: 'round', fixed: true, highlight: false, withLabel: false, name: '', layer: st.op < 1 ? 1 : 8 });
+      o.gbInk = true; o.hasPoint = () => false; commit([o]);
+    };
+    const shift = (os, dx, dy) => { os.forEach(o => { o.dataX = o.dataX.map(x => x + dx); o.dataY = o.dataY.map(y => y + dy); }); b.fullUpdate(); };
+    const drawSel = () => { ink.innerHTML = ''; if (!sel.length) return; const P = sel.flatMap(scr), X = P.map(p => p[0]), Y = P.map(p => p[1]), x = Math.min(...X) - 8, y = Math.min(...Y) - 8; ink.innerHTML = `<rect x="${x}" y="${y}" width="${Math.max(...X) + 8 - x}" height="${Math.max(...Y) + 8 - y}" rx="4" fill="none" stroke="${c.accent}" stroke-dasharray="5 4"/>`; };
+    function select(os) { sel = os; drawSel(); }
+    const inSel = q => { const e = ink.querySelector('rect'); if (!sel.length || !e) return false; const [x, y, w, h] = ['x', 'y', 'width', 'height'].map(k => +e.getAttribute(k)); return q[0] >= x && q[0] <= x + w && q[1] >= y && q[1] <= y + h; };
+    const delSel = () => { if (!sel.length) return; const os = sel; select([]); erase(os); };
+    const stop = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+    const inkDown = e => {
+      if (!INK.includes(mode) || e.button > 0) return;
+      if (e.pointerType === 'pen') penSeen = true;
+      if (e.pointerType === 'touch' && penSeen) return;   // 用過觸控筆之後，手指改成平移畫面，手掌碰到也不會畫線
+      stop(e); box.focus({ preventScroll: true }); if (cur) return;
+      const q = at(e); cur = { id: e.pointerId, P: [q], mode };
+      try { box.setPointerCapture(e.pointerId); } catch (_) {}
+      if (mode === 'pen' || mode === 'marker') { cur.st = mode === 'pen' ? { color, width, op: 1 } : { color: color === c.fg ? '#f2c200' : color, width: width * 5, op: 0.35 }; ink.innerHTML = `<polyline fill="none" stroke="${cur.st.color}" stroke-width="${cur.st.width}" stroke-opacity="${cur.st.op}" stroke-linecap="round" stroke-linejoin="round" points="${q}"/>`; }
+      else if (mode === 'eraser') { cur.hit = []; wipe(q); }
+      else { if (!inSel(q)) select(strokes().filter(o => near(o, q, 7)).slice(-1)); cur.drag = sel.length > 0; cur.last = toU(q); cur.sum = [0, 0]; }
+    };
+    const wipe = q => strokes().filter(o => !cur.hit.includes(o) && near(o, q, 8)).forEach(o => { cur.hit.push(o); o.setAttribute({ visible: false }); });
+    const inkMove = e => {
+      if (!cur || e.pointerId !== cur.id) return; stop(e);
+      const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [], q = at(e);
+      if (cur.st) { (ev.length ? ev : [e]).map(at).forEach(p => { const l = cur.P[cur.P.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 1.2) cur.P.push(p); }); ink.firstChild.setAttribute('points', cur.P.join(' ')); }
+      else if (cur.mode === 'eraser') { const l = cur.P[0], n = Math.ceil(Math.hypot(q[0] - l[0], q[1] - l[1]) / 6) || 1; for (let i = 1; i <= n; i++) wipe([l[0] + (q[0] - l[0]) * i / n, l[1] + (q[1] - l[1]) * i / n]); cur.P[0] = q; }
+      else if (cur.drag) { const u = toU(q), dx = u[0] - cur.last[0], dy = u[1] - cur.last[1]; cur.last = u; cur.sum[0] += dx; cur.sum[1] += dy; shift(sel, dx, dy); drawSel(); }
+      else { const [a, z] = [cur.P[0], q]; cur.box = [Math.min(a[0], z[0]), Math.min(a[1], z[1]), Math.max(a[0], z[0]), Math.max(a[1], z[1])]; const k = cur.box; ink.innerHTML = `<rect x="${k[0]}" y="${k[1]}" width="${k[2] - k[0]}" height="${k[3] - k[1]}" fill="${c.accent}" fill-opacity=".08" stroke="${c.accent}"/>`; }
+    };
+    const inkUp = e => {
+      if (!cur || e.pointerId !== cur.id) return; stop(e); const k = cur; cur = null;
+      if (k.st) { ink.innerHTML = ''; addStroke(k.P, k.st); }
+      else if (k.mode === 'eraser') { if (k.hit.length) { k.hit.forEach(o => o.setAttribute({ visible: true })); erase(k.hit); } }
+      else if (k.drag) { const os = sel.slice(), [dx, dy] = k.sum; if (dx || dy) push({ undo: () => shift(os, -dx, -dy), redo: () => shift(os, dx, dy) }); }
+      else { const g = k.box; select(g ? strokes().filter(o => scr(o).some(p => p[0] >= g[0] && p[0] <= g[2] && p[1] >= g[1] && p[1] <= g[3])) : []); }
+    };
+    box.tabIndex = 0;
+    box.addEventListener('pointerdown', inkDown, true); box.addEventListener('pointermove', inkMove, true); box.addEventListener('pointerup', inkUp, true); box.addEventListener('pointercancel', inkUp, true);
+    b.on('boundingbox', drawSel);
+    host.addEventListener('keydown', e => {
+      if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      const z = (e.ctrlKey || e.metaKey) && e.key.toLowerCase();
+      if ((e.key === 'Delete' || e.key === 'Backspace') && sel.length) { e.preventDefault(); delSel(); }
+      else if (z === 'z') { e.preventDefault(); if (e.shiftKey) redo1(); else undo1(); } else if (z === 'y') { e.preventDefault(); redo1(); }
+    });
+
+    /* 拖動點或圖形也能復原 */
+    let before = null;
+    const freePts = () => Object.values(b.objects).filter(o => isPt(o) && !o.gbHelper && !o.gbGone && (o.isDraggable || o.type === JXG.OBJECT_TYPE_GLIDER)).map(o => [o, o.X(), o.Y()]);
+    const place = L => { L.forEach(([o, x, y]) => o.setPosition(JXG.COORDS_BY_USER, [x, y])); b.update(); };
+    b.on('down', () => { before = mode === 'move' ? freePts() : null; });
+    b.on('up', () => { if (!before) return; const a = before.filter(([o, x, y]) => Math.hypot(o.X() - x, o.Y() - y) > 1e-6), z = a.map(([o]) => [o, o.X(), o.Y()]); before = null; if (a.length) push({ undo: () => place(a), redo: () => place(z) }); });
+
+    /* 目前工具的選項：手寫的顏色粗細、函數輸入 */
+    const params = {};
+    const optEl = $('.gb-opt');
+    function options() {
+      const draw = INK.includes(mode) && mode !== 'eraser'; optEl.hidden = !(draw || mode === 'func');
+      if (draw) optEl.innerHTML = COLORS.map(([n, v]) => `<button type="button" class="sw${v === color ? ' on' : ''}" data-c="${v}" style="--sw:${v}" title="${n}" aria-label="${n}"></button>`).join('') + (mode === 'inksel' ? '<button type="button" data-a="delsel">刪除選取的筆跡</button>' : '<span class="sep"></span>' + [['細', 2], ['中', 3], ['粗', 6]].map(([n, v]) => `<button type="button" data-w="${v}"${v === width ? ' class="on"' : ''}>${n}</button>`).join(''));
+      if (mode === 'func') optEl.innerHTML = '<label>y = <input type="text" class="gb-fx" autocomplete="off" spellcheck="false" placeholder="a x^2 + b"></label><button type="button" data-a="fx">畫出來</button>';
+    }
+    const toggles = {};
+    const toggle = (k, on) => {
+      const T = toggles[k] || (toggles[k] = { on: false }); T.on = on === undefined ? !T.on : on;
+      if (T.on && !T.el) T.el = k === 'grid' ? [b.create('grid', [], { strokeColor: c.line, strokeOpacity: 0.55 })] : [[1, 0], [0, 1]].map(d => b.create('axis', [[0, 0], d], { strokeColor: c.muted, highlight: false, ticks: { strokeColor: c.muted, label: { strokeColor: c.muted, fontSize: 12 }, majorHeight: 8, minorTicks: 0 } }));
+      (T.el || []).forEach(o => { o.gbHelper = true; o.setAttribute({ visible: T.on }); });
+      $(`[data-a="${k}"]`).setAttribute('aria-pressed', T.on); b.update();
+    };
+    const addFn = () => {
+      const inp = optEl.querySelector('.gb-fx'), src = inp.value.trim(); if (!src) return inp.focus();
+      let p; try { p = parseFn(src); } catch (_) { return setStatus('看不懂這個式子。次方寫 x^2，根號寫 sqrt(x)，絕對值寫 abs(x)。'); }
+      const made = [], bb = b.getBoundingBox(), W = bb[2] - bb[0], H = bb[1] - bb[3];
+      p.vars.forEach(n => { if (params[n] && !params[n].gbGone) return; const k = Object.values(params).filter(o => !o.gbGone).length, y = bb[3] + H * (0.07 + 0.075 * k), x = bb[0] + W * 0.05; const o = b.create('slider', [[x, y], [x + W * 0.25, y], [-5, 1, 5]], { name: n, snapWidth: 0.1, size: 5, strokeColor: c.accent, fillColor: c.accent, baseline: { strokeColor: c.muted }, highline: { strokeColor: c.accent }, ticks: { visible: false }, label: { strokeColor: c.fg, fontSize: 14 } }); params[n] = o; made.push(o, o.baseline, o.highline); [o.baseline, o.highline].forEach(q => { q.gbHelper = true; }); });
+      const S = Object.assign({}, params), scope = { x: 0 }, col = [c.accent, c.warm, '#1f8a4c', '#7b3fb5'][hist.filter(h => Array.isArray(h) && h.some(o => o.gbName)).length % 4];
+      const g = b.create('functiongraph', [x => { scope.x = x; p.vars.forEach(n => { scope[n] = S[n].Value(); }); return p.f(scope); }], { strokeColor: col, strokeWidth: 2.4, highlightStrokeColor: col });
+      g.gbName = 'y = ' + p.text; commit(made.concat([g])); toggle('axes', true); inp.value = ''; setStatus(`已畫出 y = ${p.text}` + (p.vars.length ? '，拖動滑桿可以改變數值。' : '。'));
+    };
+    optEl.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.gb-fx')) { e.preventDefault(); addFn(); } });
+    const savePNG = () => {
+      const svg = box.querySelector('svg'), w = box.clientWidth, h = box.clientHeight, cp = svg.cloneNode(true); cp.setAttribute('xmlns', NS); cp.setAttribute('width', w); cp.setAttribute('height', h);
+      const im = new Image(); im.onload = () => {
+        const cv = document.createElement('canvas'); cv.width = w * 2; cv.height = h * 2; const x = cv.getContext('2d'); x.scale(2, 2); x.fillStyle = CSSV('--surface') || '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+        const o = box.getBoundingClientRect(); x.textBaseline = 'middle';
+        box.querySelectorAll('.JXGtext').forEach(t => { const st = getComputedStyle(t), q = t.getBoundingClientRect(); if (st.display === 'none' || st.visibility === 'hidden' || !q.width) return; x.font = `${st.fontStyle} ${st.fontSize} ${st.fontFamily}`; x.fillStyle = st.color; x.fillText(t.textContent, q.left - o.left, q.top - o.top + q.height / 2); });
+        const a = document.createElement('a'); a.download = '畫板.png'; a.href = cv.toDataURL('image/png'); a.click();
+      }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cp));
+    };
 
     /* 變換：把點映到點；線、圓、多邊形用它們的定義點去映 */
     const mapPoint = (p, f, col) => { const q = () => f(p.X(), p.Y()); const o = b.create('point', [() => q()[0], () => q()[1]], PT(nextName() , col || c.warm)); o.setAttribute({ name: (p.name || '') ? p.name + '′' : o.name }); return o; };
@@ -120,9 +267,9 @@
       return [b.create('curve', [t => f(X(t), Y(t))[0], t => f(X(t), Y(t))[1], a, z], { strokeColor: c.warm, strokeWidth: 2, numberPointsHigh: 1600 })];
     };
 
-    const NEED = { segment: 2, line: 2, ray: 2, circle: 2, circle3: 3, midpoint: 2, dist: 2, angle: 3, pbis: 2, abis: 3 };
+    const NEED = { segment: 2, line: 2, ray: 2, circle: 2, circle3: 3, midpoint: 2, dist: 2, angle: 3, pbis: 2, abis: 3, regpoly: 2, ellipse: 3, hyperbola: 3, conic: 5 };
     b.on('down', e => {
-      if (mode === 'move') return;
+      if (mode === 'move' || mode === 'func' || INK.includes(mode)) return;
       const pos = b.getMousePosition(e), uc = new JXG.Coords(JXG.COORDS_BY_SCREEN, pos, b).usrCoords.slice(1);
       const curveOrLine = o => isLine(o) || isCirc(o) || isCurve(o);
       const anyObj = o => isPt(o) || curveOrLine(o) || o.type === JXG.OBJECT_TYPE_POLYGON;
@@ -132,6 +279,15 @@
         if (mode === 'hide') o.setAttribute({ visible: false }); else o.setAttribute({ withLabel: !o.visProp.withlabel });
         refreshList(); return;
       }
+      if (mode === 'del') { const o = hit(pos, q => anyObj(q) || q.elementClass === JXG.OBJECT_CLASS_TEXT); if (o) erase(withChildren(o)); return; }
+      if (mode === 'text') { const v = window.prompt('要寫的文字', ''); if (!v) return; const o = b.create('text', [uc[0], uc[1], v.replace(/&/g, '&amp;').replace(/</g, '&lt;')], { parse: false, fontSize: 18, strokeColor: c.fg, anchorY: 'middle' }); return commit([o]); }
+      if (mode === 'area') {
+        const inside = o => { const V = o.vertices.slice(0, -1); let w = false; for (let i = 0, j = V.length - 1; i < V.length; j = i++) if ((V[i].Y() > uc[1]) !== (V[j].Y() > uc[1]) && uc[0] < (V[j].X() - V[i].X()) * (uc[1] - V[i].Y()) / (V[j].Y() - V[i].Y()) + V[i].X()) w = !w; return w; };
+        const all = Object.values(b.objects).filter(o => visible(o) && !o.gbGone && (o.type === JXG.OBJECT_TYPE_POLYGON ? inside(o) : isCirc(o) && Math.hypot(uc[0] - o.center.X(), uc[1] - o.center.Y()) < o.Radius())).sort((x, y) => x.Area() - y.Area());
+        const o = all[0]; if (!o) return setStatus('這裡不在多邊形或圓的內部。三條線段圍成的三角形，要先用「多邊形」連過頂點。');
+        const V = o.vertices && o.vertices.slice(0, -1), m = f => V.reduce((q, p) => q + p[f](), 0) / V.length;
+        return commit([b.create('text', [() => V ? m('X') : o.center.X(), () => V ? m('Y') : o.center.Y() - o.Radius() / 3, () => '面積 ' + o.Area().toFixed(2)], { strokeColor: c.accent, fontSize: 14, anchorX: 'middle', anchorY: 'middle' })]);
+      }
       if (mode === 'intersect') {
         const o = hit(pos, curveOrLine); if (!o || picks.includes(o)) return;
         picks.push(o); if (picks.length < 2) return setStatus();
@@ -139,15 +295,16 @@
         const io = i => b.create('intersection', [picks[0], picks[1], i], PT(nextName(), c.warm));
         return commit(two ? [io(0), io(1)] : [io(0)]);
       }
-      if (['perp', 'parallel', 'tangent', 'reflectL', 'reflectP', 'rotate', 'dilate', 'invert'].includes(mode)) {
+      if (['parabola', 'perp', 'parallel', 'tangent', 'reflectL', 'reflectP', 'rotate', 'dilate', 'invert'].includes(mode)) {
         const first = picks.length === 0;
         let o;
-        if (mode === 'perp' || mode === 'parallel' || mode === 'tangent') o = first ? (hit(pos, isPt) || newPoint(uc, hit(pos, curveOrLine))) : hit(pos, mode === 'tangent' ? isCirc : isLine);
+        if (mode === 'perp' || mode === 'parallel' || mode === 'tangent' || mode === 'parabola') o = first ? (hit(pos, isPt) || newPoint(uc, hit(pos, curveOrLine))) : hit(pos, mode === 'tangent' ? isCirc : isLine);
         else if (first) o = hit(pos, anyObj);
         else o = hit(pos, mode === 'reflectL' ? isLine : mode === 'invert' ? isCirc : isPt);
         if (!o) return setStatus();
         picks.push(o); if (picks.length < 2) return setStatus();
         const [x, y] = picks; let els = [];
+        if (mode === 'parabola') els = [b.create('parabola', [x, y], LINE)];
         if (mode === 'perp') els = [b.create('perpendicular', [y, x], DERIVED)];
         if (mode === 'parallel') els = [b.create('parallel', [y, x], DERIVED)];
         if (mode === 'tangent') {
@@ -178,6 +335,9 @@
       if (picks.includes(p)) return; picks.push(p); if (created) (picks.made = picks.made || []).push(created);
       if (picks.length < NEED[mode]) return setStatus();
       const made = picks.made || [], [p1, p2, p3] = picks; let els = [];
+      if (mode === 'regpoly') { const n = ask('邊數', '5'); if (n === null || n < 3 || n > 60) return commit(made); els = [b.create('regularpolygon', [p1, p2, Math.round(n)], { fillColor: c.accent, fillOpacity: 0.08, borders: LINE, vertices: { size: 2, strokeColor: c.accent, fillColor: c.accent, withLabel: false } })]; els = els[0].vertices.slice(2, -1).concat(els); }
+      if (mode === 'ellipse' || mode === 'hyperbola') els = [b.create(mode, [p1, p2, p3], LINE)];
+      if (mode === 'conic') els = [b.create('conic', picks.slice(0, 5), LINE)];
       if (mode === 'segment') els = [b.create('segment', [p1, p2], LINE)];
       if (mode === 'line') els = [b.create('line', [p1, p2], DERIVED)];
       if (mode === 'ray') els = [b.create('line', [p1, p2], Object.assign({}, DERIVED, { straightFirst: false }))];
@@ -201,9 +361,9 @@
     const KIND = o => isPt(o) ? '點' : isCirc(o) ? '圓' : isLine(o) ? (o.visProp.straightfirst || o.visProp.straightlast ? '直線' : '線段') : o.type === JXG.OBJECT_TYPE_POLYGON ? '多邊形' : isCurve(o) ? '曲線' : null;
     function refreshList() {
       if (listEl.hidden) return;
-      const objs = hist.flat().filter(o => o && b.objects[o.id] && !o.gbHelper && KIND(o));
+      const objs = hist.filter(Array.isArray).flat().filter(o => o && b.objects[o.id] && !o.gbGone && !o.gbHelper && KIND(o));
       listEl.innerHTML = objs.length ? `<ul>${objs.map(o => {
-        const k = KIND(o), nm = isPt(o) ? o.name : isLine(o) && o.point1 ? `${o.point1.name}${o.point2.name}` : isCirc(o) && o.center && o.center.name ? `圓心 ${o.center.name}` : o.type === JXG.OBJECT_TYPE_POLYGON ? o.vertices.slice(0, -1).map(v => v.name).join('') : '';
+        const k = KIND(o), nm = o.gbName ? o.gbName : isPt(o) ? o.name : isLine(o) && o.point1 ? `${o.point1.name}${o.point2.name}` : isCirc(o) && o.center && o.center.name ? `圓心 ${o.center.name}` : o.type === JXG.OBJECT_TYPE_POLYGON ? o.vertices.slice(0, -1).map(v => v.name).join('') : '';
         const val = isPt(o) ? `(${o.X().toFixed(2)}, ${o.Y().toFixed(2)})` : isCirc(o) ? `半徑 ${o.Radius().toFixed(2)}` : k === '線段' ? `長 ${o.L().toFixed(2)}` : '';
         return `<li><label><input type="checkbox" data-id="${o.id}"${o.visProp.visible !== false ? ' checked' : ''}> <b>${nm || '—'}</b> <span>${k}</span> <span class="v">${val}</span></label></li>`; }).join('')}</ul>` : '<p>還沒有物件。</p>';
     }
@@ -215,8 +375,15 @@
       if (t.dataset.g !== undefined) { showTools(+t.dataset.g); const first = GROUPS[+t.dataset.g].tools[0][0]; setMode(first); }
       else if (t.dataset.m) setMode(t.dataset.m);
       else if (t.dataset.v === 'in') b.zoomIn(); else if (t.dataset.v === 'out') b.zoomOut(); else if (t.dataset.v === 'fit') fit();
-      else if (t.dataset.a === 'undo') { const els = hist.pop(); if (els) els.slice().reverse().forEach(o => { try { b.removeObject(o); } catch (_) {} }); picks = []; setStatus(); refreshList(); }
-      else if (t.dataset.a === 'clear') { if (!window.confirm('清除畫板上所有物件？')) return; hist.slice().reverse().forEach(els => els.slice().reverse().forEach(o => { try { b.removeObject(o); } catch (_) {} })); hist = []; picks = []; letter = 0; used.clear(); setStatus(); refreshList(); }
+      else if (t.dataset.c) { color = t.dataset.c; if (sel.length) { const os = sel.slice(), was = os.map(o => o.visProp.strokecolor), v = color, set = f => os.forEach((o, k) => o.setAttribute({ strokeColor: f(k) })); set(() => v); push({ undo: () => set(k => was[k]), redo: () => set(() => v) }); } options(); }
+      else if (t.dataset.w) { width = +t.dataset.w; options(); }
+      else if (t.dataset.a === 'undo') undo1();
+      else if (t.dataset.a === 'redo') redo1();
+      else if (t.dataset.a === 'delsel') delSel();
+      else if (t.dataset.a === 'fx') addFn();
+      else if (t.dataset.a === 'axes' || t.dataset.a === 'grid') toggle(t.dataset.a);
+      else if (t.dataset.a === 'png') savePNG();
+      else if (t.dataset.a === 'clear') { if (!window.confirm('清除畫板上所有物件？清除後無法復原。')) return; select([]); hist.concat(redo).filter(Array.isArray).reverse().forEach(els => els.slice().reverse().forEach(o => { try { b.removeObject(o); } catch (_) {} })); hist = []; redo = []; picks = []; letter = 0; used.clear(); Object.keys(params).forEach(k => delete params[k]); setStatus(); refreshList(); }
       else if (t.dataset.a === 'list') { listEl.hidden = !listEl.hidden; t.setAttribute('aria-expanded', !listEl.hidden); refreshList(); }
     });
 

@@ -33,6 +33,7 @@
 - 連續推導寫成同一個 `aligned`，等號對齊。
 - 標題裡的數學也用 `$…$`，不用 Unicode 上下標。
 - 組合、排列用台灣寫法 $\mathrm C^n_k$、$\mathrm P^n_k$（總數在上、取幾個在下），不用大陸的 $\mathrm C_n^k$。
+- 領域 C 一律叫「組合」，不叫「計數」。
 - 「顯然／易知／同理」一律寫成 `⟦顯然｜拆解⟧`，網頁上顯示 ▼ 可展開。
 - 書本編譯的完整規範在 `docs/書本編譯規範.md`，動 `data/books/`、`data/units/` 前必讀。
 
@@ -41,9 +42,11 @@
 | 位置 | 內容 |
 |---|---|
 | `math-map.html` | 網站本體（單元地圖、書本、AMC 課程、依考卷、畫板）。`index.html` 轉到這裡；`#home` 是全站唯一的總入口 |
-| `school/index.html` | 進度總覽，給家長看：各校什麼時間上什麼、競賽日曆。資料在 `hub/*.js`。不放出卷方式、學費、給老師看的字眼；推估的進度要標明 |
+| `school/index.html` | 進度總覽，給家長看：各校什麼時間上什麼、考試日曆、AMC 8。康橋 G7–G9 依期中考、期末考列範圍。資料在 `hub/*.js`。不放出卷方式、學費、給老師看的字眼；推估的進度要標明 |
 | `school/study.html` | 學習站：G7–G9 逐章重點、每週小考、單元考、延伸到 AMC。進度總覽只列標題，點了連到這裡 |
 | `school/study/src/<G7\|G8\|G9>/*.txt` | 學習站來源，一章一檔、一單元一檔，格式見 `docs/學習站編寫規範.md`；`school/study/*.js` 是建置產物 |
+| `school/hub/usa.js` | 美國當地學制：學區校曆、各年級常見數學課、資料來源 |
+| `school/hub/contests.js` | 考試日曆，以及 AMC 8／10／12 頁的考試日期、計分、報名（`amc` 欄位）；每年公布新日期時只改這裡 |
 | `school/nav.js`、`school/site.css` | `school/` 兩頁共用的選單與樣式。選單和 `math-map.html` 相同，改一邊要同步改另一邊 |
 | `school/materials/` | AMC 8 講義，改寫自歷屆題目；使用者確認前只留本機，不要 commit |
 | `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |

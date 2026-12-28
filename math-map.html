@@ -13,7 +13,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.8.0/distrib/jsxgraphcore.js"></script>
 <script src="curric.js?v=2f44b9567a"></script>
-<script src="board.js?v=b3600a2601"></script>
+<script src="board.js?v=d746879d73"></script>
 <style>
 /* Layout: a narrow reading column under a sticky bar; the map is a stack of four domain blocks. */
 :root {
@@ -248,6 +248,12 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .gb-groups button.on { background: var(--accent-weak); border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .gb-tools button.on { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .gb-tools { padding: 6px; border-radius: 8px; background: var(--bg); min-height: 38px; }
+.examinfo { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 7px 14px; margin: 0; } .examinfo dt { color: var(--muted); } .examinfo dd { margin: 0; } .examinfo strong { color: var(--fg); font-weight: 700; }
+.gb-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .gb-opt[hidden] { display: none; } .gb-opt .sep { width: 8px; }
+.gb-opt .sw { width: 30px; height: 30px; padding: 0; border-radius: 50%; background: var(--sw); } .gb-opt .sw.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gb-opt button.on, .gb-foot button[aria-pressed="true"] { background: var(--accent-weak); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.gb-fx { font: inherit; width: min(300px, 60vw); padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); }
+.gb-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; } .gb-box.ink { cursor: crosshair; } .gb-box:focus { outline: none; } .gb-box:focus-visible { outline: 2px solid var(--accent); }
 .gb-status { font-size: .86rem; color: var(--muted); min-height: 1.5em; }
 .gb-stage { position: relative; flex: 1; min-height: 0; }
 .gb-box { position: relative; overflow: hidden; touch-action: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; width: 100%; aspect-ratio: 4 / 3; }
@@ -336,15 +342,15 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
     <a href="school/index.html#intl">國際學校</a>
     <a href="school/index.html#tw">國內學校</a>
     <a href="school/study.html">學習站</a>
-    <a href="school/index.html#calendar">競賽日曆</a>
+    <a href="school/index.html#calendar">考試日曆</a>
   </nav>
   <nav class="nav sub" id="nav" aria-label="競賽數學">
     <a href="#map" data-k="map">單元地圖</a>
-    <a href="#books" data-k="books">書本</a>
-    <a href="#amc" data-k="amc">AMC 課程</a>
-    <a href="#problems" data-k="problems">題庫</a>
+    <a href="#books" data-k="books">書本/專題</a>
+    <a href="school/index.html#contest">AMC 8</a>
+    <a href="#amc" data-k="amc">AMC 10</a>
+    <a href="#amc12" data-k="amc12">AMC 12</a>
     <a href="#exams" data-k="exams">依考卷</a>
-    <a href="school/index.html#contest">AMC 8 與學校對照</a>
     <a href="#board" data-k="board">畫板</a>
     <a href="#sources" data-k="sources">資料來源</a>
   </nav>
@@ -751,14 +757,14 @@ N-8-1 (a−b) | P(a)−P(b) 與整係數多項式取值【延】
 N-8-2 數列的整除性與模週期【延】
 N-8-3 質因數的存在性（Zsigmondy 等）【延】
 # C 組合
-## C-1 計數基礎
+## C-1 組合基礎
 C-1-1 加法原理與乘法原理【國】【高】
 C-1-2 排列與組合【高】
 C-1-3 重複組合與隔板法【高】
 C-1-4 二項式定理與組合恆等式【高】
 C-1-5 排容原理【高】
 C-1-6 錯排與環狀排列【高】【延】
-## C-2 進階計數
+## C-2 進階組合
 C-2-1 一一對應（雙射）【延】
 C-2-2 雙重計數【延】
 C-2-3 遞迴計數【延】
@@ -902,7 +908,7 @@ function curTags(code, full) {
   const c = cur(code); if (!c) return '';
   const lab = c.k === '課' ? `${LVNAME[c.lv]}課綱` : `競賽・${c.lv === '國' ? '國中' : '高中'}起`;
   const t = `<span class="tag lv ${curClass(code)}">${lab}</span><span class="tag diff d${c.d}" title="難度：${DIFFNAME[c.d]}">${c.d}</span>`;
-  const amc = c.amc && c.amc.length ? (full ? `<span class="tag amc">AMC</span><span class="note">AMC 課程：${c.amc.map(n => `<a href="#amc-${n}">第 ${n} 章</a>`).join('、')}</span>` : `<span class="tag amc" title="AMC 課程第 ${c.amc.join('、')} 章">AMC</span>`) : '';
+  const amc = c.amc && c.amc.length ? (full ? `<span class="tag amc">AMC</span><span class="note">AMC 課程：${c.amc.map(n => `<a href="#amc-${n}">第 ${amcNo(n)} 章</a>`).join('、')}</span>` : `<span class="tag amc" title="AMC 課程第 ${c.amc.map(amcNo).join('、')} 章">AMC</span>`) : '';
   return full ? `${t}${amc}${c.codes ? `<span class="note">課綱條目：${esc(c.codes)}</span>` : ''}` : t + amc;
 }
 let mapFilter = '';
@@ -985,7 +991,7 @@ function viewHome() {
   ${resumeBox()}
   <div class="doors">
     <section class="gate" style="--dc:var(--dA)"><h2><a href="#map">競賽數學</a></h2><p>代數、數論、組合、幾何，從 AMC 8 到 IMO。</p>
-      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="#amc">AMC 10／12 課程</a></li><li><a href="school/index.html#contest">AMC 8 與學校對照</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">競賽日曆</a></li></ul></section>
+      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="school/index.html#contest">AMC 8</a>、<a href="#amc">AMC 10</a>、<a href="#amc12">AMC 12</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
     <section class="gate" style="--dc:var(--dG)"><h2><a href="school/index.html#intl">國際學校</a></h2><p>學校現在上到哪裡，每章重點與模擬考。</p>
       <ul><li><a href="school/index.html#intl">全年進度總覽</a></li><li><a href="school/study.html">G7 到 G9 學習站</a></li><li><a href="school/index.html#G10">康橋 G10 到 G12</a></li><li><a href="school/index.html#AP">AP 微積分 AB／BC</a></li><li><a href="school/index.html#us">台北美國學校</a></li></ul></section>
     <section class="gate" style="--dc:var(--dC)"><h2><a href="school/index.html#tw">國內學校</a></h2><p>國中六冊章節、段考範圍、各校進度。</p>
@@ -997,8 +1003,7 @@ function viewHome() {
     <span>示範版：<b>${HAS_CONTENT.size}</b> 個單元有內容、<b>${PROBLEMS.length}</b> 道題</span></div>
   <div class="panel prose">
   <ul><li><b>從單元找</b>：在<a href="#map">單元地圖</a>點開一個單元，讀觀念與思路，底下列出用到它的題目，依難度排好。</li>
-  <li><b>跟著課程走</b>：<a href="#amc">AMC 課程</a>依 AMC 10／12 講義的章節編排，每章連回對應單元，題目附中譯與答案。</li>
-  <li><b>從題庫找</b>：<a href="#problems">題庫</a>依領域列出有詳解的題目，可以用難度和階段篩選。</li>
+  <li><b>跟著課程走</b>：<a href="#amc">AMC 10</a> 和 <a href="#amc12">AMC 12</a> 課程依講義的章節編排，每章連回對應單元，題目附中譯與答案。</li>
   <li><b>從考卷找</b>：在<a href="#exams">依考卷</a>按競賽與年份找題，每個解法會連回它用到的單元。</li>
   <li><b>卡住時</b>：單元裡的「常見卡點」會連到先備單元，可以跨領域跳過去補。</li>
   <li><b>自己探索</b>：<a href="#board">畫板</a>可以畫點、線、圓，量長度和角度，先猜性質再證明。</li></ul>
@@ -1046,13 +1051,13 @@ function amcForUnit(code) {
   if (!amcReady()) return '';
   const cs = amcOrder().filter(c => c.units.includes(code));
   if (!cs.length) return '';
-  return `<section class="panel"><h2>AMC 課程對應章節</h2><ul class="plist">${cs.map(c => `<li><span class="mono">第 ${c.no} 章</span><div><a class="t" href="#amc-${c.no}">${esc(c.zh)}</a>${c.advanced ? '<span class="adv">難度提升</span>' : ''}
+  return `<section class="panel"><h2>AMC 課程對應章節</h2><ul class="plist">${cs.map(c => `<li><span class="mono">第 ${amcNo(c.no)} 章</span><div><a class="t" href="#amc-${c.no}">${esc(c.zh)}</a>${c.advanced ? '<span class="adv">難度提升</span>' : ''}
     <div class="meta">${c.total} 道例題與練習${c.done < c.total ? `，已翻譯 ${c.done} 道` : ''}</div></div></li>`).join('')}</ul></section>`;
 }
 
 function viewProblem(id) {
   const p = PBYID[id]; if (!p) return viewNotFound();
-  return `<div class="crumb">${p.src.year ? '<a href="#exams">依考卷</a>' : '<a href="#problems">題庫</a>'}<span>›</span><span>${esc(srcLabel(p))}</span></div>
+  return `<div class="crumb">${p.src.year ? '<a href="#exams">依考卷</a>' : '<a href="#map">單元地圖</a>'}<span>›</span><span>${esc(srcLabel(p))}</span></div>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${tierBadge(p.tier)}<h1>${esc(p.title)}</h1>${stageTag(p)}</div>
   <section class="panel">${tpl('p-' + p.id)}
     ${p.fig ? `<div class="demo" data-demo="${p.fig}" style="margin-top:14px"></div><p class="figcap">${esc(p.figcap)}</p>` : ''}</section>
@@ -1345,7 +1350,7 @@ function amcReady() {
   if (window.AMC_COURSE) { AMC = window.AMC_COURSE; return true; }
   if (amcState === 'idle') {
     amcState = 'loading';
-    const s = document.createElement('script'); s.src = 'amc/course.js';
+    const s = document.createElement('script'); s.src = 'amc/course.js' + ((window.DATA_V || (typeof DATA_V !== 'undefined' && DATA_V) || {})['amc/course.js'] ? '?v=' + DATA_V['amc/course.js'] : '');
     s.onload = () => { AMC = window.AMC_COURSE || null; amcState = AMC ? 'ok' : 'fail'; route(true); };
     s.onerror = () => { amcState = 'fail'; route(true); };
     document.head.appendChild(s);
@@ -1354,53 +1359,64 @@ function amcReady() {
 }
 const amcWait = () => amcState === 'fail' ? `<p class="lead warn">課程資料載入失敗，請重新整理頁面。</p>` : `<p class="lead">載入課程資料中…</p>`;
 const AMC_KIND = { definition: '定義', theorem: '定理', corollary: '推論', lemma: '引理', fact: '事實', concept: '要點', remark: '說明', note: '附註', example: '例題', problem: '練習' };
-function amcOrder() { return ['A', 'N', 'C', 'G', 'M'].flatMap(d => AMC.chapters.filter(c => c.domain === d)); }
+/* 章號照本站順序（代數、數論、組合、幾何）重新編，只有 AMC 12 會考的四章排在 42–45；網址 #amc-<原書章號> 不變，舊連結才不會壞 */
+const AMC_SEQ = [13, 14, 15, 16, 17, 18, 19, 20, 21, 40, 41, 22, 23, 24, 25, 26, 27, 28, 29, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 42, 43, 45, 44, 46];
+function amcNo(n) { return AMC_SEQ.indexOf(+n) + 1; }
+const amcLab = l => String(l).replace(/^(\d+)(?=\.)/, n => amcNo(n));
+const amcRef = t => t && t.replace(/第 ?(\d+) ?章/g, (m, n) => amcNo(n) ? `第 ${amcNo(n)} 章` : m).replace(/((?:例題|練習題?|定理|公式) ?)(\d+)(?=\.\d)/g, (m, a, n) => amcNo(n) ? a + amcNo(n) : m);
+const ONLY12 = [42, 43, 45, 44];  // 對數、三角、複數：AMC 10 不考
+function amcOrder() { return AMC.chapters.slice().sort((x, y) => amcNo(x.no) - amcNo(y.no)); }
 
-function viewAmcIndex() {
-  const head = `<div><h1>AMC 10／12 課程</h1>
-    <p class="lead">依 OmegaLearn《AMC 10/12》講義的章節，照本站四大領域重新編排。題目為中譯；定義、定理、說明與詳解由本站重寫。原書最後的進階章已拆回所屬領域，放在「以下難度提升」分界線之後。</p></div>`;
-  if (!amcReady()) return head + amcWait();
-  const all = AMC.chapters, done = all.reduce((s, c) => s + c.done, 0), total = all.reduce((s, c) => s + c.total, 0);
-  return head + `<div class="stats"><span><b>${all.length}</b> 章</span><span><b>${total}</b> 道例題與練習</span><span>已翻譯 <b>${done}</b> 道</span></div>
-  ${AMC.preface ? `<section class="panel prose"><h3>先讀這裡：這本講義怎麼用</h3>${AMC.preface}</section>` : ''}
-  ${['A', 'N', 'C', 'G', 'M'].map(d => { const cs = all.filter(c => c.domain === d); let divided = false;
-    return `<section class="domain" style="--dc:var(--d${d})"><h2><span class="letter">${d === 'M' ? '綜' : d}</span>${DNAME[d]}</h2><ol class="course">
-    ${cs.map(c => { let pre = '';
-      if (c.advanced && !divided) { divided = true; pre = `<li class="divider" role="separator"><span>以下難度提升</span></li>`; }
-      const full = c.done === c.total && c.total > 0, noq = c.total === 0;
-      return pre + `<li><span class="no">第 ${c.no} 章</span><span><a href="#amc-${c.no}"${c.done ? ' style="font-weight:700"' : ''}>${esc(c.zh)}</a><span class="en">${esc(c.en)}</span></span>
-        <span class="prog${full || noq ? ' full' : ''}">${noq ? '已翻譯' : full ? '已翻譯' : c.done ? `翻譯中 ${c.done}/${c.total}` : `${c.total} 題 · 待翻譯`}</span>
-        ${c.units.length ? `<span class="units-mini">${c.units.map(u => `<a href="#u-${u}" title="${esc(UNITS[u] ? UNITS[u].name : '')}">${u}</a>`).join('')}</span>` : ''}</li>`; }).join('')}
-    </ol></section>`; }).join('')}
-  <section class="panel prose"><h3>出處與著作權</h3><p class="note">章節架構與題目選材來自 OmegaLearn《AMC 10/12》講義（OmegaLearn.org，2025 年 1 月版 PDF）。題目原出處多為 AMC、AIME 等，著作權屬原主辦單位。原書的講解與詳解沒有轉載，本站版本是重寫的；原書例題多附影片詳解，請到 OmegaLearn 觀看。</p></section>`;
+/* 考試規則、日期、報名：資料和考試日曆共用 school/hub/contests.js */
+function amcInfo(id) {
+  if (!need('school/hub/contests.js', () => !!window.CONTESTS)) return '';
+  const x = CONTESTS.items.find(i => i.id === id), I = x.amc;
+  const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  return `<section class="panel"><dl class="examinfo">${row('對象', esc(x.grades))}${row('考試', I.rule)}${row('計分', `<strong>${I.score}</strong>`)}${row('考試日期', I.exam)}${row('報名', I.reg)}${row('往年時間', I.usual)}${row('費用', I.fee)}${row('晉級', esc(x.next))}</dl><p class="note"><a href="${x.src[0]}" target="_blank" rel="noopener">九九文教基金會公告</a>　<a href="school/index.html#calendar">考試日曆</a></p></section>`;
+}
+function viewAmcIndex(lv) {
+  const head = lv === 12
+    ? `<div><h1>AMC 12</h1><p class="lead">AMC 12 的範圍是 AMC 10 再加上對數、三角和複數。先學 AMC 10 的章節，再學下面四章。</p></div>`
+    : `<div><h1>AMC 10</h1><p class="lead">大多用國中範圍的知識，但一題常混兩個領域。下面的章節依本站四大領域排列，AMC 12 也會考。</p></div>`;
+  if (!amcReady()) return head + amcInfo('amc' + lv) + amcWait();
+  const all = amcOrder(), list = cs => { let divided = false; return `<ol class="course">${cs.map(c => { let pre = '';
+    if (c.advanced && !divided && lv === 10) { divided = true; pre = `<li class="divider" role="separator"><span>以下難度提升</span></li>`; }
+    return pre + `<li><span class="no">第 ${amcNo(c.no)} 章</span><span><a href="#amc-${c.no}" style="font-weight:700">${esc(c.zh)}</a><span class="en">${esc(c.en)}</span></span>
+        <span class="prog full">${c.total ? c.total + ' 題' : ''}</span>
+        ${c.units.length ? `<span class="units-mini">${c.units.map(u => `<a href="#u-${u}" title="${esc(UNITS[u] ? UNITS[u].name : '')}">${u}</a>`).join('')}</span>` : ''}</li>`; }).join('')}</ol>`; };
+  const sec = (d, title, cs) => cs.length ? `<section class="domain" style="--dc:var(--d${d})"><h2><span class="letter">${d === 'M' ? '綜' : d}</span>${title}</h2>${list(cs)}</section>` : '';
+  const src = `<section class="panel prose"><h3>出處與著作權</h3><p class="note">章節架構與題目選材來自 OmegaLearn《AMC 10/12》講義（OmegaLearn.org，2025 年 1 月版 PDF）。哪些章放 AMC 10、哪些只放 AMC 12，由本站依考試範圍區分。題目為中譯，原出處多為 AMC、AIME 等，著作權屬原主辦單位；講解與詳解由本站重寫。原書例題多附影片詳解，請到 OmegaLearn 觀看。</p></section>`;
+  if (lv === 12) return head + amcInfo('amc12') + sec('A', '只有 AMC 12 會考', all.filter(c => ONLY12.includes(c.no))) + `<section class="panel"><h2>和 AMC 10 共用的章節</h2><p>第 1 到 41 章和考場策略，都在 <a href="#amc">AMC 10</a>。</p></section>` + src;
+  return head + amcInfo('amc10') + (AMC.preface ? `<section class="panel prose"><details><summary><b>這套課程怎麼用</b></summary>${amcRef(AMC.preface)}</details></section>` : '')
+    + ['A', 'N', 'C', 'G', 'M'].map(d => sec(d, DNAME[d], all.filter(c => c.domain === d && !ONLY12.includes(c.no)))).join('') + src;
 }
 
 function amcItem(it) {
-  const figs = it.zh && (it.figs || []).length ? `<div class="figs">${it.figs.map(f => `<img src="amc/fig/${encodeURIComponent(f)}" alt="${AMC_KIND[it.kind]} ${it.label} 附圖" loading="lazy">`).join('')}</div>` : '';
+  const figs = it.zh && (it.figs || []).length ? `<div class="figs">${it.figs.map(f => `<img src="amc/fig/${encodeURIComponent(f)}" alt="${AMC_KIND[it.kind]} ${amcLab(it.label)} 附圖" loading="lazy">`).join('')}</div>` : '';
   const src = it.src ? `<span class="srcchip">${esc(it.src)}</span>` : '';
-  const body = it.zh ? `<div class="body">${it.zh}</div>` : `<div class="todo">待翻譯（原書第 ${it.page} 頁）</div>`;
-  if (it.kind === 'remark' || it.kind === 'note') return `<div class="item rmk"><div class="body">${it.zh}</div></div>`;
+  const body = it.zh ? `<div class="body">${amcRef(it.zh)}</div>` : `<div class="todo">待翻譯（原書第 ${it.page} 頁）</div>`;
+  if (it.kind === 'remark' || it.kind === 'note') return `<div class="item rmk"><div class="body">${amcRef(it.zh)}</div></div>`;
   if (!['example', 'problem'].includes(it.kind))
-    return `<div class="item thm"><div class="ih"><b>${AMC_KIND[it.kind]}${it.title ? '：' + esc(it.title) : ''}</b><span class="lab">${it.label}</span></div>${body}${figs}</div>`;
-  const more = [it.hint ? `<details><summary>提示</summary><div>${it.hint}</div></details>` : '',
-    it.sol ? `<details><summary>詳解</summary><div>${it.sol}</div></details>` : '',
+    return `<div class="item thm"><div class="ih"><b>${AMC_KIND[it.kind]}${it.title ? '：' + esc(amcRef(it.title)) : ''}</b><span class="lab">${amcLab(it.label)}</span></div>${body}${figs}</div>`;
+  const more = [it.hint ? `<details><summary>提示</summary><div>${amcRef(it.hint)}</div></details>` : '',
+    it.sol ? `<details><summary>詳解</summary><div>${amcRef(it.sol)}</div></details>` : '',
     it.ans ? `<details><summary>答案</summary><div>${it.ans}</div></details>` : ''].join('');
-  return `<div class="item" id="q-${it.label}"><div class="ih"><b>${AMC_KIND[it.kind]} ${it.label}</b>${src}</div>${body}${figs}${it.zh ? more : ''}</div>`;
+  return `<div class="item" id="q-${it.label}"><div class="ih"><b>${AMC_KIND[it.kind]} ${amcLab(it.label)}</b>${src}</div>${body}${figs}${it.zh ? more : ''}</div>`;
 }
 
 function viewAmcChapter(no) {
-  const crumb = d => `<div class="crumb"><a href="#amc">AMC 課程</a>${d ? `<span>›</span><span>${d} ${DNAME[d]}</span>` : ''}</div>`;
+  const crumb = d => `<div class="crumb"><a href="#amc${ONLY12.includes(no) ? '12' : ''}">AMC ${ONLY12.includes(no) ? '12' : '10'}</a>${d ? `<span>›</span><span>${d} ${DNAME[d]}</span>` : ''}</div>`;
   if (!amcReady()) return crumb('') + amcWait();
   const order = amcOrder(), i = order.findIndex(c => c.no === no), c = order[i];
   if (!c) return viewNotFound();
   const prev = order[i - 1], next = order[i + 1];
   const secs = []; c.items.forEach(it => { const s = it.section || ''; if (!secs.length || secs[secs.length - 1].name !== s) secs.push({ name: s, items: [] }); secs[secs.length - 1].items.push(it); });
-  const link = x => x ? `<a href="#amc-${x.no}">第 ${x.no} 章 ${esc(x.zh)}</a>` : '';
+  const link = x => x ? `<a href="#amc-${x.no}">第 ${amcNo(x.no)} 章 ${esc(x.zh)}</a>` : '';
   return `${crumb(c.domain)}
-  <div><h1><span class="mono" style="color:var(--d${c.domain})">第 ${c.no} 章</span> ${esc(c.zh)}${c.advanced ? '<span class="adv">難度提升</span>' : ''}</h1>
+  <div><h1><span class="mono" style="color:var(--d${c.domain})">第 ${amcNo(c.no)} 章</span> ${esc(c.zh)}${c.advanced ? '<span class="adv">難度提升</span>' : ''}</h1>
   <p class="lead">${esc(c.en)} · 原書第 ${c.pages[0]}–${c.pages[1]} 頁 · ${c.total === 0 ? '策略與技巧' : c.done === c.total ? `${c.total} 題已翻譯` : `已翻譯 ${c.done}/${c.total} 題`}</p>
   ${c.units.length ? `<div class="chips">對應單元：${c.units.map(u => `<a class="chip" href="#u-${u}">${u} ${esc(UNITS[u] ? UNITS[u].name : '')}</a>`).join('')}</div>` : ''}</div>
-  ${c.intro ? `<section class="panel prose"><h3>這一章在做什麼</h3>${c.intro}</section>` : ''}
+  ${c.intro ? `<section class="panel prose"><h3>這一章在做什麼</h3>${amcRef(c.intro)}</section>` : ''}
   ${secs.map(s => `<section class="ch-sec"><h2>${esc(s.name)}</h2>${s.items.map(amcItem).join('')}</section>`).join('')}
   <nav class="pager"><span>${prev ? '← ' + link(prev) : ''}</span><span>${next ? link(next) + ' →' : ''}</span></nav>`;
 }
@@ -1408,7 +1424,7 @@ function viewAmcChapter(no) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "ed9fc984db", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "e5ad6050fa"};
+const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "ed9fc984db", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "e5ad6050fa", "school/hub/contests.js": "976fd982d6"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
@@ -1467,14 +1483,14 @@ function resumeBox() {
 }
 function entries(on) {
   return `<div class="entries">
-    <a class="entry${on === 'books' ? ' on' : ''}" href="#books"><span class="k">入口一</span><b>書本順序</b><span>照原書一講一講讀，步驟展開、附圖補齊。</span></a>
+    <a class="entry${on === 'books' ? ' on' : ''}" href="#books"><span class="k">入口一</span><b>書本/專題</b><span>照原書一講一講讀，步驟展開、附圖補齊。</span></a>
     <a class="entry${on === 'map' ? ' on' : ''}" href="#map"><span class="k">入口二</span><b>單元地圖</b><span>消化後的重點圖卡，依單元整理；覺得不顯然就點 ▼ 展開。</span></a></div>`;
 }
 function bookReady(id) { return need(`books/${id}.js`, () => window.BOOK_DATA && window.BOOK_DATA[id]); }
 
 function viewBooks() {
   const ids = Object.keys(BOOKS), ready = ids.map(bookReady).every(Boolean);
-  const head = `<div><h1>書本</h1><p class="lead">把競賽教程「解壓縮」：保留原書的講次順序，補上省略的步驟與附圖，數學式全部重新排版。講解與詳解由本站重寫，題目標明原書出處。</p></div>${BOOK_SITE ? '' : entries('books')}${resumeBox()}`;
+  const head = `<div><h1>書本/專題</h1><p class="lead">把競賽教程「解壓縮」：保留原書的講次順序，補上省略的步驟與附圖，數學式全部重新排版。講解與詳解由本站重寫，題目標明原書出處。</p></div>${BOOK_SITE ? '' : entries('books')}${resumeBox()}`;
   if (!ready) return head + waitMsg(`books/${ids.find(i => !(window.BOOK_DATA && window.BOOK_DATA[i]))}.js`);
   return head + myMarks() + ids.map(id => { const B = window.BOOK_DATA[id], r = readLog(), n = B.lectures.filter(l => r.done[`${id}-${l.no}`]).length;
     return `<section class="panel"><div class="bankhead"><h2><a href="#book-${id}">${esc(B.title)}</a></h2><span class="note">${n ? `你已看完 ${n}／${B.lectures.length} 講` : `共 ${B.lectures.length} 講`}</span></div>
@@ -1483,7 +1499,7 @@ function viewBooks() {
 }
 function viewBook(id) {
   if (!BOOKS[id]) return viewNotFound();
-  const crumb = `<div class="crumb"><a href="#books">書本</a><span>›</span><span>${BOOKS[id]}</span></div>`;
+  const crumb = `<div class="crumb"><a href="#books">書本/專題</a><span>›</span><span>${BOOKS[id]}</span></div>`;
   if (!bookReady(id)) return crumb + waitMsg(`books/${id}.js`);
   const B = window.BOOK_DATA[id];
   return `${crumb}<div><h1>${esc(B.title)}</h1><p class="lead">${esc(B.editors || '')}${B.publisher ? '・' + esc(B.publisher) : ''}</p></div>
@@ -1530,7 +1546,7 @@ function bookBlock(b) {
 }
 function viewLecture(id, no) {
   if (!BOOKS[id]) return viewNotFound();
-  const crumb = `<div class="crumb"><a href="#books">書本</a><span>›</span><a href="#book-${id}">${BOOKS[id]}</a></div>`;
+  const crumb = `<div class="crumb"><a href="#books">書本/專題</a><span>›</span><a href="#book-${id}">${BOOKS[id]}</a></div>`;
   if (!bookReady(id)) return crumb + waitMsg(`books/${id}.js`);
   const B = window.BOOK_DATA[id], L = B.lectures.find(l => l.no === no); if (!L) return viewNotFound();
   if (L.blocks.length) markLecture(id, no, L.title);
@@ -1711,7 +1727,7 @@ function route(keep) {
   if (BOOK_SITE && (!LEARN_OK.test(h) || h === 'home' || h === '' || h === 'books')) { html = viewBooks() + `<section class="panel"><div class="bankhead"><h2><a href="#amc">AMC 10/12 講義</a></h2><span class="note">OmegaLearn</span></div><p class="note">排列組合、機率、代數、數論、幾何，一章一個主題，附例題與練習題。</p></section>`; key = 'books'; }
   else if (h === 'home' || h === '') html = viewHome();
   else if (h === 'map') html = viewMap();
-  else if (h === 'problems') html = viewProblems();
+  else if (h === 'problems') { html = viewMap(); key = 'map'; }  // 題庫頁暫時不放，等題目夠多再開
   else if (h === 'exams') html = viewExams();
   else if (h === 'board') html = viewBoard();
   else if (h === 'sources') html = viewSources();
@@ -1719,10 +1735,11 @@ function route(keep) {
   else if (h === 'books') html = viewBooks();
   else if (/^book-(cz|gz|ys|tk)$/.test(h)) { html = viewBook(h.slice(5)); key = 'books'; }
   else if (/^book-(cz|gz|ys|tk)-\d+$/.test(h)) { const [, id, n] = h.split('-'); html = viewLecture(id, +n); key = 'books'; }
-  else if (h === 'amc') html = viewAmcIndex();
-  else if (/^amc-\d+$/.test(h)) { html = viewAmcChapter(+h.slice(4)); key = 'amc'; }
+  else if (h === 'amc' || h === 'amc10') { html = viewAmcIndex(10); key = 'amc'; }
+  else if (h === 'amc12') html = viewAmcIndex(12);
+  else if (/^amc-\d+$/.test(h)) { html = viewAmcChapter(+h.slice(4)); key = ONLY12.includes(+h.slice(4)) ? 'amc12' : 'amc'; }
   else if (h.startsWith('u-')) { html = viewUnit(h.slice(2)); key = 'map'; }
-  else if (h.startsWith('p-')) { html = viewProblem(h.slice(2)); key = (PBYID[h.slice(2)] || { src: {} }).src.year ? 'exams' : 'problems'; }
+  else if (h.startsWith('p-')) { html = viewProblem(h.slice(2)); key = (PBYID[h.slice(2)] || { src: {} }).src.year ? 'exams' : 'map'; }
   else if (h === 'bank-AMC') { html = viewBankAMC(); key = 'exams'; }
   else if (/^bank-(IMO|APMO)-\d{4}$/.test(h)) { const [, k, y] = h.split('-'); html = viewBankYear(k, +y); key = 'exams'; }
   else html = viewNotFound();

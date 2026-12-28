@@ -554,10 +554,10 @@ window.SCHOOLS = {
   [
    "台北美國學校",
    "美國學制，高中有 AP 和 IB 文憑",
-   "G9 Algebra 1 → Geometry → Algebra 2 → Precalculus → Calculus。國中就分級，最快 G8 修完 Algebra 1 或 Honors Algebra 2",
-   "高中 Honors 路線由 Honors Geometry 開始",
+   "G7 Pre-Algebra → G8 Algebra 1 → Geometry → Algebra 2 → Precalculus → Calculus",
+   "G7、G8 有 Enriched 加深班；高中從 Honors Geometry 起分 Honors",
    "有課程內容，沒有每週進度",
-   "#us"
+   "#tas"
   ],
   [
    "復興",
@@ -569,6 +569,7 @@ window.SCHOOLS = {
   ]
  ],
  "local": [
+  ["康橋秀岡中學部（新北市）", "高中部，走國內課綱", "115 上段考：第一次 10/12–10/16；第二次 11/30–12/4；第三次 G10、G11 是 1/14–1/20，G12 是 12/21–12/24", "G10、G11 每週 4 節數學，依程度分組。G12 分數學甲和數學乙，下學期可選微積分。國際教育實驗班另外開 AP 微積分和 IB 數學。學校公開的是課程計畫，沒有必修數學的每週進度。", "https://www.kcis.ntpc.edu.tw/_XiugangCampus/zh/KCBS/SH/115%E8%AA%B2%E7%A8%8B%E8%A8%88%E7%95%AB.pdf"],
   [
    "光復（新竹市）",
    "七康軒、八翰林、九南一",
@@ -656,7 +657,7 @@ window.SCHOOLS = {
   ],
   [
    "台北美國學校缺的",
-   "每週進度、考試時間和範圍；國中分級只找到 2016–17 年的手冊"
+   "每週進度、考試時間和範圍"
   ],
   [
    "復興缺的",
