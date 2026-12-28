@@ -57,6 +57,7 @@ mjx-container.w{display:block;overflow-x:auto;overflow-y:hidden}
 @media(max-width:860px){.tiles.big{gap:10px}.tiles.big .tile{padding:12px 14px;min-height:120px}.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side .list{display:none}.side.open .list{display:block}.err li{grid-template-columns:1fr}.ques{grid-template-columns:42px minmax(0,1fr);gap:0 10px}}
 @media(min-width:861px){#more{display:none}}
 @media print{:root{color-scheme:light}header.top,.side,.tools,.pn,.crumb,.disc{display:none!important}.wrap{display:block}main{padding:0;max-width:none}body{background:#fff;font-size:11.5pt}.paper{border:0;padding:0}.ques{break-inside:avoid;padding-bottom:70px}.show .ques{padding-bottom:10px}}
+.wk tr.on td{background:color-mix(in srgb,var(--now) 9%,transparent)}.wk td:first-child{white-space:nowrap;width:130px}.scroll table.wk{min-width:640px}div.sub{margin:16px 0}
 </style>
 </head>
 <body data-page="study">
@@ -64,6 +65,7 @@ mjx-container.w{display:block;overflow-x:auto;overflow-y:hidden}
 <script src="nav.js?v=4f01e7df06"></script>
 <script src="hub/grades.js?v=0a700fa989"></script>
 <script src="hub/courses.js?v=67dccfa401"></script>
+<script src="progress.js?v=348cf47c23"></script>
 <script src="study/G7.js?v=e96c020a2f"></script>
 <script src="study/G8.js?v=47adb17d5a"></script>
 <script src="study/G9.js?v=d8a22c38e1"></script>
@@ -109,10 +111,10 @@ function paper(g,u,k){const d=S[g].units[u.id],q=k==='test'?null:d.quiz.find(x=>
   ${p.qs.map((x,i)=>{let h='';if(x.c&&x.c!==c){c=x.c;h=`<h2 class="crit">${CR[c]}　(${p.qs.filter(y=>y.c===c).reduce((s,y)=>s+y.p,0)} points)</h2>`}return `${h}<div class="ques"><div class="p">/${x.p}</div><div><b>${i+1}.</b> ${x.q.replace(/^<p>/,'<span>').replace('</p>','</span>')}<div class="ans">${x.a}</div></div></div>`}).join('')}</article>
   <p>複習重點：${(q?q.mods:u.mods.map(m=>m[0])).map(m=>`<a href="#${g}-${m}">${zh(g,m)}</a>`).join('、')}</p>${disc}`}
 const nowIn=w=>w&&CAL.week>=w[0]&&CAL.week<w[1]+1;
-const home=()=>`<h1>學習站</h1><p>選年級和班別，再選單元。每一章有重點、例題、容易錯的地方和模擬考卷。</p><div class="tiles big">${TR.map(([k,g,c,b])=>`<a class="tile ${g.toLowerCase()}" href="#${k}"><b>${g}</b><strong>${b}</strong><span>${c}</span></a>`).join('')}</div>`;
+const home=()=>`<h1>學習站</h1><p>選年級和班別，再選單元。每一章有重點、例題、容易錯的地方和模擬考卷。</p><div class="tiles big">${TR.map(([k,g,c,b])=>`<a class="tile ${g.toLowerCase()}" href="#${k}"><b>${g}</b><strong>${b}</strong><span>${c}</span></a>`).join('')}</div><p><a class="btn alt" href="#week-${Object.keys(NM)[0]}">每週進度（G7 到 G12、AP）</a></p>`;
 const NOTE={G7H:'康橋公開課程裡，G7 只有一套 Pre-Algebra。這四章是本站自編的加深內容，給想準備 G8 Honors 的學生；平常進度請看 G7 一般班。',G8H:window.HONORS.G8.note,G9H:window.HONORS.G9.note,G8:'Pre-honor 的進度和一般班相同。'};
 function course(k){const [,g,c,b]=TR.find(t=>t[0]===k),U=k.endsWith('H')?HON(g):REG(g);
-  return `<div class="${g.toLowerCase()}"><p class="crumb"><a href="#">← 學習站</a></p><h1>${g} ${c}　${b}</h1>${NOTE[k]?`<p>${NOTE[k]}</p>`:''}<div class="tiles">${U.map(u=>`<a class="tile${nowIn(u.w)?' now':''}" href="${u.href}"><b>${u.n}</b><strong>${u.t}</strong><span>${u.w?CAL.range(...u.w):''}${nowIn(u.w)?'　現在上這裡':''}</span></a>`).join('')}</div></div>`}
+  return `<div class="${g.toLowerCase()}"><p class="crumb"><a href="#">← 學習站</a></p><h1>${g} ${c}　${b}</h1>${NOTE[k]?`<p>${NOTE[k]}</p>`:''}${k==='G7H'?'':`<p><a href="#week-${g}${k.endsWith('H')?'-1':''}">每週進度</a></p>`}<div class="tiles">${U.map(u=>`<a class="tile${nowIn(u.w)?' now':''}" href="${u.href}"><b>${u.n}</b><strong>${u.t}</strong><span>${u.w?CAL.range(...u.w):''}${nowIn(u.w)?'　現在上這裡':''}</span></a>`).join('')}</div></div>`}
 function honUnit(g,i){const u=HON(g)[i-1];if(!u)return '<h1>找不到這個單元</h1>';
   const qs=units(g).flatMap(x=>(S[g].units[x.id]?.quiz||[]).filter(q=>q.mods.every(m=>u.codes.includes(m))).map(q=>[x,q]));
   return `<div class="${g.toLowerCase()}"><p class="crumb"><a href="#${g}H">← ${NM[g]} Honors</a></p><h1>${u.t}</h1><p class="mut">${u.n}　${CAL.range(...u.w)}</p>${u.codes.length?`<div class="tiles">${u.codes.map(c=>`<a class="tile" href="#${g}-${c}"><strong>${zh(g,c)}</strong></a>`).join('')}</div>`:''}${u.txt.length?`<p>學校還會上：${u.txt.join('、')}。本站還沒有這部分的內容。</p>`:''}${qs.length?`<h2>模擬小考</h2><div class="papers">${qs.map(([x,q])=>`<a href="${paperHref(g,x,q)}"><b>Quiz ${q.n}</b><br>${q.mods.map(m=>zh(g,m)).join('、')}<br><span class="mut sm">範圍 ${q.scope}</span></a>`).join('')}</div>${disc}`:''}</div>`}
@@ -120,7 +122,8 @@ let fit=()=>{};
 function show(){
   const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^(G[789])(?:-(U[\d-]*\d)(?:-(q\d+|test))?|-(.+))?$/);let html,t='學習站';
   const hu=h.match(/^(G[89])H-(\d+)$/);
-  if(TR.some(x=>x[0]===h)){html=course(h);t=TR.find(x=>x[0]===h).slice(1).join(' ')}else if(hu){html=honUnit(hu[1],+hu[2]);t=HON(hu[1])[hu[2]-1]?.t||t}else if(!m){html=home()}else{const g=m[1],u=m[2]&&units(g).find(x=>x.id===m[2]);
+  const wk=h.match(/^week-(G7|G8|G9|G10|G11|G12|AP)(?:-(\d))?$/);
+  if(wk){html=window.PROGRESS.weekPage(wk[1],+(wk[2]||0));t='每週進度 '+wk[1]}else if(TR.some(x=>x[0]===h)){html=course(h);t=TR.find(x=>x[0]===h).slice(1).join(' ')}else if(hu){html=honUnit(hu[1],+hu[2]);t=HON(hu[1])[hu[2]-1]?.t||t}else if(!m){html=home()}else{const g=m[1],u=m[2]&&units(g).find(x=>x.id===m[2]);
     const c=m[4]||'';
     html=`<div class="wrap">${side(g,u?u.id:c)}<div class="${g.toLowerCase()}">${u?(m[3]?paper(g,u,m[3]):unitPage(g,u)):mod(g,c)}</div></div>`;t=c?zh(g,c):h}
   $('#main').innerHTML=html;document.title=t+'｜數學教學網頁';setTab('study');scrollTo(0,0);
