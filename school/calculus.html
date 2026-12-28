@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>微積分進度整合｜數學教學網頁</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+.k{--c:var(--g7)}.t{--c:var(--g8)}.i{--c:var(--g9)}
+.jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0}
+.find{margin:18px 0 0;padding:0 0 0 1.2em;max-width:72ch}.find li{padding:4px 0}
+section{scroll-margin-top:110px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.seg button{padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}.seg button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.sch{display:block;color:var(--c);font-weight:700;font-size:.82rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+.box table{font-size:.94rem;line-height:1.6}.box tr:last-child td{border-bottom:0}
+.diff{min-width:960px}.diff td:first-child{width:170px}
+/* 逐月對照：欄寬平均，字一律換行，不截斷 */
+.mon{table-layout:fixed}.mon th:first-child,.mon td:first-child{width:62px;white-space:nowrap}
+.mon thead th{color:var(--ink);vertical-align:bottom}
+.mon tr.on td{background:color-mix(in srgb,var(--now) 9%,transparent)}.mon tr.on td:first-child{color:var(--now)}
+.est{display:inline-block;font-size:.76rem;font-weight:400;border:1px dashed var(--c);color:var(--c);border-radius:5px;padding:0 6px;white-space:nowrap}
+.mon .lab{display:none}
+/* 主題對照 */
+.wrap{overflow-x:auto}
+.top2{border-collapse:separate;border-spacing:0}.top2 th,.top2 td{padding:9px 10px 9px 0}
+.top2 td:first-child,.top2 th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);width:210px;min-width:210px}
+.top2 thead th{color:var(--ink);vertical-align:bottom;min-width:88px}
+.top2 .grp th{font:700 1.02rem/1.5 var(--head);color:var(--ink);padding-top:20px}
+.top2 td{font-size:.88rem;line-height:1.5}.top2 td:first-child{font-size:.94rem}
+.no{color:var(--mut)}.part{color:var(--mut)}.d{font-variant-numeric:tabular-nums}
+.leg{display:grid;gap:2px;margin:12px 0 0;padding:0;list-style:none}
+.pre{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 28px}
+.pre ul{margin:6px 0;padding-left:1.2em}.pre details{margin-top:8px}.pre details>div{overflow-x:auto}
+.src{padding-left:1.2em}.src li{overflow-wrap:anywhere}
+mjx-container[jax=SVG][display=true]{text-align:left!important}
+@media(max-width:820px){
+ .pre{grid-template-columns:minmax(0,1fr)}
+ .diff{min-width:0}.diff thead,.mon thead{display:none}
+ .diff,.diff tbody,.diff tr,.diff td,.mon,.mon tbody,.mon tr,.mon td{display:block;width:auto!important}
+ .diff td,.mon td{border:0;padding:3px 0}.diff tr,.mon tr{border-bottom:1px solid var(--line);padding:14px 0}.diff tr:last-child,.mon tr:last-child{border:0}
+ .diff td[data-l]::before{content:attr(data-l);display:block;color:var(--mut);font-size:.82rem}
+ .mon td:first-child{font:700 1.1rem/1.6 var(--head)}.mon .lab{display:block}.mon .lab .sch{display:inline}
+ .mon tr.on{border-left:4px solid var(--now);padding-left:12px}.mon tr.on td{background:none}
+ .top2 td:first-child,.top2 th:first-child{width:102px;min-width:102px}.top2 th,.top2 td{padding-right:6px}.top2 thead th{min-width:62px;font-size:.82rem}.top2 td{font-size:.82rem}
+ section{scroll-margin-top:150px}.pre p.chk,.chk{line-height:3.4}
+ .top2 td:first-child .mut{display:none}
+}
+</style>
+</head>
+<body data-page="calculus">
+<main id="main"></main>
+<script src="nav.js?v=edf332263f"></script>
+<script src="hub/calc.js?v=779c8b08c2"></script>
+<script>
+{
+const C=window.CALC,$=s=>document.querySelector(s),{monday,friday,md}=CAL;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cls=c=>({'康橋':'k','台北美國學校':'t','IB':'i'}[c.school]),by=Object.fromEntries(C.courses.map(c=>[c.id,c]));
+const EST='<span class="est">月份推估</span>';
+const head=c=>`<span class="${cls(c)}"><span class="sch">${c.school}</span></span>${esc(c.n)}`;
+const link=(t,u)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+// 一、課程差別
+const diff=()=>`<div class="box scroll"><table class="diff"><thead><tr><th>課程</th><th>適合誰</th><th>先修</th><th>範圍</th><th>大考</th></tr></thead><tbody>${C.courses.map(c=>{const e=C.exams[c.exam];
+  return `<tr><td>${head(c).replace(esc(c.n),`<b>${link(c.n,c.src)}</b>`)}</td><td data-l="適合誰">${esc(c.who)}</td><td data-l="先修">${esc(c.pre)}</td><td data-l="範圍">${esc(c.scope)}</td><td data-l="大考"><b>${esc(e.date)}</b>${e.sure===0?'（待學校確認）':''}${e.form?`<br>${esc(e.form)}`:''}${c.must?'。修課就要考':''}</td></tr>`}).join('')}</tbody></table></div>`;
+// 二、逐月對照
+const MSET={ab:['AP AB',['kab','tab']],bc:['AP BC',['kbc','tbc']],calc:['一般 Calculus',['kc','tc']],kc:['康橋三門',['kab','kbc','kc']],tas:['美國學校三門',['tab','tbc','tc']],all:['全部',['kab','kbc','kc','tab','tbc','tc']]};
+const now=(new Date().getMonth()+1)+' 月';
+const months=k=>`<table class="mon"><thead><tr><th>月份</th>${MSET[k][1].map(i=>`<th>${head(by[i])}${cls(by[i])==='t'?`<br><span class="t">${EST}</span>`:''}</th>`).join('')}</tr></thead><tbody>${C.months.map(([m,r])=>`<tr class="${m===now?'on':''}"><td><b>${m}</b></td>${MSET[k][1].map(i=>`<td><span class="lab ${cls(by[i])}"><span class="sch">${by[i].school}</span> <span class="sm">${esc(by[i].n)}</span> ${cls(by[i])==='t'?EST:''}</span>${esc(r[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+// 三、主題對照
+const TSET={all:['全部',C.courses.map(c=>c.id)],k:['康橋',['kab','kbc','kc']],t:['台北美國學校',['tab','tbc','tc']],i:['IB',['asl','ahl','isl','ihl']],ap:['兩校 AP',['kab','tab','kbc','tbc']]};
+const IDX=C.courses.map(c=>c.id),days=w=>`<span class="d">${md(monday(w[0]))}–<wbr>${md(friday(w[1]))}</span>`,no='<span class="no" aria-label="沒有">—</span>';
+function cell(id,v){const c=by[id];if(!v)return no;
+  if(c.school==='康橋')return v[0]==='?'?`<span class="part">課表沒寫明（${days(C.units[id][v.slice(1)])} 的單元）</span>`:days(C.units[id][v]);
+  if(c.school==='IB')return v===1?'<b>有</b>':`<span class="part">部分：${v}</span>`;
+  return v==='?'?'<span class="part">學校沒寫明</span>':'約 '+v}
+const topics=k=>{const ids=TSET[k][1];return `<table class="top2"><thead><tr><th>主題</th>${ids.map(i=>`<th>${head(by[i]).replace('AP Calculus','AP')}${cls(by[i])==='t'?`<br><span class="t">${EST}</span>`:''}</th>`).join('')}</tr></thead>${C.topics.map(([g,l])=>`<tbody><tr class="grp"><th scope="rowgroup" colspan="1">${g}</th>${ids.map(()=>'<th></th>').join('')}</tr>${l.map(t=>`<tr><td><b>${t[0]}</b><br><span class="mut sm">${t[1]}</span></td>${ids.map(i=>`<td>${cell(i,t[2+IDX.indexOf(i)])}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}</table>`};
+const seg=(id,S,k)=>`<div class="seg" role="group" aria-label="選擇課程" data-seg="${id}">${Object.entries(S).map(([v,[n]])=>`<button type="button" data-v="${v}" aria-pressed="${v===k}">${n}</button>`).join('')}</div>`;
+const small=innerWidth<=820,m0=small?'ab':'all',t0=small?'k':'all';
+$('#main').innerHTML=`<h1>微積分進度整合</h1>
+<p>康橋、台北美國學校、AP、IB 的微積分放在一起看：哪門課教什麼、大約什麼時候教、開始前要先補什麼。2026–27 學年。</p>
+<ul class="find">
+<li><b>AP 兩校都照同一份大綱，順序幾乎一樣。</b>差在快慢：積分，康橋 AB 要到 2/15 才開始，美國學校推估 1 月中就開始。</li>
+<li><b>康橋 BC 一路比 AB 快。</b>BC 在 11/30 就開始積分，比 AB 早 11 週。中途要從 AB 換到 BC，得先補這一段。</li>
+<li><b>康橋 BC 先教級數，再教參數式和極坐標</b>，和官方大綱的順序相反。兩個主題加起來占 BC 選擇題的 25% 到 35%。</li>
+<li><b>IB 不是「AP 換個名字」。</b>IB 沒有均值定理、弧長和極坐標的微積分；AA HL 有 AP 沒有的積分因子。</li>
+</ul>
+<div class="jump"><a href="#diff">課程差別</a><a href="#months">逐月對照</a><a href="#topics">主題對照</a><a href="#pre">開始前要會什麼</a><a href="#src">資料來源</a></div>
+<section id="diff"><h2>各課程差在哪</h2>${diff()}
+<p class="mut sm">AP 日期依 College Board。IB 官網還沒放出 2027 年 5 月的考程，表上的日期來自兩所國外學校轉載的考程，請以學校通知為準。2027 年 8 月起，IB 新生改用新大綱；現在的大綱最後一次考試是 2028 年 11 月。</p></section>
+<section id="months"><h2>每個月在上什麼</h2>
+<p>康橋的單元起訖依學校公開課程地圖；同一單元內先上哪個主題，是照單元內容排的估計。台北美國學校只公布課程內容，月份全部是推估。</p>
+${seg('months',MSET,m0)}<div class="box" id="mt">${months(m0)}</div>
+<h3 style="margin:28px 0 8px">IB 什麼時候教微積分</h3>
+<p>IB 是兩年課。兩校都沒有公布哪個月教哪個主題，只查得到整個微積分單元的時間。</p>
+<div class="box"><table class="ibt"><tbody>${C.ibTime.map(r=>`<tr><td><b>${link(r[0],r[2])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div></section>
+<section id="topics"><h2>每個主題在哪門課教</h2>
+${seg('topics',TSET,t0)}<div class="box wrap" tabindex="0" role="region" aria-label="主題對照表" id="tt">${topics(t0)}</div>
+<ul class="leg mut sm"><li>康橋：日期是這個主題所在單元的起訖。</li><li>台北美國學校：「約 10 月」是推估。</li><li>IB：依官方大綱標有沒有教，兩校相同。</li><li>「—」：大綱或課程說明的微積分部分沒有列出。</li></ul></section>
+<section id="pre"><h2>開始前要會什麼</h2>
+<p>照這個順序補：函數 → 因式分解與分式 → 指數與對數 → 三角函數。要上 BC 的學生，再補數列與級數。</p>
+${C.pre.map((p,n)=>`<div class="pre"><div><h3>${n+1}. ${p[0]}</h3></div><div><p>${p[1]}</p><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="mut sm">康橋的時間：${p[3]}</p><p class="chk"><b>自我檢查</b>　${p[4]}</p><details><summary>看答案</summary><div>${p[5]}</div></details></div></div>`).join('')}</section>
+<section id="src"><h2>資料來源</h2><p>查證日期：${C.checked}。</p>
+<p class="sm mut">台北美國學校 AP 的月份這樣推估：取 College Board 建議的各單元節數，按比例分到學校行事曆的上課日，並假設 4/23 前上完、留兩週複習。一般 Calculus 只知道主題順序，月份更不確定。</p>
+${C.sources.map(([t,l])=>`<h3 style="margin:18px 0 4px">${t}</h3><ul class="src">${l.map(([n,u])=>`<li>${link(n,u)}</li>`).join('')}</ul>`).join('')}</section>`;
+const tex=(...e)=>{const M=window.MathJax;if(M?.startup?.promise)M.startup.promise.then(()=>M.typesetPromise(e)).catch(()=>{})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-seg] button');if(!b)return;const g=b.parentElement;
+  for(const x of g.children)x.setAttribute('aria-pressed',x===b);
+  if(g.dataset.seg==='months')$('#mt').innerHTML=months(b.dataset.v);else{const t=$('#tt');window.MathJax?.typesetClear?.([t]);t.innerHTML=topics(b.dataset.v);t.scrollLeft=0;tex(t)}});
+setTab('intl');tex($('#main'));
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>
