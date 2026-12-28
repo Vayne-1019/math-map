@@ -320,6 +320,7 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
     <a href="#map" data-k="map">單元地圖</a>
     <a href="#books" data-k="books">書本</a>
     <a href="#amc" data-k="amc">AMC 課程</a>
+    <a href="#problems" data-k="problems">題庫</a>
     <a href="#exams" data-k="exams">依考卷</a>
     <a href="#board" data-k="board">畫板</a>
     <a href="#sources" data-k="sources">資料來源</a>
@@ -452,6 +453,69 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
   $$(x^2-6x+9)+(y^2+4y+4)=12+9+4$$
   $$(x-3)^2+(y+2)^2=25$$
   <p>圓心 $(3,-2)$，半徑 $5$。</p>
+</template>
+
+<template id="p-own-g-001">
+  <div class="statement"><p>在 $\triangle ABC$ 中，點 $D$ 在 $AC$ 上，$\angle A=42^\circ$、$\angle ABD=27^\circ$，且 $AB=DC$。求 $\angle C$。</p></div>
+</template>
+<template id="p-own-g-001-h"><p>先用外角定理求 $\angle BDC$。頂角是 $42^\circ$ 的等腰三角形，底角是幾度？和 $\angle BDC$ 比一比。</p></template>
+<template id="p-own-g-001-h2"><p>$AB$ 和 $DC$ 相等，但位置分開，用不上。試著把 $AB$ 的長度搬到 $AC$ 上，從 $A$ 開始量。</p></template>
+<template id="p-own-g-001-s0">
+  <p>$\angle BDC$ 是 $\triangle ABD$ 的外角，所以</p>
+  $$\angle BDC=\angle A+\angle ABD=42^\circ+27^\circ=69^\circ$$
+  <p>另外，$\angle ADB=180^\circ-69^\circ=111^\circ$。</p>
+  <p class="warn">圖上看起來 $AB=BC$，但題目沒有給，不能直接用。它是證完才得到的結果。</p>
+</template>
+<template id="p-own-g-001-s1">
+  <p><b>想法</b>：把 $AB$ 的長度搬到 $AC$ 上，做出頂角 $42^\circ$ 的等腰三角形。</p>
+  <ol>
+    <li><b>作輔助線</b>。在 $AC$ 上取 $E$，使 $AE=AB$，連 $BE$。$\angle ADB=111^\circ$ 是 $\triangle ABD$ 的最大角，所以 $AD\lt AB$；又 $AB=DC\lt AC$，所以 $E$ 在 $D$、$C$ 之間。</li>
+    <li><b>底角</b>。$\triangle ABE$ 中 $AB=AE$，所以 $\angle AEB=\dfrac{180^\circ-42^\circ}{2}=69^\circ$。</li>
+    <li><b>第一組等邊</b>。$\angle BDE=69^\circ=\angle BED$，所以 $BD=BE$。</li>
+    <li><b>第二組等邊</b>。$AE=AB=DC$，兩邊同減 $DE$，得 $AD=EC$。</li>
+    <li><b>夾角</b>。$\angle CEB=180^\circ-69^\circ=111^\circ=\angle ADB$。</li>
+    <li><b>全等</b>。由 SAS，$\triangle ABD\cong\triangle CBE$，所以 $\angle C=\angle A=42^\circ$。</li>
+  </ol>
+</template>
+<template id="p-own-g-001-s2">
+  <p><b>想法</b>：先造出符合答案的點 $C'$，再證明 $C'$ 就是 $C$。</p>
+  <ol>
+    <li>在射線 $AD$ 上取異於 $A$ 的點 $C'$，使 $BC'=BA$。$\triangle BAC'$ 是等腰三角形，所以 $\angle BC'A=\angle A=42^\circ$。</li>
+    <li>$\angle ABC'=180^\circ-42^\circ-42^\circ=96^\circ$，比 $\angle ABD=27^\circ$ 大，所以 $D$ 在 $A$、$C'$ 之間，且 $\angle DBC'=96^\circ-27^\circ=69^\circ$。</li>
+    <li>$\angle BDC'=69^\circ=\angle DBC'$，所以 $DC'=BC'=AB$。</li>
+    <li>題目給 $DC=AB$，所以 $DC'=DC$。$C$ 和 $C'$ 在 $D$ 的同一側，因此是同一點，$\angle C=42^\circ$。</li>
+  </ol>
+</template>
+<template id="p-own-g-001-s3">
+  <p><b>想法</b>：把 $AB$ 平移到 $DF$，讓兩條等長的線段共用端點 $D$。</p>
+  <ol>
+    <li>作平行四邊形 $ABFD$，連 $FC$。$DF=AB=DC$，且 $DF\parallel AB$，所以 $\angle FDC=\angle A=42^\circ$。</li>
+    <li>$\triangle DFC$ 是等腰三角形，$\angle DCF=\dfrac{180^\circ-42^\circ}{2}=69^\circ$。</li>
+    <li>$BF\parallel DC$，且 $BF=AD\lt AB=DC$，所以 $BDCF$ 是梯形。兩底角 $\angle BDC=69^\circ=\angle DCF$，因此是等腰梯形。</li>
+    <li>等腰梯形的對角線相等，$BC=DF=AB$，所以 $\angle C=\angle A=42^\circ$。</li>
+  </ol>
+</template>
+<template id="p-own-g-001-s4">
+  <p><b>想法</b>：設 $AB=DC=1$，作高 $BH\perp AC$ 於 $H$，比較 $AH$ 和 $HC$。</p>
+  <p>直角 $\triangle ABH$ 中，$AH=\cos42^\circ$、$BH=\sin42^\circ$。直角 $\triangle DBH$ 中，$\angle DBH=90^\circ-69^\circ=21^\circ$，所以</p>
+  $$\begin{aligned}DH&=\sin42^\circ\tan21^\circ\\&=2\sin21^\circ\cos21^\circ\cdot\frac{\sin21^\circ}{\cos21^\circ}\\&=2\sin^221^\circ\\&=1-\cos42^\circ\end{aligned}$$
+  <p>於是 $HC=DC-DH=1-(1-\cos42^\circ)=\cos42^\circ=AH$。$BH$ 垂直平分 $AC$，所以 $BA=BC$，$\angle C=\angle A=42^\circ$。</p>
+</template>
+<template id="p-own-g-001-s5">
+  <p><b>想法</b>：設 $AB=DC=1$。求出 $BD$ 後，$\triangle BDC$ 就有兩邊和夾角。</p>
+  <p>在 $\triangle ABD$ 用正弦定理，並注意 $\sin111^\circ=\sin69^\circ=\cos21^\circ$：</p>
+  $$\begin{aligned}BD&=\frac{\sin42^\circ}{\sin111^\circ}\\&=\frac{2\sin21^\circ\cos21^\circ}{\cos21^\circ}\\&=2\sin21^\circ\end{aligned}$$
+  <p>在 $\triangle BDC$ 用餘弦定理，並用 $\cos69^\circ=\sin21^\circ$：</p>
+  $$\begin{aligned}BC^2&=1+4\sin^221^\circ-4\sin21^\circ\cos69^\circ\\&=1+4\sin^221^\circ-4\sin^221^\circ\\&=1\end{aligned}$$
+  <p>所以 $BC=1=AB$，$\angle C=\angle A=42^\circ$。</p>
+</template>
+<template id="p-own-g-001-s6">
+  <p><b>想法</b>：設 $\angle C=x$ 列方程式，不必先猜答案。</p>
+  <p>設 $AB=DC=1$，則 $\angle DBC=111^\circ-x$。分別在 $\triangle ABD$、$\triangle BDC$ 用正弦定理求 $BD$：</p>
+  $$\frac{\sin42^\circ}{\sin69^\circ}=BD=\frac{\sin x}{\sin(111^\circ-x)}$$
+  <p>由解法五，左邊等於 $2\sin21^\circ$。去分母後積化和差：</p>
+  $$\begin{aligned}\sin x&=2\sin21^\circ\sin(111^\circ-x)\\&=\cos(x-90^\circ)-\cos(132^\circ-x)\\&=\sin x-\cos(132^\circ-x)\end{aligned}$$
+  <p>所以 $\cos(132^\circ-x)=0$。因為 $0^\circ\lt x\lt111^\circ$，$132^\circ-x$ 介於 $21^\circ$ 和 $132^\circ$ 之間，只能是 $90^\circ$，得 $x=42^\circ$。</p>
 </template>
 
 <template id="p-amc2004-10b-20">
@@ -831,6 +895,19 @@ const PROBLEMS = [
     hints: ['p-self-circle-h'], fig: 'fig-circle', figcap: '配方後的圓：圓心 (3, −2)、半徑 5。',
     sols: [{ tpl: 'p-self-circle-s1', name: '配方', method: '計算', units: ['G-8-3', 'A-2-1'] }],
     rate: { ideas: '0（直接套用）', layers: 1, calc: '少', cases: '無', note: '單一標準手法' } },
+  { id: 'own-g-001', title: '等長線段分開時，求角 C', tier: 'B',
+    src: { contest: '本站題庫', year: '', no: '', url: null }, ref: '手繪題目整理，原始出處待補',
+    page: 'own/angle-c.html', pageName: '六種作法互動圖解',
+    hints: ['p-own-g-001-h', 'p-own-g-001-h2'], pre: 'p-own-g-001-s0', fig: 'fig-own-g-001',
+    figcap: '拖動 A、B 可以縮放、旋轉圖形，題目的角度和 AB = DC 保持不變。按鈕可顯示各解法的輔助線。',
+    sols: [
+      { tpl: 'p-own-g-001-s1', name: '截等長', method: '古典', units: ['G-1-7', 'G-1-1'] },
+      { tpl: 'p-own-g-001-s2', name: '同一法', method: '古典', units: ['G-1-1'] },
+      { tpl: 'p-own-g-001-s3', name: '平行四邊形', method: '古典', units: ['G-1-7', 'G-1-2'] },
+      { tpl: 'p-own-g-001-s4', name: '作高', method: '三角', units: ['G-7-1', 'G-7-3'] },
+      { tpl: 'p-own-g-001-s5', name: '餘弦定理', method: '三角', units: ['G-7-2', 'G-7-3'] },
+      { tpl: 'p-own-g-001-s6', name: '正弦定理', method: '三角', units: ['G-7-2', 'G-7-3', 'G-7-5'] }],
+    rate: { ideas: '1（把等長線段搬到一起）', layers: 2, calc: '少（不必查三角函數值）', cases: '無', note: '只用國中全等與等腰三角形就能解；難在想到輔助線，定為 B' } },
   { id: 'amc2004-10b-20', title: '兩條線交點的比例', tier: 'B',
     src: { contest: 'AMC 10B', year: 2004, no: 20, url: 'https://artofproblemsolving.com/wiki/index.php/2004_AMC_10B_Problems/Problem_20', unverified: true },
     ref: 'AoPS wiki（待核對）',
@@ -867,7 +944,7 @@ function problemsForUnit(code) {
   return PROBLEMS.filter(p => p.sols.some(s => s.units.includes(code)))
     .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier]);
 }
-const SOLNUM = ['一', '二', '三', '四'];
+const SOLNUM = ['一', '二', '三', '四', '五', '六'];
 function srcLabel(p) { return p.src.year ? `${p.src.year} ${p.src.contest} 第 ${p.src.no} 題` : p.src.contest; }
 
 /* ===================== RENDER ===================== */
@@ -896,6 +973,7 @@ function viewHome() {
   <div class="panel prose"><h3>怎麼用</h3>
   <ul><li><b>從單元找</b>：在<a href="#map">單元地圖</a>點開一個單元，讀觀念與思路，底下列出用到它的題目，依難度排好。</li>
   <li><b>跟著課程走</b>：<a href="#amc">AMC 課程</a>依 AMC 10／12 講義的章節編排，每章連回對應單元，題目附中譯與答案。</li>
+  <li><b>從題庫找</b>：<a href="#problems">題庫</a>依領域列出有詳解的題目，可以用難度和階段篩選。</li>
   <li><b>從考卷找</b>：在<a href="#exams">依考卷</a>按競賽與年份找題，每個解法會連回它用到的單元。</li>
   <li><b>卡住時</b>：單元裡的「常見卡點」會連到先備單元，可以跨領域跳過去補。</li>
   <li><b>自己探索</b>：<a href="#board">畫板</a>可以畫點、線、圓，量長度和角度，先猜性質再證明。</li></ul>
@@ -949,8 +1027,8 @@ function amcForUnit(code) {
 
 function viewProblem(id) {
   const p = PBYID[id]; if (!p) return viewNotFound();
-  return `<div class="crumb"><a href="#exams">依考卷</a><span>›</span><span>${esc(srcLabel(p))}</span></div>
-  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${tierBadge(p.tier)}<h1>${esc(p.title)}</h1></div>
+  return `<div class="crumb">${p.src.year ? '<a href="#exams">依考卷</a>' : '<a href="#problems">題庫</a>'}<span>›</span><span>${esc(srcLabel(p))}</span></div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${tierBadge(p.tier)}<h1>${esc(p.title)}</h1>${stageTag(p)}</div>
   <section class="panel">${tpl('p-' + p.id)}
     ${p.fig ? `<div class="demo" data-demo="${p.fig}" style="margin-top:14px"></div><p class="figcap">${esc(p.figcap)}</p>` : ''}</section>
   <section class="sols"><h2>先試試，卡住再看</h2>
@@ -959,6 +1037,7 @@ function viewProblem(id) {
     ${p.sols.map((s, i) => `<details class="sol"><summary>解法${SOLNUM[i]}：${esc(s.name)}
       <div class="chips"><span class="chip m">${esc(s.method)}</span>${s.units.map(c => `<a class="chip" href="#u-${c}">${c} ${esc(UNITS[c] ? UNITS[c].name : '')}</a>`).join('')}</div></summary>
       <div class="prose">${tpl(s.tpl)}</div></details>`).join('')}
+    ${p.page ? `<p><a href="${p.page}">${esc(p.pageName)} →</a><span class="note">（逐步標圖，會直接看到答案）</span></p>` : ''}
   </section>
   <section class="panel"><h2>難度拆解（AI 初評）</h2>
     <div class="tablewrap"><table class="rate"><tbody>
@@ -973,6 +1052,26 @@ function viewProblem(id) {
     <span>原始競賽</span><b>${esc(srcLabel(p))}${p.src.unverified ? ' <span class="warn">（待核對）</span>' : ''}</b>
     <span>資料來源</span><b>${p.src.url ? `<a href="${p.src.url}" target="_blank" rel="noopener">${esc(p.ref)}</a>` : esc(p.ref)}</b>
     <span>詳解</span><b>本站重寫，非轉載</b></div></section>`;
+}
+
+/* ---------- 題庫：依領域列出已寫好詳解的題目，可依難度、階段篩選 ---------- */
+/* 領域看第一個解法的第一個單元；階段看最淺的解法：有一解全用國中單元就算「國中可解」 */
+const probDomain = p => p.sols[0].units[0][0];
+const probJunior = p => p.sols.some(s => s.units.every(c => cur(c) && cur(c).lv.includes('國')));
+const stageTag = p => `<span class="tag">${probJunior(p) ? '國中可解' : '高中起'}</span>`;
+const probFilter = { tier: '', stage: '' };
+document.addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (!b) return;
+  probFilter[b.dataset.pf] = b.dataset.v; route(true); });
+function viewProblems() {
+  const bar = (key, opts) => `<div class="mfbar">${opts.map(([v, n]) => `<button type="button" data-pf="${key}" data-v="${v}" aria-pressed="${probFilter[key] === v}"${probFilter[key] === v ? ' class="on"' : ''}>${n}</button>`).join('')}</div>`;
+  const list = PROBLEMS.filter(p => (!probFilter.tier || p.tier === probFilter.tier) && (!probFilter.stage || (probFilter.stage === 'jr') === probJunior(p)))
+    .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier]);
+  return `<div><h1>題庫</h1><p class="lead">已寫好詳解的題目，依領域分類、由易到難排列。難度看解法的複雜度；階段看最淺的那個解法。</p></div>
+  ${bar('tier', [['', '全部難度'], ...Object.keys(TIER_ORDER).map(t => [t, `${t} ${DIFFNAME[t]}`])])}
+  ${bar('stage', [['', '全部階段'], ['jr', '國中可解'], ['sr', '高中起']])}
+  ${['A', 'N', 'C', 'G'].map(d => [d, list.filter(p => probDomain(p) === d)]).filter(x => x[1].length).map(([d, ps]) => `<section class="panel"><h2>${d} ${DNAME[d]}</h2><ul class="plist">
+    ${ps.map(p => `<li>${tierBadge(p.tier)}<div><a class="t" href="#p-${p.id}">${esc(p.title)}</a> ${stageTag(p)}
+      <div class="meta">${esc(srcLabel(p))} · ${p.sols.length} 種解法：${p.sols.map(s => esc(s.name)).join('、')}</div></div></li>`).join('')}</ul></section>`).join('') || '<p class="lead">沒有符合條件的題目。</p>'}`;
 }
 
 function viewExams() {
@@ -1087,6 +1186,27 @@ const PROBLEM_DEMOS = {
     const R = b.create('point', [8, -2], { visible: false });
     b.create('segment', [O, R], { strokeColor: c.warm, strokeWidth: 2, dash: 2, fixed: true });
     b.create('text', [5.1, -1.5, 'r = 5'], { strokeColor: c.warm, fontSize: 15, fixed: true });
+  },
+  'fig-own-g-001'(el) {
+    const c = palette(), box = document.createElement('div'); el.appendChild(box);
+    const b = makeBoard(box, [-4.8, 3.6, 4.8, -2.6]);
+    const A = pt(b, [-3.7, -1.5], 'A', null, { label: { strokeColor: c.fg, fontSize: 15, offset: [-16, -12] } }), B = pt(b, [0, 1.83], 'B');
+    /* 以 AB 為單位長，方向由 A→B 順時針轉 42° 得到 AC；t 是 AC 上的位置，h 是垂直 AC 的高度 */
+    const R = Math.PI / 180, cs = Math.cos(42 * R), sn = Math.sin(42 * R), ad = 2 * cs - 1;
+    const at = (t, h) => [() => { const x = B.X() - A.X(), y = B.Y() - A.Y(); return A.X() + t * (x * cs + y * sn) + h * (x * sn - y * cs); },
+      () => { const x = B.X() - A.X(), y = B.Y() - A.Y(); return A.Y() + t * (y * cs - x * sn) + h * (y * sn + x * cs); }];
+    const mk = (name, t, h, col, vis, off) => b.create('point', at(t, h), { name, size: 3, strokeColor: col, fillColor: col, visible: vis, label: { strokeColor: col, fontSize: 15, offset: off || [4, -14] } });
+    const D = mk('D', ad, 0, c.fg, true), C = mk('C', 2 * cs, 0, c.fg, true);
+    const E = mk('E', 1, 0, c.warm, false), F = mk('F', ad + cs, sn, c.warm, false, [8, 8]), H = mk('H', cs, 0, c.warm, false);
+    const seg = (p, q, o) => b.create('segment', [p, q], Object.assign({ strokeColor: c.fg, strokeWidth: 2 }, o || {}));
+    [[A, B], [B, C], [A, C], [B, D]].forEach(s => seg(s[0], s[1]));
+    [[A, B], [D, C]].forEach(s => b.create('hatch', [seg(s[0], s[1], { strokeWidth: 0 }), 2], { strokeColor: c.accent, strokeWidth: 2 }));
+    const ang = (p, q, r, t) => b.create('angle', [p, q, r], { name: t, radius: 0.75, fillColor: c.accent, fillOpacity: .12, strokeColor: c.accent, label: { strokeColor: c.accent, fontSize: 13 } });
+    ang(C, A, B, '42°'); ang(A, B, D, '27°');
+    const aux = (p, q) => seg(p, q, { strokeColor: c.warm, dash: 2, visible: false });
+    addToggle(el, '解法一：截等長', [E, aux(B, E)]);
+    addToggle(el, '解法三：平行四邊形', [F, aux(B, F), aux(D, F), aux(F, C)]);
+    addToggle(el, '解法四：作高', [H, aux(B, H)]);
   },
   'fig-amc'(el) {
     const c = palette(), box = document.createElement('div'); el.appendChild(box);
@@ -1565,6 +1685,7 @@ function route(keep) {
   if (BOOK_SITE && (!LEARN_OK.test(h) || h === 'home' || h === '' || h === 'books')) { html = viewBooks() + `<section class="panel"><div class="bankhead"><h2><a href="#amc">AMC 10/12 講義</a></h2><span class="note">OmegaLearn</span></div><p class="note">排列組合、機率、代數、數論、幾何，一章一個主題，附例題與練習題。</p></section>`; key = 'books'; }
   else if (h === 'home' || h === '') html = viewHome();
   else if (h === 'map') html = viewMap();
+  else if (h === 'problems') html = viewProblems();
   else if (h === 'exams') html = viewExams();
   else if (h === 'board') html = viewBoard();
   else if (h === 'sources') html = viewSources();
@@ -1575,7 +1696,7 @@ function route(keep) {
   else if (h === 'amc') html = viewAmcIndex();
   else if (/^amc-\d+$/.test(h)) { html = viewAmcChapter(+h.slice(4)); key = 'amc'; }
   else if (h.startsWith('u-')) { html = viewUnit(h.slice(2)); key = 'map'; }
-  else if (h.startsWith('p-')) { html = viewProblem(h.slice(2)); key = 'exams'; }
+  else if (h.startsWith('p-')) { html = viewProblem(h.slice(2)); key = (PBYID[h.slice(2)] || { src: {} }).src.year ? 'exams' : 'problems'; }
   else if (h === 'bank-AMC') { html = viewBankAMC(); key = 'exams'; }
   else if (/^bank-(IMO|APMO)-\d{4}$/.test(h)) { const [, k, y] = h.split('-'); html = viewBankYear(k, +y); key = 'exams'; }
   else html = viewNotFound();

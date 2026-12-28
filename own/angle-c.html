@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>∠C 的六種作法</title>
+<meta name="claude:search" content="一題國中幾何題的互動圖解：三角形 ABC 中 ∠A = 42°、∠ABD = 27°、AB = DC，求 ∠C。題目圖固定在畫面上，點選步驟時圖上會標出對應的輔助線、角度與等長線段。包含三種純幾何作法與三種三角函數作法，方格紙與紅藍筆風格，可當解題講義或教學圖卡。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#15171c);--ink:light-dark(#14161a,#f1f1ec);--soft:light-dark(#565b66,#a9afba);
+--grid:light-dark(#dfe3e8,#262a32);--rule:light-dark(#cdd2d9,#383d47);
+--red:light-dark(#d3261b,#ff7a6b);--blue:light-dark(#1c55c4,#82adff);
+--wash:light-dark(#ffe9a8,#5a4a14);--on:light-dark(#fff,#15171c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-block:22px 14px}
+h1,h2{font-family:"LXGW WenKai TC","DFKai-SB","BiauKai",serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}
+header p{margin:8px 0 0;max-width:46em}
+b{font-weight:700}.n{white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding-bottom:16px}
+nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav span{grid-column:1/-1;font-size:14px;color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:6px 8px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-block:1px solid var(--rule)}
+.fig{position:sticky;top:0;align-self:start;background-color:var(--bg);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;
+padding:14px 16px 14px max(16px,3vw,calc((100vw - 1240px)/2 + 3vw))}
+svg{display:block;width:100%}
+.ctl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:8px}
+.ctl button{background:var(--bg)}
+.ctl #next{background:var(--red);border-color:var(--red);color:var(--on);font-weight:700}
+.ctl output{font-size:14px;background:var(--bg);padding:2px 6px;min-width:5.5em;text-align:center}
+.how{padding:22px max(16px,3vw,calc((100vw - 1240px)/2 + 3vw)) 28px 24px;border-left:1px solid var(--rule);background:var(--bg);min-height:78vh}
+h2{font-size:28px}
+.how>p{margin:8px 0 14px}.idea{color:var(--soft)}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+li{border-bottom:1px solid var(--rule);scroll-margin-block:var(--top,16px) 16px}
+li button{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-radius:0;padding:11px 8px;line-height:1.7}
+li em{font-style:normal;font-weight:700;font-size:14px;line-height:1.95;color:var(--soft)}
+li[aria-current] button{background:var(--wash)}
+li[aria-current] em{color:var(--red)}
+li small{display:block;font-size:14px;color:var(--soft)}
+li[aria-current] small{color:inherit}
+i{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:1.08em}
+#more{margin-top:18px;width:100%}
+footer{padding-block:24px 40px}
+a{color:var(--blue)}
+footer p{margin:0 0 8px;max-width:60em}
+text{font-family:"STIX Two Text",Cambria,Georgia,"Noto Sans TC",serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+@media(max-width:679px){
+header{padding-block:16px 10px}header p{font-size:15px;line-height:1.6}
+nav{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:12px}nav button{padding:4px 2px;font-size:15px}
+main{grid-template-columns:minmax(0,1fr)}
+.fig{padding:6px 16px 10px;border-bottom:1px solid var(--rule);z-index:2}
+.how{padding:18px 16px 24px;border-left:0;min-height:0}
+}
+</style>
+</head>
+<body>
+<header class="w">
+<h1>∠C = 42° 的六種作法</h1>
+<p>△ABC 中，D 在 AC 上，<span class="n">∠A = 42°</span>，<span class="n">∠ABD = 27°</span>，<span class="n">AB = DC</span>，求 ∠C。</p>
+</header>
+<nav class="w" id="nav" aria-label="選擇作法"></nav>
+<main>
+<section class="fig" id="fig" aria-label="題目圖">
+<svg id="svg" role="img"></svg>
+<div class="ctl"><button id="prev">上一步</button><output id="pos"></output><button id="next">下一步</button></div>
+</section>
+<section class="how">
+<h2 id="name"></h2>
+<p class="idea" id="idea"></p>
+<p>先求共用的角：<span class="n">∠BDC = 42° + 27° = 69°</span>（外角定理）。</p>
+<ol id="list"></ol>
+<button id="more"></button>
+</section>
+</main>
+<footer class="w">
+<p><b>別直接用 AB = BC。</b>圖上看起來相等，但題目沒有給，它是證完才得到的結果。</p>
+<p>六種作法靠的是同一件事：頂角 42° 的等腰三角形，底角剛好是 69°；69° 和 21° 互餘，21° 又是 42° 的一半。</p>
+<p><a href="../math-map.html#p-own-g-001">在題庫裡看這一題（提示、難度、相關單元）</a></p>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180,c=Math.cos(42*R),s=Math.sin(42*R);
+const P={A:[0,0],B:[c,s],C:[2*c,0],D:[2*c-1,0],E:[1,0],F:[3*c-1,s],H:[c,0]};
+/* 圖上標記：seg 輔助線、hl 強調線段、ang 角、tick 等長記號、br 下方尺標、len 長度、fill 塗色、right 直角、pt 點 */
+const D69=['ang','DCB','69°'];
+const M=[
+{id:'cut',g:0,name:'截等長',rows:2,
+ idea:'題目給 AB = DC，所以把 AB 的長度搬到 AC 上，做出頂角 42° 的等腰三角形。',
+ base:[D69,['tick','AB',2],['br','DC',1,'DC = AB']],
+ st:[
+ ['在 AC 上取 E，使 AE = AB，連 BE。<small>∠ADB = 111° 是 △ABD 的最大角，所以 AD &lt; AB；又 AB = DC &lt; AC，所以 E 在 D、C 之間。</small>',[['seg','BE'],['pt','E'],['br','AE',0,'AE = AB']]],
+ ['△ABE 中 AB = AE，頂角 42°，所以 <span class="n">∠AEB = (180° − 42°) ÷ 2 = 69°</span>。',[['fill','ABE'],['ang','EAB','69°']]],
+ ['∠BDE = 69° = ∠BED，所以 <b>BD = BE</b>。',[['fill','BDE'],D69,['ang','EAB','69°'],['tick','BD',1],['tick','BE',1]]],
+ ['AE = AB = DC，兩邊同減 DE，得 <b>AD = EC</b>。',[['br','AE',0,'AE = AB'],['br','DC',1,'DC = AB'],['tick','AD',3],['tick','EC',3]]],
+ ['∠ADB = 180° − 69° = 111°，∠CEB = 180° − 69° = 111°，所以 <b>∠ADB = ∠CEB</b>。',[['ang','DAB','111°'],['ang','ECB','111°']]],
+ ['由 SAS，△ABD ≅ △CBE，所以 <b>∠C = ∠A = 42°</b>。',[['fill','ABD'],['fill','CBE'],['ang','CAB','42°']]]]},
+{id:'same',g:0,name:'同一法',rows:1,noBC:1,C:'C′',
+ idea:'先造出符合答案的點 C′，再證明 C′ 就是 C。',
+ base:[D69,['tick','AB',2]],
+ st:[
+ ['在射線 AD 上取一點 C′，使 BC′ = BA。',[['seg','BC'],['tick','BC',2]]],
+ ['△BAC′ 是等腰三角形，所以 <b>∠C′ = ∠A = 42°</b>。',[['fill','ABC'],['ang','CAB','42°']]],
+ ['∠ABC′ = 180° − 42° − 42° = 96°，所以 <span class="n">∠DBC′ = 96° − 27° = 69°</span>。',[['ang','BDC','69°']]],
+ ['∠BDC′ = 69° = ∠DBC′，所以 <b>DC′ = BC′ = AB</b>。',[['fill','DBC'],D69,['ang','BDC','69°'],['tick','DC',2],['tick','BC',2]]],
+ ['題目給 DC = AB，所以 DC′ = DC。C 和 C′ 都在 D 的同一側，因此是<b>同一點</b>。',[['br','DC',0,'DC = AB = DC′'],['name','C','C = C′']]],
+ ['所以 <b>∠C = 42°</b>。',[['ang','CAB','42°']]]]},
+{id:'para',g:0,name:'平行四邊形',rows:0,
+ idea:'把 AB 平移到 DF，讓兩條等長的線段共用端點 D，就出現等腰三角形。',
+ base:[['tick','AB',2],['tick','DC',2]],
+ st:[
+ ['作平行四邊形 ABFD，連 FC。',[['fill','ABFD'],['seg','BF'],['seg','DF'],['seg','FC'],['pt','F']]],
+ ['DF = AB = DC，且 DF ∥ AB，所以 <span class="n">∠FDC = ∠A = 42°</span>。',[['tick','DF',2],['tick','DC',2],['ang','DCF','42°']]],
+ ['△DFC 是等腰三角形，所以 <span class="n">∠DCF = (180° − 42°) ÷ 2 = 69°</span>。',[['fill','DFC'],['ang','CDF','69°',62,124.5]]],
+ ['BF ∥ DC，且 ∠BDC = 69° = ∠DCF，所以 BDCF 是<b>等腰梯形</b>。',[['fill','BDCF'],['ang','DCB','69°',62,55.5],['ang','CDF','69°',62,124.5]]],
+ ['等腰梯形的對角線相等，所以 <b>BC = DF = AB</b>。',[['hl','BC'],['hl','DF'],['tick','BC',2],['tick','DF',2]]],
+ ['△ABC 是等腰三角形，<b>∠C = ∠A = 42°</b>。',[['fill','ABC'],['ang','CAB','42°']]]]},
+{id:'height',g:1,name:'作高',rows:3,
+ idea:'設 AB = DC = 1。作高之後，只要比較 AH 和 HC 的長度。',
+ base:[D69,['len','AB','1'],['br','DC',2,'DC = 1']],
+ st:[
+ ['作 BH ⊥ AC 於 H。',[['seg','BH'],['right','H'],['pt','H']]],
+ ['在直角 △ABH 中，<span class="n">AH = cos 42°</span>，<span class="n">BH = sin 42°</span>。',[['fill','ABH'],['br','AH',0,'cos 42°'],['len','BH','sin 42°']]],
+ ['∠DBH = 90° − 69° = 21°，所以 DH = sin 42° · tan 21° <span class="n">= 2 sin² 21°</span> <span class="n">= 1 − cos 42°</span>。',[['fill','DBH'],['ang','BDH','21°'],['br','DH',1,'1 − cos 42°',1]]],
+ ['HC = DC − DH = 1 − (1 − cos 42°) <span class="n">= cos 42°</span>，所以 <b>HC = AH</b>。',[['br','DC',2,'DC = 1'],['br','DH',1,'1 − cos 42°',1],['br','HC',0,'cos 42°'],['br','AH',0,'cos 42°']]],
+ ['BH 垂直平分 AC，所以 BA = BC，<b>∠C = ∠A = 42°</b>。',[['hl','BH'],['tick','BC',2],['tick','AB',2],['ang','CAB','42°']]]]},
+{id:'cosine',g:1,name:'餘弦定理',rows:0,
+ idea:'設 AB = DC = 1。△BDC 會知道兩邊和夾角，可以直接求第三邊 BC。',
+ base:[D69,['len','AB','1'],['len','DC','1']],
+ st:[
+ ['看 △ABD，用正弦定理：BD = sin 42° ÷ sin 111° = sin 42° ÷ sin 69°。<small>sin 111° = sin 69°</small>',[['fill','ABD'],['ang','DAB','111°']]],
+ ['sin 42° = 2 sin 21° cos 21°，而 cos 21° = sin 69°，所以 <b>BD = 2 sin 21°</b>。',[['hl','BD'],['len','BD','2 sin 21°']]],
+ ['看 △BDC，用餘弦定理：BC² = 1 + 4 sin² 21° − 4 sin 21° · cos 69°。',[['fill','DBC'],D69,['len','DC','1'],['len','BD','2 sin 21°']]],
+ ['cos 69° = sin 21°，後兩項剛好抵消，所以 <b>BC = 1 = AB</b>。',[['hl','BC'],['len','BC','1'],['len','AB','1']]],
+ ['△ABC 是等腰三角形，<b>∠C = ∠A = 42°</b>。',[['fill','ABC'],['ang','CAB','42°']]]]},
+{id:'sine',g:1,name:'正弦定理',rows:0,
+ idea:'設 AB = DC = 1，直接設未知數列方程式，再把它解出來，不用猜 42°。',
+ base:[D69,['len','AB','1'],['len','DC','1']],
+ st:[
+ ['設 ∠C = <i>x</i>，則 <span class="n">∠DBC = 180° − 69° − <i>x</i> = 111° − <i>x</i></span>。',[['ang','CAB','x'],['ang','BDC','111° − x',50]]],
+ ['△ABD 中 BD = sin 42° ÷ sin 69°；△BDC 中 BD = sin <i>x</i> ÷ sin(111° − <i>x</i>)。所以 <span class="n">sin 69° · sin <i>x</i></span> <span class="n">= sin 42° · sin(111° − <i>x</i>)</span>。',[['fill','ABD'],['fill','DBC'],['hl','BD'],['ang','DAB','111°']]],
+ ['sin 42° = 2 sin 21° cos 21° = 2 sin 21° sin 69°。兩邊約掉 sin 69°，得 <span class="n">sin <i>x</i> = 2 sin 21° · sin(111° − <i>x</i>)</span>。',[['ang','CAB','x'],['ang','BDC','111° − x',50]]],
+ ['右邊積化和差：cos(<i>x</i> − 90°) − cos(132° − <i>x</i>) <span class="n">= sin <i>x</i> − cos(132° − <i>x</i>)</span>。消去 sin <i>x</i>，得 <span class="n">cos(132° − <i>x</i>) = 0</span>。',[['ang','CAB','x']]],
+ ['因為 0° &lt; <i>x</i> &lt; 111°，所以 132° − <i>x</i> = 90°，<b><i>x</i> = 42°</b>。',[['ang','CAB','42°']]]]}
+];
+let m=0,i=0;
+const tag=j=>M[m].id=='cosine'?j+1:j||(M[m].id=='sine'?'假設':'輔助線');
+
+function draw(){
+ const q=M[m],W=svg.clientWidth;if(!W)return;
+ const small=innerWidth<680,u=W>500?1.25:1,pad=28*u,top=26*u;
+ const k=Math.min((W-2*pad)/(2*c),(innerHeight*(small?.27:.52))/s),ox=(W-2*c*k)/2,by=top+s*k,row=25*u;
+ const H=by+30*u+q.rows*row;
+ const X=p=>[ox+P[p][0]*k,by-P[p][1]*k],col=h=>`var(--${h==2?'red':h?'blue':'ink'})`,o=[[],[],[],[],[]];
+ const line=(a,b,h,w,x='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col(h)}" stroke-width="${w*u}" stroke-linecap="round" ${x}/>`;
+ const txt=(x,y,t,h,a='middle',z=15)=>`<text x="${x}" y="${y}" text-anchor="${a}" dominant-baseline="central" font-size="${z*u}" font-weight="${h==2?700:500}" fill="${col(h)}">${t.replace(/x$/,'<tspan font-style="italic">x</tspan>')}</text>`;
+ const nm={A:'A',B:'B',C:q.C||'C',D:'D'},ops=new Map();
+ const add=(d,h)=>{if(d[0]=='fill'&&h<2)return;ops.set(d[0]+d[1],[d,h])};
+ [['ang','ABC','42°'],['ang','BAD','27°'],...q.base].forEach(d=>add(d,0));
+ q.st.slice(0,i+1).forEach((t,j)=>t[1].forEach(d=>{const was=ops.get(d[0]+d[1]);add(d,j==i?2:was&&!was[1]?0:1)}));
+ const F={ang([,v,t,r0,la],h){
+   const [V,a,b]=[...v].map(p=>P[p]),A=(p)=>Math.atan2(p[1]-V[1],p[0]-V[0]);
+   let t1=A(a),t2=A(b);if(t1>t2)[t1,t2]=[t2,t1];
+   const th=t2-t1,r=(r0||Math.max(27,13.5/Math.tan(th/2)))*u,ar=r-(r0==50?20:14)*u,md=la?la*R:(t1+t2)/2,[x,y]=X(v[0]);
+   const pts=Array.from({length:17},(_,n)=>{const g=t1+th*n/16;return (x+ar*Math.cos(g)).toFixed(1)+','+(y-ar*Math.sin(g)).toFixed(1)}).join(' ');
+   o[2].push(`<polyline points="${pts}" fill="none" stroke="${col(h)}" stroke-width="${(h==2?2.4:1.5)*u}"/>`);
+   o[4].push(txt(x+r*Math.cos(md),y-r*Math.sin(md),t,h,'middle',14))},
+  seg([,v],h){o[1].push(line(X(v[0]),X(v[1]),h,2.4,`stroke-dasharray="${7*u} ${5*u}"`))},
+  hl([,v],h){if(h==2)o[1].push(line(X(v[0]),X(v[1]),2,4))},
+  tick([,v,n],h){const a=X(v[0]),b=X(v[1]),L=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/L,(b[1]-a[1])/L],w=6*u;
+   for(let j=0;j<n;j++){const g=L/2+(j-(n-1)/2)*5*u,x=a[0]+d[0]*g,y=a[1]+d[1]*g;o[3].push(line([x-d[1]*w,y+d[0]*w],[x+d[1]*w,y-d[0]*w],h,2.2))}},
+  br([,v,n,t,side],h){const a=X(v[0])[0],b=X(v[1])[0],y=by+36*u+n*row,e=5*u;
+   o[3].push(line([a+1,y],[b-1,y],h,1.8)+line([a+1,y-e],[a+1,y+e],h,1.8)+line([b-1,y-e],[b-1,y+e],h,1.8));
+   if(!side){const w=[...t].length*7.6*u;o[3].push(`<rect x="${(a+b-w)/2}" y="${y-8*u}" width="${w}" height="${16*u}" fill="var(--bg)"/>`)}
+   o[4].push(side?txt(b+8*u,y,t,h,'start',14):txt((a+b)/2,y,t,h,'middle',14))},
+  len([,v,t],h){const a=X(v[0]),b=X(v[1]),[dx,dy,an]={AB:[-15,-13,'end'],BC:[9,-9,'start'],BD:[9,2,'start'],BH:[8,6,'start'],DC:[0,16,'middle']}[v];
+   o[4].push(txt((a[0]+b[0])/2+dx*u,(a[1]+b[1])/2+dy*u,t,h,an))},
+  fill([,v]){o[0].push(`<polygon points="${[...v].map(p=>X(p).join()).join(' ')}" fill="var(--wash)"/>`)},
+  right(_,h){const [x,y]=X('H'),e=10*u;o[2].push(`<polyline points="${x+e},${y} ${x+e},${y-e} ${x},${y-e}" fill="none" stroke="${col(h)}" stroke-width="${1.8*u}"/>`)},
+  pt([,v],h){nm[v]=v;nm[v+'h']=h},
+  name([,v,t],h){nm[v]=t;nm[v+'h']=h}};
+ for(const [d,h] of ops.values())F[d[0]](d,h);
+ const base=['AB','AC','BD',...(q.noBC?[]:['BC'])].map(v=>line(X(v[0]),X(v[1]),0,3)).join('');
+ const dots=Object.keys(nm).filter(p=>P[p]).map(p=>{const [x,y]=X(p),h=nm[p+'h']||0,up=p=='B'||p=='F';
+  return `<circle cx="${x}" cy="${y}" r="${3.4*u}" fill="${col(h)}"/>`+txt(x,y+(up?-14:16)*u,nm[p],h,'middle',18)}).join('');
+ svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=o[0].join('')+base+o.slice(1).flat().join('')+dots;
+ $('list').style.setProperty('--top',small?$('fig').offsetHeight+10+'px':'16px');
+}
+const svg=$('svg');
+function step(n,move){
+ const q=M[m];i=Math.max(0,Math.min(q.st.length-1,n));
+ [...$('list').children].forEach((l,j)=>j==i?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current'));
+ $('pos').textContent=typeof tag(i)=='number'?`步驟 ${tag(i)} / ${tag(q.st.length-1)}`:tag(i);
+ $('prev').disabled=!i;$('next').disabled=i==q.st.length-1;
+ svg.setAttribute('aria-label',`${q.name}：`+$('list').children[i].textContent);
+ draw();if(move)$('list').children[i].scrollIntoView({block:'nearest'});
+}
+function show(n){
+ m=n;const q=M[m];
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));
+ $('name').textContent=q.name;$('idea').textContent=q.idea;
+ $('list').innerHTML=q.st.map((t,j)=>`<li><button data-i="${j}"><em>${tag(j)}</em><span>${t[0].replace(/(sin|cos|tan)(²?) (?=[\d<])/g,'$1$2\u00a0')}</span></button></li>`).join('');
+ $('more').textContent='看下一個作法：'+M[(m+1)%M.length].name;
+ step(0);
+}
+const go=n=>{history.replaceState(null,'','#'+M[n].id);show(n)};
+$('nav').innerHTML=['純幾何（國中）','三角函數（高中）'].map((t,g)=>`<div><span>${t}</span>${M.map((q,n)=>q.g==g?`<button data-m="${n}">${q.name}</button>`:'').join('')}</div>`).join('');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.m)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)step(+b.dataset.i)};
+$('prev').onclick=()=>step(i-1,1);$('next').onclick=()=>step(i+1,1);
+$('more').onclick=()=>{go((m+1)%M.length);$('nav').scrollIntoView()};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')step(i+1,1);if(e.key=='ArrowLeft')step(i-1,1)});
+const load=()=>show(Math.max(0,M.findIndex(q=>'#'+q.id==location.hash)));
+addEventListener('hashchange',load);
+const ro=new ResizeObserver(draw);ro.observe(svg.parentElement);
+addEventListener('resize',draw);
+load();
+}
+</script>
+</body>
+</html>

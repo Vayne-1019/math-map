@@ -41,6 +41,7 @@
 | 位置 | 內容 |
 |---|---|
 | `math-map.html` | 網站本體（單元地圖、書本、AMC 課程、依考卷、畫板）。`index.html` 轉到這裡 |
+| `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |
 | `data/books/<cz\|gz>/L<NN>.txt` | 書本入口：初中／高中教程逐講重寫 |
 | `data/units/<單元>/<book>-L<NN>.txt` | 單元入口：消化後的重點圖卡 |
 | `data/amc_zh/chNN.txt` | AMC 課程中譯與重寫，一章一檔，格式見 `tools/build_amc_course.py` 開頭 |
