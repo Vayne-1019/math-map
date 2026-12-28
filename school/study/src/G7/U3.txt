@@ -1,0 +1,243 @@
+@quiz 1 | 14 | 9.1-9.5 | M9
+#15 A school choir has $16$ sopranos and $24$ altos. Write each ratio in simplest form.
+(a) sopranos to altos
+(b) altos to all singers
+! (a) $16:24=2:3$
+! (b) $24:(16+24)=24:40=3:5$
+~ R(16,24) == R(2,3) and R(24,16+24) == R(3,5)
+#15 A trail mix uses peanuts and raisins in the ratio $7:2$. Complete the ratio table. Write the missing numbers in order.
+%table peanuts (g) | 70 | 140 | ? | 350
+%table raisins (g) | 20 | ? | 60 | ?
+! The missing numbers are $40$ g of raisins, $210$ g of peanuts, and $100$ g of raisins.
+~ R(2,7)*140 == 40 and R(7,2)*60 == 210 and R(2,7)*350 == 100
+#15 Determine each unit rate.
+(a) A cyclist rides $54$ km in $3$ hours.
+(b) A printer prints $168$ pages in $7$ minutes.
+! (a) $54\div3=18$ km per hour
+! (b) $168\div7=24$ pages per minute
+~ R(54,3) == 18 and R(168,7) == 24
+#15 Smoothie A uses $2$ cups of yogurt for every $5$ cups of fruit. Smoothie B uses $3$ cups of yogurt for every $8$ cups of fruit. Determine which smoothie has a stronger yogurt taste. Justify your answer.
+! Yogurt per cup of fruit: A is $\dfrac25=0.4$ and B is $\dfrac38=0.375$. Smoothie A has the stronger yogurt taste because $0.4>0.375$.
+~ R(2,5) > R(3,8)
+#20 A bakery uses $3$ cups of sugar to make $48$ muffins.
+(a) Determine how many cups of sugar are needed for $128$ muffins.
+(b) Determine how many muffins can be made with $10.5$ cups of sugar.
+(c) One muffin sells for \$2.25. Determine the money received if all muffins from (b) are sold.
+! (a) $\dfrac{3}{48}=\dfrac1{16}$ cup per muffin, so $128\div16=8$ cups.
+! (b) $10.5\times16=168$ muffins.
+! (c) $168\times2.25=378$, so \$378.
+~ R(3,48)*128 == 8 and R(21,2)/R(3,48) == 168
+~ 168*R(9,4) == 378
+#20 A youth soccer club has boys and girls in the ratio $5:4$. There are $72$ players in total.
+(a) Determine the number of boys and the number of girls.
+(b) Six more girls join. Determine the new ratio of boys to girls in simplest form.
+(c) Determine how many more girls must join, after (b), so that the ratio is $1:1$. Explain.
+! (a) There are $9$ parts, so one part is $8$. Boys: $40$. Girls: $32$.
+! (b) $40:38=20:19$
+! (c) There must be $40$ girls. $40-38=2$ more girls must join.
+~ solve([Eq(x+y,72),Eq(4*x,5*y)],[x,y]) == {x:40,y:32}
+~ R(40,32+6) == R(20,19) and 40-(32+6) == 2
+
+@quiz 2 | 15 | 10.1-11.2 | M10 M11
+#15 The circle graph shows how $60$ students get to school.
+%fig win -1.7 1.7 -1.3 1.3 noaxes equal ; circ 0 0 1 ; seg 0 0 1 0 ; seg 0 0 -1 0 ; seg 0 0 -0.5 -0.866 ; txt 0 0.5 "Bus 1/2" ; txt -0.63 -0.33 "Walk 1/6" ; txt 0.42 -0.45 "Car 1/3"
+(a) Determine the number of students who ride the bus.
+(b) Determine the ratio of students who walk to students who come by car, in simplest form.
+! (a) $60\times\dfrac12=30$
+! (b) Walk: $60\times\dfrac16=10$. Car: $60\times\dfrac13=20$. The ratio is $1:2$.
+~ 60*R(1,2) == 30 and R(60*R(1,6),60*R(1,3)) == R(1,2)
+#15 A garden hose is $15$ m long. Convert each length. Show work.
+(a) Write the length in centimetres.
+(b) The hose is cut into pieces that are each $750$ mm long. Determine the number of pieces.
+! (a) $15\times100=1500$ cm
+! (b) $1500$ cm $=15000$ mm, and $15000\div750=20$ pieces.
+~ 15*100 == 1500 and R(15000,750) == 20
+#15 A runner finishes a $15$-mile race. Use $1$ mile $\approx1.6$ km.
+(a) Determine the distance in kilometres.
+(b) The runner's time is $2$ hours. Determine the average speed in kilometres per hour.
+! (a) $15\times1.6=24$ km
+! (b) $24\div2=12$ km per hour
+~ 15*R(8,5) == 24 and R(24,2) == 12
+#15 Determine whether the table shows a proportional relationship. Explain using ratios.
+%table hours worked | 2 | 5 | 7
+%table money earned (\$) | 24 | 60 | 82
+! $\dfrac{24}{2}=12$, $\dfrac{60}{5}=12$, but $\dfrac{82}{7}$ is not $12$. It is not proportional because the ratios are not all the same.
+~ R(24,2) == 12 and R(60,5) == 12 and R(82,7) != 12
+#20 The table shows the mass of copper wire for different lengths.
+%table length (m) | 4 | 10 | 18
+%table mass (g) | 140 | 350 | 630
+(a) Explain why the relationship is proportional, and state the constant of proportionality with units.
+(b) Write an equation for the mass $m$ of $L$ metres of wire.
+(c) A roll of this wire has a mass of $2.8$ kg. Determine its length. Show work.
+! (a) $140\div4=350\div10=630\div18=35$ g per metre. All ratios are equal.
+! (b) $m=35L$
+! (c) $2.8$ kg $=2800$ g, so $L=2800\div35=80$ m.
+~ set([R(140,4),R(350,10),R(630,18)]) == set([35])
+~ solve(Eq(35*p,28*100),p) == [80]
+#20 A phone plan charges \$5 per month plus \$2 for each gigabyte of data.
+(a) Determine the monthly cost for $1$, $3$, and $5$ gigabytes.
+(b) Determine whether the monthly cost is proportional to the number of gigabytes. Explain.
+(c) Another plan charges \$3.50 per gigabyte with no monthly fee. Determine which plan is cheaper for $4$ gigabytes and by how much.
+! (a) \$7, \$11, \$15
+! (b) No. $7\div1=7$ and $11\div3$ are not equal. The cost is not $0$ when the data is $0$.
+! (c) First plan: $5+2(4)=13$. Second plan: $3.5\times4=14$. The first plan is \$1 cheaper.
+~ [5+2*v for v in (1,3,5)] == [7,11,15]
+~ 7 != R(11,3) and 4*R(7,2) - (5+2*4) == 1
+
+@quiz 3 | 16 | 11.3-12.3 | M11 M12
+#15 The graph shows the distance $d$ (km) travelled by a ferry after $t$ hours.
+%fig win 0 6 0 100 ; step 1 20 ; xl "t (hours)" ; yl "d (km)" ; fn 18*x ; pt 1 18 "(1, 18)" ; pt 4 72 "(4, 72)"
+(a) Explain why the graph shows a proportional relationship.
+(b) Determine the constant of proportionality and write an equation.
+! (a) It is a straight line through the origin.
+! (b) $k=72\div4=18$ km per hour, so $d=18t$.
+~ R(72,4) == 18 and 18*1 == 18
+#15 The amount of flour is proportional to the number of pizzas. A shop uses $2.4$ kg of flour for $16$ pizzas.
+(a) Determine the flour needed for $45$ pizzas.
+(b) Determine how many pizzas can be made with $9$ kg of flour.
+! (a) $k=2.4\div16=0.15$ kg per pizza. $0.15\times45=6.75$ kg.
+! (b) $9\div0.15=60$ pizzas.
+~ R(24,10)/16*45 == R(27,4) and 9/(R(24,10)/16) == 60
+#15 Write each value as a percent, then list them from least to greatest.
+$$\dfrac{9}{20},\qquad 0.405,\qquad 48\%$$
+! $\dfrac{9}{20}=45\%$ and $0.405=40.5\%$.
+! From least to greatest: $0.405$, $\dfrac{9}{20}$, $48\%$.
+~ R(405,1000) < R(9,20) < R(48,100) and R(9,20)*100 == 45
+#15 Determine each value.
+(a) $15\%$ of $360$
+(b) $42$ is $35\%$ of what number?
+! (a) $0.15\times360=54$
+! (b) $42\div0.35=120$
+~ R(15,100)*360 == 54 and 42/R(35,100) == 120
+#20 In a survey of $250$ library members, $140$ prefer printed books, $30\%$ prefer e-books, and the rest prefer audiobooks.
+(a) Determine the percent who prefer printed books.
+(b) Determine how many members prefer e-books.
+(c) Determine how many prefer audiobooks, and write it as a percent of all members.
+! (a) $140\div250=56\%$
+! (b) $0.30\times250=75$
+! (c) $250-140-75=35$ members, which is $14\%$.
+~ R(140,250) == R(56,100) and R(30,100)*250 == 75
+~ 250-140-75 == 35 and R(35,250) == R(14,100)
+#20 A science centre's ticket price is proportional to the number of children in a group. A group of $6$ children pays \$51.
+(a) Write an equation for the cost $C$ of $n$ children.
+(b) Determine the cost for $22$ children.
+(c) A teacher has \$200. Determine the greatest number of children that can be taken, and the money left over.
+! (a) $C=8.5n$
+! (b) $8.5\times22=187$, so \$187.
+! (c) $200\div8.5\approx23.5$, so $23$ children. Cost: \$195.50, leaving \$4.50.
+~ R(51,6) == R(17,2) and R(17,2)*22 == 187
+~ floor(200/R(17,2)) == 23 and 200-R(17,2)*23 == R(9,2)
+
+@quiz 4 | 17 | 13.1-13.5 | M13
+#15 The price of a concert T-shirt rose from \$25 to \$29. Determine the percent increase. Show work.
+! $\dfrac{29-25}{25}=\dfrac{4}{25}=16\%$
+~ R(29-25,25) == R(16,100)
+#15 A tent has an original price of \$180. It is on sale for $35\%$ off. Determine the sale price.
+! $180\times0.65=117$, so \$117.
+~ 180*R(65,100) == 117
+#15 A haircut costs \$40. The customer leaves a $15\%$ tip and pays $5\%$ tax on the price of the haircut. Determine the total amount paid.
+! Tip \$6, tax \$2, total $40+6+2=48$ dollars.
+~ 40+40*R(15,100)+40*R(5,100) == 48
+#15 Determine the simple interest earned on \$1,500 at $3\%$ per year for $4$ years.
+! $I=Prt=1500\times0.03\times4=180$, so \$180.
+~ 1500*R(3,100)*4 == 180
+#20 A car salesperson earns \$1,800 per month plus $2\%$ commission on sales.
+(a) Determine the total pay for a month with sales of \$90,000.
+(b) The next month the total pay is \$4,200. Determine the sales that month.
+(c) Determine the percent increase in total pay from (a) to (b), to the nearest tenth of a percent.
+! (a) $1800+0.02\times90000=3600$ dollars.
+! (b) $(4200-1800)\div0.02=120000$ dollars.
+! (c) $\dfrac{4200-3600}{3600}=\dfrac16\approx16.7\%$
+~ 1800+R(2,100)*90000 == 3600
+~ solve(Eq(1800+R(2,100)*s,4200),s) == [120000] and round(float(R(600,3600))*100,1) == 16.7
+#20 A shop buys a skateboard for \$60 and marks it up by $50\%$.
+(a) Determine the selling price.
+(b) During a sale, the price is reduced by $20\%$. Determine the sale price.
+(c) A customer says the shop now makes no profit because $50\%-20\%$ is $30\%$. Determine the actual percent profit compared with the cost, and explain the error.
+! (a) $60\times1.5=90$, so \$90.
+! (b) $90\times0.8=72$, so \$72.
+! (c) Profit is $72-60=12$, which is $20\%$ of the cost. The discount is $20\%$ of \$90, not of \$60, so percents cannot simply be subtracted.
+~ 60*R(3,2) == 90 and 90*R(8,10) == 72
+~ R(72-60,60) == R(20,100)
+
+@test Unit 3 | 18 | 9.1-13.5 | B C D
+@crit B
+#8 A pattern of shapes is made with square and triangle tiles. Figure $1$ has $3$ squares and $2$ triangles, and each new figure repeats this group once.
+%table figure $n$ | 1 | 2 | 3 | 4
+%table squares | 3 | 6 | 9 | ?
+%table triangles | 2 | 4 | 6 | ?
+(a) Complete the table.
+(b) Determine a rule for the number of squares $s$ and triangles $t$ in figure $n$.
+(c) Explain why the ratio of squares to triangles is the same in every figure.
+! (a) $12$ squares and $8$ triangles.
+! (b) $s=3n$ and $t=2n$.
+! (c) $\dfrac{s}{t}=\dfrac{3n}{2n}=\dfrac32$ for every $n$, because both counts are multiplied by the same number.
+~ 3*4 == 12 and 2*4 == 8 and simplify((3*n)/(2*n)) == R(3,2)
+#10 A price of \$100 is increased by $p\%$ and then decreased by $p\%$.
+%table $p$ | 10 | 20 | 30
+%table final price (\$) | ? | ? | ?
+(a) Complete the table.
+(b) Describe the pattern in the amount lost.
+(c) Predict the final price when $p=40$ and verify it.
+! (a) \$99, \$96, \$91
+! (b) The amount lost is $1$, $4$, $9$, which is $(p\div10)^2$ dollars.
+! (c) Predicted loss $16$, so \$84. Check: $100\times1.4\times0.6=84$.
+~ [100*(1+R(v,100))*(1-R(v,100)) for v in (10,20,30,40)] == [99,96,91,84]
+#10 A ratio table starts with $(2,7)$. Each new column adds $2$ to the first number and $7$ to the second.
+(a) Write the first four pairs.
+(b) Write an equation relating $y$ to $x$.
+(c) Determine whether the pair $(30,105)$ belongs to the pattern. Justify.
+! (a) $(2,7),(4,14),(6,21),(8,28)$
+! (b) $y=\dfrac72x$
+! (c) Yes. $\dfrac72\times30=105$ and $30$ is a multiple of $2$ (the $15$th pair).
+~ R(7,2)*30 == 105 and 30 % 2 == 0 and 30//2 == 15
+@crit C
+#6 Write each comparison three ways: with a colon, as a fraction, and with the word "to".
+A music playlist has $18$ pop songs and $12$ jazz songs; compare jazz songs to pop songs in simplest form.
+! $2:3$, $\dfrac23$, and $2$ to $3$.
+~ R(12,18) == R(2,3)
+#8 A candle burns at a constant rate. The table shows the length burned.
+%table time (min) | 10 | 25 | 40
+%table length burned (mm) | 8 | 20 | 32
+Explain how the table shows a proportional relationship, write the equation, and state the meaning of the constant.
+! $\dfrac{8}{10}=\dfrac{20}{25}=\dfrac{32}{40}=0.8$. The equation is $y=0.8x$, where $x$ is minutes. The constant $0.8$ means $0.8$ mm burns each minute.
+~ set([R(8,10),R(20,25),R(32,40)]) == set([R(4,5)])
+#8 A student converts $2.5$ km to metres and writes: $2.5\div1000=0.0025$ m. Explain the error and show the correct conversion using a conversion factor.
+! A kilometre is bigger than a metre, so the number of metres must be larger. Correct: $2.5\text{ km}\times\dfrac{1000\text{ m}}{1\text{ km}}=2500$ m.
+~ R(5,2)*1000 == 2500
+#8 A rope is divided between two campers in the ratio $3:5$. The longer piece is $45$ m. Draw a tape diagram and determine the length of the shorter piece and of the whole rope.
+! Tape diagram: $3$ equal boxes and $5$ equal boxes. One box is $45\div5=9$ m. Shorter piece $27$ m; whole rope $72$ m.
+~ R(45,5)*3 == 27 and R(45,5)*8 == 72
+@crit D
+#8 A laundry shop charges a fixed price per kilogram. $3.5$ kg of washing costs \$10.50.
+(a) Determine the cost of $8$ kg.
+(b) A customer has \$40. Determine the greatest number of whole kilograms they can have washed.
+! (a) Unit price \$3 per kg, so $8$ kg costs \$24.
+! (b) $40\div3=13.33\ldots$, so $13$ kg.
+~ R(21,2)/R(7,2) == 3 and floor(R(40,3)) == 13
+#8 An elevator rises $42$ floors in $1.5$ minutes. Each floor is $3$ m high.
+(a) Determine its speed in metres per second.
+(b) Determine the speed in kilometres per hour. Is this a reasonable speed for an elevator? Explain.
+! (a) $42\times3=126$ m in $90$ s, so $1.4$ m/s.
+! (b) $1.4\times3600\div1000=5.04$ km/h. It is reasonable for an ordinary passenger elevator: a typical one moves at about $1$ to $3$ m/s.
+~ R(42*3,90) == R(14,10) and R(14,10)*3600/1000 == R(504,100)
+#8 A school museum trip has $120$ students. $45\%$ choose the space exhibit, $\dfrac13$ choose the dinosaur exhibit, and the rest choose the ocean exhibit.
+(a) Determine the number in each group.
+(b) Determine which group is largest and write the ratio of space to ocean in simplest form.
+! (a) Space $54$, dinosaur $40$, ocean $26$.
+! (b) Space is largest. $54:26=27:13$.
+~ R(45,100)*120 == 54 and 120/3 == 40 and 120-54-40 == 26
+~ R(54,26) == R(27,13)
+#8 A family orders food for \$84. They have a coupon for $25\%$ off, then pay $5\%$ tax on the discounted price and a $10\%$ tip on the discounted price.
+(a) Determine the total cost.
+(b) The family has \$75. Determine whether this is enough, and by how much.
+! (a) Discounted price $84\times0.75=63$. Tax $3.15$ and tip $6.30$. Total \$72.45.
+! (b) Yes, $75-72.45=2.55$ dollars are left.
+~ 84*R(3,4) == 63 and 63*R(115,100) == R(7245,100)
+~ 75-R(7245,100) == R(255,100)
+#10 Ruby invests \$2,400 at $4.5\%$ simple interest per year.
+(a) Determine the balance after $2$ years.
+(b) Determine how many years it takes for the interest to reach \$540.
+! (a) $I=2400\times0.045\times2=216$, so the balance is \$2,616.
+! (b) $540\div(2400\times0.045)=540\div108=5$ years.
+~ 2400+2400*R(45,1000)*2 == 2616 and 540/(2400*R(45,1000)) == 5

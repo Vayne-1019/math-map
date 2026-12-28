@@ -1,0 +1,59 @@
+# M15 | Lines that Intersect Circles | 圓與直線
+> 弦、直徑、切線和圓上的角。學完能由弧求角、用切線性質求長度，也能寫出和讀懂圓的方程式。
+@voc
+chord / diameter / radius | 弦／直徑／半徑
+central angle | 圓心角
+inscribed angle | 圓周角
+intercepted arc | 所對的弧
+tangent / point of tangency | 切線／切點
+inscribed quadrilateral | 圓內接四邊形
+circumscribed angle | 圓外角（兩切線的夾角）
+@les 15.1 | Central Angles and Inscribed Angles | 圓心角與圓周角
+- 圓心角的度數等於它所對的弧。
+- **圓周角是所對弧的一半**。所以同弧上的圓周角相等。
+- 直徑所對的圓周角是 $90^\circ$。
+%fig win -7 7 -7 7 noaxes equal; circ 0 0 5; seg 0 0 -3.21 -3.83; seg 0 0 3.21 -3.83; seg 0 5 -3.21 -3.83; seg 0 5 3.21 -3.83; pt 0 0; txt 0.8 0.3 "O"; txt -3.9 -4.5 "A"; txt 3.9 -4.5 "B"; txt 0 5.8 "C"
+? 圖中 $\angle AOB=80^\circ$。求 $\angle ACB$。
+= 弧 $AB$ 是 $80^\circ$
+= $\angle ACB=\dfrac12\cdot80^\circ=40^\circ$
+~ R(80,2) == 40
+@les 15.2 | Angles in Inscribed Quadrilaterals | 圓內接四邊形的角
+- 圓內接四邊形的**對角互補**。
+- 原因：兩個對角所對的弧合起來是整個圓 $360^\circ$，圓周角取一半就是 $180^\circ$。
+? 圓內接四邊形 $ABCD$ 中，$\angle A=(3x)^\circ$，$\angle C=(2x+30)^\circ$。求 $\angle A$。
+= $3x+2x+30=180$
+= $x=30$，$\angle A=90^\circ$
+~ solve(Eq(3*x+2*x+30,180),x) == [30]
+@les 15.3 | Tangents and Circumscribed Angles | 切線與圓外角
+- 切線和過切點的半徑**垂直**。
+- 圓外一點到圓的兩條切線段等長。
+- 圓外角和它對應的圓心角互補：$\angle APB+\angle AOB=180^\circ$。
+%fig win -7 12 -7 7 noaxes equal; circ 0 0 5; seg 0 0 2.5 4.33; seg 0 0 2.5 -4.33; seg 10 0 2.5 4.33; seg 10 0 2.5 -4.33; right 2.5 4.33 240; pt 0 0; pt 10 0; txt -0.8 0 "O"; txt 10.8 0 "P"; txt 2.8 5.2 "A"; txt 2.8 -5.3 "B"
+? 圓半徑 $5$，圓心到圓外點 $P$ 的距離是 $13$。求切線長。
+= 半徑垂直切線，形成直角三角形
+= 切線長 $=\sqrt{13^2-5^2}=12$
+~ sqrt(13**2-5**2) == 12
+@les 15.4 | Circles on the Coordinate Plane | 坐標平面上的圓
+- 圓心 $(h,k)$、半徑 $r$ 的圓：$(x-h)^2+(y-k)^2=r^2$。
+- 這就是畢氏定理：圓上每一點到圓心的距離都是 $r$。
+- 一般式要先**配方**才能讀出圓心和半徑。
+? 求 $x^2+y^2-6x+4y-12=0$ 的圓心和半徑。
+= $(x^2-6x+9)+(y^2+4y+4)=12+9+4$
+= $(x-3)^2+(y+2)^2=25$
+= 圓心 $(3,-2)$，半徑 $5$
+~ expand((x-3)**2+(y+2)**2-25) == x**2+y**2-6*x+4*y-12
+@err
+- 圓周角直接等於弧的度數 => 是弧的**一半**
+- 圓內接四邊形對角相等 => 是互補
+- $(x+2)^2$ 讀成圓心 $x=2$ => 是 $x=-2$
+- 右邊的 $25$ 當成半徑 => 半徑是 $\sqrt{25}=5$
+@ext
+#0 直角三角形三邊是 $6$、$8$、$10$。求內切圓半徑。
+! 由切線段等長，$r=\dfrac{6+8-10}{2}=2$。
+~ R(6+8-10,2) == 2
+#0 圓內接四邊形 $ABCD$ 中，$AB$ 延長到 $E$，$\angle CBE=75^\circ$。求 $\angle D$。
+! $\angle ABC=105^\circ$，對角互補，$\angle D=75^\circ$。外角等於內對角。
+~ 180-(180-75) == 75
+#0 點 $(a,1)$ 在圓 $x^2+y^2=26$ 上，$a>0$。求過這一點的切線斜率。
+! $a=5$。半徑斜率是 $\dfrac15$，切線與它垂直，斜率是 $-5$。
+~ solve(Eq(x**2+1,26),x) == [-5,5] and -1/R(1,5) == -5

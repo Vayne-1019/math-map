@@ -1,0 +1,33 @@
+/* 進度總覽（index.html）與學習站（study.html）共用。底色、字色、強調色和 math-map.html 相同 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#11151c);--surface:light-dark(#fff,#19202a);--ink:light-dark(#172033,#e5e9f0);--mut:light-dark(#5a6478,#9aa4b5);--line:light-dark(#d9dee7,#2b3441);--soft:light-dark(#e6eaf1,#1f2733);--accent:light-dark(#2a55b8,#86a6ff);
+--g7:light-dark(#0b62b8,#6db3ff);--g8:light-dark(#b0440a,#ffa15c);--g9:light-dark(#7a2fb5,#cb98f5);--ct:light-dark(#0a7050,#58d3a6);--tw:light-dark(#7d5200,#e8b84a);--now:light-dark(#c8102e,#ff6c86);
+--head:"Noto Serif TC","Songti TC","PMingLiU",serif;--c:var(--accent)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.g7{--c:var(--g7)}.g8{--c:var(--g8)}.g9{--c:var(--g9)}.ct{--c:var(--ct)}.tw{--c:var(--tw)}
+header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1160px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.brand{font:700 1.1rem/1.75 var(--head);color:var(--ink)}
+#site,#nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+#site a{color:var(--ink);padding:2px 0}#nav[hidden]{display:none}#nav{flex-basis:100%;font-size:.95rem}#nav a{color:var(--mut);padding:2px 0}
+#site a.on,#nav a.on{color:var(--ink);font-weight:700;border-bottom:2px solid var(--accent)}
+main{max-width:1160px;margin:auto;padding:26px 20px 80px}
+h1,h2,h3{font-family:var(--head);line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(1.6rem,3.4vw,2.1rem);margin:0 0 6px}h2{font-size:1.4rem;margin:40px 0 12px}h3{font-size:1.1rem;margin:0}
+p{margin:6px 0;max-width:70ch}.mut{color:var(--mut)}.sm{font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.sub a{padding:7px 14px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:500}
+.sub a.on{background:var(--c);color:var(--bg);font-weight:700}
+.btn{display:inline-block;padding:9px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.scroll,.tw{overflow-x:auto}.tw{--c:var(--tw)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+th{font-size:.88rem;color:var(--mut)}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:5px;padding:0 7px;color:var(--mut);white-space:nowrap}
+.tag.c{border-color:var(--c);color:var(--c)}
+details>summary{cursor:pointer}

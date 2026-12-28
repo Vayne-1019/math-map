@@ -1,0 +1,188 @@
+@quiz 1 | 37 | 19.1 | M19
+#15 For $y=(x-3)^2-4$, write:
+(a) the vertex and the axis of symmetry
+(b) whether the graph opens up or down, and the minimum value
+! (a) Vertex $(3,-4)$, axis $x=3$
+! (b) Opens up, since $a=1>0$. The minimum value is $-4$.
+~ minimum((x-3)**2-4,x) == -4
+~ solve(diff((x-3)**2-4,x),x) == [3]
+#15 The graph has vertex $(-1,8)$ and passes through $(1,0)$. Write its equation in vertex form.
+%fig win -5 3 -4 10; step 1 2; fn -2*(x+1)**2+8; pt -1 8 "(-1, 8)"; pt 1 0 "(1, 0)"
+! $y=a(x+1)^2+8$ and $0=4a+8$, so $a=-2$: $y=-2(x+1)^2+8$.
+~ solve(a*(1+1)**2+8,a) == [-2]
+#15 Explain how the graph of $y=x^2$ is transformed to obtain $y=3(x+4)^2-5$.
+! It is stretched vertically by a factor of $3$, shifted $4$ units left, and shifted $5$ units down.
+~ solve(diff(3*(x+4)**2-5,x),x) == [-4]
+~ (3*(x+4)**2-5).subs(x,-4) == -5
+#15 Determine the $x$-intercepts of $y=2(x-5)^2-18$. Show work.
+! $2(x-5)^2=18$, so $(x-5)^2=9$ and $x-5=\pm3$.
+! The intercepts are $x=2$ and $x=8$.
+~ solveset(2*(x-5)**2-18,x,S.Reals) == FiniteSet(2,8)
+#20 A dolphin's jump follows $y=-(x-3)^2+4$, where $x$ is the horizontal distance and $y$ is the height above the water, both in meters.
+%fig win -1 7 -6 6; step 1 2; fn -(x-3)**2+4; xl "x (m)"; yl "y (m)"
+(a) State the greatest height and where it occurs.
+(b) Determine the horizontal distance the dolphin travels above the water.
+(c) Determine the value of $y$ when $x=0$ and explain its meaning.
+! (a) $4$ m, when $x=3$
+! (b) $(x-3)^2=4$ gives $x=1$ and $x=5$, so the distance is $4$ m.
+! (c) $y=-5$: the dolphin is $5$ m below the surface.
+~ solveset(-(x-3)**2+4,x,S.Reals) == FiniteSet(1,5)
+~ -(0-3)**2+4 == -5
+#20 The cross-section of a skate ramp is modelled by $y=0.25(x-6)^2$ for $0\le x\le10$, in feet.
+(a) Identify the lowest point of the ramp.
+(b) Determine the height of each end of the ramp.
+(c) Determine where the ramp is exactly $1$ ft high.
+! (a) $(6,0)$
+! (b) At $x=0$: $9$ ft. At $x=10$: $4$ ft.
+! (c) $(x-6)^2=4$, so $x=4$ and $x=8$.
+~ [R(1,4)*(v-6)**2 for v in [0,10]] == [9,4]
+~ solveset(R(1,4)*(x-6)**2-1,x,S.Reals) == FiniteSet(4,8)
+@quiz 2 | 38 | 19.2 | M19
+#15 For $y=x^2+8x+7$, determine:
+(a) the $y$-intercept
+(b) the axis of symmetry and the vertex
+! (a) $7$
+! (b) $x=-4$, vertex $(-4,-9)$
+~ solve(diff(x**2+8*x+7,x),x) == [-4]
+~ minimum(x**2+8*x+7,x) == -9
+#15 Determine whether $y=-3x^2+12x-5$ has a maximum or a minimum, and find that value. Show work.
+! $a=-3<0$, so there is a maximum. $x=2$ and $y=-12+24-5=7$.
+~ maximum(-3*x**2+12*x-5,x) == 7
+#15 Write $y=2x^2-12x+11$ in vertex form. Show work.
+! The axis is $x=3$ and $y(3)=-7$, so $y=2(x-3)^2-7$.
+~ expand(2*(x-3)**2-7-(2*x**2-12*x+11)) == 0
+#15 The function $y=ax^2+bx+3$ has axis of symmetry $x=2$ and passes through $(1,-3)$. Determine $a$ and $b$.
+! $-\dfrac{b}{2a}=2$ gives $b=-4a$. Then $a-4a+3=-3$, so $a=2$ and $b=-8$.
+~ solve([Eq(-b/(2*a),2),Eq(a+b+3,-3)],[a,b],dict=True) == [{a:2,b:-8}]
+#20 A bakery's daily profit is $P=-5x^2+100x-320$ dollars when each cake box is priced at $x$ dollars.
+(a) Determine the price that gives the greatest profit.
+(b) Determine that greatest profit.
+(c) Determine the prices at which the profit is zero.
+! (a) $x=-\dfrac{100}{2(-5)}=10$, so \$10.
+! (b) $P=-500+1000-320=180$, so \$180.
+! (c) $x^2-20x+64=0$, so $x=4$ or $x=16$: \$4 or \$16.
+~ solve(diff(-5*x**2+100*x-320,x),x) == [10]
+~ maximum(-5*x**2+100*x-320,x) == 180
+~ solveset(-5*x**2+100*x-320,x,S.Reals) == FiniteSet(4,16)
+#20 A cable of a footbridge hangs between two towers. Its height above the deck is $y=0.01x^2-0.8x+20$ meters, where $0\le x\le80$.
+%fig win -5 85 0 24; step 10 4; fn 0.01*x**2-0.8*x+20 0 80; pt 0 20; pt 80 20; xl "x (m)"; yl "y (m)"
+(a) Determine the height of the cable at each tower.
+(b) Determine the lowest height of the cable and where it occurs.
+(c) Determine where the cable is $8$ m above the deck.
+! (a) $y(0)=20$ m and $y(80)=20$ m
+! (b) $x=-\dfrac{-0.8}{2(0.01)}=40$, $y=4$ m
+! (c) $0.01x^2-0.8x+12=0$, so $x^2-80x+1200=0$: $x=20$ m and $x=60$ m.
+~ [R(1,100)*v**2-R(4,5)*v+20 for v in [0,80,40]] == [20,20,4]
+~ solveset(R(1,100)*x**2-R(4,5)*x+12,x,S.Reals) == FiniteSet(20,60)
+@quiz 3 | 39 | 19.3-19.4 | M19
+#15 For $y=(x+1)(x-7)$, determine the $x$-intercepts, the axis of symmetry, and the vertex.
+! Intercepts $-1$ and $7$; axis $x=3$; vertex $(3,-16)$.
+~ solveset((x+1)*(x-7),x,S.Reals) == FiniteSet(-1,7)
+~ minimum((x+1)*(x-7),x) == -16
+#15 Write the equation of the parabola shown in intercept form.
+%fig win -4 6 -4 11; step 1 2; fn -(x+2)*(x-4); pt -2 0; pt 4 0; pt 0 8 "(0, 8)"
+! $y=a(x+2)(x-4)$ and $8=a(2)(-4)$, so $a=-1$: $y=-(x+2)(x-4)$.
+~ solve(a*(0+2)*(0-4)-8,a) == [-1]
+#15 Write $y=2x^2-4x-30$ in intercept form. Then state its $x$-intercepts.
+! $y=2(x^2-2x-15)=2(x-5)(x+3)$. The intercepts are $5$ and $-3$.
+~ expand(2*(x-5)*(x+3)-(2*x**2-4*x-30)) == 0
+#15 Function $f(x)=x^2-6x+10$. Function $g$ is quadratic and is given by the table. Determine which has the smaller minimum value. Explain.
+%table x | -1 | 0 | 1 | 2 | 3
+%table g(x) | 2 | -1 | -2 | -1 | 2
+! $f(x)=(x-3)^2+1$ has minimum $1$. The table is symmetric about $x=1$, so $g$ has minimum $-2$. $g$ is smaller.
+~ minimum(x**2-6*x+10,x) == 1
+~ [(v-1)**2-2 for v in [-1,0,1,2,3]] == [2,-1,-2,-1,2]
+#20 A tunnel entrance is a parabolic arch modelled by $y=-\dfrac14x(x-12)$, in meters.
+%fig win -1 13 -1 11; step 2 2; fn -0.25*x*(x-12) 0 12
+(a) Determine the width of the arch at ground level.
+(b) Determine the greatest height.
+(c) A truck $4$ m wide and $7$ m tall drives through the middle. Determine whether it fits. Justify.
+! (a) The intercepts are $0$ and $12$, so the width is $12$ m.
+! (b) At $x=6$: $y=9$ m.
+! (c) Its sides are at $x=4$ and $x=8$, where $y=8$. Since $7<8$, it fits.
+~ solveset(-R(1,4)*x*(x-12),x,S.Reals) == FiniteSet(0,12)
+~ [-R(1,4)*v*(v-12) for v in [4,6,8]] == [8,9,8]
+#20 Water cannon A sprays along $y=-0.5x(x-12)$. Water cannon B sprays along $y=-(x-4)^2+16$. Both start at the origin; units are meters.
+(a) Determine which spray goes higher, and by how much.
+(b) Determine which spray lands farther away, and by how much.
+(c) Compare the heights of the two sprays at $x=4$.
+! (a) A: maximum $18$ at $x=6$. B: maximum $16$. A is $2$ m higher.
+! (b) A lands at $x=12$, B at $x=8$. A lands $4$ m farther.
+! (c) A: $-0.5(4)(-8)=16$. B: $16$. They are equal.
+~ (maximum(-x*(x-12)/2,x), maximum(-(x-4)**2+16,x)) == (18,16)
+~ solveset(-(x-4)**2+16,x,S.Reals) == FiniteSet(0,8)
+~ -R(1,2)*4*(4-12) == -(4-4)**2+16
+@test Unit 9 | 40 | 19.1-19.4 | B C
+@crit B
+#3 Investigate the family $y=x^2-2kx$.
+(a) Determine the vertex for $k=1$, $k=2$, and $k=3$.
+! $(1,-1)$, $(2,-4)$, $(3,-9)$
+~ [(v, v**2-2*v*v) for v in [1,2,3]] == [(1,-1),(2,-4),(3,-9)]
+#4 Using your results for $y=x^2-2kx$:
+(a) Write the vertex in terms of $k$.
+(b) Verify your rule for $k=-5$.
+! (a) $(k,-k^2)$
+! (b) $y=x^2+10x=(x+5)^2-25$, vertex $(-5,-25)$, which matches.
+~ simplify((x-k)**2-k**2-(x**2-2*k*x)) == 0
+~ minimum(x**2+10*x,x) == -25
+#4 Justify why the rule for the vertex of $y=x^2-2kx$ is true for every $k$, and name the graph on which all these vertices lie.
+! $x^2-2kx=(x-k)^2-k^2$, so the vertex is $(k,-k^2)$. All vertices lie on $y=-x^2$.
+~ simplify((k**2-2*k*k) - (-k**2)) == 0
+#4 The numbers of dots in a pattern are shown.
+%table Stage n | 1 | 2 | 3 | 4
+%table Dots | 3 | 8 | 15 | 24
+(a) Determine the first and second differences.
+(b) Predict the number of dots in Stage 5.
+! (a) First differences $5,7,9$; second differences $2,2$.
+! (b) $24+11=35$
+~ [8-3,15-8,24-15] == [5,7,9]
+~ 5*(5+2) == 35
+#4 For the dot pattern with $3,8,15,24,\dots$ dots:
+(a) Write a rule for Stage $n$.
+(b) Verify it for Stage 4 and use it to find Stage 20.
+! (a) $D=n(n+2)$
+! (b) $4\cdot6=24$; $D(20)=440$
+~ [i*(i+2) for i in [1,2,3,4,20]] == [3,8,15,24,440]
+#6 Consider $y=(x-p)(x-p-4)$ for $p=0,1,2$.
+(a) Find the axis of symmetry and minimum value in each case.
+(b) State a general result for any $p$.
+(c) Justify it.
+! (a) Axes $x=2,3,4$; each minimum is $-4$.
+! (b) The axis is $x=p+2$ and the minimum is always $-4$.
+! (c) At $x=p+2$: $y=(2)(-2)=-4$. The graphs are horizontal shifts of one another.
+~ [minimum((x-i)*(x-i-4),x) for i in [0,1,2]] == [-4,-4,-4]
+~ simplify(((x-p)*(x-p-4)).subs(x,p+2)) == -4
+#6 Investigate the second differences of $y=x^2$, $y=2x^2$, and $y=3x^2$ for $x=0,1,2,3$.
+(a) State the second difference for each.
+(b) Write a general rule for $y=ax^2+bx+c$ with step $1$, and test it on $y=4x^2-x+2$.
+! (a) $2$, $4$, $6$
+! (b) The second difference is $2a$. Values $2,5,16,35$ give differences $3,11,19$ and second differences $8=2\cdot4$.
+~ [(m*4-2*m*1+0) for m in [1,2,3]] == [2,4,6]
+~ [4*v**2-v+2 for v in range(4)] == [2,5,16,35]
+@crit C
+#5 Write $y=x^2-2x-8$ in vertex form and in intercept form. State what feature each of the three forms shows directly.
+! Vertex form $y=(x-1)^2-9$ shows the vertex $(1,-9)$. Intercept form $y=(x-4)(x+2)$ shows the intercepts $4$ and $-2$. Standard form shows the $y$-intercept $-8$.
+~ expand((x-1)**2-9) == expand((x-4)*(x+2)) == x**2-2*x-8
+#5 Sketch $y=-(x-2)^2+4$. Label the vertex, the axis of symmetry, and all intercepts, and describe your steps.
+! Vertex $(2,4)$, axis $x=2$, opens down. $x$-intercepts $0$ and $4$; $y$-intercept $0$. Plot the vertex, then the intercepts, then join them with a smooth symmetric curve.
+~ solveset(-(x-2)**2+4,x,S.Reals) == FiniteSet(0,4)
+#5 A student says the vertex of $y=2(x+3)^2-1$ is $(3,-1)$. Explain the error and convince the student using two function values.
+! The vertex is $(-3,-1)$ because $x+3=0$ when $x=-3$. Check: $y(-3)=-1$ but $y(3)=71$, so $x=3$ is not the lowest point.
+~ (2*(-3+3)**2-1, 2*(3+3)**2-1) == (-1,71)
+#6 The table gives a quadratic function.
+%table x | 0 | 2 | 4 | 6 | 8
+%table y | 0 | 6 | 8 | 6 | 0
+(a) Represent it with an equation, explaining your choice of form.
+(b) Compare its maximum with that of $y=-x^2+6x$. Communicate your conclusion in a sentence.
+! (a) Intercepts $0$ and $8$ are visible, so $y=ax(x-8)$. From $(4,8)$: $-16a=8$, $a=-0.5$, so $y=-0.5x(x-8)$.
+! (b) $-x^2+6x$ has maximum $9$ at $x=3$. The second function reaches $1$ unit higher than the table's function, whose maximum is $8$.
+~ [-R(1,2)*v*(v-8) for v in [0,2,4,6,8]] == [0,6,8,6,0]
+~ maximum(-x**2+6*x,x) - 8 == 1
+#5 Without solving any equation, determine the number of $x$-intercepts of each graph. Explain using the vertex and the direction of opening.
+(a) $y=(x-3)^2+2$
+(b) $y=-(x+1)^2+5$
+(c) $y=4(x-7)^2$
+! (a) None: the lowest point $(3,2)$ is above the $x$-axis and the graph opens up.
+! (b) Two: the highest point $(-1,5)$ is above the axis and the graph opens down.
+! (c) One: the vertex $(7,0)$ is on the axis.
+~ [len(solveset(f,x,S.Reals)) for f in [(x-3)**2+2, -(x+1)**2+5, 4*(x-7)**2]] == [0,2,1]

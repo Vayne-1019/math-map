@@ -1,0 +1,165 @@
+@quiz 1 | 31 | 7.1-8.1 | A2-M7 A2-M8
+#15 The graph shows a line through the origin.
+%fig win -1 8 -1 9 equal; fn 1.5*x; pt 2 3 "P"; pt 4 6 "Q"
+(a) Determine the slope of the line. Point $P$ is $(2,3)$ and point $Q$ is $(4,6)$.
+(b) Write the equation of the line.
+! (a) $\dfrac{6-3}{4-2}=\dfrac32$
+! (b) $y=\dfrac32x$
+~ R(6-3,4-2) == R(3,2)
+~ R(3,2)*2 == 3 and R(3,2)*4 == 6
+#15 Determine the slope of the line through each pair of points. Show work.
+(a) $(1,7)$ and $(5,-1)$
+(b) $(-3,-4)$ and $(6,2)$
+! (a) $\dfrac{-1-7}{5-1}=-2$
+! (b) $\dfrac{2-(-4)}{6-(-3)}=\dfrac23$
+~ R(-1-7,5-1) == -2
+~ R(2+4,6+3) == R(2,3)
+#15 Decide whether each table shows a function. Explain.
+%table A: x | 1 | 2 | 3 | 4
+%table A: y | 6 | 6 | 6 | 6
+%table B: x | 5 | 8 | 5 | 9
+%table B: y | 2 | 3 | 4 | 7
+! Table A is a function: each input has exactly one output.
+! Table B is not a function: the input $5$ has two outputs, $2$ and $4$.
+~ len(set([1,2,3,4])) == 4 and len(set([5,8,5,9])) < 4
+#15 Explain, using similar triangles, why the slope between any two points on one straight line is the same.
+! Draw a right triangle with horizontal and vertical legs for each pair of points. The corresponding angles are equal, so the triangles are similar. Corresponding sides are proportional, so $\dfrac{\text{rise}}{\text{run}}$ is the same for both.
+~ R(2,3) == R(6,9)
+#20 A machine fills $y$ bottles in $x$ minutes. The table is proportional.
+%table x (min) | 2 | 5 | 8
+%table y (bottles) | 36 | 90 | 144
+(a) Determine the unit rate.
+(b) Write an equation in the form $y=mx$.
+(c) Determine the time needed to fill $270$ bottles.
+! (a) $18$ bottles per minute
+! (b) $y=18x$
+! (c) $18x=270$, so $x=15$ minutes.
+~ [R(36,2),R(90,5),R(144,8)] == [18,18,18]
+~ solve(Eq(18*x,270),x) == [15]
+#20 The graph shows the distance Car A travels. Car B travels $y=70x$ kilometres in $x$ hours.
+%fig win 0 5 0 400; step 1 50; xl "Time (h)"; yl "Distance (km)"; fn 80*x; pt 3 240 "(3, 240)"
+(a) Determine the speed of Car A.
+(b) Determine which car is faster, and by how much.
+(c) Determine how much farther the faster car travels in $4.5$ hours.
+! (a) $\dfrac{240}{3}=80$ km per hour
+! (b) Car A, by $10$ km per hour
+! (c) $10(4.5)=45$ km
+~ R(240,3) == 80 and 80-70 == 10
+~ (80-70)*R(9,2) == 45
+@quiz 2 | 32 | 8.2-8.5 | A2-M8
+#15 A linear function is $y=-3x+8$.
+(a) State the rate of change and the initial value.
+(b) Determine $y$ when $x=5$.
+! (a) Rate of change $-3$; initial value $8$.
+! (b) $y=-7$
+~ (-3*x+8).subs(x,5) == -7
+#15 The graph shows a linear function.
+%fig win -2 6 -3 6; fn 2*x-1; pt 0 -1 "(0, -1)"; pt 3 5 "(3, 5)"
+(a) Determine the slope.
+(b) Write the equation in the form $y=mx+b$.
+! (a) $\dfrac{5-(-1)}{3-0}=2$
+! (b) $y=2x-1$
+~ R(5+1,3) == 2
+~ solve([Eq(-1,b),Eq(5,3*m+b)],[m,b]) == {m:2, b:-1}
+#15 A table shows a linear function.
+%table x | 3 | 5 | 9
+%table y | 20 | 28 | 44
+(a) Determine the rate of change and the initial value.
+(b) Write the equation.
+! (a) Rate of change $4$; initial value $8$.
+! (b) $y=4x+8$
+~ solve([Eq(20,3*m+b),Eq(28,5*m+b)],[m,b]) == {m:4, b:8}
+~ 4*9+8 == 44
+#15 Function $P$ is $y=5x+2$. Function $Q$ has $y$-values $9$, $12$ and $15$ when $x$ is $0$, $1$ and $2$.
+(a) Determine which function has the greater initial value.
+(b) Determine which function has the greater rate of change.
+! (a) $Q$, because $9>2$.
+! (b) $P$, because $5>3$.
+~ 9 > 2 and 5 > 12-9
+#20 A soap maker rents a market stall. The total cost $C$ for one day with $n$ bars of soap made is $C=6n+240$.
+(a) Explain what $6$ and $240$ mean.
+(b) Each bar sells for \$14. Write the sales amount $S$ as a function of $n$.
+(c) Determine the number of bars for which $S=C$.
+! (a) Each bar costs \$6 to make. The stall costs \$240 even if no soap is made.
+! (b) $S=14n$
+! (c) $14n=6n+240$, so $n=30$.
+~ solve(Eq(14*n,6*n+240),n) == [30]
+#20 A ball is thrown upward. Its height $h$ metres after $t$ seconds is shown in the table.
+%table t | 0 | 1 | 2 | 3 | 4
+%table h | 2 | 17 | 22 | 17 | 2
+(a) Sketch the graph in words or on paper: describe where it increases and decreases.
+(b) Is the function linear? Justify using the changes in $h$.
+(c) State the greatest height in the table and when it occurs.
+! (a) It increases from $t=0$ to $t=2$ and decreases from $t=2$ to $t=4$.
+! (b) No. The changes are $15$, $5$, $-5$, $-15$, which are not equal.
+! (c) $22$ m at $t=2$ seconds.
+~ [17-2, 22-17, 17-22, 2-17] == [15,5,-5,-15]
+~ max([2,17,22,17,2]) == 22
+@test Unit 7 | 33 | 7.1-8.5 | -
+#8 Determine the slope of the line through $(2,-5)$ and $(7,10)$. Show work.
+! $\dfrac{10-(-5)}{7-2}=3$
+~ R(10+5,7-2) == 3
+#8 A line passes through the origin and $(-8,10)$.
+(a) Determine its slope.
+(b) Write its equation.
+! (a) $-\dfrac54$
+! (b) $y=-\dfrac54x$
+~ R(10,-8) == R(-5,4)
+#8 Determine whether each set of ordered pairs is a function. Explain.
+(a) $(1,4)$, $(2,4)$, $(3,5)$
+(b) $(6,1)$, $(7,2)$, $(6,3)$
+! (a) Yes. Each input has one output.
+! (b) No. The input $6$ has two outputs.
+~ len(set([1,2,3])) == 3 and len(set([6,7,6])) < 3
+#8 The graph is a curve. Use the vertical line test to decide whether it is a function.
+%fig win -2 6 -4 4; fn sqrt(x) 0 5; fn -sqrt(x) 0 5
+! It is not a function. A vertical line such as $x=4$ meets the graph at $y=2$ and $y=-2$.
+~ solve(Eq(y**2,4),y) == [-2,2]
+#8 Write the equation of the line with slope $-\dfrac12$ and $y$-intercept $6$. Then determine $x$ when $y=1$.
+! $y=-\dfrac12x+6$. From $1=-\dfrac12x+6$, $x=10$.
+~ solve(Eq(1,-x/2+6),x) == [10]
+#8 A line passes through $(4,9)$ and $(10,12)$. Determine its equation. Show work.
+! Slope $=\dfrac{3}{6}=\dfrac12$. From $9=\dfrac12(4)+b$, $b=7$, so $y=\dfrac12x+7$.
+~ solve([Eq(9,4*m+b),Eq(12,10*m+b)],[m,b]) == {m:R(1,2), b:7}
+#8 Is $y=x^2+1$ a linear function? Justify with three pairs of values.
+! No. For $x=0,1,2$ the values are $1,2,5$. The changes $1$ and $3$ are not equal.
+~ [i**2+1 for i in range(3)] == [1,2,5]
+#8 Point $(k,14)$ lies on the line $y=4x-6$. Determine $k$.
+! $14=4k-6$, so $k=5$.
+~ solve(Eq(14,4*k-6),k) == [5]
+#9 A downhill cycling route is straight on a map profile. The elevation is $620$ m at $0$ km and $470$ m at $6$ km.
+(a) Determine the rate of change and explain its sign.
+(b) Write the elevation $E$ as a function of distance $d$.
+(c) Determine the elevation at $10$ km, assuming the slope stays the same.
+! (a) $-25$ m per km. It is negative because the elevation decreases.
+! (b) $E=-25d+620$
+! (c) $370$ m
+~ R(470-620,6) == -25
+~ -25*10+620 == 370
+#9 A recipe uses flour and sugar in a proportional relationship. The graph shows grams of sugar $y$ for $x$ grams of flour.
+%fig win 0 600 0 250; step 100 50; xl "Flour (g)"; yl "Sugar (g)"; fn 0.4*x; pt 500 200 "(500, 200)"
+(a) Determine the slope and explain its meaning.
+(b) Another recipe uses $y=0.3x$. Determine which recipe is sweeter for the same amount of flour.
+(c) Determine the difference in sugar for $800$ g of flour.
+! (a) $\dfrac{200}{500}=0.4$; $0.4$ g of sugar for each gram of flour.
+! (b) The graphed recipe, because $0.4>0.3$.
+! (c) $80$ g
+~ R(200,500) == R(2,5)
+~ R(2,5)*800-R(3,10)*800 == 80
+#9 A car park charges a fixed entry fee plus the same amount for each hour. A $3$-hour stay costs \$170 and a $7$-hour stay costs \$330.
+(a) Determine the hourly charge.
+(b) Determine the entry fee.
+(c) Write the function and find the cost of a $10$-hour stay.
+! (a) $\dfrac{330-170}{4}=40$ dollars per hour
+! (b) \$50
+! (c) $C=40h+50$; \$450
+~ solve([Eq(170,3*m+b),Eq(330,7*m+b)],[m,b]) == {m:40, b:50}
+~ 40*10+50 == 450
+#9 A kettle of water starts at $20^\circ$C. It heats quickly to $100^\circ$C, stays there for a short time, then cools, fast at first and then more slowly.
+(a) Describe the shape of the temperature graph in three parts.
+(b) State which part has a rate of change of $0$.
+(c) The water warms from $20^\circ$C to $100^\circ$C in $4$ minutes. Determine the average rate of change.
+! (a) Increasing; horizontal; decreasing and becoming less steep.
+! (b) The part where the water stays at $100^\circ$C.
+! (c) $20^\circ$C per minute
+~ R(100-20,4) == 20

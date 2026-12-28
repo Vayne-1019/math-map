@@ -1,0 +1,68 @@
+# M2 | Tools for Reasoning and Proof | 推理與證明工具
+> 學會分辨「如果…就…」能推出什麼、不能推出什麼，並寫出第一批兩欄式證明。每一步都要有理由。
+@voc
+conditional statement | 條件敘述
+hypothesis / conclusion | 假設／結論
+converse / inverse / contrapositive | 逆命題／否命題／逆否命題
+counterexample | 反例
+inductive / deductive reasoning | 歸納／演繹推理
+two-column proof | 兩欄式證明
+vertical angles / linear pair | 對頂角／鄰補角
+@les 2.1 | Write Conditional Statements | 條件敘述
+- 「If $p$, then $q$」裡 $p$ 是假設，$q$ 是結論。
+- 由原命題可造出三句：**逆命題** If $q$, then $p$；**否命題** If not $p$, then not $q$；**逆否命題** If not $q$, then not $p$。
+- 原命題和逆否命題同真同假；逆命題和否命題同真同假。原命題對，逆命題**不一定**對。
+- 要說一句話是假的，舉一個反例就夠。原命題和逆命題都對時，可以寫成 $p$ if and only if $q$。
+? 判斷「如果一個角是 $40^\circ$，它就是銳角」以及它的逆命題是真是假。
+= 原命題：$40<90$，是銳角，**真**。
+= 逆命題：如果一個角是銳角，它就是 $40^\circ$。
+= 反例 $50^\circ$：是銳角但不是 $40^\circ$，所以逆命題**假**。
+~ 40 < 90 and 50 < 90 and 50 != 40
+@les 2.2 | Use Inductive and Deductive Reasoning | 歸納與演繹推理
+- **歸納**：看幾個例子猜規律。猜到的叫猜想（conjecture），例子再多也不算證明。
+- **演繹**：由已知事實、定義、定理一步步推出結論。
+- **Law of Detachment**：$p\to q$ 為真且 $p$ 發生，可得 $q$。
+- **Law of Syllogism**：$p\to q$、$q\to r$ 都真，可得 $p\to r$。
+? 先猜再說明：$1$、$1+3$、$1+3+5$、$1+3+5+7$ 有什麼規律？
+= 和依序是 $1,4,9,16$，猜前 $n$ 個奇數的和是 $n^2$。
+= 說明：邊長 $n-1$ 的正方形點陣，外圍補一圈 L 形，剛好補 $2n-1$ 個點，變成邊長 $n$ 的正方形。
+= 每多一個奇數，邊長就多 $1$，所以和是 $n^2$。
+%fig win -0.6 4 -0.6 4 noaxes equal; pt 0 0; pt 1 0; pt 0 1; pt 1 1; pt 2 0 open; pt 2 1 open; pt 2 2 open; pt 1 2 open; pt 0 2 open
+~ [sum(range(1,2*n,2)) for n in (1,2,3,4)] == [1,4,9,16] and simplify(summation(2*k-1,(k,1,n))-n**2) == 0
+@les 2.3 | Write Proofs about Segments | 線段的證明
+- 兩欄式證明：左欄 **Statements**，右欄 **Reasons**。第一行通常是 Given，最後一行是要證的式子。
+- 常用理由：Addition／Subtraction Property of Equality、Substitution、Transitive Property、Segment Addition Postulate、Definition of midpoint。
+- $AB=CD$（長度相等）和 $\overline{AB}\cong\overline{CD}$（線段全等）可互換，理由寫 Definition of congruent segments。
+%fig win -1 13 -1 1.5 noaxes equal; seg 0 0 12 0; pt 0 0; pt 3 0; pt 9 0; pt 12 0; txt 0 0.6 "A"; txt 3 0.6 "B"; txt 9 0.6 "C"; txt 12 0.6 "D"
+? 上圖 $A,B,C,D$ 依序共線，已知 $AB=CD$。證明 $AC=BD$。
+= 1. $AB=CD$（Given）
+= 2. $AB+BC=CD+BC$（Addition Property of Equality）
+= 3. $AB+BC=AC$，$BC+CD=BD$（Segment Addition Postulate）
+= 4. $AC=BD$（Substitution）
+~ (3-0) == (12-9) and (9-0) == (12-3)
+@les 2.4 | Write Proofs about Angles | 角的證明
+- **Linear Pair Postulate**：鄰補角（兩角合成一直線）互補，和為 $180^\circ$。
+- **Vertical Angles Theorem**：兩直線相交，對頂角全等。理由是兩個對頂角都和同一個角互補。
+- **Congruent Supplements / Complements Theorem**：和同一個角（或相等的角）互補（互餘）的兩角相等。
+- 所有直角都全等（Right Angles Congruence Theorem）。
+%fig win -4 4 -2.6 2.6 noaxes equal; seg -3 0 3 0; seg -0.45 -2.12 0.45 2.12; txt 0.6 0.45 "1"; txt -0.5 0.55 "2"; txt -0.6 -0.45 "3"; txt 0.5 -0.55 "4"
+? 兩直線相交如上圖，$m\angle 1=(4x-2)^\circ$，$m\angle 3=(2x+38)^\circ$。求 $x$ 和 $m\angle 2$。
+= $\angle 1$、$\angle 3$ 是對頂角：$4x-2=2x+38$，$x=20$
+= $m\angle 1=78^\circ$
+= $\angle 1$、$\angle 2$ 是鄰補角：$m\angle 2=102^\circ$
+~ solve(Eq(4*x-2,2*x+38),x) == [20] and 180-(4*20-2) == 102
+@err
+- 原命題對就說逆命題也對 => 逆命題要另外檢查，先找反例
+- 舉很多例子當證明 => 例子只能支持猜想；一般情形要用定義和定理推
+- 證明裡用了要證的結論當理由 => 結論只能出現在最後一行
+- 理由只寫「看圖」 => 寫出定義、公設、定理或等式性質的名稱
+@ext
+#0 「如果下雨，地就會濕。」一定可以推出哪一句？(1) 地濕了就是下過雨 (2) 沒下雨地就不會濕 (3) 地沒濕就是沒下雨
+! (3)。它是原命題的逆否命題，和原命題同真假。(1) 是逆命題、(2) 是否命題，灑水就是反例。
+~ all([((not p0) or q0) == (not (not q0) or (not p0)) for p0 in (True,False) for q0 in (True,False)])
+#0 甲說「乙說謊」，乙說「丙說謊」，丙說「甲和乙都說謊」。每人不是說真話就是說謊。誰說真話？
+! 只有乙。假設甲說真話，則乙說謊，於是丙說真話；但丙說甲說謊，矛盾。所以甲說謊，也就是乙說真話，丙說謊。
+~ [(A,B,C) for A in (True,False) for B in (True,False) for C in (True,False) if A==(not B) and B==(not C) and C==((not A) and (not B))] == [(False,True,False)]
+#0 平面上 $5$ 條直線最多把平面分成幾塊？
+! 從 $0,1,2,3$ 條看：最多 $1,2,4,7$ 塊。第 $n$ 條直線最多和前面每條各交一點，多切出 $n$ 塊。所以是 $1+1+2+3+4+5=16$ 塊。
+~ 1+sum(range(1,6)) == 16

@@ -1,0 +1,90 @@
+# M18 | Square Roots and the Formula | 開平方、配方與公式解
+> 因式分解分不開的時候怎麼辦。學完會用開平方、配方法和公式解任何二次方程式，也會先判斷有幾個解、挑最快的方法。
+@voc
+square root | 平方根
+radical | 根式
+completing the square | 配方法
+quadratic formula | 二次公式
+discriminant | 判別式
+exact answer | 精確值
+approximate answer | 近似值
+@les 18.1 | Solve Simple Quadratic Equations | 解簡單二次方程式
+- 沒有一次項時，直接開平方：$x^2=d$，$d>0$ 時 $x=\pm\sqrt d$。
+- $d=0$ 只有 $x=0$；$d<0$ 沒有實數解，因為實數的平方不會是負的。
+- $(x-p)^2=d$ 也一樣做：先得 $x-p=\pm\sqrt d$，再移項。
+? 解 $3(x-2)^2=75$。
+= 兩邊除以 $3$：$(x-2)^2=25$
+= 開平方：$x-2=\pm5$
+= $x=7$ 或 $x=-3$
+~ solveset(3*(x-2)**2-75,x,S.Reals) == FiniteSet(7,-3)
+? 手機從高 $45$ 公尺的地方掉下，$t$ 秒後高度是 $h=45-5t^2$ 公尺。幾秒後落地？
+= $45-5t^2=0$，所以 $t^2=9$
+= $t=\pm3$，時間取正的：$3$ 秒。
+~ [r for r in solve(45-5*t**2,t) if r > 0] == [3]
+@les 18.2 | Solve Quadratic Equations by Completing the Square | 配方法
+- 目標是把左邊變成 $(x+\text{數})^2$，就能開平方。
+- 先看小例子：$x^2+6x$ 加上 $9$ 變成 $(x+3)^2$。$9$ 是 $6$ 的一半再平方。
+- 一般地，$x^2+bx$ 要加 $\left(\dfrac b2\right)^2$。**等號兩邊都要加**。
+- $x^2$ 的係數不是 $1$ 時，先兩邊除以它。
+%fig win -1 7 -1 7 noaxes equal; poly 0 0 6 0 6 6 0 6; seg 4 0 4 6; seg 0 2 6 2; txt 2 4 "x²"; txt 5 4 "3x"; txt 2 1 "3x"; txt 5 1 "9"; txt 2 6.5 "x"; txt 5 6.5 "3"
+? 解 $x^2+6x-2=0$，答案保留根號。
+= $x^2+6x=2$
+= $x^2+6x+9=2+9$
+= $(x+3)^2=11$
+= $x=-3\pm\sqrt{11}$
+~ solveset(x**2+6*x-2,x,S.Reals) == FiniteSet(-3+sqrt(11),-3-sqrt(11))
+? 長方形菜園的長比寬多 $8$ 公尺，面積 $48$ 平方公尺。用配方法求寬。
+= $w(w+8)=48$，即 $w^2+8w=48$
+= 兩邊加 $16$：$(w+4)^2=64$
+= $w+4=\pm8$，$w=4$ 或 $w=-12$
+= 寬是 $4$ 公尺。
+~ [r for r in solve(w*(w+8)-48,w) if r > 0] == [4]
+@les 18.3 | Use the Quadratic Formula to Solve Equations | 公式解
+- 把配方法套用到 $ax^2+bx+c=0$ 做一次，就得到公式：
+- $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$
+- **判別式** $D=b^2-4ac$：$D>0$ 兩個實數解，$D=0$ 一個，$D<0$ 沒有實數解。
+- 代入前先整理成標準式，再寫出 $a,b,c$（連符號一起）。
+? 解 $2x^2-3x-4=0$。
+= $a=2$，$b=-3$，$c=-4$
+= $D=(-3)^2-4(2)(-4)=9+32=41$
+= $x=\dfrac{3\pm\sqrt{41}}{4}$
+~ solveset(2*x**2-3*x-4,x,S.Reals) == FiniteSet((3+sqrt(41))/4,(3-sqrt(41))/4)
+? 煙火從地面射出，$t$ 秒後高度是 $h=-5t^2+40t$ 公尺。它能到達 $90$ 公尺嗎？
+= $-5t^2+40t=90$，整理成 $t^2-8t+18=0$
+= $D=64-72=-8<0$，沒有實數解。
+= 所以到不了 $90$ 公尺。
+~ discriminant(t**2-8*t+18,t) == -8
+~ solveset(-5*t**2+40*t-90,t,S.Reals) == S.EmptySet
+@les 18.4 | Choose a Method for Solving Quadratic Equations | 解法選擇
+- 沒有一次項，或已經是 $(x-p)^2=d$ 的樣子：**開平方**。
+- 看得出兩個整數因數：**因式分解**，最快。
+- $a=1$ 而且 $b$ 是偶數：**配方法**很順手。
+- 其他情況：**公式解**一定行。$D$ 是完全平方數時，表示其實可以因式分解。
+- 例如：$x^2=20$ 用開平方，$x^2-5x+6=0$ 用因式分解，$x^2+10x=7$ 用配方法，$3x^2+5x-1=0$ 用公式解。
+? 各選一個合適的方法解：(1) $5x^2=80$　(2) $x^2+2x-35=0$　(3) $x^2+x-1=0$。
+= (1) 開平方：$x^2=16$，$x=\pm4$
+= (2) 因式分解：$(x+7)(x-5)=0$，$x=-7$ 或 $x=5$
+= (3) 公式解：$D=1+4=5$，$x=\dfrac{-1\pm\sqrt5}{2}$
+~ solveset(5*x**2-80,x,S.Reals) == FiniteSet(4,-4)
+~ solveset(x**2+2*x-35,x,S.Reals) == FiniteSet(-7,5)
+~ solveset(x**2+x-1,x,S.Reals) == FiniteSet((-1+sqrt(5))/2,(-1-sqrt(5))/2)
+@err
+- $x^2=49$ 只寫 $x=7$ => 兩個解：$x=\pm7$
+- 配方時只在左邊加 $9$ => 等號兩邊都要加
+- $b=-6$ 時把 $-b$ 寫成 $-6$ => $-b=6$；計算 $b^2$ 時寫 $(-6)^2=36$
+- 分數線只除到根號 => 整個 $-b\pm\sqrt D$ 都要除以 $2a$
+- $\dfrac{4\pm2\sqrt3}{2}=2\pm2\sqrt3$ => 兩項都要約分：$2\pm\sqrt3$
+@ext
+#0 方程式 $x^2-6x+k=0$ 有重根（兩根相等）。$k$ 是多少？
+! $9$
+! 判別式 $36-4k=0$，所以 $k=9$。
+~ solve(discriminant(x**2-6*x+k,x),k) == [9]
+#0 $x^2-5x+3=0$ 的兩根平方和是多少？不要先解出根。
+! $19$
+! 兩根和是 $5$、積是 $3$（由 $(x-r)(x-s)=x^2-(r+s)x+rs$ 比較係數）。
+! $r^2+s^2=(r+s)^2-2rs=25-6=19$
+~ simplify(sum([v**2 for v in solve(x**2-5*x+3,x)])) == 19
+#0 解 $x^4-5x^2+4=0$。
+! $x=\pm1,\ \pm2$
+! 令 $t=x^2$，得 $t^2-5t+4=0$，$t=1$ 或 $4$，再各自開平方。
+~ solveset(x**4-5*x**2+4,x,S.Reals) == FiniteSet(-2,-1,1,2)

@@ -1,0 +1,285 @@
+@quiz 1 | 23 | 21.1 | M21
+#15 The table shows whether students in two grades ate breakfast today.
+%table Grade | Breakfast | No breakfast | Total
+%table Grade 7 | 34 | 16 | a
+%table Grade 8 | b | 24 | c
+%table Total | 70 | 40 | 110
+(a) Determine the values of $a$, $b$ and $c$.
+(b) Write the joint frequency for Grade 8 students who did not eat breakfast.
+! (a) $a=34+16=50$, $b=70-34=36$, $c=36+24=60$.
+! (b) $24$
+~ 34+16 == 50 and 70-34 == 36 and 36+24 == 60 and 50+60 == 110
+#15 The table shows the lunch choices of $50$ students.
+%table Lunch | Brings a bottle | No bottle | Total
+%table Packed | 14 | 6 | 20
+%table Bought | 16 | 14 | 30
+%table Total | 30 | 20 | 50
+(a) Determine the joint relative frequency of students with a packed lunch and a bottle.
+(b) Determine the marginal relative frequency of students who bought lunch.
+! (a) $\dfrac{14}{50}=28\%$
+! (b) $\dfrac{30}{50}=60\%$
+~ R(14,50) == R(28,100) and R(30,50) == R(60,100)
+#15 The table shows $80$ students.
+%table Activity | Plays an instrument | No instrument | Total
+%table On a sports team | 18 | 30 | 48
+%table Not on a team | 22 | 10 | 32
+%table Total | 40 | 40 | 80
+(a) Of the students on a sports team, determine the fraction who play an instrument.
+(b) Of the students who play an instrument, determine the fraction who are on a sports team.
+(c) Explain why the two answers are different.
+! (a) $\dfrac{18}{48}=\dfrac38$
+! (b) $\dfrac{18}{40}=\dfrac9{20}$
+! (c) The numerators are the same, but the groups in the denominators are different.
+~ R(18,48) == R(3,8) and R(18,40) == R(9,20)
+#15 In a class of $32$ students, $20$ have a library card. Of the $18$ students who walk home, $15$ have a library card.
+(a) Make a two-way frequency table using "walks home" and "does not walk home".
+(b) Determine the percent of students who do not walk home and have no library card.
+! (a) Walks home: $15$ card, $3$ no card. Does not walk home: $5$ card, $9$ no card.
+! (b) $\dfrac9{32}\approx28.1\%$
+~ 18-15 == 3 and 20-15 == 5 and (32-18)-5 == 9
+~ R(9,32) > R(280,1000) and R(9,32) < R(282,1000)
+#20 A survey asked $200$ people about a favorite kind of movie. There were $80$ teens and $120$ adults. Comedy was chosen by $90$ people, including $52$ teens. Everyone else chose action.
+(a) Make a two-way frequency table.
+(b) Determine the relative frequency of adults who chose action, out of all people.
+(c) Determine the conditional relative frequency of choosing comedy among adults. Round to the nearest percent.
+! (a) Teens: $52$ comedy, $28$ action, $80$ total. Adults: $38$ comedy, $82$ action, $120$ total. Totals: $90$, $110$, $200$.
+! (b) $\dfrac{82}{200}=41\%$
+! (c) $\dfrac{38}{120}\approx32\%$
+~ 80-52 == 28 and 90-52 == 38 and 120-38 == 82
+~ R(82,200) == R(41,100) and round(float(R(38,120))*100) == 32
+#20 The table shows relative frequencies from a survey of $150$ students about owning a bike and a skateboard.
+%table Owns | Skateboard | No skateboard | Total
+%table Bike | 0.20 | 0.44 | 0.64
+%table No bike | 0.12 | p | q
+%table Total | 0.32 | r | 1.00
+(a) Determine $p$, $q$ and $r$.
+(b) Determine the number of students who own a bike but no skateboard.
+(c) Of the students who own a skateboard, determine the fraction who also own a bike.
+! (a) $q=0.36$, $p=0.24$, $r=0.68$.
+! (b) $0.44\times150=66$
+! (c) $\dfrac{0.20}{0.32}=\dfrac58$
+~ 100-64 == 36 and 36-12 == 24 and 100-32 == 68
+~ R(44,100)*150 == 66 and R(20,32) == R(5,8)
+@quiz 2 | 24 | 21.2 | M21
+#15 The table shows phone use before bed and sleep.
+%table Habit | 8 hours or more | Less than 8 hours | Total
+%table Uses phone | 12 | 48 | 60
+%table No phone | 28 | 12 | 40
+(a) For each group, determine the percent who sleep $8$ hours or more.
+(b) Determine whether there is a possible association. Explain.
+! (a) Phone: $\dfrac{12}{60}=20\%$. No phone: $\dfrac{28}{40}=70\%$.
+! (b) Yes. The percents are very different.
+~ R(12,60) == R(1,5) and R(28,40) == R(7,10)
+#15 At a school, $27$ of $45$ students in the morning group and $36$ of $60$ students in the afternoon group passed a swimming test. Determine whether there is an association between group and result. Explain.
+! $\dfrac{27}{45}=60\%$ and $\dfrac{36}{60}=60\%$.
+! The relative frequencies are equal, so there is no apparent association.
+~ R(27,45) == R(36,60)
+#15 A student says, "More left-side riders than right-side riders wear helmets, so side is associated with helmet use."
+%table Side | Helmet | No helmet | Total
+%table Left | 45 | 30 | 75
+%table Right | 30 | 20 | 50
+(a) Identify the mistake.
+(b) State the correct conclusion with numbers.
+! (a) The student compared counts, but the groups have different sizes.
+! (b) Both groups have $60\%$ wearing helmets, so there is no apparent association.
+~ R(45,75) == R(30,50) and R(45,75) == R(3,5)
+#15 Complete the table so that there is no association between choosing art club and grade.
+%table Grade | Art club | Not art club | Total
+%table Grade 8 | 15 | 35 | 50
+%table Grade 9 | x | y | 80
+! Grade 8 has $\dfrac{15}{50}=30\%$ in art club.
+! $x=0.3\times80=24$ and $y=56$.
+~ R(15,50)*80 == 24 and 80-24 == 56
+#20 A coach recorded $90$ players. Of the $50$ who warmed up, $6$ were injured during the season. Of the $40$ who did not warm up, $12$ were injured.
+(a) Make a two-way frequency table.
+(b) Compare the conditional relative frequencies of injury.
+(c) A parent says this proves that skipping warm-up causes injuries. Explain whether you agree.
+! (a) Warm-up: $6$ injured, $44$ not. No warm-up: $12$ injured, $28$ not. Totals: $18$ injured, $72$ not.
+! (b) $12\%$ compared with $30\%$, so there is a possible association.
+! (c) No. An association does not prove a cause. Players who skip warm-up may differ in other ways, such as practice habits.
+~ 50-6 == 44 and 40-12 == 28 and R(6,50) == R(12,100) and R(12,40) == R(30,100)
+#20 The table shows $160$ students.
+%table Reading habit | Reads daily | Does not | Total
+%table Passed vocabulary test | 54 | 56 | 110
+%table Did not pass | 6 | 44 | 50
+%table Total | 60 | 100 | 160
+(a) Determine the pass rate for daily readers and for the others.
+(b) Describe the association.
+(c) If $40$ more daily readers have the same pass rate, determine how many of them would be expected to pass.
+! (a) Daily: $\dfrac{54}{60}=90\%$. Others: $\dfrac{56}{100}=56\%$.
+! (b) Daily readers passed much more often, so reading daily is associated with passing.
+! (c) $0.9\times40=36$
+~ R(54,60) == R(9,10) and R(56,100) == R(14,25) and R(9,10)*40 == 36
+@quiz 3 | 25 | 22.1 | M22
+#15 The numbers of goals in six games are $3, 1, 4, 2, 6, 2$. Determine the mean and the median. Show work.
+! Mean: $\dfrac{18}{6}=3$.
+! Ordered: $1,2,2,3,4,6$. Median: $\dfrac{2+3}{2}=2.5$.
+~ R(sum([3,1,4,2,6,2]),6) == 3
+~ R(sorted([3,1,4,2,6,2])[2]+sorted([3,1,4,2,6,2])[3],2) == R(5,2)
+#15 The histogram shows the minutes students spent on a puzzle.
+%fig win 0 30 0 14; step 5 2; xl "Minutes"; yl "Students"; bar 0 5 12; bar 5 10 9; bar 10 15 5; bar 15 20 3; bar 20 25 2; bar 25 30 1
+(a) Describe the shape of the distribution.
+(b) Choose an appropriate measure of center and of spread. Explain.
+! (a) Skewed right, because the long tail is on the right.
+! (b) Median and IQR, because a few large times would pull the mean up.
+~ 12 > 9 > 5 > 3 > 2 > 1
+#15 The prices, in dollars, of five used books are $5, 6, 7, 8, 49$.
+(a) Determine the mean and the median.
+(b) Explain which better describes a typical price.
+! (a) Mean $\dfrac{75}{5}=15$, median $7$.
+! (b) The median. The outlier $49$ makes the mean larger than four of the five prices.
+~ R(sum([5,6,7,8,49]),5) == 15 and sorted([5,6,7,8,49])[2] == 7
+#15 Determine the median, $Q_1$, $Q_3$ and IQR of $4, 7, 8, 10, 13, 15, 16, 20, 22$. Find each quartile as the median of one half, leaving out the middle value.
+! Median $13$. $Q_1=\dfrac{7+8}2=7.5$, $Q_3=\dfrac{16+20}2=18$.
+! $IQR=10.5$
+~ sorted([4,7,8,10,13,15,16,20,22])[4] == 13 and R(16+20,2)-R(7+8,2) == R(21,2)
+#20 The waiting times, in minutes, for a bus on five days are $7, 9, 10, 11, 13$.
+(a) Determine the mean.
+(b) Determine the standard deviation of these five values. Round to the nearest tenth.
+(c) On a second route the mean is also $10$ and the standard deviation is $5$. Explain which route is more predictable.
+! (a) $10$
+! (b) Squared differences: $9,1,0,1,9$. Their mean is $4$, so the standard deviation is $2.0$.
+! (c) The first route. Its times stay closer to the mean.
+~ R(sum([7,9,10,11,13]),5) == 10
+~ sqrt(R(sum([(i-10)**2 for i in [7,9,10,11,13]]),5)) == 2
+#20 A café counted customers on seven days: $42, 45, 47, 50, 52, 55, 130$. The last day had a street festival.
+(a) Determine the mean and the median.
+(b) Remove the festival day and determine the new mean and median.
+(c) Explain which measure changed more, and which one the owner should use to plan a normal day.
+! (a) Mean $\dfrac{421}{7}\approx60.1$, median $50$.
+! (b) Mean $\dfrac{291}{6}=48.5$, median $48.5$.
+! (c) The mean changed by about $11.6$ and the median by $1.5$. Use the median, or leave out the unusual day.
+~ sum([42,45,47,50,52,55,130]) == 421 and sum([42,45,47,50,52,55]) == 291
+~ R(47+50,2) == R(97,2)
+@quiz 4 | 26 | 22.2 | M22
+#15 The box plot shows the heights, in cm, of a group of plants.
+%fig win 0 45 0 4 noaxes; seg 0 0.8 45 0.8; txt 5 0.4 "5"; txt 10 0.4 "10"; txt 15 0.4 "15"; txt 20 0.4 "20"; txt 25 0.4 "25"; txt 30 0.4 "30"; txt 35 0.4 "35"; txt 40 0.4 "40"; box 5 15 20 30 40 2.3 1.2
+(a) State the median, the range and the IQR.
+! (a) Median $20$ cm, range $40-5=35$ cm, IQR $30-15=15$ cm.
+~ 40-5 == 35 and 30-15 == 15
+#15 The box plots show test scores of Class A and Class B.
+%fig win 30 105 0 5 noaxes; seg 40 0.8 100 0.8; txt 40 0.4 "40"; txt 50 0.4 "50"; txt 60 0.4 "60"; txt 70 0.4 "70"; txt 80 0.4 "80"; txt 90 0.4 "90"; txt 100 0.4 "100"; box 60 70 75 80 90 3.8 0.8; box 40 65 80 90 100 2.2 0.8; txt 34 3.8 "A"; txt 34 2.2 "B"
+(a) Determine which class has the greater median.
+(b) Determine which class has more consistent scores. Justify.
+! (a) Class B: $80$ compared with $75$.
+! (b) Class A: its IQR is $10$, while B's is $25$.
+~ 80 > 75 and 80-70 == 10 and 90-65 == 25
+#15 A data set has $Q_1=30$ and $Q_3=42$. Determine whether $10$ and $58$ are outliers. Show work.
+! $IQR=12$. Limits: $30-18=12$ and $42+18=60$.
+! $10$ is an outlier. $58$ is not.
+~ 30-R(3,2)*12 == 12 and 42+R(3,2)*12 == 60 and 10 < 12 and 58 < 60
+#15 Player X scores $12, 14, 15, 16, 18$ points. Player Y scores $5, 9, 15, 21, 25$ points. Compare the center and spread of the two sets.
+! Both have mean $15$ and median $15$.
+! Y is much more spread out: range $20$ compared with $6$. X is more consistent.
+~ sum([12,14,15,16,18]) == 75 and sum([5,9,15,21,25]) == 75
+~ 25-5 == 20 and 18-12 == 6
+#20 Two delivery services each recorded the number of days taken for five deliveries, as shown.
+%table Service | Delivery A | Delivery B | Delivery C | Delivery D | Delivery E
+%table Red | 2 | 3 | 3 | 4 | 3
+%table Blue | 1 | 2 | 6 | 2 | 4
+(a) Determine the mean for each service.
+(b) Determine the range for each service.
+(c) Choose a service for a gift that must arrive within $4$ days, and justify.
+! (a) Red: $\dfrac{15}{5}=3$. Blue: $\dfrac{15}{5}=3$.
+! (b) Red: $2$. Blue: $5$.
+! (c) Red. All its times were at most $4$ days, but Blue once took $6$.
+~ sum([2,3,3,4,3]) == 15 and sum([1,2,6,2,4]) == 15 and max([2,3,3,4,3]) <= 4 < max([1,2,6,2,4])
+#20 The five-number summaries of the screen time, in minutes, of two groups are shown.
+%table Group | Min | Q1 | Median | Q3 | Max
+%table Students | 30 | 60 | 90 | 150 | 180
+%table Parents | 40 | 55 | 70 | 85 | 110
+(a) Determine the IQR of each group.
+(b) About what percent of students have more than $90$ minutes?
+(c) Write two sentences comparing the groups.
+! (a) Students $90$, parents $30$.
+! (b) About $50\%$.
+! (c) Students typically use screens longer (median $90$ compared with $70$). Their times also vary more (IQR $90$ compared with $30$).
+~ 150-60 == 90 and 85-55 == 30
+@test Unit 10 | 27 | 21.1-22.2 | C D
+@crit C
+#6 The table shows $40$ students.
+%table Pet | Has a pet | No pet | Total
+%table Has a sibling | 16 | 8 | 24
+%table No sibling | 6 | 10 | 16
+(a) Explain what the number $16$ means.
+(b) Make a relative frequency table using all $40$ students.
+! (a) $16$ students have both a sibling and a pet.
+! (b) Sibling: $0.40$, $0.20$, total $0.60$. No sibling: $0.15$, $0.25$, total $0.40$.
+~ R(16,40) == R(40,100) and R(8,40) == R(20,100) and R(6,40) == R(15,100) and R(10,40) == R(25,100)
+#6 Explain the difference between a joint relative frequency and a conditional relative frequency. Use the value $\dfrac{9}{60}$ or $\dfrac{9}{20}$, where $9$ of $60$ students are in choir and wear glasses, and $20$ students are in choir.
+! $\dfrac9{60}=15\%$ is joint: the denominator is all students.
+! $\dfrac9{20}=45\%$ is conditional: among choir members only.
+~ R(9,60) == R(15,100) and R(9,20) == R(45,100)
+#8 Make a box plot of $12, 15, 17, 20, 21, 24, 30$. State the five-number summary.
+! Minimum $12$, $Q_1=15$, median $20$, $Q_3=24$, maximum $30$.
+! %fig win 0 35 0 4 noaxes; seg 0 0.8 35 0.8; txt 10 0.4 "10"; txt 15 0.4 "15"; txt 20 0.4 "20"; txt 25 0.4 "25"; txt 30 0.4 "30"; box 12 15 20 24 30 2.3 1.2
+~ sorted([12,15,17,20,21,24,30]) == [12,15,17,20,21,24,30]
+~ [sorted([12,15,17,20,21,24,30])[i] for i in [0,1,3,5,6]] == [12,15,20,24,30]
+#8 The histogram shows the ages of members of a hiking group.
+%fig win 10 70 0 10; step 10 2; xl "Age"; yl "Members"; bar 20 30 2; bar 30 40 5; bar 40 50 8; bar 50 60 5; bar 60 70 2
+(a) Describe the shape.
+(b) State which measures of center and spread you would use, and why.
+(c) State how many members the group has.
+! (a) Symmetric with one peak.
+! (b) Mean and standard deviation, because there is no strong skew or outlier.
+! (c) $22$
+~ 2+5+8+5+2 == 22
+#8 Two data sets are $8, 10, 12$ and $4, 10, 16$. Without a calculator, explain which has the larger standard deviation. Then verify by calculation.
+! The second set, because its values are farther from the mean $10$.
+! First: $\sqrt{\dfrac83}\approx1.6$. Second: $\sqrt{24}\approx4.9$.
+~ R(sum([(i-10)**2 for i in [8,10,12]]),3) == R(8,3) and R(sum([(i-10)**2 for i in [4,10,16]]),3) == 24
+#8 A table of two-way frequencies has rows "Rainy" and "Sunny". A day counts as "hot" if a shop sold mostly hot drinks. There were $9$ hot days out of $12$ rainy days, and $3$ hot days out of $18$ sunny days.
+(a) Draw the table with the column "Mostly cold drinks" filled in.
+(b) Explain what the table suggests.
+! (a) Rainy: $9$ hot, $3$ cold. Sunny: $3$ hot, $15$ cold.
+! (b) $75\%$ of rainy days compared with about $17\%$ of sunny days were mostly hot drinks, so there is a possible association between weather and drink.
+~ 12-9 == 3 and 18-3 == 15 and R(9,12) == R(3,4) and R(1,6) < R(17,100)
+@crit D
+#8 A community center asked $120$ members whether they come in the morning and whether they take classes. Of $50$ morning members, $35$ take classes. Of the other $70$ members, $21$ take classes.
+(a) Make a two-way frequency table.
+(b) Determine whether there is a possible association.
+(c) The center can add one class. Recommend a time and justify.
+! (a) Morning: $35$ classes, $15$ none. Other: $21$ classes, $49$ none.
+! (b) Yes. $70\%$ compared with $30\%$.
+! (c) Morning, since morning members are much more likely to take classes.
+~ 50-35 == 15 and 70-21 == 49 and R(35,50) == R(7,10) and R(21,70) == R(3,10)
+#8 A store owner wants to know which product to stock more. Of $90$ customers under $30$, $54$ prefer oat milk. Of $60$ customers $30$ or older, $24$ prefer oat milk.
+(a) Compare the two groups using relative frequencies.
+(b) Predict how many of $200$ new customers under $30$ will prefer oat milk.
+! (a) $60\%$ under $30$ and $40\%$ for $30$ or older.
+! (b) $0.6\times200=120$
+~ R(54,90) == R(3,5) and R(24,60) == R(2,5) and R(3,5)*200 == 120
+#8 Two archers each shot five arrows. Their scores are shown.
+%table Shot | 1 | 2 | 3 | 4 | 5
+%table Dana | 7 | 8 | 8 | 9 | 8
+%table Eli | 10 | 6 | 10 | 5 | 9
+(a) Determine each mean.
+(b) Choose one archer for a team that needs every shot to be at least $7$. Justify.
+! (a) Dana $8$, Eli $8$.
+! (b) Dana. Every score is from $7$ to $9$, while Eli has $6$ and $5$.
+~ sum([7,8,8,9,8]) == 40 and sum([10,6,10,5,9]) == 40 and min([7,8,8,9,8]) >= 7
+#8 The yearly salaries, in thousands of dollars, at a small company are $38, 40, 41, 43, 44, 46, 180$. A job ad says "average salary $\$62$ thousand".
+(a) Check the claim.
+(b) Explain why the claim can mislead, and give a better number.
+! (a) $\dfrac{432}{7}\approx61.7$, so the mean is about \$62 thousand.
+! (b) The owner's $180$ pulls the mean up. The median, \$43 thousand, is more typical.
+~ sum([38,40,41,43,44,46,180]) == 432 and round(float(R(432,7))) == 62 and sorted([38,40,41,43,44,46,180])[3] == 43
+#10 A school compares reaction times, in hundredths of a second, before and after lunch.
+%table Time | Min | Q1 | Median | Q3 | Max
+%table Before | 18 | 22 | 25 | 27 | 33
+%table After | 19 | 25 | 29 | 34 | 45
+(a) Determine the IQR of each.
+(b) Determine whether $45$ is an outlier in the "After" data.
+(c) Compare center and spread in context.
+! (a) Before $5$, after $9$.
+! (b) Upper limit $34+1.5\times9=47.5$, so no.
+! (c) After lunch the reactions were typically slower and less consistent.
+~ 27-22 == 5 and 34-25 == 9 and 34+R(3,2)*9 == R(95,2) and 45 < R(95,2)
+#10 A farmer tests two fertilizers. Plot yields, in kg, are: A: $20, 22, 23, 25, 30$. B: $15, 24, 26, 27, 28$.
+(a) Determine the mean and median of each.
+(b) Explain which measure favors which fertilizer.
+(c) Suggest one improvement to the test before making a decision.
+! (a) A: mean $24$, median $23$. B: mean $24$, median $26$.
+! (b) Means are equal. The median favors B, but B has one very low plot.
+! (c) Test more plots under the same soil, water and sun conditions.
+~ sum([20,22,23,25,30]) == 120 and sum([15,24,26,27,28]) == 120 and sorted([20,22,23,25,30])[2] == 23 and sorted([15,24,26,27,28])[2] == 26

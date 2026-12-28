@@ -1,0 +1,301 @@
+@quiz 1 | 4 | 3.1 | M3
+#15 In the figure, $m\parallel n$. Use the numbered angles.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2 -1.5 6 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 4.5 3.45 "1"; txt 5.75 3.4 "2"; txt 4.25 2.6 "3"; txt 5.45 2.55 "4"; txt 2.5 0.45 "5"; txt 3.75 0.4 "6"; txt 2.25 -0.4 "7"; txt 3.45 -0.45 "8"
+(a) Name one pair of corresponding angles.
+(b) Name both pairs of alternate interior angles.
+(c) Name both pairs of same-side interior angles.
+! (a) For example, $\angle1$ and $\angle5$ (also $2,6$; $3,7$; $4,8$).
+! (b) $\angle3,\angle6$ and $\angle4,\angle5$
+! (c) $\angle3,\angle5$ and $\angle4,\angle6$
+~ True
+#15 In the figure, $m\parallel n$ and $m\angle1=112^\circ$.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2.39 -1.5 4.82 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 3.76 3.45 "1"; txt 4.91 3.4 "2"; txt 3.46 2.6 "3"; txt 4.66 2.55 "4"; txt 2.55 0.45 "5"; txt 3.75 0.4 "6"; txt 2.25 -0.4 "7"; txt 3.45 -0.45 "8"
+(a) Determine $m\angle5$. Justify.
+(b) Determine $m\angle3$ and $m\angle6$.
+! (a) $112^\circ$, Corresponding Angles Postulate.
+! (b) $m\angle3=68^\circ$ (linear pair with $\angle1$), $m\angle6=68^\circ$ (alternate interior to $\angle3$).
+~ 180-112 == 68
+#15 In the figure, $m\parallel n$, $m\angle2=(4x-5)^\circ$ and $m\angle6=(3x+20)^\circ$. Determine $x$ and $m\angle2$.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 3.13 -1.5 2.61 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 3.44 3.4 "2"; txt 3.75 0.4 "6"
+! $\angle2$, $\angle6$ are corresponding: $4x-5=3x+20$, so $x=25$ and $m\angle2=95^\circ$.
+~ solve(Eq(4*x-5,3*x+20),x) == [25] and 4*25-5 == 95
+#15 In the figure, $m\parallel n$, $m\angle4=(2x+15)^\circ$ and $m\angle6=(3x+10)^\circ$. Determine both angle measures.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 3.35 -1.5 1.96 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 2.76 2.55 "4"; txt 3.75 0.4 "6"
+! Same-side interior angles are supplementary: $5x+25=180$, so $x=31$.
+! $m\angle4=77^\circ$ and $m\angle6=103^\circ$.
+~ solve(Eq(2*x+15+3*x+10,180),x) == [31]
+~ (2*31+15, 3*31+10) == (77,103)
+#20 The top and bottom lines are parallel. The upper angle is $(2x+4)^\circ$, the lower angle is $(x+16)^\circ$ and the angle at the bend is $(5x)^\circ$.
+%fig win -0.5 8 -0.6 3.6 noaxes equal; seg 0 3 7 3; seg 0 0 7 0; seg 1 3 4.37 1.5; seg 4.37 1.5 1.29 0; txt 3.0 2.65 "(2x+4)°"; txt 3.0 0.33 "(x+16)°"; txt 3.55 1.5 "(5x)°"
+(a) Draw an auxiliary line through the bend point parallel to both lines. Explain why the bend angle equals the sum of the other two angles.
+(b) Determine $x$.
+(c) Determine all three angle measures.
+! (a) The auxiliary line splits the bend angle into two parts. Each part is an alternate interior angle with one of the given angles.
+! (b) $5x=(2x+4)+(x+16)$, so $2x=20$ and $x=10$.
+! (c) $24^\circ$, $26^\circ$ and $50^\circ$
+~ solve(Eq(5*x,(2*x+4)+(x+16)),x) == [10] and (2*10+4, 10+16, 5*10) == (24,26,50)
+#20 Given: $m\parallel n$. Prove: $\angle1\cong\angle8$ (Alternate Exterior Angles).
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2 -1.5 6 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 4.5 3.45 "1"; txt 2.5 0.45 "5"; txt 3.45 -0.45 "8"
+%table Statements | Reasons
+%table 1. $m\parallel n$ | ______
+%table 2. $\angle1\cong\angle5$ | ______
+%table 3. ______ | Vertical Angles Theorem
+%table 4. $\angle1\cong\angle8$ | ______
+! %table Statements | Reasons
+! %table 1. $m\parallel n$ | Given
+! %table 2. $\angle1\cong\angle5$ | Corresponding Angles Postulate
+! %table 3. $\angle5\cong\angle8$ | Vertical Angles Theorem
+! %table 4. $\angle1\cong\angle8$ | Transitive Property of Congruence
+~ True
+@quiz 2 | 5 | 3.2-3.3 | M3
+#15 A transversal crosses lines $p$ and $q$. For each case, determine whether $p\parallel q$ must be true. Explain. (Figure not to scale.)
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2 -1.5 6 4.5; txt 8.5 3 "p"; txt 8.5 0 "q"; txt 4.25 2.6 "3"; txt 5.45 2.55 "4"; txt 3.75 0.4 "6"
+(a) $m\angle3=64^\circ$ and $m\angle6=64^\circ$
+(b) $m\angle4=116^\circ$ and $m\angle6=66^\circ$
+! (a) Yes. Alternate interior angles are congruent (converse theorem).
+! (b) No. Same-side interior angles add to $182^\circ$, not $180^\circ$.
+~ 64 == 64 and 116+66 != 180
+#15 In the figure, $m\angle1=(6x-14)^\circ$ and $m\angle8=(4x+30)^\circ$. For what value of $x$ is $p\parallel q$? Justify.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2.2 -1.5 5.39 4.5; txt 8.5 3 "p"; txt 8.5 0 "q"; txt 4.15 3.45 "1"; txt 3.45 -0.45 "8"
+! $6x-14=4x+30$, so $x=22$. Then both angles are $118^\circ$, so $p\parallel q$ by the Converse of the Alternate Exterior Angles Theorem.
+~ solve(Eq(6*x-14,4*x+30),x) == [22] and 6*22-14 == 118
+#15 Two lines intersect and form a linear pair with measures $(3x+15)^\circ$ and $(5x-35)^\circ$. (Figure not to scale.)
+%fig win -3 3 -2 2 noaxes equal; seg -2.6 0 2.6 0; seg -0.8 -1.7 0.8 1.7; txt -1.2 0.8 "(3x+15)°"; txt 1.3 0.8 "(5x−35)°"
+(a) Determine $x$.
+(b) Are the lines perpendicular? Explain.
+! (a) $(3x+15)+(5x-35)=180$, so $x=25$.
+! (b) Yes. Both angles are $90^\circ$, and two lines that form a congruent linear pair are perpendicular.
+~ solve(Eq(3*x+15+5*x-35,180),x) == [25] and 3*25+15 == 90
+#15 Line $a$ passes through $(1,2)$ and $(5,4)$. Line $b$ passes through $(2,7)$ and $(4,3)$. Determine whether $a\perp b$. Show work.
+%fig win -1 7 0 8 equal; seg 0 1.5 6 4.5; seg 1.75 7.5 4.5 2; pt 1 2; pt 5 4; pt 2 7; pt 4 3; txt 6.3 4.7 "a"; txt 1.4 7.5 "b"
+! Slopes are $\dfrac12$ and $-2$. The product is $-1$, so $a\perp b$.
+~ Rational(4-2,5-1)*Rational(3-7,4-2) == -1
+#20 Point $P$ is $(2,9)$ and line $\ell$ is $y=\dfrac12x+3$.
+%fig win -1 9 0 10 equal; seg -1 2.5 9 7.5; pt 2 9 "P"; txt 8.8 8 "ℓ"
+(a) Write an equation of the line through $P$ perpendicular to $\ell$.
+(b) Determine where the two lines intersect.
+(c) Determine the distance from $P$ to $\ell$.
+! (a) The slope is $-2$, so $y=-2x+13$.
+! (b) $\dfrac12x+3=-2x+13$ gives $(4,5)$.
+! (c) $\sqrt{2^2+4^2}=2\sqrt5$
+~ solve([Eq(y,x/2+3),Eq(y,-2*x+13)],[x,y]) == {x:4,y:5} and Line(Point(0,3),Point(2,4)).distance(Point(2,9)) == 2*sqrt(5)
+#20 Given: $\angle1\cong\angle8$. Prove: $m\parallel n$. Write a two-column proof.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2 -1.5 6 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 4.5 3.45 "1"; txt 2.5 0.45 "5"; txt 3.45 -0.45 "8"
+%table Statements | Reasons
+%table 1. ______ | Given
+%table 2. $\angle8\cong\angle5$ | ______
+%table 3. ______ | Transitive Property
+%table 4. $m\parallel n$ | ______
+! %table Statements | Reasons
+! %table 1. $\angle1\cong\angle8$ | Given
+! %table 2. $\angle8\cong\angle5$ | Vertical Angles Theorem
+! %table 3. $\angle1\cong\angle5$ | Transitive Property
+! %table 4. $m\parallel n$ | Converse of the Corresponding Angles Postulate
+~ True
+@quiz 3 | 6 | 5.1 | M5
+#15 Translate $\triangle ABC$ by $(x,y)\to(x-3,\,y+5)$. Give the coordinates of $A'$, $B'$, $C'$.
+%fig win -3 6 -4 7 equal; poly 1 -2 4 0 2 1; pt 1 -2 "A"; pt 4 0 "B"; pt 2 1 "C"
+! $A'(-2,3)$, $B'(1,5)$, $C'(-1,6)$
+~ [(p-3,q+5) for p,q in ((1,-2),(4,0),(2,1))] == [(-2,3),(1,5),(-1,6)]
+#15 A translation maps $A(3,4)$ to $A'(-1,9)$. Write the rule in coordinate notation and in vector form.
+%fig win -3 6 0 11 equal; seg 3 4 -1 9 dash; pt 3 4 "A"; pt -1 9 "A'"
+! $(x,y)\to(x-4,\,y+5)$, vector $\langle-4,5\rangle$
+~ (3-4,4+5) == (-1,9)
+#15 Under the translation $(x,y)\to(x+6,\,y-2)$, a point has image $(2,5)$. Determine the preimage.
+! $x+6=2$ and $y-2=5$, so the preimage is $(-4,7)$.
+~ solve([Eq(x+6,2),Eq(y-2,5)],[x,y]) == {x:-4,y:7}
+#15 Segment $\overline{PQ}$ has $P(0,0)$, $Q(3,4)$. Determine whether each rule is a rigid motion by comparing $PQ$ and $P'Q'$.
+(a) $(x,y)\to(x+1,\,y-7)$
+(b) $(x,y)\to(2x,\,y)$
+! (a) $P'Q'=5=PQ$, so it is a rigid motion (a translation).
+! (b) $P'Q'=\sqrt{36+16}=\sqrt{52}\ne5$, so it is not.
+~ Point(1,-7).distance(Point(4,-3)) == 5 and Point(0,0).distance(Point(6,4)) == sqrt(52)
+#20 A figure is translated by $\langle3,-4\rangle$ and then by $\langle-7,1\rangle$.
+(a) Write one translation with the same result.
+(b) Determine the distance that each point moves.
+(c) Determine the image of $(5,2)$.
+! (a) $\langle-4,-3\rangle$
+! (b) $\sqrt{16+9}=5$
+! (c) $(1,-1)$
+~ (3-7,-4+1) == (-4,-3) and Point(0,0).distance(Point(-4,-3)) == 5 and (5+3-7,2-4+1) == (1,-1)
+#20 A translation maps $P(x_1,y_1)$ and $Q(x_2,y_2)$ to $P'(x_1+a,\,y_1+b)$ and $Q'(x_2+a,\,y_2+b)$. Prove $P'Q'=PQ$ using a two-column proof.
+%fig win -1 8 -1 6 noaxes equal; seg 0 0 2 2; seg 4 3 6 5; seg 0 0 4 3 dash; seg 2 2 6 5 dash; pt 0 0 "P"; pt 2 2 "Q"; pt 4 3 "P'"; pt 6 5 "Q'"
+! %table Statements | Reasons
+! %table 1. $P'Q'=\sqrt{((x_2+a)-(x_1+a))^2+((y_2+b)-(y_1+b))^2}$ | Distance Formula
+! %table 2. $P'Q'=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$ | Simplify
+! %table 3. $PQ=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$ | Distance Formula
+! %table 4. $P'Q'=PQ$ | Substitution
+~ expand(((x+a)-(y+a))**2 - (x-y)**2) == 0
+@quiz 4 | 7 | 5.2-5.3 | M5
+#15 Point $P(3,5)$ is rotated about the origin. Give the image for each counterclockwise rotation: (a) $90^\circ$ (b) $180^\circ$ (c) $270^\circ$
+%fig win -6 6 -6 6 equal; pt 3 5 "P"; pt 0 0 "O"
+! (a) $(-5,3)$ (b) $(-3,-5)$ (c) $(5,-3)$
+~ [Point(3,5).rotate(j*pi/2) for j in (1,2,3)] == [Point(-5,3),Point(-3,-5),Point(5,-3)]
+#15 Reflect the point $(-4,7)$ (a) over the $x$-axis (b) over the $y$-axis (c) over the line $y=-x$.
+%fig win -8 8 -8 8 step 2 2 equal; pt -4 7 "R"
+! (a) $(-4,-7)$ (b) $(4,7)$ (c) $(-7,4)$
+~ Point(-4,7).reflect(Line(Point(0,0),Point(1,-1))) == Point(-7,4) and Point(-4,7).reflect(Line(Point(0,0),Point(1,0))) == Point(-4,-7) and Point(-4,7).reflect(Line(Point(0,0),Point(0,1))) == Point(4,7)
+#15 Determine the image of $(7,2)$ after each reflection: (a) over $y=x$ (b) over $x=3$
+%fig win -3 8 -1 8 equal; seg -1 -1 7 7 dash; vline 3 dash; pt 7 2 "S"
+! (a) $(2,7)$ (b) $(-1,2)$
+~ Point(7,2).reflect(Line(Point(0,0),Point(1,1))) == Point(2,7) and Point(7,2).reflect(Line(Point(3,0),Point(3,1))) == Point(-1,2)
+#15 The figure shows a preimage (solid) and its image (dashed). Describe the single rotation about the origin that maps one to the other.
+%fig win -5 6 -5 6 equal; poly 1 2 4 2 4 4; poly 2 -1 2 -4 4 -4 dash; pt 0 0 "O"
+! A rotation of $270^\circ$ counterclockwise ($90^\circ$ clockwise): $(x,y)\to(y,-x)$.
+~ [Point(*p).rotate(-pi/2) for p in ((1,2),(4,2),(4,4))] == [Point(2,-1),Point(2,-4),Point(4,-4)]
+#20 Point $A(5,3)$ is rotated $180^\circ$ about $C(2,1)$.
+%fig win -3 7 -3 5 equal; seg 5 3 2 1 dash; pt 2 1 "C"; pt 5 3 "A"
+(a) Determine $A'$.
+(b) Write a rule for the image of $(x,y)$.
+(c) Show that $C$ is the midpoint of $\overline{AA'}$.
+! (a) $(-1,-1)$
+! (b) $(x,y)\to(4-x,\,2-y)$
+! (c) $\left(\dfrac{5-1}{2},\dfrac{3-1}{2}\right)=(2,1)$
+~ Point(5,3).rotate(pi,Point(2,1)) == Point(-1,-1) and Point(5,3).midpoint(Point(-1,-1)) == Point(2,1)
+#20 A point is reflected over the $y$-axis and then over the $x$-axis.
+%fig win -5 5 -5 5 equal; pt 3 2 "P"
+(a) Write the image of $(x,y)$ after each step.
+(b) Prove, using a two-column proof, that the result equals a $180^\circ$ rotation about the origin.
+(c) Apply your result to $(6,-1)$.
+! (a) $(x,y)\to(-x,y)\to(-x,-y)$
+! (b) The proof:
+! %table Statements | Reasons
+! %table 1. Reflection over the $y$-axis maps $(x,y)$ to $(-x,y)$ | Reflection rule
+! %table 2. Reflection over the $x$-axis maps $(-x,y)$ to $(-x,-y)$ | Reflection rule
+! %table 3. A $180^\circ$ rotation maps $(x,y)$ to $(-x,-y)$ | Rotation rule
+! %table 4. The two transformations are the same | Same image for every point
+! (c) $(-6,1)$
+~ Point(x,y).rotate(pi) == Point(-x,-y)
+~ Point(6,-1).rotate(pi) == Point(-6,1)
+@quiz 5 | 8 | 5.4 | M5
+#15 Determine the number of lines of symmetry of each figure: (a) equilateral triangle (b) rectangle that is not a square (c) square (d) parallelogram that is not a rectangle or rhombus.
+%fig win -0.5 17 -0.8 4 noaxes equal; poly 0 0 3 0 1.5 2.6; poly 4 0 8 0 8 2; poly 9 0 12 0 12 3 9 3; poly 13 0 16 0 17 2 14 2; txt 1.5 -0.5 "(a)"; txt 6 -0.5 "(b)"; txt 10.5 -0.5 "(c)"; txt 14.5 -0.5 "(d)"
+! (a) $3$ (b) $2$ (c) $4$ (d) $0$
+~ (3,2,4,0) == (3,4//2,4,0)
+#15 List all the rotation angles greater than $0^\circ$ and less than $360^\circ$ that map a regular hexagon onto itself.
+%fig win -3 3 -3 3 noaxes equal; poly 2.4 0 1.2 2.08 -1.2 2.08 -2.4 0 -1.2 -2.08 1.2 -2.08; pt 0 0
+! $60^\circ,120^\circ,180^\circ,240^\circ,300^\circ$
+~ list(range(60,360,60)) == [60,120,180,240,300]
+#15 Consider the block capital letters $A$, $H$, $S$, $Z$, $M$.
+(a) Which have line symmetry?
+(b) Which have rotational symmetry?
+! (a) $A$, $H$, $M$
+! (b) $H$, $S$, $Z$
+~ True
+#15 Three vertices of a quadrilateral are $(0,0)$, $(4,0)$ and $(3,3)$. Determine the fourth vertex so that the figure is symmetric about the line $x=2$.
+%fig win -1 5 -1 4 equal; vline 2 dash; seg 0 0 4 0; seg 4 0 3 3; pt 0 0; pt 4 0; pt 3 3
+! $(1,3)$
+~ Point(3,3).reflect(Line(Point(2,0),Point(2,1))) == Point(1,3)
+#20 A parallelogram has $A(1,1)$ and $B(7,2)$, and its diagonals meet at $O(4,4)$. A parallelogram has point symmetry at the intersection of its diagonals.
+%fig win -1 9 0 9 equal; seg 1 1 7 2; pt 1 1 "A"; pt 7 2 "B"; pt 4 4 "O"
+(a) Determine $C$ and $D$.
+(b) State the smallest angle of rotation that maps it onto itself.
+(c) Determine whether it has line symmetry. Explain using side lengths and angles.
+! (a) $C(7,7)$, $D(1,6)$
+! (b) $180^\circ$
+! (c) No. $AB=\sqrt{37}$ and $AD=5$, so it is not a rhombus. $\overrightarrow{AB}=\langle6,1\rangle$ and $\overrightarrow{AD}=\langle0,5\rangle$ are not perpendicular, so it is not a rectangle.
+~ Point(1,1).midpoint(Point(7,7)) == Point(4,4) and Point(7,2).midpoint(Point(1,6)) == Point(4,4)
+~ Point(1,1).distance(Point(7,2)) == sqrt(37) and Point(1,1).distance(Point(1,6)) == 5 and 6*0+1*5 != 0
+#20 A regular polygon has a smallest rotational symmetry angle of $40^\circ$.
+(a) Determine the number of sides.
+(b) Determine the number of lines of symmetry.
+(c) Determine whether rotations of $200^\circ$ and $180^\circ$ map it onto itself. Explain.
+! (a) $\dfrac{360}{40}=9$
+! (b) $9$
+! (c) $200^\circ=5\times40^\circ$, so yes. $180$ is not a multiple of $40$, so no.
+~ 360//40 == 9 and 200 % 40 == 0 and 180 % 40 != 0
+@quiz 6 | 9 | 6.1-6.2 | M6
+#15 Dilate $\triangle ABC$ with center at the origin and scale factor $3$. Give the coordinates of the image.
+%fig win -1 10 -1 7 equal; poly 1 1 3 1 1 2; pt 1 1 "A"; pt 3 1 "B"; pt 1 2 "C"
+! $A'(3,3)$, $B'(9,3)$, $C'(3,6)$
+~ [Point(*p).scale(3,3) for p in ((1,1),(3,1),(1,2))] == [Point(3,3),Point(9,3),Point(3,6)]
+#15 A dilation centered at the origin maps $A(4,6)$ to $A'(6,9)$. Determine the scale factor and state whether it is an enlargement or a reduction.
+! $k=\dfrac32$, an enlargement since $k>1$.
+~ solve([Eq(4*k,6),Eq(6*k,9)],[k]) == {k:R(3,2)}
+#15 Determine the image of $(8,-1)$ under a dilation with center $(2,3)$ and scale factor $\dfrac12$. Show work.
+%fig win -1 10 -3 5 equal; seg 2 3 8 -1 dash; pt 2 3 "C"; pt 8 -1 "P"
+! From $C$ to $P$ is $(6,-4)$. Half of it is $(3,-2)$, so the image is $(5,1)$.
+~ Point(8,-1).scale(R(1,2),R(1,2),Point(2,3)) == Point(5,1)
+#15 Triangle $(0,0)$, $(3,0)$, $(3,4)$ is transformed by $(x,y)\to(x,2y)$.
+%fig win -1 5 -1 5 equal; poly 0 0 3 0 3 4
+(a) Determine the area of the image.
+(b) Is the image similar to the original? Explain.
+! (a) $\dfrac12(3)(8)=12$
+! (b) No. The legs change from $3:4$ to $3:8$, so the ratios of sides are not equal.
+~ Rational(3*8,2) == 12 and Rational(3,4) != Rational(3,8)
+#20 Triangle $A(1,2)$, $B(4,2)$, $C(4,4)$ is reflected over the $x$-axis and then dilated by $2$ from the origin.
+%fig win -1 10 -9 5 equal; poly 1 2 4 2 4 4; pt 1 2 "A"; pt 4 2 "B"; pt 4 4 "C"
+(a) Determine the final vertices.
+(b) Is the final triangle congruent or similar to the original?
+(c) Determine the perimeter of the final triangle.
+! (a) $(2,-4)$, $(8,-4)$, $(8,-8)$
+! (b) Similar, not congruent, with scale factor $2$.
+! (c) The original sides are $3$, $2$, $\sqrt{13}$, so the perimeter is $10+2\sqrt{13}$.
+~ [(2*p,-2*q) for p,q in ((1,2),(4,2),(4,4))] == [(2,-4),(8,-4),(8,-8)]
+~ simplify(Point(2,-4).distance(Point(8,-4))+Point(8,-4).distance(Point(8,-8))+Point(8,-8).distance(Point(2,-4)) - (10+2*sqrt(13))) == 0
+#20 Point $P(1,5)$ is transformed by two steps: $T$: $(x,y)\to(x+4,\,y-1)$ and $D$: dilation by $2$ from the origin.
+(a) Determine the image for $T$ then $D$.
+(b) Determine the image for $D$ then $T$.
+(c) Explain why the results differ.
+! (a) $(5,4)\to(10,8)$
+! (b) $(2,10)\to(6,9)$
+! (c) In (a) the translation is also doubled by the dilation. In (b) it is not.
+~ (2*(1+4),2*(5-1)) == (10,8) and (2*1+4,2*5-1) == (6,9)
+@test Unit 2/3 | 10 | 3.1-6.2 | A C
+@crit A
+#6 In the figure, $m\parallel n$, $m\angle3=(5x-8)^\circ$ and $m\angle6=(3x+22)^\circ$. Determine $x$ and $m\angle3$.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2.36 -1.5 4.91 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 3.52 2.6 "3"; txt 3.75 0.4 "6"
+! Alternate interior angles: $5x-8=3x+22$, so $x=15$ and $m\angle3=67^\circ$.
+~ solve(Eq(5*x-8,3*x+22),x) == [15] and 5*15-8 == 67
+#6 Same-side interior angles formed by parallel lines are $(4y+5)^\circ$ and $(y+25)^\circ$. Determine $y$.
+! $(4y+5)+(y+25)=180$, so $y=30$.
+~ solve(Eq(4*y+5+y+25,180),y) == [30]
+#6 Write the equation of the line through $(2,5)$ perpendicular to $y=3x-1$.
+! $y=-\dfrac13x+\dfrac{17}{3}$
+~ Eq(R(-1,3)*2+R(17,3),5) == True and 3*R(-1,3) == -1
+#6 A translation maps $(1,-2)$ to $(-3,4)$. Determine the image of $(5,0)$.
+! The rule is $(x-4,\,y+6)$, so the image is $(1,6)$.
+~ (5+(-3-1), 0+(4-(-2))) == (1,6)
+#6 Determine the image of $(-2,6)$ after a $270^\circ$ counterclockwise rotation about the origin.
+! $(6,2)$
+~ Point(-2,6).rotate(3*pi/2) == Point(6,2)
+#6 Determine the image of $(4,3)$ after a reflection over the line $y=-1$.
+%fig win -1 6 -7 5 equal; seg -1 -1 6 -1 dash; pt 4 3 "P"
+! $(4,-5)$
+~ Point(4,3).reflect(Line(Point(0,-1),Point(1,-1))) == Point(4,-5)
+#6 A dilation has center $(-1,2)$ and scale factor $3$. Determine the image of $(1,3)$.
+! $(5,5)$
+~ Point(1,3).scale(3,3,Point(-1,2)) == Point(5,5)
+#6 Determine how many lines of symmetry a regular pentagon has and its smallest angle of rotational symmetry.
+%fig win -3 3 -2.8 2.8 noaxes equal; poly 0 2.4 -2.28 0.74 -1.41 -1.94 1.41 -1.94 2.28 0.74
+! $5$ lines; $72^\circ$.
+~ 360//5 == 72
+@crit C
+#10 Given: $m\parallel n$. Prove: $\angle3$ and $\angle5$ are supplementary. Write a two-column proof.
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2 -1.5 6 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 4.25 2.6 "3"; txt 4.5 3.45 "1"; txt 2.5 0.45 "5"
+! %table Statements | Reasons
+! %table 1. $m\parallel n$ | Given
+! %table 2. $\angle1\cong\angle5$ | Corresponding Angles Postulate
+! %table 3. $m\angle1+m\angle3=180^\circ$ | Linear Pair Postulate
+! %table 4. $m\angle5+m\angle3=180^\circ$ | Substitution
+! %table 5. $\angle3$ and $\angle5$ are supplementary | Definition of supplementary
+~ True
+#10 Given: $m\parallel n$ and $t\perp m$. Prove: $t\perp n$. Write a two-column proof.
+%fig win -0.5 8 -0.8 4.2 noaxes equal; seg 0 3 7 3; seg 0 0 7 0; seg 3 -0.6 3 3.8; right 3 3 0; txt 7.4 3 "m"; txt 7.4 0 "n"; txt 3.4 3.8 "t"; txt 3.45 2.6 "1"; txt 3.45 0.4 "2"
+! %table Statements | Reasons
+! %table 1. $t\perp m$, $m\parallel n$ | Given
+! %table 2. $m\angle1=90^\circ$ | Definition of perpendicular
+! %table 3. $m\angle1+m\angle2=180^\circ$ | Same-Side Interior Angles Theorem
+! %table 4. $m\angle2=90^\circ$ | Subtraction Property of Equality
+! %table 5. $t\perp n$ | Definition of perpendicular
+~ 180-90 == 90
+#10 Triangle I has vertices $(1,1)$, $(3,1)$, $(1,2)$. Triangle II has vertices $(-1,-3)$, $(-3,-3)$, $(-1,-2)$. Describe a sequence of rigid motions from I to II, and explain how you know the triangles are congruent.
+%fig win -5 5 -5 4 equal; poly 1 1 3 1 1 2; poly -1 -3 -3 -3 -1 -2; txt 2.3 2 "I"; txt -2.4 -2 "II"
+! Reflect over the $y$-axis, then translate by $\langle0,-4\rangle$. Both steps preserve length and angle, so I and II are congruent.
+~ [(-p,q-4) for p,q in ((1,1),(3,1),(1,2))] == [(-1,-3),(-3,-3),(-1,-2)]
+#8 A student claims that the order of a translation and a dilation never matters. Use the point $(1,0)$, the translation $\langle0,3\rangle$ and a dilation by $2$ from the origin to evaluate the claim.
+! Translate then dilate: $(2,6)$. Dilate then translate: $(2,3)$. The claim is false.
+~ (2*1,2*(0+3)) == (2,6) and (2*1,2*0+3) == (2,3)
+#8 A transversal forms $\angle4=(7x+2)^\circ$ and $\angle5=(9x-24)^\circ$ with lines $p$ and $q$ (alternate interior angles). Determine $x$ so that $p\parallel q$, and write a paragraph proof.
+! $7x+2=9x-24$ gives $x=13$, so both angles are $93^\circ$. Congruent alternate interior angles mean $p\parallel q$ by the Converse of the Alternate Interior Angles Theorem.
+~ solve(Eq(7*x+2,9*x-24),x) == [13] and 7*13+2 == 93

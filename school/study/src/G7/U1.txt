@@ -1,0 +1,307 @@
+@quiz 1 | 1 | 1.1-1.4 | M1
+#15 The number line shows points $P$, $Q$, $R$, and $S$. Each small mark is $0.5$ unit apart.
+%fig win -5 5 -1 1 noaxes equal; seg -5 0 5 0; seg -4.5 -0.08 -4.5 0.08; seg -4 -0.18 -4 0.18; seg -3.5 -0.08 -3.5 0.08; seg -3 -0.18 -3 0.18; seg -2.5 -0.08 -2.5 0.08; seg -2 -0.18 -2 0.18; seg -1.5 -0.08 -1.5 0.08; seg -1 -0.18 -1 0.18; seg -0.5 -0.08 -0.5 0.08; seg 0 -0.18 0 0.18; seg 0.5 -0.08 0.5 0.08; seg 1 -0.18 1 0.18; seg 1.5 -0.08 1.5 0.08; seg 2 -0.18 2 0.18; seg 2.5 -0.08 2.5 0.08; seg 3 -0.18 3 0.18; seg 3.5 -0.08 3.5 0.08; seg 4 -0.18 4 0.18; seg 4.5 -0.08 4.5 0.08; txt -4 -0.55 "-4"; txt -2 -0.55 "-2"; txt 0 -0.55 "0"; txt 2 -0.55 "2"; txt 4 -0.55 "4"; pt -3.5 0 "P"; pt -1 0 "Q"; pt 0.5 0 "R"; pt 3 0 "S"
+(a) Write the number for each point.
+(b) Determine which of these numbers are integers.
+! (a) $P=-3.5$, $Q=-1$, $R=0.5$, $S=3$
+! (b) $Q=-1$ and $S=3$
+~ [t for t in [R(-7,2),-1,R(1,2),3] if t == floor(t)] == [-1,3]
+#15 Write $<$ or $>$ between each pair. Show work.
+(a) $-\dfrac74$ and $-1.5$
+(b) $-0.6$ and $-\dfrac23$
+(c) $|-2.3|$ and $\dfrac94$
+! (a) $-\dfrac74=-1.75$, so $-\dfrac74<-1.5$
+! (b) $-\dfrac23=-0.66\ldots$, so $-0.6>-\dfrac23$
+! (c) $2.3>2.25$, so $|-2.3|>\dfrac94$
+~ R(-7,4) < R(-3,2) and R(-3,5) > R(-2,3) and abs(R(-23,10)) > R(9,4)
+#15 In a golf game, each score is measured from par, which is $0$. The table shows four scores.
+%table Player | Ana | Ben | Cole | Dev
+%table Score | $-4$ | $+2$ | $-1$ | $+3$
+(a) Write the scores in order from least to greatest.
+(b) Determine whose score is farthest from par. Justify your answer using absolute value.
+! (a) $-4,\ -1,\ +2,\ +3$
+! (b) Ana, because $|-4|=4$ is greater than $|3|$, $|2|$, and $|-1|$.
+~ sorted([-4,2,-1,3]) == [-4,-1,2,3] and max([-4,2,-1,3],key=abs) == -4
+#15 Determine the greatest common factor and the least common multiple of $42$ and $56$. Show work.
+! $42=2\times3\times7$ and $56=2^3\times7$.
+! GCF $=2\times7=14$, LCM $=2^3\times3\times7=168$.
+~ igcd(42,56) == 14 and ilcm(42,56) == 168
+#20 A teacher has $54$ pencils and $72$ erasers. She wants to make identical kits and use every item.
+(a) Determine the greatest number of kits she can make.
+(b) Determine how many pencils and how many erasers are in each kit.
+(c) She buys $6$ more pencils and $8$ more erasers. Explain whether she can now make $20$ identical kits with nothing left over.
+! (a) GCF of $54$ and $72$ is $18$, so $18$ kits.
+! (b) $54\div18=3$ pencils and $72\div18=4$ erasers.
+! (c) Yes. She has $60$ pencils and $80$ erasers, and $20$ divides both: $3$ pencils and $4$ erasers per kit.
+~ igcd(54,72) == 18 and 54//18 == 3 and 72//18 == 4
+~ (54+6)%20 == 0 and (72+8)%20 == 0
+#20 One warning light flashes every $8$ seconds and another flashes every $14$ seconds. They flash together at 9:00:00.
+(a) Determine how many seconds pass before they next flash together.
+(b) Determine how many times they flash together during the next $5$ minutes, not counting 9:00:00.
+(c) A third light flashes every $21$ seconds and also flashed at 9:00:00. Determine when all three next flash together.
+! (a) LCM of $8$ and $14$ is $56$ seconds.
+! (b) $300\div56$ is between $5$ and $6$, so $5$ times.
+! (c) LCM of $8$, $14$, and $21$ is $168$ seconds, so at 9:02:48.
+~ ilcm(8,14) == 56 and 300//56 == 5
+~ ilcm(8,14,21) == 168 and 168-2*60 == 48
+@quiz 2 | 2 | 1.5-2.4 | M1 M2
+#15 Write the numbers in ascending order: $-0.8,\ \dfrac34,\ -\dfrac56,\ 0.7,\ -1$
+! $-1,\ -\dfrac56,\ -0.8,\ 0.7,\ \dfrac34$
+~ sorted([R(-4,5),R(3,4),R(-5,6),R(7,10),-1]) == [-1,R(-5,6),R(-4,5),R(7,10),R(3,4)]
+#15 Solve. Write each answer in simplest form.
+(a) $\dfrac78\div\dfrac18$
+(b) $\dfrac56\div\dfrac29$
+! (a) $7$
+! (b) $\dfrac56\times\dfrac92=\dfrac{15}4=3\dfrac34$
+~ R(7,8)/R(1,8) == 7 and R(5,6)/R(2,9) == R(15,4)
+#15 Determine the quotient $3\dfrac13\div1\dfrac14$. Show work.
+! $\dfrac{10}3\div\dfrac54=\dfrac{10}3\times\dfrac45=\dfrac83=2\dfrac23$
+~ (3+R(1,3))/(1+R(1,4)) == R(8,3)
+#15 A student wrote $\dfrac45\div\dfrac23=\dfrac54\times\dfrac23=\dfrac56$.
+(a) Explain the error.
+(b) Determine the correct quotient.
+! (a) The student used the reciprocal of the first fraction. The reciprocal of the divisor $\dfrac23$ should be used.
+! (b) $\dfrac45\times\dfrac32=\dfrac65=1\dfrac15$
+~ R(4,5)/R(2,3) == R(6,5) and R(5,4)*R(2,3) == R(5,6)
+#20 Maya has $4\dfrac12$ liters of lemonade.
+(a) Each small glass holds $\dfrac38$ liter. Determine how many glasses she can fill.
+(b) Each large glass holds $\dfrac35$ liter. Determine how many large glasses she can fill completely.
+(c) Determine how much lemonade is left in part (b).
+! (a) $\dfrac92\div\dfrac38=12$ glasses
+! (b) $\dfrac92\div\dfrac35=\dfrac{15}2=7\dfrac12$, so $7$ full glasses
+! (c) $\dfrac92-7\times\dfrac35=\dfrac3{10}$ liter
+~ R(9,2)/R(3,8) == 12 and floor(R(9,2)/R(3,5)) == 7
+~ R(9,2)-7*R(3,5) == R(3,10)
+#20 A carpenter cuts shelves that are each $1\dfrac14$ feet long.
+(a) Determine how many shelves can be cut from a board $7\dfrac12$ feet long.
+(b) A second board is $9\dfrac13$ feet long. Determine the number of whole shelves and the length left over.
+(c) The carpenter needs $20$ shelves and only has boards that are $7\dfrac12$ feet long. Determine the fewest boards needed. Justify your answer.
+! (a) $\dfrac{15}2\div\dfrac54=6$ shelves
+! (b) $\dfrac{28}3\div\dfrac54=\dfrac{112}{15}$, so $7$ shelves. Left over: $\dfrac{28}3-7\times\dfrac54=\dfrac7{12}$ foot.
+! (c) $20\div6=3\dfrac13$, so $4$ boards. Three boards give only $18$ shelves.
+~ (7+R(1,2))/(1+R(1,4)) == 6
+~ floor((9+R(1,3))/R(5,4)) == 7 and 9+R(1,3)-7*R(5,4) == R(7,12)
+~ ceiling(R(20,6)) == 4
+@quiz 3 | 3 | 3.1-3.5 | M3
+#15 Solve. Show work.
+(a) $45.6+7.085$
+(b) $30.2-8.476$
+! (a) $52.685$
+! (b) $21.724$
+~ R("45.6")+R("7.085") == R("52.685") and R("30.2")-R("8.476") == R("21.724")
+#15 Determine each product.
+(a) $6.35\times2.4$
+(b) $0.48\times0.25$
+! (a) $15.24$
+! (b) $0.12$
+~ R("6.35")*R("2.4") == R("15.24") and R("0.48")*R("0.25") == R("0.12")
+#15 Determine $4536\div28$. Check your answer by multiplication.
+! $4536\div28=162$. Check: $162\times28=4536$.
+~ Integer(4536)/28 == 162 and 162*28 == 4536
+#15 Solve. Show how you changed the divisor to a whole number.
+(a) $17.22\div4.2$
+(b) $9\div0.36$
+! (a) $172.2\div42=4.1$
+! (b) $900\div36=25$
+~ R("17.22")/R("4.2") == R("4.1") and 9/R("0.36") == 25
+#20 At a movie theatre, popcorn costs \$4.75 and a drink costs \$2.85. A family buys $3$ popcorns and $4$ drinks and pays with \$30.
+(a) Determine the total cost.
+(b) Determine the change.
+(c) Explain whether the change is enough to buy $2$ more drinks.
+! (a) $3\times4.75+4\times2.85=25.65$, so \$25.65.
+! (b) $30-25.65=4.35$, so \$4.35.
+! (c) No. Two drinks cost \$5.70, which is more than \$4.35.
+~ 3*R("4.75")+4*R("2.85") == R("25.65") and 30-R("25.65") == R("4.35")
+~ 2*R("2.85") > R("4.35")
+#20 A car travels $312.5$ km and uses $25$ liters of fuel. Fuel costs \$1.48 per liter.
+(a) Determine the distance the car travels on $1$ liter.
+(b) Determine the cost of the fuel used.
+(c) Determine the fuel needed and its cost for a $500$ km trip at the same rate.
+! (a) $312.5\div25=12.5$ km
+! (b) $25\times1.48=37$, so \$37.00.
+! (c) $500\div12.5=40$ liters, and $40\times1.48=59.2$, so \$59.20.
+~ R("312.5")/25 == R("12.5") and 25*R("1.48") == 37
+~ 500/R("12.5") == 40 and 40*R("1.48") == R("59.2")
+@quiz 4 | 4 | 4.1-5.2 | M4 M5
+#15 The arrow on the number line shows a move that starts at $3$.
+%fig win -6 5 -1 1.3 noaxes equal; seg -6 0 5 0; seg -5 -0.12 -5 0.12; seg -4 -0.12 -4 0.12; seg -3 -0.12 -3 0.12; seg -2 -0.12 -2 0.12; seg -1 -0.12 -1 0.12; seg 0 -0.12 0 0.12; seg 1 -0.12 1 0.12; seg 2 -0.12 2 0.12; seg 3 -0.12 3 0.12; seg 4 -0.12 4 0.12; txt -5 -0.5 "-5"; txt -4 -0.5 "-4"; txt -3 -0.5 "-3"; txt -2 -0.5 "-2"; txt -1 -0.5 "-1"; txt 0 -0.5 "0"; txt 1 -0.5 "1"; txt 2 -0.5 "2"; txt 3 -0.5 "3"; txt 4 -0.5 "4"; pt 3 0; pt -4 0; seg 3 0.6 -4 0.6; seg -4 0.6 -3.7 0.78; seg -4 0.6 -3.7 0.42
+(a) Write an addition equation for the move.
+(b) Write a subtraction equation that gives the same result.
+! (a) $3+(-7)=-4$
+! (b) $3-7=-4$
+~ 3+(-7) == -4 and 3-7 == -4
+#15 Solve.
+(a) $-8+13$
+(b) $4-11$
+(c) $-6-(-9)$
+! (a) $5$
+! (b) $-7$
+! (c) $3$
+~ [-8+13,4-11,-6-(-9)] == [5,-7,3]
+#15 Solve. Write each step.
+(a) $-2.75+(-1.5)$
+(b) $\dfrac34-\left(-\dfrac58\right)$
+(c) $-\dfrac56+\dfrac14$
+! (a) $-4.25$
+! (b) $\dfrac68+\dfrac58=\dfrac{11}8$
+! (c) $-\dfrac{10}{12}+\dfrac3{12}=-\dfrac7{12}$
+~ R("-2.75")+R("-1.5") == R("-4.25")
+~ R(3,4)-R(-5,8) == R(11,8) and R(-5,6)+R(1,4) == R(-7,12)
+#15 Explain why $-5-(-2)$ and $-5+2$ have the same value. Use a number line in your explanation.
+! Subtracting $-2$ is the opposite of adding $-2$. Adding $-2$ moves $2$ units left, so subtracting $-2$ moves $2$ units right.
+! Both start at $-5$ and move $2$ units right, so both equal $-3$.
+~ -5-(-2) == -3 and -5+2 == -3
+#20 A hot-air balloon is $850$ m above the ground. Its height then changes by $+120$ m, $-275$ m, $+90$ m, and $-340$ m.
+(a) Write one expression for the final height.
+(b) Determine the final height.
+(c) Determine the change needed to return to $850$ m.
+! (a) $850+120+(-275)+90+(-340)$
+! (b) $445$ m
+! (c) $850-445=405$, so $+405$ m.
+~ 850+120-275+90-340 == 445 and 850-445 == 405
+#20 The table shows temperatures, in degrees Celsius, at a desert station.
+%table Day | Mon | Tue | Wed
+%table High | $31.5$ | $28$ | $33$
+%table Low | $-2.5$ | $-4.5$ | $1.5$
+(a) Determine the temperature range (high minus low) for each day.
+(b) Identify the day with the greatest range.
+(c) Determine how much warmer Wednesday's low is than Tuesday's low.
+! (a) Mon: $31.5-(-2.5)=34$. Tue: $28-(-4.5)=32.5$. Wed: $33-1.5=31.5$.
+! (b) Monday
+! (c) $1.5-(-4.5)=6$ degrees
+~ [R("31.5")-R("-2.5"), 28-R("-4.5"), 33-R("1.5")] == [34, R("32.5"), R("31.5")]
+~ R("1.5")-R("-4.5") == 6
+@quiz 5 | 5 | 5.3-5.7 | M5
+#15 Solve.
+(a) $(-7)(8)$
+(b) $(-96)\div(-12)$
+(c) $\left(-\dfrac23\right)\left(\dfrac94\right)$
+! (a) $-56$
+! (b) $8$
+! (c) $-\dfrac32$
+~ (-7)*8 == -56 and (-96)//(-12) == 8 and R(-2,3)*R(9,4) == R(-3,2)
+#15 Write each number as a decimal. Use a bar for repeating digits.
+(a) $\dfrac58$
+(b) $-\dfrac7{11}$
+(c) $\dfrac{11}6$
+! (a) $0.625$
+! (b) $-0.\overline{63}$
+! (c) $1.8\overline3$
+~ R(5,8) == R("0.625") and R(7,11) == R(63,99)
+~ R(11,6) == R(18,10)+R(3,90)
+#15 Use properties of operations to solve. Show work.
+(a) $(-4)\times17.5\times(-25)$
+(b) $6.8\times(-3)+3.2\times(-3)$
+! (a) $\left[(-4)\times(-25)\right]\times17.5=100\times17.5=1750$
+! (b) $(6.8+3.2)\times(-3)=10\times(-3)=-30$
+~ (-4)*R("17.5")*(-25) == 1750 and R("6.8")*(-3)+R("3.2")*(-3) == -30
+#15 Determine the value of $-3\times(4-9)+(-18)\div6$. Show each step.
+! $-3\times(-5)+(-18)\div6=15+(-3)=12$
+~ -3*(4-9)+Integer(-18)/6 == 12
+#20 The thickness of a glacier changes by $-0.45$ m each month.
+(a) Determine the change in thickness after $8$ months.
+(b) Determine the number of months for a change of $-9$ m.
+(c) The glacier is $52.3$ m thick now. Determine its thickness after one year.
+! (a) $8\times(-0.45)=-3.6$ m
+! (b) $(-9)\div(-0.45)=20$ months
+! (c) $52.3+12\times(-0.45)=46.9$ m
+~ 8*R("-0.45") == R("-3.6") and Integer(-9)/R("-0.45") == 20
+~ R("52.3")+12*R("-0.45") == R("46.9")
+#20 In a quiz show, a correct answer is worth $+250$ points, a wrong answer is $-150$ points, and a pass is $-50$ points. A team has $6$ correct answers, $8$ wrong answers, and $2$ passes.
+(a) Write an expression for the team's score and determine its value.
+(b) Determine the mean number of points per question.
+(c) Determine the fewest additional correct answers needed to reach at least $1000$ points.
+! (a) $6(250)+8(-150)+2(-50)=200$
+! (b) There are $16$ questions, so $200\div16=12.5$ points.
+! (c) $(1000-200)\div250=3.2$, so $4$ more correct answers.
+~ 6*250+8*(-150)+2*(-50) == 200 and R(200,6+8+2) == R("12.5")
+~ min(t for t in range(20) if 200+250*t >= 1000) == 4
+@test Unit 1 | 6 | 1.1-5.7 | -
+#6 Write each number as a fraction of two integers. Then identify which numbers are integers: $-\dfrac{12}4,\ 0.45,\ -2\dfrac13$
+! $-\dfrac{12}4=\dfrac{-3}1$, $0.45=\dfrac9{20}$, $-2\dfrac13=\dfrac{-7}3$. Only $-\dfrac{12}4$ is an integer.
+~ R(-12,4) == -3 and R("0.45") == R(9,20) and -(2+R(1,3)) == R(-7,3)
+#6 Determine each value.
+(a) the opposite of $-6.5$
+(b) $|-9|-|4|+|-2.5|$
+! (a) $6.5$
+! (b) $9-4+2.5=7.5$
+~ -R("-6.5") == R("6.5") and abs(-9)-abs(4)+abs(R("-2.5")) == R("7.5")
+#6 Write in order from greatest to least: $-2.2,\ 2.05,\ -\dfrac94,\ \dfrac{17}8$
+! $\dfrac{17}8,\ 2.05,\ -2.2,\ -\dfrac94$
+~ sorted([R("-2.2"),R("2.05"),R(-9,4),R(17,8)])[::-1] == [R(17,8),R("2.05"),R("-2.2"),R(-9,4)]
+#6 Determine each value. Show work.
+(a) the GCF of $60$ and $84$
+(b) the LCM of $9$, $12$, and $15$
+! (a) $60=2^2\times3\times5$ and $84=2^2\times3\times7$, so the GCF is $12$.
+! (b) $2^2\times3^2\times5=180$
+~ igcd(60,84) == 12 and ilcm(9,12,15) == 180
+#6 Solve.
+(a) $\dfrac9{10}\div\dfrac35$
+(b) $2\dfrac25\div1\dfrac15$
+! (a) $\dfrac9{10}\times\dfrac53=\dfrac32$
+! (b) $\dfrac{12}5\div\dfrac65=2$
+~ R(9,10)/R(3,5) == R(3,2) and R(12,5)/R(6,5) == 2
+#6 Solve. Show work.
+(a) $12.6-4.875$
+(b) $3.06\times1.5$
+(c) $25.92\div7.2$
+! (a) $7.725$
+! (b) $4.59$
+! (c) $259.2\div72=3.6$
+~ R("12.6")-R("4.875") == R("7.725") and R("3.06")*R("1.5") == R("4.59") and R("25.92")/R("7.2") == R("3.6")
+#7 Solve. Show each step.
+(a) $-14+9-(-6)$
+(b) $-3.5-2.25+8$
+! (a) $-5+6=1$
+! (b) $-5.75+8=2.25$
+~ -14+9-(-6) == 1 and R("-3.5")-R("2.25")+8 == R("2.25")
+#7 Solve.
+(a) $(-6)(-7)+(-45)\div5$
+(b) $\left(-\dfrac34\right)\div\dfrac38$
+! (a) $42+(-9)=33$
+! (b) $-\dfrac34\times\dfrac83=-2$
+~ (-6)*(-7)+Integer(-45)/5 == 33 and R(-3,4)/R(3,8) == -2
+#7 Write each as a decimal and state whether it terminates or repeats.
+(a) $-\dfrac{13}{20}$
+(b) $\dfrac29$
+! (a) $-0.65$, terminating
+! (b) $0.\overline2$, repeating
+~ R(-13,20) == R("-0.65") and R(2,9) == R(2,10)+R(2,90)
+#7 Points $A$ and $B$ are shown on the number line. Each mark is $0.5$ unit apart.
+%fig win -4 4 -1 1 noaxes equal; seg -4 0 4 0; seg -3 -0.16 -3 0.16; seg -2.5 -0.08 -2.5 0.08; seg -2 -0.16 -2 0.16; seg -1.5 -0.08 -1.5 0.08; seg -1 -0.16 -1 0.16; seg -0.5 -0.08 -0.5 0.08; seg 0 -0.16 0 0.16; seg 0.5 -0.08 0.5 0.08; seg 1 -0.16 1 0.16; seg 1.5 -0.08 1.5 0.08; seg 2 -0.16 2 0.16; seg 2.5 -0.08 2.5 0.08; seg 3 -0.16 3 0.16; txt -3 -0.5 "-3"; txt -2 -0.5 "-2"; txt -1 -0.5 "-1"; txt 0 -0.5 "0"; txt 1 -0.5 "1"; txt 2 -0.5 "2"; txt 3 -0.5 "3"; pt -2.5 0 "A"; pt 1.5 0 "B"
+(a) Determine the distance between $A$ and $B$.
+(b) Determine the number halfway between $A$ and $B$.
+! (a) $|1.5-(-2.5)|=4$
+! (b) $-2.5+2=-0.5$
+~ abs(R("1.5")-R("-2.5")) == 4 and (R("-2.5")+R("1.5"))/2 == R("-0.5")
+#8 Two runners start together at the same line on a track. One takes $72$ seconds per lap and the other takes $90$ seconds per lap.
+(a) Determine how long it takes until they cross the starting line together again.
+(b) Determine how many laps each runner has completed then.
+! (a) LCM of $72$ and $90$ is $360$ seconds, or $6$ minutes.
+! (b) $360\div72=5$ laps and $360\div90=4$ laps.
+~ ilcm(72,90) == 360 and 360//72 == 5 and 360//90 == 4
+#9 A cook has $6\dfrac34$ kg of rice. Each serving uses $\dfrac3{20}$ kg.
+(a) Determine the number of servings the rice can make.
+(b) The cook uses $2\dfrac14$ kg at lunch. Determine how many servings can still be made.
+! (a) $\dfrac{27}4\div\dfrac3{20}=45$ servings
+! (b) $\dfrac{27}4-\dfrac94=\dfrac92$ and $\dfrac92\div\dfrac3{20}=30$ servings
+~ (6+R(3,4))/R(3,20) == 45 and (6+R(3,4)-2-R(1,4))/R(3,20) == 30
+#9 A cave explorer is $35$ m below the entrance, which is at $0$ m. The explorer climbs up $18.5$ m and then goes down $27.25$ m.
+(a) Write an expression for the final position.
+(b) Determine the final position.
+(c) Determine the distance the explorer must climb to reach the entrance.
+! (a) $-35+18.5-27.25$
+! (b) $-43.75$ m
+! (c) $|-43.75|=43.75$ m
+~ -35+R("18.5")-R("27.25") == R("-43.75")
+#10 A club buys $40$ shirts for \$6.35 each. It sells $34$ shirts for \$11.50 each and returns the other $6$ shirts for \$2.00 each.
+(a) Determine the total cost of the shirts.
+(b) Determine the total money received.
+(c) Determine the profit.
+(d) The profit is shared equally among $4$ projects. Determine the amount for each project.
+! (a) $40\times6.35=254$, so \$254.
+! (b) $34\times11.50+6\times2=403$, so \$403.
+! (c) $403-254=149$, so \$149.
+! (d) $149\div4=37.25$, so \$37.25.
+~ 40*R("6.35") == 254 and 34*R("11.5")+6*2 == 403
+~ (403-254)/Integer(4) == R("37.25")

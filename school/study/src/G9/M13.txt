@@ -1,0 +1,57 @@
+# M13 | Trigonometry with Right Triangles | 直角三角形三角比
+> 直角三角形裡，角度固定，邊長的比就固定。學完能用正切、正弦、餘弦和特殊三角形求長度與角度，解仰角、俯角問題。
+@voc
+opposite / adjacent / hypotenuse | 對邊／鄰邊／斜邊
+tangent | 正切
+sine / cosine | 正弦／餘弦
+inverse trigonometric function | 反三角函數
+angle of elevation / depression | 仰角／俯角
+special right triangles | 特殊直角三角形
+@les 13.1 | Tangent Ratio | 正切
+- 有一個銳角相同的直角三角形彼此相似（AA），所以對邊比鄰邊的值只和角度有關。
+- $\tan A=\dfrac{\text{opposite}}{\text{adjacent}}$。已知比值求角度用 $\tan^{-1}$，計算機要設成度（DEG）。
+%fig win -1 10 -1 7 noaxes equal; poly 0 0 8 0 8 6; right 8 0 90; txt -0.5 -0.3 "A"; txt 8.5 -0.3 "C"; txt 8.4 6.4 "B"; txt 4 -0.6 "8"; txt 8.6 3 "6"; txt 3.6 3.7 "10"
+? 圖中 $AC=8$、$BC=6$、$\angle C=90^\circ$。求 $\tan A$ 和 $m\angle A$。
+= $\tan A=\dfrac68=0.75$
+= $m\angle A=\tan^{-1}0.75\approx36.9^\circ$
+~ R(6,8) == R(3,4) and round(float(atan(R(3,4))*180/pi),1) == 36.9
+@les 13.2 | Sine and Cosine Ratios | 正弦與餘弦
+- $\sin A=\dfrac{\text{opposite}}{\text{hypotenuse}}$，$\cos A=\dfrac{\text{adjacent}}{\text{hypotenuse}}$。
+- 兩個銳角互餘：$\sin A=\cos(90^\circ-A)$，因為 $A$ 的對邊就是另一角的鄰邊。
+- 選哪一個比：看已知和要求的是哪兩邊。
+? 梯子長 $5$ 公尺，和地面夾 $70^\circ$。梯子頂端離地多高？
+= 已知斜邊、求對邊，用正弦
+= $h=5\sin70^\circ\approx4.70$ 公尺
+~ round(float(5*sin(70*pi/180)),2) == 4.70
+@les 13.3 | Special Right Triangles | 特殊直角三角形
+- $45^\circ$-$45^\circ$-$90^\circ$：邊長比 $1:1:\sqrt2$（正方形切對角線）。
+- $30^\circ$-$60^\circ$-$90^\circ$：邊長比 $1:\sqrt3:2$（正三角形對切）。最短邊對 $30^\circ$。
+? $30^\circ$-$60^\circ$-$90^\circ$ 三角形的斜邊是 $10$。求兩股和面積。
+= 短股是斜邊的一半：$5$
+= 長股 $5\sqrt3$
+= 面積 $\dfrac12\cdot5\cdot5\sqrt3=\dfrac{25\sqrt3}2$
+~ 5**2+(5*sqrt(3))**2 == 100 and R(1,2)*5*5*sqrt(3) == 25*sqrt(3)/2
+@les 13.4 | Solve Problems Using Trigonometry | 用三角比解題
+- 仰角是從水平線往上看的角，俯角是從水平線往下看的角。兩者因平行線內錯角相等。
+- 步驟：畫圖、標已知、選比值、列式、最後才四捨五入。
+- 眼睛高度不是零時，算完要加回去。
+? 眼睛離地 $1.6$ 公尺的人，站在離樹 $20$ 公尺處，看樹頂的仰角是 $35^\circ$。樹高多少？
+= 眼睛以上的高度：$20\tan35^\circ\approx14.0$
+= 樹高 $\approx14.0+1.6=15.6$ 公尺
+~ round(float(20*tan(35*pi/180)+R(16,10)),1) == 15.6
+@err
+- 對邊、鄰邊固定不變 => 要看是哪一個角：換角以後兩者互換
+- 計算機停在弧度模式 => 先確認是 DEG
+- 把 $\sin^{-1}x$ 當成 $\dfrac1{\sin x}$ => 它是「正弦值為 $x$ 的角」
+- $30^\circ$-$60^\circ$ 三角形把 $\sqrt3$ 放在斜邊 => 斜邊是短股的 $2$ 倍
+@ext
+#0 在地面看塔頂仰角 $30^\circ$，朝塔走 $40$ 公尺後仰角變成 $60^\circ$。塔高多少？
+! 兩個觀察點和塔頂構成的三角形有兩個 $30^\circ$ 角，是等腰三角形，所以第二點到塔頂的距離也是 $40$。
+! 塔高 $40\sin60^\circ=20\sqrt3$ 公尺。
+~ simplify(20*sqrt(3)/tan(pi/6) - 20*sqrt(3)/tan(pi/3)) == 40
+#0 銳角 $\theta$ 滿足 $\sin\theta+\cos\theta=\dfrac75$。求 $\sin\theta\cos\theta$。
+! 兩邊平方：$1+2\sin\theta\cos\theta=\dfrac{49}{25}$，所以 $\sin\theta\cos\theta=\dfrac{12}{25}$。
+~ (R(7,5)**2-1)/2 == R(12,25)
+#0 正方體邊長 $1$。一條體對角線和底面的夾角，正切值是多少？
+! 對邊是高 $1$，鄰邊是底面對角線 $\sqrt2$，所以是 $\dfrac{\sqrt2}2$。
+~ 1/sqrt(2) == sqrt(2)/2

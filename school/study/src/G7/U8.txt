@@ -1,0 +1,147 @@
+@quiz 1 | 34 | 14.1-15.1 | A2-M14 A2-M15
+#15 Determine whether each number is rational or irrational. Explain.
+(a) $\sqrt{81}$
+(b) $\sqrt{15}$
+(c) $0.272727\ldots$
+! (a) Rational, because $\sqrt{81}=9$.
+! (b) Irrational, because $15$ is not a perfect square.
+! (c) Rational, because it is a repeating decimal, equal to $\dfrac3{11}$.
+~ sqrt(81) == 9 and sqrt(15).is_irrational
+~ R(27,99) == R(3,11)
+#15 Solve. Show work.
+(a) $x^2=144$
+(b) $m^3=-64$
+! (a) $x=\pm12$
+! (b) $m=-4$
+~ solve(Eq(x**2,144),x) == [-12,12]
+~ (-4)**3 == -64
+#15 Order from least to greatest: $\sqrt{30}$, $5.6$, $\dfrac{27}{5}$. Explain.
+! $\sqrt{30}\approx5.48$ and $\dfrac{27}{5}=5.4$. So $\dfrac{27}{5}<\sqrt{30}<5.6$.
+~ R(27,5) < sqrt(30) < R(28,5)
+#15 Determine whether each set of side lengths forms a right triangle. Show work.
+(a) $9$, $40$, $41$
+(b) $7$, $10$, $12$
+! (a) Yes. $81+1600=1681=41^2$.
+! (b) No. $49+100=149$, but $12^2=144$.
+~ 9**2+40**2 == 41**2
+~ 7**2+10**2 == 149 and 12**2 == 144
+#20 A square poster has an area of $90$ cm$^2$.
+(a) Write the exact side length.
+(b) Between which two consecutive whole numbers is the side length? Justify.
+(c) Estimate the side length to one decimal place.
+! (a) $\sqrt{90}$ cm
+! (b) Between $9$ and $10$, because $81<90<100$.
+! (c) About $9.5$ cm, because $9.5^2=90.25$ and $9.4^2=88.36$.
+~ 9 < sqrt(90) < 10
+~ round(float(sqrt(90)),1) == 9.5
+#20 A square has side $a+b$. Four right triangles with legs $a$ and $b$ are placed in its corners, leaving a tilted square with side $c$.
+%fig win -0.5 14 -0.5 14 noaxes equal; poly 0 0 13 0 13 13 0 13; poly 5 0 13 5 8 13 0 8 fill; txt 2.5 -0.6 "a"; txt 9 -0.6 "b"; txt 3.5 3.5 "c"
+(a) Write the area of the large square in two ways.
+(b) Show that $a^2+b^2=c^2$.
+(c) Determine $c$ when $a=5$ and $b=8$. Leave your answer as a square root.
+! (a) $(a+b)^2$ and $4\cdot\dfrac{ab}{2}+c^2$
+! (b) $a^2+2ab+b^2=2ab+c^2$, so $a^2+b^2=c^2$.
+! (c) $c=\sqrt{25+64}=\sqrt{89}$
+~ expand((a+b)**2-(2*a*b)) == a**2+b**2
+~ sqrt(5**2+8**2) == sqrt(89)
+@quiz 2 | 35 | 15.2-16.3 | A2-M15 A2-M16
+#15 A right triangle has legs $20$ cm and $21$ cm. Determine the length of the hypotenuse.
+! $c=\sqrt{400+441}=\sqrt{841}=29$ cm
+~ sqrt(20**2+21**2) == 29
+#15 Determine the distance between $A(-2,3)$ and $B(6,-3)$. Show work.
+%fig win -4 8 -5 5 equal; seg -2 3 6 -3; pt -2 3 "A"; pt 6 -3 "B"
+! $d=\sqrt{8^2+6^2}=10$
+~ sqrt((6+2)**2+(-3-3)**2) == 10
+#15 Simplify. Write each answer with positive exponents.
+(a) $y^6\cdot y^{-2}$
+(b) $\dfrac{(4p^2)^3}{8p^4}$
+! (a) $y^4$
+! (b) $\dfrac{64p^6}{8p^4}=8p^2$
+~ expand(y**6*y**-2) == y**4
+~ simplify((4*p**2)**3/(8*p**4)) == 8*p**2
+#15 Write in the form requested.
+(a) $0.00047$ in scientific notation
+(b) $6.02\times10^4$ in standard form
+! (a) $4.7\times10^{-4}$
+! (b) $60{,}200$
+~ R(47,10)*Rational(10)**-4 == R(47,100000)
+~ R(602,100)*10**4 == 60200
+#20 A rectangular glass panel is $96$ cm wide and has a diagonal of $104$ cm.
+(a) Determine the height of the panel. Show work.
+(b) A van door opening is $100$ cm wide and $38$ cm high. Explain whether the panel fits through without tilting.
+(c) Determine the area of the panel.
+! (a) $\sqrt{104^2-96^2}=\sqrt{1600}=40$ cm
+! (b) No. The height $40$ cm is more than $38$ cm.
+! (c) $96(40)=3840$ cm$^2$
+~ sqrt(104**2-96**2) == 40
+~ 40 > 38 and 96*40 == 3840
+#20 A computer file is $4.8\times10^9$ bytes. A network sends $1.2\times10^7$ bytes each second.
+(a) Determine the time needed to send the file. Write it in scientific notation.
+(b) Convert the time to minutes, to one decimal place.
+(c) A second file is $6\times10^8$ bytes. Determine the total size of both files in scientific notation.
+! (a) $4\times10^2$ seconds
+! (b) $400\div60\approx6.7$ minutes
+! (c) $5.4\times10^9$ bytes
+~ R(48,10)*10**9/(R(12,10)*10**7) == 400
+~ round(400/60,1) == 6.7
+~ 48*10**8+6*10**8 == R(54,10)*10**9
+@test Unit 8 | 36 | 14.1-16.3 | -
+#8 Write $0.838383\ldots$ as a fraction in simplest form. Show work.
+! Let $x=0.8383\ldots$. Then $99x=83$, so $x=\dfrac{83}{99}$.
+~ solve(Eq(100*x-x,83),x) == [R(83,99)]
+#8 Which of these numbers are irrational: $\sqrt{64}$, $\sqrt[3]{27}$, $\sqrt{10}$, $\pi+1$?
+! $\sqrt{10}$ and $\pi+1$
+~ sqrt(10).is_irrational and (pi+1).is_irrational and sqrt(64) == 8 and cbrt(27) == 3
+#8 Order from least to greatest: $-\sqrt8$, $-3$, $-\dfrac{11}{4}$.
+! $-3<-\sqrt8<-\dfrac{11}{4}$
+~ -3 < -sqrt(8) < R(-11,4)
+#8 Determine whether a triangle with sides $12$, $35$ and $37$ is a right triangle. Show work.
+! Yes. $144+1225=1369=37^2$.
+~ 12**2+35**2 == 37**2
+#8 A right triangle has hypotenuse $17$ m and one leg $8$ m. Determine the other leg.
+! $\sqrt{289-64}=15$ m
+~ sqrt(17**2-8**2) == 15
+#8 Simplify. Write each answer with positive exponents.
+(a) $\dfrac{5^8}{5^{11}}$
+(b) $(-2a^4)^3$
+! (a) $\dfrac1{5^3}$
+! (b) $-8a^{12}$
+~ Rational(5**8,5**11) == R(1,125)
+~ expand((-2*a**4)**3) == -8*a**12
+#8 Calculate. Write the answer in scientific notation.
+$$(3.5\times10^4)\times(4\times10^{-9})$$
+! $14\times10^{-5}=1.4\times10^{-4}$
+~ R(35,10)*10**4*4*Rational(10)**-9 == R(14,10)*Rational(10)**-4
+#8 Calculate. Write the answer in scientific notation.
+$$9.1\times10^5-6\times10^4$$
+! $9.1\times10^5-0.6\times10^5=8.5\times10^5$
+~ 910000-60000 == R(85,10)*10**5
+#9 A rectangular park is $90$ m long and $56$ m wide. A straight path joins two opposite corners.
+%fig win -10 100 -10 66 noaxes equal; poly 0 0 90 0 90 56 0 56; seg 0 0 90 56 dash; txt 45 -6 "90 m"; txt 96 28 "56"
+(a) Determine the length of the path.
+(b) Sam walks along two edges instead. Determine how much farther Sam walks.
+! (a) $\sqrt{8100+3136}=\sqrt{11236}=106$ m
+! (b) $146-106=40$ m
+~ sqrt(90**2+56**2) == 106
+~ 90+56-106 == 40
+#9 On a map grid where one unit is $100$ m, a school is at $(1,1)$, a library is at $(5,4)$ and a pool is at $(5,9)$.
+(a) Determine the straight-line distance from the school to the library in metres.
+(b) Determine the straight-line distance from the school to the pool, to the nearest metre.
+! (a) $\sqrt{16+9}=5$ units, which is $500$ m
+! (b) $\sqrt{16+64}=\sqrt{80}$ units, about $894$ m
+~ sqrt((5-1)**2+(4-1)**2)*100 == 500
+~ round(float(sqrt(80))*100) == 894
+#9 A dust particle has mass $7.5\times10^{-10}$ kg. A sample has $4\times10^6$ such particles.
+(a) Determine the total mass in kilograms in scientific notation.
+(b) Convert your answer to grams.
+! (a) $3\times10^{-3}$ kg
+! (b) $3$ g
+~ R(75,10)*Rational(10)**-10*4*10**6 == 3*Rational(10)**-3
+~ 3*Rational(10)**-3*1000 == 3
+#9 A student wrote $3^2\cdot3^4=9^6$ and $2^{-3}=-8$.
+(a) Identify each error.
+(b) Write the correct values.
+! (a) The base stays $3$, not $9$. A negative exponent means a reciprocal, not a negative number.
+! (b) $3^6=729$ and $2^{-3}=\dfrac18$
+~ 3**2*3**4 == 729
+~ Rational(2)**-3 == R(1,8)

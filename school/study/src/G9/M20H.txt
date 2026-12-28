@@ -1,0 +1,48 @@
+# M20H | Counting, Binomial Distributions, and Bayes | 排列組合、二項分布與貝氏定理
+> Honors 加深內容：有系統地數情形、用二項分布算「$n$ 次裡成功 $k$ 次」的機率，以及用貝氏定理由結果回推原因。
+@voc
+factorial | 階乘
+permutation / combination | 排列／組合
+Pascal's Triangle | 巴斯卡三角形
+binomial distribution | 二項分布
+expected value | 期望值
+Bayes' Theorem | 貝氏定理
+@les H1 | Permutations and Combinations | 排列與組合
+- $n!=n(n-1)\cdots1$，是 $n$ 個不同物品排成一列的方法數，$0!=1$。
+- 排列 $\mathrm P^n_k=\dfrac{n!}{(n-k)!}$（有順序）；組合 $\mathrm C^n_k=\dfrac{n!}{k!\,(n-k)!}$（沒順序）。英文卷寫作 ${}_nP_r$、${}_nC_r$。
+- 有重複字母時要除掉重複：$n!$ 除以各個重複次數的階乘。
+? 英文字 LEVEL 的字母全部重新排列，有幾種不同的字串？
+= 共 $5$ 個字母，L 出現 $2$ 次、E 出現 $2$ 次、V 出現 $1$ 次
+= $\dfrac{5!}{2!\,2!}=30$
+~ factorial(5)//(factorial(2)*factorial(2)) == 30
+@les H2 | Pascal's Triangle and Binomial Distributions | 巴斯卡三角形與二項分布
+- 巴斯卡三角形第 $n$ 列就是 $\mathrm C^n_0,\mathrm C^n_1,\ldots,\mathrm C^n_n$；上面兩數相加得下面的數。
+- 先看小情形：$(a+b)^2=a^2+2ab+b^2$，$(a+b)^3=a^3+3a^2b+3ab^2+b^3$。一般式 $(a+b)^n$ 中 $a^{n-k}b^k$ 的係數是 $\mathrm C^n_k$。
+- 做 $n$ 次獨立試驗、每次成功機率 $p$，恰好成功 $k$ 次的機率是 $\mathrm C^n_kp^k(1-p)^{n-k}$。期望成功次數 $np$。
+? 投籃命中率 $0.6$，投 $4$ 球，恰好進 $3$ 球的機率是多少？
+= 哪 $3$ 球進：$\mathrm C^4_3=4$ 種
+= $4\times0.6^3\times0.4=0.3456$
+~ binomial(4,3)*R(6,10)**3*R(4,10) == R(3456,10000)
+@les H3 | Bayes' Theorem | 貝氏定理
+- 已知結果，回推它來自哪個原因。
+- $P(A\mid B)=\dfrac{P(A)\,P(B\mid A)}{P(B)}$，分母 $P(B)$ 是所有能造成 $B$ 的路徑相加。
+- 用「假想 $10000$ 人」列表，比直接代公式不容易錯。
+? 某病盛行率 $1\%$。檢驗對病人呈陽性的機率 $99\%$，對健康者誤判為陽性的機率 $5\%$。檢驗陽性的人真的有病的機率是多少？
+= $10000$ 人中病人 $100$ 人，其中陽性 $99$ 人
+= 健康 $9900$ 人，其中陽性 $495$ 人
+= $P=\dfrac{99}{99+495}=\dfrac16$
+~ R(99,99+495) == R(1,6)
+@err
+- 有順序、沒順序分不清 => 把兩個人對調，看算不算不同結果
+- 二項機率忘了乘 $\mathrm C^n_k$ => 成功的位置有很多種
+- 把 $P(\text{陽性}\mid\text{有病})$ 當成 $P(\text{有病}\mid\text{陽性})$ => 分母要是所有陽性的人
+@ext
+#0 在方格街道上由 $(0,0)$ 走到 $(5,3)$，每步只能向右或向上一格。有幾條路徑？
+! 共走 $8$ 步，其中選 $3$ 步向上：$\mathrm C^8_3=56$。
+~ binomial(8,3) == 56
+#0 把 $10$ 顆相同的糖分給 $3$ 個小孩，每人至少一顆，有幾種分法？
+! 在 $10$ 顆糖排成一列的 $9$ 個空隙裡插 $2$ 塊隔板：$\mathrm C^9_2=36$。
+~ len([1 for i in range(1,11) for j in range(1,11) if 10-i-j>=1]) == 36
+#0 $(x+2)^6$ 展開式中 $x^4$ 的係數是多少？
+! $\mathrm C^6_2\cdot2^2=60$。
+~ expand((x+2)**6).coeff(x,4) == 60

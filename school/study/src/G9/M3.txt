@@ -1,0 +1,58 @@
+# M3 | Lines and Transversals | 平行線與截線
+> 一條直線穿過兩條平行線，八個角只有兩種大小。學完能由平行求角度，也能反過來由角度證明平行或垂直。
+@voc
+transversal | 截線
+corresponding angles | 同位角
+alternate interior / exterior angles | 內錯角／外錯角
+same-side interior angles | 同側內角
+perpendicular | 垂直
+skew lines | 歪斜線
+@les 3.1 | Parallel Lines Crossed by a Transversal | 平行線截角
+- 先認位置：同位角（$\angle1$、$\angle5$）、內錯角（$\angle4$、$\angle5$）、外錯角（$\angle1$、$\angle8$）、同側內角（$\angle3$、$\angle5$）。
+- 兩線**平行**時：同位角相等、內錯角相等、外錯角相等、同側內角**互補**。
+- 沒有平行的條件，上面四件事都不能用。
+- 不平行也不相交、不在同一平面上的兩條線叫歪斜線。
+%fig win -0.5 9 -2 5 noaxes equal; seg 0 3 8 3; seg 0 0 8 0; seg 2 -1.5 6 4.5; txt 8.5 3 "m"; txt 8.5 0 "n"; txt 4.5 3.45 "1"; txt 5.75 3.4 "2"; txt 4.25 2.6 "3"; txt 5.45 2.55 "4"; txt 2.5 0.45 "5"; txt 3.75 0.4 "6"; txt 2.25 -0.4 "7"; txt 3.45 -0.45 "8"
+? 上圖 $m\parallel n$，$m\angle 4=(3x+9)^\circ$，$m\angle 6=(x+3)^\circ$。求兩角。（圖未按比例）
+= $\angle4$ 和 $\angle6$ 是同側內角，所以互補。
+= $(3x+9)+(x+3)=180$，$x=42$
+= $m\angle4=135^\circ$，$m\angle6=45^\circ$
+~ solve(Eq((3*x+9)+(x+3),180),x) == [42] and 3*42+9 == 135 and 42+3 == 45
+@les 3.2 | Prove Lines are Parallel | 證明兩線平行
+- 上一節的四句話**反過來也成立**：同位角相等、內錯角相等、外錯角相等、或同側內角互補，任一個成立就能推出兩線平行。
+- 理由要寫 Converse，例如 Converse of the Alternate Interior Angles Theorem。
+- 兩條線都和第三條線平行，它們彼此平行。
+- 分清方向：已知平行求角，用定理；已知角證平行，用逆定理。
+? 截線和兩直線 $p$、$q$ 形成一組同位角 $(5x-7)^\circ$、$(3x+33)^\circ$。$x$ 是多少時 $p\parallel q$？
+= 要平行，需要同位角相等：$5x-7=3x+33$
+= $x=20$，此時兩角都是 $93^\circ$
+= 理由：Converse of the Corresponding Angles Postulate
+~ solve(Eq(5*x-7,3*x+33),x) == [20] and 5*20-7 == 93
+@les 3.3 | Prove Lines are Perpendicular | 證明兩線垂直
+- 兩線相交成直角就是垂直。若相交出的一組**鄰補角相等**，每個都是 $90^\circ$，所以垂直。
+- **Perpendicular Transversal Theorem**：截線垂直兩平行線中的一條，也垂直另一條。
+- 同一平面上，兩條線都垂直同一條線，則兩線平行。
+- 座標上，兩條非鉛直線垂直等於斜率相乘為 $-1$。點到直線的距離是**垂線段**的長，那是最短的。
+%fig win -0.5 8 -0.8 4.2 noaxes equal; seg 0 3 7 3; seg 0 0 7 0; seg 3 -0.6 3 3.8; right 3 0 0; right 3 3 0; txt 7.4 3 "a"; txt 7.4 0 "b"; txt 3.4 3.8 "t"
+? $\ell$ 過 $(0,1)$、$(4,3)$。求過 $P(3,0)$ 且垂直 $\ell$ 的直線，以及 $P$ 到 $\ell$ 的距離。
+= $\ell$ 的斜率 $\dfrac12$，所以 $\ell:y=\dfrac12x+1$，垂線斜率 $-2$
+= 垂線：$y=-2x+6$
+= 兩線交點：$\dfrac12x+1=-2x+6$，得 $(2,2)$
+= 距離 $\sqrt{(3-2)^2+(0-2)^2}=\sqrt5$
+~ solve([Eq(y,x/2+1),Eq(y,-2*x+6)],[x,y]) == {x:2,y:2} and Point(3,0).distance(Point(2,2)) == sqrt(5)
+@err
+- 沒說平行就寫同位角相等 => 先確認題目給了 $\parallel$，或先證出來
+- 同側內角寫成相等 => 同側內角是互補（和為 $180^\circ$）
+- 證平行時理由寫 Corresponding Angles Postulate => 要寫它的 Converse
+- 垂直線的斜率只取倒數 => 要取**負**倒數
+@ext
+#0 兩平行線被一直線所截，一組同側內角是 $(3x+10)^\circ$ 和 $(2x+20)^\circ$。求 $x$。
+! 同側內角互補：$5x+30=180$，$x=30$。
+~ solve(Eq(3*x+10+2*x+20,180),x) == [30]
+#0 兩平行線之間有一條折線，折線和上面的線夾 $40^\circ$，和下面的線夾 $35^\circ$，兩個角開口朝同一側。折點的角是幾度？
+%fig win -0.5 7 -0.5 3.6 noaxes equal; seg 0 3 6 3; seg 0 0 6 0; seg 1.83 3 4.2 1.01; seg 4.2 1.01 2.76 0; txt 2.75 2.75 "40°"; txt 3.55 0.2 "35°"
+! 過折點再作一條平行線，折點的角被切成兩份，由內錯角分別是 $40^\circ$ 和 $35^\circ$，合起來 $75^\circ$。
+~ 40+35 == 75
+#0 五角星五個尖角的度數和是多少？
+! $180^\circ$。挑一個由兩個尖角和中間一個內部頂點組成的小三角形，用外角定理把那兩個尖角併成一個外角；做兩次後，五個角全部搬進同一個三角形。
+~ abs(sum([(([0,80,130,220,290][(i+3)%5]-[0,80,130,220,290][(i+2)%5])%360)/2 for i in range(5)]) - 180) < 1e-9

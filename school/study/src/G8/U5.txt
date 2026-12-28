@@ -1,0 +1,141 @@
+@quiz 1 | 40 | 11.1-11.3 | M11
+#15 For each function, state whether it shows growth or decay, the initial value, and the percent rate of change.
+(a) $y=40(1.15)^t$
+(b) $y=900(0.92)^t$
+! (a) Growth, initial value $40$, rate $15\%$
+! (b) Decay, initial value $900$, rate $8\%$
+~ (R(115,100)-1)*100 == 15
+~ (1-R(92,100))*100 == 8
+#15 The graph shows $y=a\cdot b^x$.
+%fig win -2 4 -2 30; step 1 5; fn 3*2**x; pt 0 3 "(0, 3)"; pt 2 12 "(2, 12)"
+(a) Determine $a$ and $b$.
+(b) Determine $y$ when $x=5$.
+! (a) $a=3$; $3b^2=12$, so $b=2$.
+! (b) $3\cdot2^5=96$
+~ [v for v in solve(3*b**2-12,b) if v > 0] == [2]
+~ 3*2**5 == 96
+#15 Write a function that models the table, and use it to find the value at $x=5$.
+%table x | 0 | 1 | 2 | 3
+%table y | 486 | 162 | 54 | 18
+! The ratio is $\dfrac13$: $y=486\left(\dfrac13\right)^x$. At $x=5$: $y=2$.
+~ [486*R(1,3)**v for v in range(4)] == [486,162,54,18]
+~ 486*R(1,3)**5 == 2
+#15 A savings account starts with \$2,000 and earns $5\%$ interest each year, compounded yearly.
+(a) Write a function for the balance after $t$ years.
+(b) Determine the balance after $2$ years. Show work.
+! (a) $B=2000(1.05)^t$
+! (b) $2000(1.05)^2=2205$, so \$2,205.
+~ 2000*R(105,100)**2 == 2205
+#20 A phone is bought for \$640. Its resale value falls by $25\%$ each year.
+(a) Write a function for the value after $t$ years.
+(b) Determine the value after $3$ years.
+(c) Determine the first whole year in which the value is below \$200.
+! (a) $V=640(0.75)^t$
+! (b) $640\cdot\dfrac{27}{64}=270$, so \$270.
+! (c) $V(4)=202.50$ and $V(5)=151.875$, so year $5$.
+~ 640*R(3,4)**3 == 270
+~ min(n for n in range(20) if 640*R(3,4)**n < 200) == 5
+#20 The number of members of an app is $N=3000(1.21)^t$, where $t$ is in years.
+(a) Rewrite the function in the form $N=3000(b)^{2t}$.
+(b) State the growth rate for each half year.
+(c) Explain why the half-year rate is not $10.5\%$.
+! (a) $1.21=1.1^2$, so $N=3000(1.1)^{2t}$.
+! (b) $10\%$
+! (c) Growth compounds: two half-year increases of $10.5\%$ give $1.105^2\approx1.221$, not $1.21$.
+~ R(11,10)**2 == R(121,100)
+~ round(float(1.105**2),3) == 1.221
+@test Unit 5 | 40 | 11.1-11.3 | B
+@crit B
+#3 A knockout tournament starts with $64$ players. In each round, half of the players are eliminated.
+%table Rounds n | 0 | 1 | 2 | 3
+%table Players left | 64 | 32 | 16 | 8
+(a) Write a rule for the number of players left after $n$ rounds.
+(b) Determine how many rounds are needed to have one winner.
+! (a) $P=64\left(\dfrac12\right)^n$
+! (b) $64\left(\dfrac12\right)^n=1$ gives $n=6$.
+~ [64*R(1,2)**n for n in range(4)] == [64,32,16,8]
+~ 64*R(1,2)**6 == 1
+#3 Investigate the table.
+%table x | 0 | 1 | 2 | 3
+%table y | 5 | 10 | 20 | 40
+(a) Describe the pattern.
+(b) Write a rule and predict $y$ when $x=7$.
+! (a) Each value is $2$ times the previous one.
+! (b) $y=5\cdot2^x$, so $y=640$.
+~ 5*2**7 == 640
+#3 The table shows another pattern.
+%table x | 0 | 1 | 2
+%table y | 400 | 100 | 25
+Write a rule, and test it by predicting $y$ when $x=3$.
+! The ratio is $\dfrac14$: $y=400\left(\dfrac14\right)^x$. When $x=3$, $y=6.25$, which is $25\div4$.
+~ 400*R(1,4)**3 == R(25,4)
+#4 Extend the pattern $y=3\cdot2^x$ to the left.
+%table x | 3 | 2 | 1 | 0 | -1 | -2
+%table y | 24 | 12 | 6 | ? | ? | ?
+(a) Complete the table.
+(b) Use the pattern to explain the value of $2^0$ and of $2^{-1}$.
+! (a) $3$, $\dfrac32$, $\dfrac34$
+! (b) Each step left divides by $2$. So $2^0=1$ and $2^{-1}=\dfrac12$.
+~ [3*S(2)**v for v in [0,-1,-2]] == [3,R(3,2),R(3,4)]
+#4 In a chain message, each person forwards it to $3$ new people. One person starts.
+(a) Write the number of new people in round $n$.
+(b) Determine the total number of people, including the starter, after $4$ rounds.
+! (a) $3^n$
+! (b) $1+3+9+27+81=121$
+~ sum(3**n for n in range(5)) == 121
+#4 A triangle is divided into $4$ equal triangles and the middle one (shaded) is removed. The step is repeated on every remaining triangle.
+%fig win -1 9 -1 8 noaxes equal; poly 0 0 8 0 4 6.93; poly 4 0 6 3.46 2 3.46 fill; txt 4 -0.6 "Stage 1"
+(a) Write the number of remaining triangles at Stage $n$.
+(b) If the original area is $1$, write the remaining area at Stage $n$.
+! (a) $3^n$
+! (b) $\left(\dfrac34\right)^n$
+~ [3**n*R(1,4)**n for n in range(4)] == [R(3,4)**n for n in range(4)]
+#4 Investigate the sums $1$, $1+2$, $1+2+4$, $1+2+4+8$.
+(a) Calculate them and compare each with a power of $2$.
+(b) Write a general rule for the sum of the first $n$ terms and test it for $n=8$.
+! (a) $1,3,7,15$: each is $1$ less than $2,4,8,16$.
+! (b) Sum $=2^n-1$. For $n=8$: $255$.
+~ sum(2**v for v in range(8)) == 2**8-1 == 255
+#4 A ball is dropped from $81$ cm. After each bounce it rises to $\dfrac23$ of its previous height.
+(a) Write a rule for the height after bounce $n$.
+(b) Determine the heights after the first three bounces.
+(c) Determine the first bounce whose height is below $10$ cm.
+! (a) $h=81\left(\dfrac23\right)^n$
+! (b) $54$, $36$, $24$ cm
+! (c) $h(5)\approx10.7$ and $h(6)\approx7.1$, so bounce $6$.
+~ [81*R(2,3)**n for n in [1,2,3]] == [54,36,24]
+~ min(n for n in range(20) if 81*R(2,3)**n < 10) == 6
+#4 Plan A gives $200+100n$ points after week $n$. Plan B gives $25\cdot2^n$ points.
+(a) Make a table for $n=1$ to $6$.
+(b) Determine the first week in which Plan B gives more points.
+(c) Explain why Plan B stays ahead.
+! (a) A: $300,400,500,600,700,800$. B: $50,100,200,400,800,1600$.
+! (b) Week $5$
+! (c) After week $5$, Plan B gains at least $800$ each week while Plan A gains only $100$.
+~ min(n for n in range(1,20) if 25*2**n > 200+100*n) == 5
+~ [25*2**n for n in range(1,7)] == [50,100,200,400,800,1600]
+#4 A sample of $240$ mg of a substance has a half-life of $6$ hours.
+(a) Complete values for $0$, $6$, $12$, and $18$ hours.
+(b) Write a rule for the amount after $t$ hours.
+(c) Determine when $15$ mg remain.
+! (a) $240,120,60,30$ mg
+! (b) $A=240\left(\dfrac12\right)^{t/6}$
+! (c) $\dfrac{15}{240}=\left(\dfrac12\right)^4$, so $t=24$ hours.
+~ [240*R(1,2)**v for v in range(4)] == [240,120,60,30]
+~ 240*R(1,2)**(S(24)/6) == 15
+#4 Compare $4^x$ and $2^{2x}$.
+(a) Evaluate both for $x=0,1,2,3$.
+(b) State a general rule for rewriting $(b^k)^x$.
+(c) Use the rule to write $8^x$ as a power of $2$ and verify with $x=2$.
+! (a) Both give $1,4,16,64$.
+! (b) $(b^k)^x=b^{kx}$
+! (c) $8^x=2^{3x}$; for $x=2$: $64=2^6$.
+~ [4**v for v in range(4)] == [2**(2*v) for v in range(4)]
+~ 8**2 == 2**6 == 64
+#4 Investigate the differences $y(x+1)-y(x)$ for $y=2^x$ and for $y=3^x$, using $x=0,1,2,3$.
+(a) List the differences for each function.
+(b) Write a general rule for $y=b^x$ and justify it.
+! (a) For $2^x$: $1,2,4,8$. For $3^x$: $2,6,18,54$.
+! (b) The difference is $(b-1)b^x$, because $b^{x+1}-b^x=b^x(b-1)$.
+~ [2**(v+1)-2**v for v in range(4)] == [1,2,4,8]
+~ [3**(v+1)-3**v for v in range(4)] == [2,6,18,54]

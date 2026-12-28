@@ -1,0 +1,82 @@
+# M9 | Properties of Triangles | 三角形性質
+> 一個三角形裡有四種特別的線：中垂線、角平分線、中線、高。學完能說出每一種交點的性質，並用來求長度和角度。
+@voc
+exterior angle | 外角
+perpendicular bisector | 中垂線
+circumcenter | 外心
+incenter | 內心
+median / centroid | 中線／重心
+altitude / orthocenter | 高／垂心
+midsegment | 兩邊中點的連線
+@les 9.1 | Angle Relationships in Triangles | 三角形的角關係
+- 三個內角的和是 $180^\circ$。
+- **外角**等於不相鄰的兩個內角和，因為外角和旁邊的內角也合成 $180^\circ$。
+- 等腰三角形的兩底角相等；反過來，兩角相等則對邊相等。
+%fig win -1 10 -1 5 noaxes equal; poly 0 0 6 0 2 4; seg 6 0 9 0; txt -0.4 -0.3 "A"; txt 6 -0.5 "B"; txt 2 4.4 "C"; txt 9.4 0 "D"
+? 上圖 $D$ 在 $\overline{AB}$ 的延長線上，$\angle CBD=(5x+10)^\circ$，$\angle A=(3x+5)^\circ$，$\angle C=(x+25)^\circ$。求 $x$ 和 $\angle CBD$。（圖未按比例）
+= 外角等於兩內對角的和：$5x+10=(3x+5)+(x+25)$
+= $5x+10=4x+30$，所以 $x=20$
+= $\angle CBD=5\cdot20+10=110^\circ$
+~ solve(Eq(5*x+10,3*x+5+x+25),x) == [20] and 3*20+5+20+25 == 110
+@les 9.2 | Perpendicular Bisectors in Triangles | 三角形的中垂線
+- 中垂線上的點到線段**兩端點**等距；反過來，到兩端點等距的點在中垂線上。
+- 三條中垂線交於**外心**，外心到三個**頂點**等距，是外接圓的圓心。
+- 外心的位置：銳角三角形在內部，直角三角形在斜邊中點，鈍角三角形在外部。
+%fig win -3 9 -2 10 equal; poly 0 0 6 0 0 8; circ 3 4 5; pt 3 4 "O"; seg 3 4 0 0 dash
+? $A(0,0)$、$B(6,0)$、$C(0,8)$。求外心 $O$ 和外接圓半徑。
+= $\overline{AB}$ 的中垂線是 $x=3$，$\overline{AC}$ 的中垂線是 $y=4$
+= 交點 $O(3,4)$，剛好是斜邊 $\overline{BC}$ 的中點
+= 半徑 $OA=\sqrt{3^2+4^2}=5$
+~ Point(3,4).distance(Point(0,0)) == 5 and Point(3,4).distance(Point(6,0)) == 5 and Point(3,4).distance(Point(0,8)) == 5
+@les 9.3 | Angle Bisectors in Triangles | 三角形的角平分線
+- 角平分線上的點到角的**兩邊**等距。這裡的距離是垂直距離。
+- 三條角平分線交於**內心**，內心到三個**邊**等距，是內切圓的圓心，而且一定在三角形內部。
+- 把三角形從內心切成三塊，高都是 $r$，所以面積 $=\dfrac12 r(a+b+c)$。
+%fig win -1 9 -1 7 noaxes equal; poly 0 0 8 0 0 6; circ 2 2 2; pt 2 2 "I"; seg 2 2 2 0 dash; right 0 0 0; txt 4 -0.5 "8"; txt -0.5 3 "6"; txt 4.6 3.6 "10"
+? 直角三角形的三邊是 $6$、$8$、$10$。求內切圓半徑。
+= 面積 $\dfrac12\cdot6\cdot8=24$
+= $\dfrac12 r(6+8+10)=24$，即 $12r=24$
+= $r=2$
+~ solve(Eq(R(1,2)*r*(6+8+10),24),r) == [2]
+@les 9.4 | Medians and Altitudes in Triangles | 中線與高
+- **中線**連接頂點和對邊中點，三條中線交於**重心**。
+- 重心把每條中線分成 $2:1$，靠頂點的那段比較長。
+- 重心坐標是三頂點坐標的平均：$\left(\dfrac{x_1+x_2+x_3}3,\dfrac{y_1+y_2+y_3}3\right)$。
+- **高**是從頂點到對邊所在直線的垂直線段，三條高所在直線交於**垂心**。垂心不一定在三角形內。
+%fig win -1 7 -1 7 equal; poly 0 0 6 0 3 6; seg 3 6 3 0 dash; seg 0 0 4.5 3 dash; pt 3 2 "G"; pt 4.5 3; pt 3 0
+? $A(0,0)$、$B(6,0)$、$C(3,6)$。求重心 $G$，並驗證 $CG:GM=2:1$，其中 $M$ 是 $\overline{AB}$ 中點。
+= $G=\left(\dfrac{0+6+3}3,\dfrac{0+0+6}3\right)=(3,2)$
+= $M(3,0)$，$CG=6-2=4$，$GM=2-0=2$
+= $4:2=2:1$
+~ Point(3,2).distance(Point(3,6)) == 4 and Point(3,2).distance(Point(3,0)) == 2 and R(0+6+3,3) == 3 and R(0+0+6,3) == 2
+? 承上題，求垂心 $H$。
+= $C$ 到 $\overline{AB}$ 的高在直線 $x=3$ 上
+= $\overline{BC}$ 的斜率是 $\dfrac{6-0}{3-6}=-2$，所以過 $A$ 的高斜率是 $\dfrac12$，方程式 $y=\dfrac12x$
+= $x=3$ 代入，$H\left(3,\dfrac32\right)$
+~ R(6-0,3-6) == -2 and R(1,2)*3 == R(3,2) and R(1,2)*(-2) == -1
+@les 9.5 | The Triangle Midsegment Theorem | 三角形中點連線定理
+- 連接兩邊中點的線段，**平行**第三邊，而且長度是第三邊的**一半**。
+- 三條中點連線把原三角形分成四個全等的小三角形，所以中間那個的周長是原來的一半，面積是四分之一。
+%fig win -1 9 -1 6 noaxes equal; poly 0 0 8 0 3 5; seg 1.5 2.5 5.5 2.5; pt 1.5 2.5; pt 5.5 2.5; txt 3 5.4 "A"; txt -0.4 -0.3 "B"; txt 8.4 -0.3 "C"; txt 1 2.7 "D"; txt 6 2.7 "E"
+? 上圖 $D$、$E$ 是兩邊中點，$DE=3x-1$，$BC=4x+6$。求 $BC$。
+= $BC=2DE$：$4x+6=2(3x-1)$
+= $4x+6=6x-2$，所以 $x=4$
+= $BC=4\cdot4+6=22$，檢查 $DE=11$，正好一半
+~ solve(Eq(4*x+6,2*(3*x-1)),x) == [4] and 4*4+6 == 2*(3*4-1)
+@err
+- 外心和內心弄反 => 中垂線的交點到三頂點等距；角平分線的交點到三邊等距
+- 重心的 $2:1$ 放反 => 靠頂點的是 $2$，靠邊的是 $1$
+- 把外角當成等於相鄰的內角 => 外角等於**不相鄰**兩內角的和
+- 中點連線當成和第三邊等長 => 是第三邊的一半
+@ext
+#0 一條中線長 $18$。重心到這條中線的頂點距離是多少？
+! $18\times\dfrac23=12$。
+~ 18*R(2,3) == 12
+#0 $\angle A=70^\circ$，$I$ 是 $\triangle ABC$ 的內心。求 $\angle BIC$。
+! $\angle B+\angle C=110^\circ$，兩個半角的和是 $55^\circ$。
+! $\angle BIC=180^\circ-55^\circ=125^\circ$。
+~ 180-R(180-70,2) == 125
+#0 銳角三角形 $ABC$ 中 $\angle A=70^\circ$，$O$ 是外心。求 $\angle BOC$。
+! $OA=OB=OC$，連 $\overline{AO}$ 並延長，得到兩個等腰三角形。它們的外角分別是 $2\angle OAB$ 和 $2\angle OAC$。
+! 相加得 $\angle BOC=2\angle A=140^\circ$。
+~ 2*70 == 140

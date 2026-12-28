@@ -1,0 +1,53 @@
+# M7 | Congruent Triangles and Polygons | 全等圖形
+> 全等就是形狀大小都相同。學完能照頂點順序找出對應的邊和角，並用剛體運動說明兩個圖形為什麼全等。
+@voc
+congruent figures | 全等圖形
+corresponding parts | 對應部分
+congruence statement | 全等敘述
+CPCTC | 全等三角形的對應部分全等
+Third Angles Theorem | 第三角定理
+rigid motion | 剛體運動
+@les 7.1 | Understand Congruent Figures | 全等圖形
+- 兩圖形**全等**：可以用平移、旋轉、鏡射把一個完全蓋到另一個上。
+- 全等圖形的周長、面積相同；反過來不成立，面積相同不一定全等。
+- 翻面（鏡射）後重合也算全等。
+%fig win -1 10 -1 4 noaxes equal; poly 0 0 3 0 0 2; poly 9 0 6 0 9 2; txt 1.2 -0.5 "I"; txt 7.8 -0.5 "II"
+? $2\times 8$ 和 $4\times 4$ 的長方形面積都是 $16$，全等嗎？
+= 剛體運動保持邊長。
+= 第一個有長度 $2$ 的邊，第二個沒有，所以**不全等**。
+= 面積相同只是必要條件。
+~ 2*8 == 4*4 and {2,8} != {4,4}
+@les 7.2 | Corresponding Parts of Congruent Figures | 全等圖形的對應部分
+- $\triangle ABC\cong\triangle DEF$ 的字母順序表示 $A\leftrightarrow D$、$B\leftrightarrow E$、$C\leftrightarrow F$。
+- 所以 $\overline{AB}\cong\overline{DE}$、$\overline{BC}\cong\overline{EF}$、$\angle C\cong\angle F$ 等六組都相等。
+- **Third Angles Theorem**：兩三角形有兩組角相等，第三組也相等。
+? $\triangle PQR\cong\triangle STU$，$m\angle P=48^\circ$，$m\angle Q=67^\circ$，$m\angle U=(4x+5)^\circ$。求 $x$。
+= $m\angle R=180-48-67=65^\circ$
+= $U$ 對應 $R$：$4x+5=65$
+= $x=15$
+~ solve(Eq(4*x+5,180-48-67),x) == [15]
+@les 7.3 | Use Rigid Motions to Prove Figures are Congruent | 用剛體運動證明全等
+- 要證全等，**具體說出**一串剛體運動，並確認每個頂點都落在對應頂點上。
+- 常見做法：先平移讓一組對應點重合，再旋轉，需要時再鏡射。
+- 只要有一個變換改變長度（例如 dilation），就不能用來證全等。
+? $\triangle ABC$：$A(1,1)$、$B(4,1)$、$C(4,3)$。$\triangle DEF$：$D(-1,1)$、$E(-1,4)$、$F(-3,4)$。說明兩者全等。
+= 繞原點逆時針轉 $90^\circ$：$(x,y)\to(-y,x)$
+= $A\to(-1,1)=D$，$B\to(-1,4)=E$，$C\to(-3,4)=F$
+= 旋轉是剛體運動，所以 $\triangle ABC\cong\triangle DEF$。
+%fig win -4 5 -1 5; poly 1 1 4 1 4 3; poly -1 1 -1 4 -3 4; pt 1 1 "A"; pt 4 1 "B"; pt 4 3 "C"; pt -1 1 "D"; pt -1 4 "E"; pt -3 4 "F"
+~ all([Point(*P).rotate(pi/2) == Point(*Q) for P,Q in (((1,1),(-1,1)),((4,1),(-1,4)),((4,3),(-3,4)))])
+@err
+- 全等敘述的字母亂排 => 頂點要照對應順序寫
+- 看圖覺得像就說對應 => 由全等敘述的字母位置讀對應
+- 面積相等就說全等 => 面積相等不夠
+- 只說「可以轉過去」 => 寫出中心、角度或平移量，並檢查每個頂點
+@ext
+#0 $\triangle ABC\cong\triangle DEF$，$AB=2x+1$，$DE=x+6$，$BC=3x$。求 $EF$。
+! $AB=DE$ 得 $x=5$，$EF=BC=15$。
+~ solve(Eq(2*x+1,x+6),x) == [5] and 3*5 == 15
+#0 過正方形中心任意畫一條直線，為什麼切出的兩塊一定全等？
+! 把整個圖繞中心轉 $180^\circ$：正方形不變，過中心的直線也不變，兩側互換。所以一塊正好蓋住另一塊。
+~ True
+#0 由正六邊形的 $6$ 個頂點選 $3$ 個連成三角形，互不全等的有幾種？
+! 看三點之間隔幾段弧（和為 $6$）：$(1,1,4)$、$(1,2,3)$、$(2,2,2)$，共 $3$ 種。
+~ len([(i,j) for i in range(1,5) for j in range(i,7) if 6-i-j>=j]) == 3

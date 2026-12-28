@@ -1,0 +1,207 @@
+@quiz 1 | 22 | 11.1-11.2 | M11
+#15 $ABCD$ is a parallelogram with $AB=7$ and $\angle A=64^\circ$. Determine $CD$, $m\angle C$, and $m\angle B$.
+%fig win -1 10 -1 5 noaxes equal; poly 0 0 7 0 9 4 2 4; txt -0.4 -0.4 "A"; txt 7.3 -0.4 "B"; txt 9.4 4.4 "C"; txt 1.7 4.4 "D"
+! $CD=7$, $m\angle C=64^\circ$, $m\angle B=116^\circ$
+~ 180-64 == 116
+#15 The diagonals of parallelogram $PQRS$ intersect at $T$. $PT=3x-1$ and $TR=x+7$. Determine $x$ and $PR$. (Not to scale.)
+! $3x-1=x+7$, so $x=4$. $PR=2(11)=22$.
+~ solve(Eq(3*x-1,x+7),x) == [4] and 2*(3*4-1) == 22
+#15 Determine whether each quadrilateral must be a parallelogram. Justify.
+(a) Both pairs of opposite sides are congruent.
+(b) One pair of sides is parallel and the other pair is congruent.
+! (a) Yes. This is a condition for a parallelogram.
+! (b) No. An isosceles trapezoid satisfies it but is not a parallelogram.
+~ True
+#15 The vertices are $A(-1,0)$, $B(4,1)$, $C(5,5)$, and $D(0,4)$. Show that $ABCD$ is a parallelogram.
+! The midpoint of $\overline{AC}$ is $\left(2,\dfrac52\right)$, and the midpoint of $\overline{BD}$ is $\left(2,\dfrac52\right)$. The diagonals bisect each other.
+~ (R(-1+5,2),R(0+5,2)) == (R(4+0,2),R(1+4,2))
+#20 $ABCD$ is a parallelogram. Points $E$ and $F$ are on diagonal $\overline{AC}$ with $\overline{AE}\cong\overline{CF}$. Complete the proof that $\overline{BE}\cong\overline{DF}$.
+%fig win -1 10 -1 5 noaxes equal; poly 0 0 7 0 9 4 2 4; seg 0 0 9 4; seg 7 0 2.25 1; seg 2 4 6.75 3; pt 2.25 1; pt 6.75 3; txt -0.4 -0.4 "A"; txt 7.3 -0.4 "B"; txt 9.4 4.4 "C"; txt 1.7 4.4 "D"; txt 2 1.6 "E"; txt 7 2.4 "F"
+%table Statements | Reasons
+%table 1. $ABCD$ is a parallelogram; $\overline{AE}\cong\overline{CF}$ | Given
+%table 2. $\overline{AB}\cong\overline{CD}$ | ______
+%table 3. $\overline{AB}\parallel\overline{CD}$ | Definition of parallelogram
+%table 4. ______ | Alternate Interior Angles Theorem
+%table 5. $\triangle ABE\cong\triangle CDF$ | ______
+%table 6. $\overline{BE}\cong\overline{DF}$ | ______
+! 2. Opposite sides of a parallelogram are congruent.
+! 4. $\angle BAE\cong\angle DCF$
+! 5. SAS Triangle Congruence
+! 6. CPCTC
+~ (Point(Rational(9,4),1)-Point(7,0)).distance(Point(0,0)) == (Point(Rational(27,4),3)-Point(2,4)).distance(Point(0,0))
+#20 In parallelogram $KLMN$, $m\angle K=(5y-15)^\circ$, $m\angle M=(3y+25)^\circ$, $KL=2z+3$, and $MN=4z-9$.
+(a) Determine $y$ and $z$. Show work.
+(b) Determine $m\angle L$.
+(c) The perimeter is $50$. Determine $LM$.
+! (a) Opposite angles: $5y-15=3y+25$, so $y=20$. Opposite sides: $2z+3=4z-9$, so $z=6$.
+! (b) $m\angle K=85^\circ$, so $m\angle L=95^\circ$.
+! (c) $KL=15$, so $LM=25-15=10$.
+~ solve(Eq(5*y-15,3*y+25),y) == [20] and solve(Eq(2*z+3,4*z-9),z) == [6]
+~ 180-(5*20-15) == 95 and R(50,2)-(2*6+3) == 10
+@quiz 2 | 23 | 11.3-11.4 | M11
+#15 $ABCD$ is a rectangle with $AB=8$ and $BC=6$. The diagonals intersect at $E$. Determine $AC$ and $BE$.
+%fig win -1 9.5 -1 7 noaxes equal; poly 0 0 8 0 8 6 0 6; seg 0 0 8 6; seg 8 0 0 6; txt -0.4 -0.4 "A"; txt 8.4 -0.4 "B"; txt 8.4 6.4 "C"; txt -0.4 6.4 "D"; txt 4 3.8 "E"
+! $AC=10$ and $BE=5$
+~ sqrt(8**2+6**2) == 10
+#15 $PQRS$ is a rhombus and $m\angle PQR=70^\circ$. The diagonals intersect at $T$. Determine $m\angle PQT$, $m\angle PTQ$, and $m\angle QPT$.
+! $35^\circ$, $90^\circ$, $55^\circ$. A diagonal bisects the angle, and the diagonals are perpendicular.
+~ R(70,2) == 35 and 180-90-35 == 55
+#15 A parallelogram has one right angle. Explain why all four of its angles are right angles, and name the figure.
+! Opposite angles are congruent and consecutive angles are supplementary, so each angle is $90^\circ$. It is a rectangle.
+~ 180-90 == 90
+#15 Determine the most specific name for parallelogram $ABCD$ with $A(0,0)$, $B(3,4)$, $C(8,4)$, $D(5,0)$. Justify.
+! All sides have length $5$, so it is a rhombus. The diagonals have lengths $\sqrt{80}$ and $\sqrt{20}$, so it is not a square.
+~ [sqrt(9+16), 5] == [5,5] and sqrt(64+16) != sqrt(4+16) and (8*2+4*(-4)) == 0
+#20 $ABCD$ is a rectangle and $M$ is the midpoint of $\overline{AB}$. Complete the proof that $\overline{MD}\cong\overline{MC}$.
+%fig win -1 11 -1 6 noaxes equal; poly 0 0 10 0 10 4 0 4; seg 5 0 0 4; seg 5 0 10 4; pt 5 0; txt -0.4 -0.4 "A"; txt 10.4 -0.4 "B"; txt 10.4 4.4 "C"; txt -0.4 4.4 "D"; txt 5 -0.6 "M"
+%table Statements | Reasons
+%table 1. $ABCD$ is a rectangle; $M$ is the midpoint of $\overline{AB}$ | Given
+%table 2. $\overline{AM}\cong\overline{BM}$ | ______
+%table 3. $\overline{AD}\cong\overline{BC}$ | ______
+%table 4. $\angle A$ and $\angle B$ are right angles, so $\angle A\cong\angle B$ | ______
+%table 5. ______ | SAS
+%table 6. $\overline{MD}\cong\overline{MC}$ | ______
+! 2. Definition of midpoint. 3. Opposite sides of a parallelogram are congruent. 4. Definition of rectangle. 5. $\triangle AMD\cong\triangle BMC$. 6. CPCTC.
+~ sqrt(5**2+4**2) == sqrt((10-5)**2+4**2)
+#20 A frame maker builds a four-sided frame with sides $30$ cm, $40$ cm, $30$ cm, $40$ cm.
+(a) Explain why the frame must be a parallelogram.
+(b) The diagonals measure $50$ cm each. Determine whether the frame is a rectangle. Justify.
+(c) If the frame is pushed out of shape so that one diagonal is $52$ cm, explain whether it is still a rectangle.
+! (a) Both pairs of opposite sides are congruent.
+! (b) Yes. A parallelogram with congruent diagonals is a rectangle (and $30^2+40^2=50^2$).
+! (c) No. A rectangle with sides $30$ and $40$ has both diagonals equal to $\sqrt{30^2+40^2}=50$ cm, so a $52$ cm diagonal is impossible in a rectangle.
+~ sqrt(30**2+40**2) == 50 and 52 != 50
+@quiz 3 | 24 | 11.5-12.1 | M11 M12
+#15 A trapezoid has bases $9$ and $17$. Determine the length of its midsegment.
+! $\dfrac{9+17}{2}=13$
+~ R(9+17,2) == 13
+#15 $ABCD$ is an isosceles trapezoid with $\overline{AB}\parallel\overline{CD}$ and $m\angle A=72^\circ$. Determine the other three angle measures.
+%fig win -1 12 -1 5 noaxes equal; poly 0 0 11 0 9.7 4 1.3 4; txt -0.4 -0.4 "A"; txt 11.4 -0.4 "B"; txt 10 4.5 "C"; txt 1 4.5 "D"
+! $m\angle B=72^\circ$, $m\angle C=108^\circ$, $m\angle D=108^\circ$
+~ 180-72 == 108
+#15 In kite $WXYZ$, the diagonals meet at $O$, $WO=5$, $XO=12$, and $\overline{XZ}$ is bisected by $\overline{WY}$. $YO=9$. Determine $WX$ and $XY$.
+%fig win -15 15 -11 7 noaxes equal; poly 0 5 12 0 0 -9 -12 0; seg 0 5 0 -9 dash; seg -12 0 12 0 dash; right 0 0 0; txt 0 6.2 "W"; txt 13.3 0 "X"; txt 0 -10.2 "Y"; txt -13.3 0 "Z"; txt 1 -1 "O"
+! $WX=13$ and $XY=15$
+~ sqrt(5**2+12**2) == 13 and sqrt(9**2+12**2) == 15
+#15 $\triangle ABC$ has vertices $A(1,2)$, $B(3,2)$, $C(1,5)$. It is dilated by a factor of $3$ about the origin, then reflected over the $y$-axis.
+(a) Give the image of $C$.
+(b) Explain whether the image is similar to $\triangle ABC$.
+! (a) $(-3,15)$
+! (b) Yes. A dilation followed by a reflection is a similarity transformation.
+~ (-1*3*1, 3*5) == (-3,15)
+#20 Rectangle $A$ is $4$ by $6$. Rectangle $B$ is $10$ by $15$. Rectangle $C$ is $10$ by $16$.
+(a) Determine whether $A$ is similar to $B$. Justify.
+(b) Determine whether $A$ is similar to $C$. Justify.
+(c) Determine the ratio of the areas of $B$ and $A$.
+! (a) Yes: $\dfrac{10}4=\dfrac{15}6=\dfrac52$.
+! (b) No: $\dfrac{10}4\ne\dfrac{16}6$.
+! (c) $\dfrac{150}{24}=\dfrac{25}4$
+~ R(10,4) == R(15,6) and R(10,4) != R(16,6) and R(150,24) == R(5,2)**2
+#20 The vertices of a quadrilateral are $J(0,0)$, $K(8,0)$, $L(6,4)$, $M(2,4)$.
+(a) Show that $JKLM$ is a trapezoid.
+(b) Determine whether it is isosceles.
+(c) Determine the length of the midsegment.
+! (a) $\overline{JK}$ and $\overline{ML}$ both have slope $0$. The other sides have slopes $2$ and $-2$.
+! (b) Yes. $JM=KL=\sqrt{20}$.
+! (c) $\dfrac{8+4}2=6$
+~ R(4,2) == 2 and R(4,-2) == -2 and sqrt(4+16) == sqrt((8-6)**2+4**2) and R(8+4,2) == 6
+@quiz 4 | 25 | 12.2-12.4 | M12
+#15 In $\triangle ABC$ and $\triangle DEF$, $m\angle A=m\angle D=47^\circ$, $m\angle B=68^\circ$, and $m\angle F=65^\circ$. Determine whether the triangles are similar. Explain.
+! $m\angle C=180-47-68=65^\circ=m\angle F$. Two pairs of angles match, so $\triangle ABC\sim\triangle DEF$ by AA.
+~ 180-47-68 == 65
+#15 In the figure, $\overline{DE}\parallel\overline{BC}$, $AD=8$, $DB=4$, and $AE=10$. Determine $EC$. (Not to scale.)
+%fig win -1 10 -1 7 noaxes equal; poly 3 6 0 0 9 0; seg 1 2 7 2; txt 3 6.5 "A"; txt -0.4 -0.4 "B"; txt 9.4 -0.4 "C"; txt 0.4 2.2 "D"; txt 7.6 2.2 "E"
+! $\dfrac84=\dfrac{10}{EC}$, so $EC=5$.
+~ solve(Eq(R(8,4),10/x),x) == [5]
+#15 A $2$ m post casts a $3$ m shadow. At the same time, a tower casts a $27$ m shadow. Determine the height of the tower.
+! $\dfrac h{27}=\dfrac23$, so $h=18$ m.
+~ 27*R(2,3) == 18
+#15 The altitude to the hypotenuse divides it into segments of length $3$ and $12$. Determine the length of the altitude.
+%fig win -1 16 -1.5 7 noaxes equal; poly 0 0 15 0 3 6; seg 3 0 3 6; right 3 0 0; right 3 6 243.43; txt 1.5 -0.7 "3"; txt 9 -0.7 "12"; txt 3.6 2.6 "h"
+! $h=\sqrt{3\cdot12}=6$
+~ sqrt(3*12) == 6
+#20 In $\triangle PQR$, $S$ is on $\overline{PQ}$ and $T$ is on $\overline{PR}$ with $\overline{ST}\parallel\overline{QR}$. Complete the proof that $\triangle PST\sim\triangle PQR$.
+%fig win -1 10 -1 7 noaxes equal; poly 3 6 0 0 9 0; seg 1.5 3 6 3; txt 3 6.5 "P"; txt -0.4 -0.4 "Q"; txt 9.4 -0.4 "R"; txt 0.9 3.2 "S"; txt 6.6 3.2 "T"
+%table Statements | Reasons
+%table 1. $\overline{ST}\parallel\overline{QR}$ | ______
+%table 2. $\angle PST\cong\angle Q$ | ______
+%table 3. ______ | Reflexive Property of Congruence
+%table 4. $\triangle PST\sim\triangle PQR$ | ______
+! 1. Given. 2. Corresponding Angles Theorem. 3. $\angle P\cong\angle P$. 4. AA Similarity.
+~ (6-1.5)*2 == 9
+#20 In right $\triangle ABC$ with right angle $C$, $\overline{CD}$ is the altitude to $\overline{AB}$. $AD=9$ and $DB=16$.
+(a) Name the three similar triangles.
+(b) Determine $CD$, $AC$, and $BC$. Show work.
+(c) Check your answer with the area of $\triangle ABC$ found two ways.
+! (a) $\triangle ABC\sim\triangle ACD\sim\triangle CBD$
+! (b) $CD=\sqrt{9\cdot16}=12$, $AC=\sqrt{9\cdot25}=15$, $BC=\sqrt{16\cdot25}=20$
+! (c) $\dfrac12(15)(20)=150=\dfrac12(25)(12)$
+~ sqrt(9*16) == 12 and sqrt(9*25) == 15 and sqrt(16*25) == 20
+~ R(15*20,2) == R(25*12,2)
+@test Unit 6 | 26 | 11.1-12.4 | A B
+@crit A
+#5 $ABCD$ is a parallelogram with $m\angle B=125^\circ$. Determine $m\angle A$ and $m\angle D$. (Not to scale.)
+! $55^\circ$ and $125^\circ$
+~ 180-125 == 55
+#5 A rectangle has diagonals $4x+2$ and $6x-8$. Determine $x$.
+! $4x+2=6x-8$, so $x=5$.
+~ solve(Eq(4*x+2,6*x-8),x) == [5]
+#6 A rhombus has diagonals $14$ and $48$. Determine its perimeter.
+! Each side is $\sqrt{7^2+24^2}=25$, so the perimeter is $100$.
+~ 4*sqrt(7**2+24**2) == 100
+#6 A trapezoid has midsegment $15$ and one base $11$. Determine the other base.
+! $\dfrac{11+b}2=15$, so $b=19$.
+~ solve(Eq((11+x)/2,15),x) == [19]
+#6 $\triangle JKL\sim\triangle MNP$ with $JK=8$, $MN=12$, and $KL=10$. Determine $NP$.
+! $\dfrac{12}8\cdot10=15$
+~ 10*R(12,8) == 15
+#6 The altitude to the hypotenuse divides it into segments $5$ and $20$. Determine the altitude and the shorter leg.
+! Altitude $10$; shorter leg $\sqrt{5\cdot25}=5\sqrt5$.
+~ sqrt(5*20) == 10 and sqrt(5*25) == 5*sqrt(5)
+#10 Given: $ABCD$ is a parallelogram and its diagonals intersect at $E$, with $\overline{AC}\perp\overline{BD}$. Write a two-column proof that $\overline{AB}\cong\overline{AD}$.
+%fig win -10 10 -8 8 noaxes equal; poly -8 0 0 -6 8 0 0 6; seg -8 0 8 0; seg 0 -6 0 6; right 0 0 0; txt -9 0 "A"; txt 0 -7 "B"; txt 9 0 "C"; txt 0 7 "D"; txt 0.9 -1 "E"
+%table Statements | Reasons
+%table 1. ______ | ______
+%table 2. ______ | ______
+%table 3. ______ | ______
+%table 4. ______ | ______
+%table 5. ______ | ______
+! 1. $ABCD$ is a parallelogram, $\overline{AC}\perp\overline{BD}$ (Given).
+! 2. $\overline{BE}\cong\overline{DE}$ (Diagonals of a parallelogram bisect each other).
+! 3. $\angle AEB\cong\angle AED$ (Perpendicular lines form right angles).
+! 4. $\overline{AE}\cong\overline{AE}$ (Reflexive Property), so $\triangle ABE\cong\triangle ADE$ (SAS).
+! 5. $\overline{AB}\cong\overline{AD}$ (CPCTC).
+~ sqrt(8**2+6**2) == sqrt((-8)**2+(-6)**2)
+#6 Determine whether the quadrilateral with vertices $(0,0)$, $(4,2)$, $(3,4)$, $(-1,2)$ is a rectangle. Justify with slopes.
+! Opposite sides have slopes $\dfrac12$ and $-2$, so they are parallel in pairs and adjacent sides are perpendicular. It is a rectangle.
+~ R(2,4) == R(4-2,3-(-1)) and R(4-2,3-4) == -2 and R(2,-1) == -2 and R(1,2)*(-2) == -1
+#5 A kite has side lengths $7$ and $12$. Determine its perimeter.
+! Two pairs of adjacent sides are congruent: $2(7+12)=38$.
+~ 2*(7+12) == 38
+#5 Two similar triangles have scale factor $3:5$. Determine the ratio of their areas.
+! $9:25$
+~ R(3,5)**2 == R(9,25)
+@crit B
+#20 Look at the diagonals of convex polygons.
+%table Number of sides $n$ | 4 | 5 | 6 | 7
+%table Number of diagonals | 2 | 5 | |
+(a) Complete the table.
+(b) Describe the pattern in the differences.
+(c) Write a general rule for the number of diagonals $d$ of an $n$-gon.
+(d) Verify your rule for $n=8$ and justify why it works.
+! (a) $9$ and $14$
+! (b) The differences are $3,4,5$; each increases by $1$.
+! (c) $d=\dfrac{n(n-3)}2$
+! (d) $d=20$. Each vertex joins $n-3$ non-neighbors, and each diagonal is counted twice.
+~ [x*(x-3)//2 for x in [4,5,6,7,8]] == [2,5,9,14,20]
+#20 A square has side $8$. Connecting the midpoints of its sides forms a new square. The process is repeated.
+%fig win -1 9 -1 9 noaxes equal; poly 0 0 8 0 8 8 0 8; poly 4 0 8 4 4 8 0 4; poly 6 2 6 6 2 6 2 2
+(a) Make a table of the area for steps $0,1,2,3$, where step $0$ is the original square.
+(b) Write a rule for the area $A_n$ at step $n$.
+(c) Determine the first step with area less than $1$.
+(d) Justify why each step halves the area.
+! (a) $64,32,16,8$
+! (b) $A_n=64\left(\dfrac12\right)^n$
+! (c) $A_6=1$, so the first area less than $1$ is at step $7$.
+! (d) The four corner right triangles have total area equal to half of the square.
+~ [64*R(1,2)**n for n in [0,1,2,3]] == [64,32,16,8] and 64*R(1,2)**6 == 1 and 64*R(1,2)**7 < 1

@@ -1,0 +1,210 @@
+@quiz 1 | 31 | 15.1 | M15
+#15 In circle $O$, $m\angle AOB=96^\circ$. Point $C$ is on the major arc. Determine $m\overset{\frown}{AB}$ and $m\angle ACB$.
+%fig win -7 7 -7 7 noaxes equal; circ 0 0 5; seg 0 0 -3.72 -3.35; seg 0 0 3.72 -3.35; seg 0 5 -3.72 -3.35; seg 0 5 3.72 -3.35; pt 0 0; txt 0.8 0.3 "O"; txt -4.4 -4 "A"; txt 4.4 -4 "B"; txt 0 5.8 "C"
+! $96^\circ$ and $48^\circ$
+~ R(96,2) == 48
+#15 $\overline{AB}$ is a diameter and $m\angle CAB=34^\circ$. Determine $m\angle ACB$ and $m\angle ABC$. Justify.
+%fig win -7 7 -6 7 noaxes equal; circ 0 0 5; seg -5 0 5 0; seg -5 0 1.87 4.64; seg 5 0 1.87 4.64; pt 0 0; txt -5.8 0 "A"; txt 5.8 0 "B"; txt 2.3 5.4 "C"
+! $m\angle ACB=90^\circ$ (an angle inscribed in a semicircle) and $m\angle ABC=56^\circ$.
+~ 180-90-34 == 56
+#15 An inscribed angle measures $(2x+5)^\circ$ and intercepts an arc of $(5x-4)^\circ$. Determine $x$ and the angle.
+! $2(2x+5)=5x-4$, so $x=14$. The angle is $33^\circ$.
+~ solve(Eq(2*(2*x+5),5*x-4),x) == [14] and 2*14+5 == 33
+#15 Points $A$, $B$, $C$, $D$ are on a circle, with $C$ and $D$ on the same side of chord $\overline{AB}$. $m\angle ACB=41^\circ$. Determine $m\angle ADB$ and explain.
+! $41^\circ$. Both inscribed angles intercept the same arc.
+~ 2*41/2 == 41
+#20 Points $A$, $B$, $C$ divide a circle into arcs with $m\overset{\frown}{AB}:m\overset{\frown}{BC}:m\overset{\frown}{CA}=2:3:4$.
+(a) Determine the three arc measures.
+(b) Determine the three angles of $\triangle ABC$.
+(c) Determine the central angle that intercepts the largest arc.
+! (a) $80^\circ,120^\circ,160^\circ$
+! (b) $m\angle C=40^\circ$, $m\angle A=60^\circ$, $m\angle B=80^\circ$
+! (c) $160^\circ$
+~ [360*R(k,9) for k in (2,3,4)] == [80,120,160] and 40+60+80 == 180
+#20 $\overline{AB}$ is a diameter of a circle with radius $13$. $C$ is on the circle and $AC=10$.
+(a) Explain why $\triangle ABC$ is a right triangle.
+(b) Determine $BC$.
+(c) Determine the area of $\triangle ABC$ and the length of the altitude to $\overline{AB}$.
+! (a) $\angle C$ is inscribed in a semicircle, so it is $90^\circ$.
+! (b) $\sqrt{26^2-10^2}=24$
+! (c) Area $120$; altitude $\dfrac{240}{26}=\dfrac{120}{13}$
+~ sqrt(26**2-10**2) == 24 and R(10*24,2) == 120 and R(240,26) == R(120,13)
+@quiz 2 | 32 | 15.2-15.3 | M15
+#15 $ABCD$ is inscribed in a circle with $m\angle A=78^\circ$ and $m\angle B=104^\circ$. Determine $m\angle C$ and $m\angle D$. (Not to scale.)
+%fig win -7 7 -7 7 noaxes equal; circ 0 0 5; poly -4.7 -1.71 3.83 -3.21 3.83 3.21 -2.5 4.33; txt -5.5 -2 "A"; txt 4.5 -3.8 "B"; txt 4.5 3.8 "C"; txt -2.9 5.3 "D"
+! $m\angle C=102^\circ$, $m\angle D=76^\circ$
+~ 180-78 == 102 and 180-104 == 76
+#15 $\overline{PA}$ and $\overline{PB}$ are tangents. $PA=4x-3$ and $PB=2x+9$. Determine $PA$.
+%fig win -7 12 -7 7 noaxes equal; circ 0 0 5; seg 10 0 2.5 4.33; seg 10 0 2.5 -4.33; txt 10.8 0 "P"; txt 2.8 5.2 "A"; txt 2.8 -5.3 "B"
+! $4x-3=2x+9$, so $x=6$ and $PA=21$.
+~ solve(Eq(4*x-3,2*x+9),x) == [6] and 4*6-3 == 21
+#15 A tangent touches a circle of radius $8$ at $T$. Point $P$ on the tangent has $PT=15$. Determine the distance from $P$ to the center.
+! The radius is perpendicular to the tangent, so $\sqrt{8^2+15^2}=17$.
+~ sqrt(64+225) == 17
+#15 Two tangents from $P$ touch circle $O$ at $A$ and $B$, and $m\angle APB=52^\circ$. Determine $m\angle AOB$ and $m\angle OAB$.
+! $m\angle AOB=128^\circ$. $\triangle AOB$ is isosceles, so $m\angle OAB=26^\circ$.
+~ 180-52 == 128 and R(180-128,2) == 26
+#20 Complete the proof. Given: $\overline{PA}$ and $\overline{PB}$ are tangent to circle $O$ at $A$ and $B$. Prove: $\overline{PA}\cong\overline{PB}$.
+%fig win -7 12 -7 7 noaxes equal; circ 0 0 5; seg 0 0 2.5 4.33; seg 0 0 2.5 -4.33; seg 10 0 2.5 4.33; seg 10 0 2.5 -4.33; seg 0 0 10 0 dash; pt 0 0; txt -0.8 0 "O"; txt 10.8 0 "P"; txt 2.8 5.2 "A"; txt 2.8 -5.3 "B"
+%table Statements | Reasons
+%table 1. $\overline{PA}$, $\overline{PB}$ are tangents | Given
+%table 2. $\angle OAP$ and $\angle OBP$ are right angles | ______
+%table 3. $\overline{OA}\cong\overline{OB}$ | ______
+%table 4. $\overline{OP}\cong\overline{OP}$ | ______
+%table 5. ______ | HL
+%table 6. $\overline{PA}\cong\overline{PB}$ | ______
+! 2. A tangent is perpendicular to the radius at the point of tangency. 3. Radii of a circle are congruent. 4. Reflexive Property. 5. $\triangle OAP\cong\triangle OBP$. 6. CPCTC.
+~ sqrt((10-2.5)**2+4.33**2) == sqrt((10-2.5)**2+(-4.33)**2)
+#20 $ABCD$ is inscribed in a circle with $m\angle A=(4x+8)^\circ$, $m\angle C=(5x-8)^\circ$, $m\angle B=(3y)^\circ$, and $m\angle D=(2y+10)^\circ$.
+(a) Determine $x$ and $y$.
+(b) Determine all four angles.
+(c) Determine whether $ABCD$ could be a rectangle. Explain.
+! (a) $9x=180$, so $x=20$. $5y+10=180$, so $y=34$.
+! (b) $88^\circ,102^\circ,92^\circ,78^\circ$
+! (c) No. A rectangle needs four right angles.
+~ solve(Eq(4*x+8+5*x-8,180),x) == [20] and solve(Eq(3*y+2*y+10,180),y) == [34]
+~ (4*20+8, 3*34, 5*20-8, 2*34+10) == (88,102,92,78)
+@quiz 3 | 33 | 15.4-16.1 | M15 M16
+#15 Write the equation of the circle with center $(-4,1)$ and radius $6$.
+! $(x+4)^2+(y-1)^2=36$
+~ Circle(Point(-4,1),6).equation(x,y) == (x+4)**2+(y-1)**2-36
+#15 Determine the center and radius of $x^2+y^2+10x-2y+10=0$. Show work.
+! $(x+5)^2+(y-1)^2=16$, so center $(-5,1)$ and radius $4$.
+~ expand((x+5)**2+(y-1)**2-16) == x**2+y**2+10*x-2*y+10
+#15 Chords $\overline{AB}$ and $\overline{CD}$ intersect at $P$. $AP=6$, $PB=10$, $CP=5$. Determine $PD$. (Not to scale.)
+%fig win -7 7 -7 7 noaxes equal; circ 0 0 5; seg -4 3 3 -4; seg -4 -3 3 4; pt -1 0; txt -4.7 3.5 "A"; txt 3.6 -4.6 "B"; txt -4.7 -3.5 "C"; txt 3.6 4.6 "D"; txt -2 0 "P"
+! $6\cdot10=5\cdot PD$, so $PD=12$.
+~ solve(Eq(60,5*x),x) == [12]
+#15 From point $P$, a secant has external segment $4$ and internal segment $12$. A tangent is drawn from $P$. Determine its length.
+! $t^2=4(16)=64$, so $t=8$.
+~ sqrt(4*(4+12)) == 8
+#20 A cell tower at $(2,-1)$ covers points within $5$ miles.
+(a) Write the equation of the boundary circle.
+(b) Determine whether a house at $(5,3)$ and a school at $(7,2)$ are inside, on, or outside.
+(c) Determine the points where the boundary meets the $x$-axis.
+! (a) $(x-2)^2+(y+1)^2=25$
+! (b) House: $9+16=25$, on the circle. School: $25+9=34>25$, outside.
+! (c) $(x-2)^2=24$, so $x=2\pm2\sqrt6$.
+~ (5-2)**2+(3+1)**2 == 25 and (7-2)**2+(2+1)**2 == 34
+~ solve(Eq((x-2)**2+1,25),x) == [2-2*sqrt(6),2+2*sqrt(6)]
+#20 Two secants are drawn from $P$. One has external segment $PB=6$ and chord $BA=10$. The other has external segment $PD=8$. (Not to scale.)
+%fig win -7 15 -7 7 noaxes equal; circ 0 0 5; seg 13 0 -3 4; seg 13 0 -3 -4; txt 14 0 "P"; txt -3.6 4.7 "A"; txt -3.6 -4.7 "C"; txt 5 2.9 "B"; txt 5 -2.9 "D"
+(a) Determine the chord length $DC$.
+(b) A tangent from $P$ is drawn. Determine its length.
+(c) Explain why $\triangle PAD\sim\triangle PCB$.
+! (a) $6(16)=8(8+DC)$, so $DC=4$.
+! (b) $\sqrt{96}=4\sqrt6$
+! (c) They share $\angle P$, and $\angle A\cong\angle C$ because both intercept $\overset{\frown}{BD}$. By AA they are similar.
+~ solve(Eq(6*16,8*(8+x)),x) == [4] and sqrt(96) == 4*sqrt(6)
+@quiz 4 | 34 | 16.2-17.1 | M16 M17
+#15 Two chords intersect inside a circle. The arcs intercepted by one angle and its vertical angle are $70^\circ$ and $38^\circ$. Determine the angle.
+! $\dfrac12(70+38)=54^\circ$
+~ R(70+38,2) == 54
+#15 Two secants from $P$ intercept arcs of $96^\circ$ and $30^\circ$. Determine $m\angle P$. (Not to scale.)
+%fig win -7 15 -7 7 noaxes equal; circ 0 0 5; seg 13 0 -3 4; seg 13 0 -3 -4; txt 14 0 "P"; txt -6 0 "96°"; txt 6 0 "30°"
+! $\dfrac12(96-30)=33^\circ$
+~ R(96-30,2) == 33
+#15 A tangent and a chord meet at a point on the circle and form an angle of $64^\circ$. Determine the measure of the intercepted arc.
+! $128^\circ$
+~ 2*64 == 128
+#15 Determine the exact circumference and area of a circle with diameter $14$.
+! $C=14\pi$, $A=49\pi$
+~ Circle(Point(0,0),7).circumference == 14*pi and Circle(Point(0,0),7).area == 49*pi
+#20 Two tangents from $P$ touch a circle at $A$ and $B$. The major arc $AB$ measures $250^\circ$.
+(a) Determine the minor arc $AB$.
+(b) Determine $m\angle P$.
+(c) Determine the angle between chord $\overline{AB}$ and tangent $\overline{PA}$.
+! (a) $110^\circ$
+! (b) $\dfrac12(250-110)=70^\circ$
+! (c) $55^\circ$, half the minor arc.
+~ 360-250 == 110 and R(250-110,2) == 70 and R(110,2) == 55
+#20 A circular running track has inner radius $30$ m and is $4$ m wide.
+(a) Determine the exact difference between the outer and inner circumferences.
+(b) Determine the exact area of the track.
+(c) Surfacing costs \$12 per square meter. Estimate the cost to the nearest hundred dollars.
+! (a) $2\pi(34)-2\pi(30)=8\pi$ m
+! (b) $\pi(34^2-30^2)=256\pi$ m$^2$
+! (c) $256\pi\cdot12\approx9651$, about \$9700
+~ 2*pi*34-2*pi*30 == 8*pi and pi*(34**2-30**2) == 256*pi
+~ round(float(3072*pi),-2) == 9700
+@quiz 5 | 35 | 17.2-17.3 | M17
+#15 Convert $135^\circ$ to radians and $\dfrac{2\pi}5$ radians to degrees.
+! $\dfrac{3\pi}4$ and $72^\circ$
+~ 135*pi/180 == 3*pi/4 and 2*pi/5*180/pi == 72
+#15 A circle has radius $9$. Determine the exact length of an arc with central angle $80^\circ$.
+! $\dfrac{80}{360}(18\pi)=4\pi$
+~ R(80,360)*18*pi == 4*pi
+#15 Determine the exact area of the sector with radius $10$ and central angle $72^\circ$.
+%fig win -2 12 -1 11 noaxes equal; seg 0 0 10 0; seg 0 0 3.09 9.51; arc 0 0 10 0 72; txt -0.7 -0.5 "O"; txt 5 -0.8 "10"; txt 1.8 1.1 "72°"
+! $\dfrac{72}{360}(100\pi)=20\pi$
+~ R(72,360)*100*pi == 20*pi
+#15 An arc of length $15$ lies on a circle of radius $6$. Determine the central angle in radians.
+! $\theta=\dfrac{15}6=\dfrac52$
+~ R(15,6) == R(5,2)
+#20 A pizza with a $16$ inch diameter is cut into $8$ equal slices.
+(a) Determine the central angle of a slice in degrees and radians.
+(b) Determine the exact area of one slice.
+(c) Determine the perimeter of one slice, to the nearest tenth.
+! (a) $45^\circ=\dfrac{\pi}4$
+! (b) $\dfrac18\cdot64\pi=8\pi$ in$^2$
+! (c) $8+8+2\pi\approx22.3$ in
+~ 360/8 == 45 and pi*64/8 == 8*pi and round(float(16+2*pi),1) == 22.3
+#20 A circle has radius $12$, and $\overline{OA}$ and $\overline{OB}$ form a $60^\circ$ angle.
+(a) Determine the exact area of sector $AOB$.
+(b) Determine the exact area of $\triangle AOB$.
+(c) Determine the area of the region between chord $\overline{AB}$ and the arc, to the nearest tenth.
+! (a) $24\pi$
+! (b) $\triangle AOB$ is equilateral, so its area is $36\sqrt3$.
+! (c) $24\pi-36\sqrt3\approx13.0$
+~ R(60,360)*144*pi == 24*pi and sqrt(3)/4*144 == 36*sqrt(3) and round(float(24*pi-36*sqrt(3)),1) == 13.0
+@test Unit 8 | 36 | 15.1-17.3 | A C
+@crit A
+#6 An inscribed angle intercepts an arc of $118^\circ$. Determine the angle.
+! $59^\circ$
+~ R(118,2) == 59
+#6 Quadrilateral $ABCD$ is inscribed in a circle and $m\angle B=67^\circ$. Determine $m\angle D$.
+! $113^\circ$
+~ 180-67 == 113
+#6 A tangent segment from $P$ is $24$ and the radius is $7$. Determine the distance from $P$ to the center.
+! $\sqrt{576+49}=25$
+~ sqrt(24**2+7**2) == 25
+#7 Chords intersect so that one has segments $9$ and $4$ and the other has segments $x$ and $x$. Determine $x$.
+! $x^2=36$, so $x=6$.
+~ sqrt(9*4) == 6
+#7 Determine the center and radius of $(x-3)^2+(y+8)^2=121$.
+! Center $(3,-8)$, radius $11$
+~ sqrt(121) == 11
+#7 Determine the exact arc length for radius $15$ and central angle $\dfrac{2\pi}3$ radians.
+! $10\pi$
+~ 15*2*pi/3 == 10*pi
+#7 A sector with radius $6$ has area $15\pi$. Determine its central angle in degrees.
+! $\dfrac{\theta}{360}\cdot36\pi=15\pi$, so $\theta=150^\circ$.
+~ solve(Eq(x/360*36*pi,15*pi),x) == [150]
+#8 Two secants from an outside point intercept arcs of $140^\circ$ and $52^\circ$. Determine the angle between them.
+! $\dfrac12(140-52)=44^\circ$
+~ R(140-52,2) == 44
+@crit C
+#10 Explain how an angle formed by two lines meeting a circle depends on where the vertex is: inside, on, or outside the circle. Include a formula for each.
+! Inside: half the sum of the intercepted arcs. On: half the intercepted arc. Outside: half the difference of the intercepted arcs.
+~ True
+#12 Given: chords $\overline{AB}$ and $\overline{CD}$ intersect at $P$. Write a two-column proof that $AP\cdot PB=CP\cdot PD$. (Draw $\overline{AC}$ and $\overline{BD}$.)
+%fig win -7 7 -7 7 noaxes equal; circ 0 0 5; seg -4 3 3 -4; seg -4 -3 3 4; seg -4 3 -4 -3 dash; seg 3 -4 3 4 dash; pt -1 0; txt -4.7 3.5 "A"; txt 3.6 -4.6 "B"; txt -4.7 -3.5 "C"; txt 3.6 4.6 "D"; txt -1 1.1 "P"
+%table Statements | Reasons
+%table 1. ______ | ______
+%table 2. ______ | ______
+%table 3. ______ | ______
+%table 4. ______ | ______
+%table 5. ______ | ______
+! 1. Chords $\overline{AB}$, $\overline{CD}$ intersect at $P$ (Given).
+! 2. $\angle APC\cong\angle DPB$ (Vertical angles).
+! 3. $\angle CAB\cong\angle BDC$ (Inscribed angles intercepting the same arc).
+! 4. $\triangle APC\sim\triangle DPB$ (AA).
+! 5. $\dfrac{AP}{DP}=\dfrac{CP}{BP}$, so $AP\cdot PB=CP\cdot PD$ (Corresponding sides of similar triangles are proportional).
+~ Point(-4,3).distance(Point(-1,0))*Point(-1,0).distance(Point(3,-4)) == Point(-4,-3).distance(Point(-1,0))*Point(-1,0).distance(Point(3,4))
+#12 $\overline{AB}$ is a diameter of circle $O$ and $C$ is another point on the circle. Explain, with a diagram and complete sentences, why $m\angle ACB=90^\circ$ using isosceles triangles.
+%fig win -7 7 -6 7 noaxes equal; circ 0 0 5; seg -5 0 5 0; seg -5 0 2.5 4.33; seg 5 0 2.5 4.33; seg 0 0 2.5 4.33 dash; pt 0 0; txt -5.8 0 "A"; txt 5.8 0 "B"; txt 2.9 5.2 "C"; txt 0 -0.8 "O"
+! $OA=OC=OB$, so $\triangle AOC$ and $\triangle BOC$ are isosceles. Let the base angles be $a$ and $b$. In $\triangle ABC$ the angles are $a$, $b$, and $a+b$, so $2a+2b=180^\circ$ and $\angle ACB=a+b=90^\circ$.
+~ solve(Eq(a+b+(a+b),180),a) == [90-b]
+#12 A student says the circle $x^2+y^2-8x+6y=0$ has center $(-4,3)$ and radius $0$. Identify the errors and show the correct work.
+! The signs of the center are reversed, and the constants added when completing the square were ignored. $(x-4)^2+(y+3)^2=25$: center $(4,-3)$, radius $5$.
+~ expand((x-4)**2+(y+3)**2-25) == x**2+y**2-8*x+6*y

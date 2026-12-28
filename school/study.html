@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>學習站｜數學教學網頁</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;padding-right:6px}
+.side .seg{display:flex;gap:4px;margin-bottom:12px}
+.side .seg a{flex:1;text-align:center;padding:6px 0;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:700}
+.side .seg a.on{background:var(--c);color:var(--bg)}
+.side h4{margin:14px 0 2px;font-size:.84rem;color:var(--mut);font-weight:500}
+.side a.m{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);font-size:.95rem;line-height:1.5}
+.side a.m.on{background:var(--soft);font-weight:700;color:var(--c)}
+.side a.m.t{color:var(--mut)}
+.lead{font-size:1.06rem}
+.jump{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.voc{display:flex;flex-wrap:wrap;gap:6px 22px}.voc span b{font-weight:700}
+.les{margin:34px 0 0}.les h2{margin:0 0 8px;font-size:1.3rem}.les h2 small{font:400 .95rem "Noto Sans TC",sans-serif;color:var(--mut);margin-left:8px}
+.les ul,.err{margin:0;padding-left:1.25em}.les li{margin:6px 0;max-width:68ch}
+.eg{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.eg .q{font-weight:500}.eg ol{margin:8px 0 0;padding-left:1.4em}.eg li{margin:5px 0}
+.err{list-style:none;padding:0}.err li{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.err li>*:first-child{color:var(--now)}
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.papers a{display:block;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 16px;line-height:1.55}
+.papers a:hover{border-color:var(--c);text-decoration:none}.papers a.test{border-left:4px solid var(--c)}
+.papers b{color:var(--c)}.papers a.now{outline:2px solid var(--now)}
+.qa{border-top:1px solid var(--line);padding:12px 0}.qa summary{color:var(--c);font-weight:700}
+.pn{display:flex;justify-content:space-between;gap:20px;margin-top:44px;border-top:1px solid var(--line);padding-top:14px}
+svg.fig{display:block;width:100%;height:auto;margin:10px 0;color:var(--ink);font:13px "Noto Sans TC",sans-serif}
+.fig .g{stroke:var(--line)}.fig .a{stroke:currentColor;stroke-width:1.3}.fig .c{stroke:var(--c);stroke-width:2.2;fill:none}.fig .dash{stroke-dasharray:6 5}.fig .m{stroke:currentColor;stroke-width:1.4;fill:none}
+.fig .p{fill:var(--c)}.fig .po{fill:var(--surface);stroke:var(--c);stroke-width:2}.fig .s{fill:var(--c);opacity:.16}.fig .s2{fill:color-mix(in srgb,var(--c) 18%,transparent)}
+.fig{overflow:visible}.fig text{fill:currentColor;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}.paper .fig text,.eg .fig text{stroke:var(--surface)}.fig .k{font-size:11px;fill:var(--mut)}
+.dt{display:block;max-width:100%;overflow-x:auto;width:max-content;margin:8px 0}.dt th,.dt td{border:1px solid var(--line);padding:5px 14px;text-align:center;color:inherit;font-size:1rem}.dt th{font-weight:700;background:var(--soft)}
+/* 考卷 */
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px clamp(16px,4vw,44px)}
+.paper .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.paper .hd h1{font-size:1.5rem;margin:0}.paper .crit{margin:28px 0 0;font-size:1.15rem;color:var(--c)}
+.ques{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ques .p{border:1px solid var(--mut);text-align:right;padding:2px 6px;font-size:.9rem;height:28px;line-height:22px}
+.ques p{max-width:none}.sub{margin:0}p.sub{display:flex;gap:8px;margin:7px 0;flex-wrap:nowrap}p.sub i{font-style:normal;flex:none}p.sub>span{min-width:0}
+.ans{display:none;margin-top:10px;padding:10px 14px;background:var(--soft);border-radius:8px}.show .ans{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;text-align:left!important;margin:.5em 0!important}
+mjx-container.w{display:block;overflow-x:auto;overflow-y:hidden}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.grades section{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 20px}
+.grades h4{margin:14px 0 2px;color:var(--mut);font-weight:500;font-size:.88rem}.grades a{display:block;padding:3px 0;line-height:1.5}
+@media(max-width:860px){.wrap,.grades{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side .list{display:none}.side.open .list{display:block}.err li{grid-template-columns:1fr}.ques{grid-template-columns:42px minmax(0,1fr);gap:0 10px}}
+@media(min-width:861px){#more{display:none}}
+@media print{:root{color-scheme:light}header.top,.side,.tools,.pn,.crumb,.disc{display:none!important}.wrap{display:block}main{padding:0;max-width:none}body{background:#fff;font-size:11.5pt}.paper{border:0;padding:0}.ques{break-inside:avoid;padding-bottom:70px}.show .ques{padding-bottom:10px}}
+</style>
+</head>
+<body data-page="study">
+<main id="main"></main>
+<script src="nav.js?v=bf076f1f8a"></script>
+<script src="hub/grades.js?v=0a700fa989"></script>
+<script src="hub/courses.js?v=67dccfa401"></script>
+<script src="study/G7.js?v=d2d884ba7e"></script>
+<script src="study/G8.js?v=47adb17d5a"></script>
+<script src="study/G9.js?v=d8a22c38e1"></script>
+<script>
+{
+const $=s=>document.querySelector(s),S=window.STUDY||{},G=window.GRADES,NM={G7:'G7 Pre-Algebra',G8:'G8 Algebra 1',G9:'G9 Geometry'};
+const CR={A:'Criterion A: Knowing and understanding',B:'Criterion B: Investigating patterns',C:'Criterion C: Communicating',D:'Criterion D: Applying mathematics in real-life contexts'};
+const HX=g=>window.HONORS[g]?.extra||[];                     // Honors 多出來的章
+const units=g=>G[g].units, order=g=>[...units(g).flatMap(u=>u.mods.map(m=>m[0])),...HX(g).map(e=>e.code)];
+const zh=(g,c)=>S[g]?.mods[c]?.zh||units(g).flatMap(u=>u.mods).find(m=>m[0]===c)?.[2]||HX(g).find(e=>e.code===c)?.t||c;
+const uOf=(g,c)=>units(g).find(u=>u.mods.some(m=>m[0]===c));
+const paperHref=(g,u,q)=>`#${g}-${u.id}-${q?'q'+q.n:'test'}`;
+function side(g,on){return `<aside class="side ${g.toLowerCase()}"><div class="seg">${Object.keys(NM).map(k=>`<a href="#${k}"${k===g?' class="on"':''}>${k}</a>`).join('')}</div><button class="btn alt" id="more" type="button">章節目錄</button><div class="list">
+${units(g).map(u=>`<h4>${u.n}　${CAL.range(...u.w)}</h4>${u.mods.map(m=>`<a class="m${on===m[0]?' on':''}" href="#${g}-${m[0]}">${zh(g,m[0])}</a>`).join('')}${S[g]?.units[u.id]?.test?`<a class="m t${on===u.id?' on':''}" href="#${g}-${u.id}">小考與單元考</a>`:''}`).join('')}
+${HX(g).length?`<h4>Honors 多上的</h4>${HX(g).map(e=>`<a class="m${on===e.code?' on':''}" href="#${g}-${e.code}">${zh(g,e.code)}</a>`).join('')}`:''}</div></aside>`}
+const cards=(g,u,filter)=>{const d=S[g]?.units[u.id];if(!d)return '';const now=Math.floor(CAL.week);
+  const qs=d.quiz.filter(q=>!filter||q.mods.includes(filter));
+  return `<div class="papers">${qs.map(q=>`<a href="${paperHref(g,u,q)}"${q.w===now?' class="now"':''}><b>Quiz ${q.n}</b><br>${q.scope}<br><span class="mut sm">${CAL.range(q.w,q.w)}${q.w===now?'　本週':''}</span></a>`).join('')}${d.test?`<a class="test" href="${paperHref(g,u)}"><b>${d.test.name} Test</b><br>${d.test.scope}<br><span class="mut sm">${CAL.range(d.test.w,d.test.w)}</span></a>`:''}</div>`};
+const disc='<p class="mut sm disc">本站依公開課程自編的模擬題，不是學校考卷。</p>';
+function mod(g,c){const d=S[g]?.mods[c],u=uOf(g,c),o=order(g),i=o.indexOf(c);
+  if(!d)return `<h1>${zh(g,c)}</h1><p>這一章還在編寫。</p>`;
+  const nx=k=>k?`<a href="#${g}-${k}">${zh(g,k)}</a>`:'';
+  return `<p class="mut crumb">${NM[g]}　${u?`${u.n} ${u.t}　${CAL.range(...u.w)}`:'Honors'}</p><h1>${d.zh}</h1><p class="mut">${d.en}</p><p class="lead">${d.sum}</p>
+  <div class="jump">${d.les.map(l=>`<a href="#" data-j="l${l.n}">${l.n} ${l.zh}</a>`).join('')}<a href="#" data-j="err">容易錯的地方</a>${u&&S[g].units[u.id]?'<a href="#" data-j="quiz">小考與單元考</a>':''}${d.ext.length?'<a href="#" data-j="ext">延伸到 AMC</a>':''}</div>
+  <div class="voc">${d.voc.map(v=>`<span><b>${v[0]}</b> ${v[1]}</span>`).join('')}</div>
+  ${d.les.map(l=>`<section class="les" id="l${l.n}"><h2>${l.n} ${l.zh}<small>${l.en}</small></h2><ul>${l.pts.map(p=>p.startsWith('<svg')?`</ul>${p}<ul>`:`<li>${p}</li>`).join('')}</ul>${l.eg.map(e=>`<div class="eg"><div class="q">${e.q}</div><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>`).join('')}</section>`).join('')}
+  <h2 id="err">容易錯的地方</h2><ul class="err">${d.err.map(e=>`<li><span>${e[0]}</span><span>${e[1]}</span></li>`).join('')}</ul>
+  ${u&&S[g].units[u.id]?`<h2 id="quiz">小考與單元考</h2>${cards(g,u,c)}${disc}`:''}
+  ${d.ext.length?`<h2 id="ext">延伸到 AMC</h2>${d.ext.map(q=>`<div class="qa">${q.q}<details><summary>答案與想法</summary>${q.a}</details></div>`).join('')}`:''}
+  <div class="pn"><span>${i>0?'← '+nx(o[i-1]):''}</span><span>${i<o.length-1?nx(o[i+1])+' →':''}</span></div>`}
+const unitPage=(g,u)=>`<p class="mut crumb">${NM[g]}　${CAL.range(...u.w)}</p><h1>${u.n} 小考與單元考</h1><p>${u.t}：${u.mods.map(m=>`<a href="#${g}-${m[0]}">${zh(g,m[0])}</a>`).join('、')}</p>${cards(g,u)}${disc}`;
+function paper(g,u,k){const d=S[g].units[u.id],q=k==='test'?null:d.quiz.find(x=>'q'+x.n===k),p=q||d.test;if(!p)return '<h1>找不到這份考卷</h1>';
+  const tot=p.qs.reduce((s,x)=>s+x.p,0);let c='';
+  return `<p class="crumb"><a href="#${g}-${u.id}">← ${u.n} 小考與單元考</a></p><div class="tools"><button class="btn" id="ans" type="button">看答案</button><button class="btn alt" onclick="print()" type="button">列印</button></div>
+  <article class="paper"><div class="hd"><div><h1>${g} ${q?`${u.n.replace(/^U/,'Unit ').replace('Unit nit','Unit')} Quiz ${q.n}`:d.test.name+' Test'}</h1><span class="mut">Scope: ${p.scope}</span></div><div>Name: ____________________<br>Score: ______ / ${tot}</div></div>
+  ${p.qs.map((x,i)=>{let h='';if(x.c&&x.c!==c){c=x.c;h=`<h2 class="crit">${CR[c]}　(${p.qs.filter(y=>y.c===c).reduce((s,y)=>s+y.p,0)} points)</h2>`}return `${h}<div class="ques"><div class="p">/${x.p}</div><div><b>${i+1}.</b> ${x.q.replace(/^<p>/,'<span>').replace('</p>','</span>')}<div class="ans">${x.a}</div></div></div>`}).join('')}</article>
+  <p>複習重點：${(q?q.mods:u.mods.map(m=>m[0])).map(m=>`<a href="#${g}-${m}">${zh(g,m)}</a>`).join('、')}</p>${disc}`}
+const home=()=>`<h1>學習站</h1><p>每一章有重點、例題、容易錯的地方、每週小考和單元考，順序跟著康橋的公開課程。</p><div class="grades">${Object.keys(NM).map(g=>`<section class="${g.toLowerCase()}"><h3>${NM[g]}</h3>${units(g).map(u=>`<h4>${u.n}　${CAL.range(...u.w)}</h4>${u.mods.map(m=>`<a href="#${g}-${m[0]}">${zh(g,m[0])}</a>`).join('')}`).join('')}${HX(g).length?`<h4>Honors 多上的</h4>${HX(g).map(e=>`<a href="#${g}-${e.code}">${zh(g,e.code)}</a>`).join('')}`:''}</section>`).join('')}</div>`;
+let fit=()=>{};
+function show(){
+  const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^(G[789])(?:-(U[\d-]*\d)(?:-(q\d+|test))?|-(.+))?$/);let html,t='學習站';
+  if(!m){html=home()}else{const g=m[1],u=m[2]&&units(g).find(x=>x.id===m[2]);
+    const now=units(g).find(x=>CAL.week>=x.w[0]&&CAL.week<x.w[1]+1)||units(g)[0],c=m[4]||(!m[2]?now.mods[0][0]:'');
+    html=`<div class="wrap">${side(g,u?u.id:c)}<div class="${g.toLowerCase()}">${u?(m[3]?paper(g,u,m[3]):unitPage(g,u)):mod(g,c)}</div></div>`;t=c?zh(g,c):h}
+  $('#main').innerHTML=html;document.title=t+'｜數學教學網頁';setTab('study');scrollTo(0,0);
+  const s=$('.side'),on=$('.side a.on.m');if(on&&s)s.scrollTop=on.offsetTop-s.clientHeight/2;
+  fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(x=>{if(x.offsetParent&&x.getBoundingClientRect().width>x.closest('.sub>span,p,li,td,th,h2,h3,div').clientWidth)x.classList.add('w')});
+  if(window.MathJax?.typesetPromise)MathJax.typesetPromise([$('#main')]).then(fit).catch(()=>{});
+}
+addEventListener('hashchange',show);
+document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j){e.preventDefault();const el=document.getElementById(j.dataset.j);scrollTo({top:el.getBoundingClientRect().top+scrollY-$('header.top').offsetHeight-14,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  if(e.target.id==='ans'){const on=$('.paper').classList.toggle('show');e.target.textContent=on?'收起答案':'看答案';fit()}
+  if(e.target.id==='more')$('.side').classList.toggle('open')});
+if(window.MathJax?.startup?.promise)MathJax.startup.promise.then(show,show);else show();
+}
+</script>
+</body>
+</html>

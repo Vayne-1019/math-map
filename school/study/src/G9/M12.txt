@@ -1,0 +1,63 @@
+# M12 | Similarity | 相似
+> 形狀相同、大小可以不同的圖形。學完能用變換或 AA 證明相似，用比例求長度，也能解直角三角形裡的高和股。
+@voc
+similar figures | 相似圖形
+dilation | 伸縮（縮放）
+scale factor | 比例因子
+AA similarity | AA 相似
+Triangle Proportionality Theorem | 三角形比例線段定理
+geometric mean | 幾何平均數（比例中項）
+altitude | 高
+@les 12.1 | Use Transformations to Prove Figures Are Similar | 用變換證明相似
+- 一連串平移、旋轉、鏡射、伸縮能把一個圖形變成另一個，兩圖就相似。
+- 對應角相等，對應邊成同一個比 $k$。
+- 長度乘 $k$，周長乘 $k$，面積乘 $k^2$。
+%fig win -1 7 -1 5; poly 1 1 3 1 1 2; poly 2 2 6 2 2 4 fill
+? $\triangle ABC$ 頂點 $(1,1)$、$(3,1)$、$(1,2)$，以原點為中心放大 $2$ 倍。寫出像的頂點，並比較面積。
+= 坐標各乘 $2$：$(2,2)$、$(6,2)$、$(2,4)$
+= 原面積 $\dfrac12\cdot2\cdot1=1$，新面積 $\dfrac12\cdot4\cdot2=4$
+= 面積是原來的 $2^2=4$ 倍。
+~ R(1,2)*4*2 == 4*(R(1,2)*2*1)
+@les 12.2 | Develop AA Triangle Similarity | AA 相似
+- 兩個角對應相等，兩個三角形就相似（第三個角自動相等）。
+- 寫 $\triangle ABC\sim\triangle DEF$ 時，頂點順序就是對應關係。
+- 常見圖形：平行線截出的小三角形、共用一個角、對頂角。
+? 身高 $1.6$ 公尺的人影長 $2$ 公尺，同時一棵樹影長 $15$ 公尺。樹高多少？
+= 陽光平行，兩個直角三角形有兩組角相等，AA 相似
+= $\dfrac{h}{15}=\dfrac{1.6}{2}$
+= $h=12$ 公尺
+~ solve(Eq(x/15,R(16,10)/2),x) == [12]
+@les 12.3 | Develop and Prove Triangle Proportionality | 比例線段定理
+- 平行一邊的直線，把另外兩邊截成相同比例：$DE\parallel BC$ 則 $\dfrac{AD}{DB}=\dfrac{AE}{EC}$。
+- 反過來也成立：兩邊截成相同比例，直線就平行第三邊。
+- 求平行線本身的長度要用整邊：$\dfrac{DE}{BC}=\dfrac{AD}{AB}$，不是 $\dfrac{AD}{DB}$。
+%fig win -1 10 -1 7 noaxes equal; poly 3 6 0 0 9 0; seg 1 2 7 2; txt 3 6.5 "A"; txt -0.4 -0.4 "B"; txt 9.4 -0.4 "C"; txt 0.4 2.2 "D"; txt 7.6 2.2 "E"
+? 圖中 $DE\parallel BC$，$AD=8$，$DB=4$，$BC=18$。求 $DE$。
+= $AB=12$，相似比 $\dfrac{AD}{AB}=\dfrac23$
+= $DE=18\cdot\dfrac23=12$
+~ 18*R(8,8+4) == 12
+@les 12.4 | Apply Similarity in Right Triangles | 直角三角形中的相似
+- 直角三角形斜邊上的高，分出的兩個小三角形和原三角形三者互相相似。
+- 高的平方等於斜邊兩段的乘積：$h^2=pq$。
+- 每一股的平方等於它在斜邊上那一段乘整條斜邊：$a^2=pc$。
+%fig win -1 14 -1.5 7 noaxes equal; poly 0 0 13 0 4 6; seg 4 0 4 6; right 4 0 0; right 4 6 236.31; txt -0.5 -0.5 "A"; txt 13.5 -0.5 "B"; txt 4 6.6 "C"; txt 4 -0.7 "D"
+? 圖中 $AD=4$，$DB=9$。求 $CD$ 和 $AC$。
+= $CD^2=4\cdot9=36$，$CD=6$
+= $AC^2=AD\cdot AB=4\cdot13=52$
+= $AC=2\sqrt{13}$
+~ sqrt(4*9) == 6 and sqrt(4*13) == 2*sqrt(13)
+@err
+- 對應邊配錯 => 照相似敘述的字母順序一一對應
+- 用 $\dfrac{AD}{DB}$ 求 $DE$ => 小三角形比大三角形要用 $\dfrac{AD}{AB}$
+- 面積比直接用邊長比 => 面積比是邊長比的平方
+- $h^2=pq$ 寫成 $h=pq$ => 高是兩段的幾何平均數 $\sqrt{pq}$
+@ext
+#0 $\triangle ABC$ 中 $AB=6$，$AC=9$，$BC=10$，$\angle A$ 的平分線交 $BC$ 於 $D$。求 $BD$。
+! 角平分線分對邊的比等於兩鄰邊比：$BD:DC=6:9=2:3$，所以 $BD=4$。
+~ 10*R(6,6+9) == 4
+#0 一條平行底邊的直線把三角形面積平分。它到頂點的距離是整個高的幾倍？
+! 上方小三角形和原三角形相似，面積比 $1:2$，邊長比 $1:\sqrt2$，所以是 $\dfrac{\sqrt2}{2}$ 倍。
+~ (sqrt(2)/2)**2 == R(1,2)
+#0 梯形兩底是 $4$ 和 $9$，一條平行底邊的線段把它分成兩個相似的梯形。這條線段多長？
+! 設長 $x$。兩個梯形相似，上下底對應：$\dfrac4x=\dfrac x9$，$x=6$。
+~ solve(Eq(x**2,4*9),x) == [-6,6]

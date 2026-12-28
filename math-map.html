@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>競賽數學地圖</title>
+<title>數學教學網頁</title>
 <meta name="claude:search" content="給台灣數學教育圈的競賽數學知識平台，把代數、數論、組合、幾何整理成可點選的單元地圖。讀者可以依單元、競賽教程逐講、AMC 課程或考卷年份找題，展開補充步驟與詳解，並在畫板上畫點、線、圓量角度。深色介面、數學式以 MathJax 排版，類似線上教科書與題庫。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
   --dA: #8aa6ff; --dN: #c49af0; --dC: #5fd0b0; --dG: #f0956c;
   --tC: #8fbfa0; --tB: #79aef0; --tA: #e8b25a; --tS: #f07a90; color-scheme: dark }
 
-body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.75; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.75; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -52,6 +52,10 @@ h1 { font-size: 1.9rem; } h2 { font-size: 1.4rem; } h3 { font-size: 1.1rem; }
 .nav { display: flex; gap: 4px 14px; flex-wrap: wrap; font-size: .95rem; }
 .nav a { color: var(--muted); padding: 2px 0; }
 .nav a.on { color: var(--fg); font-weight: 700; border-bottom: 2px solid var(--accent); }
+/* 第一列是全站主選單（和 school/index.html 相同），第二列是競賽數學的分頁 */
+.nav.site { font-size: 1.02rem; }
+.nav.site a { color: var(--fg); }
+.nav.sub { flex-basis: 100%; }
 
 main { max-width: 920px; margin: 0 auto; padding-block: 24px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -82,6 +86,17 @@ mjx-container.mwide { display: block; max-width: 100%; overflow-x: auto; overflo
 .door .k { font-size: .78rem; letter-spacing: .12em; color: var(--muted); }
 .door h2 { font-size: 1.5rem; }
 .door.off { opacity: .7; }
+/* 總入口的三大塊：每塊是一組連結，不是單一連結 */
+.gate { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border-radius: 12px; border: 1px solid var(--line); border-top: 4px solid var(--dc); background: var(--surface); }
+.gate p { margin: 0; color: var(--muted); font-size: .95rem; }
+.gate ul { list-style: none; margin: 0; padding: 0; }
+.gate li { border-top: 1px solid var(--line); }
+.gate li a { display: block; padding: 9px 0; }
+@media (min-width: 880px) { /* 三塊共用同一組列高，分隔線才會對齊 */
+  .doors:has(.gate) { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 0 16px; }
+  .gate { display: grid; grid-row: span 8; grid-template-rows: subgrid; gap: 0; align-content: start; }
+  .gate ul { display: contents; }
+  .gate p { padding: 6px 0 14px; } }
 .stats { display: flex; gap: 8px 24px; flex-wrap: wrap; color: var(--muted); font-size: .92rem; }
 .stats b { color: var(--fg); font-variant-numeric: tabular-nums; }
 
@@ -315,13 +330,21 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 </style>
 
 <header class="bar"><div class="bar-in">
-  <a class="brand" href="#home">競賽數學地圖</a>
-  <nav class="nav" id="nav">
+  <a class="brand" href="#home">數學教學網頁</a>
+  <nav class="nav site" id="site" aria-label="主選單">
+    <a href="#map" class="on">競賽數學</a>
+    <a href="school/index.html#intl">國際學校</a>
+    <a href="school/index.html#tw">國內學校</a>
+    <a href="school/study.html">學習站</a>
+    <a href="school/index.html#calendar">競賽日曆</a>
+  </nav>
+  <nav class="nav sub" id="nav" aria-label="競賽數學">
     <a href="#map" data-k="map">單元地圖</a>
     <a href="#books" data-k="books">書本</a>
     <a href="#amc" data-k="amc">AMC 課程</a>
     <a href="#problems" data-k="problems">題庫</a>
     <a href="#exams" data-k="exams">依考卷</a>
+    <a href="school/index.html#contest">AMC 8 與學校對照</a>
     <a href="#board" data-k="board">畫板</a>
     <a href="#sources" data-k="sources">資料來源</a>
   </nav>
@@ -957,20 +980,22 @@ const tpl = id => { const t = document.getElementById(id); return t ? t.innerHTM
 function viewHome() {
   const nUnits = Object.keys(UNITS).length, nCls = Object.keys(CLASSES).length;
   return `
-  <div><h1>競賽數學地圖</h1>
-  <p class="lead">把散落在書籍與講義裡的競賽數學，整理成可以自己找路的地圖：每個單元補上思路，每道題標出處、分難度，一題多解互相連結。</p></div>
+  <div><h1>數學教學網頁</h1>
+  <p class="lead">競賽、國際學校、國內學校的數學，從這裡進。</p></div>
   ${resumeBox()}
   <div class="doors">
-    <a class="door" href="#books"><span class="k">競賽站 · 書本</span><h2>競賽教程</h2>
-      <span>《初中數學競賽教程》《高中數學競賽教程》逐講解壓縮：補步驟、補圖，解答預設收起。</span><span>進入書本 →</span></a>
-    <a class="door" href="#map"><span class="k">競賽站</span><h2>競賽數學</h2>
-      <span>代數、數論、組合、幾何四大領域，難度從 AMC 到 IMO。</span><span>進入單元地圖 →</span></a>
-    <a class="door off" href="#basic"><span class="k">基礎站 · 規劃中</span><h2>數學入門</h2>
-      <span>給一般大眾的重點圖卡，例如指數律、科學記號。</span><span>查看規劃 →</span></a>
+    <section class="gate" style="--dc:var(--dA)"><h2><a href="#map">競賽數學</a></h2><p>代數、數論、組合、幾何，從 AMC 8 到 IMO。</p>
+      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="#amc">AMC 10／12 課程</a></li><li><a href="school/index.html#contest">AMC 8 與學校對照</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">競賽日曆</a></li></ul></section>
+    <section class="gate" style="--dc:var(--dG)"><h2><a href="school/index.html#intl">國際學校</a></h2><p>學校現在上到哪裡，每章重點與模擬考。</p>
+      <ul><li><a href="school/index.html#intl">全年進度總覽</a></li><li><a href="school/study.html">G7 到 G9 學習站</a></li><li><a href="school/index.html#G10">康橋 G10 到 G12</a></li><li><a href="school/index.html#AP">AP 微積分 AB／BC</a></li><li><a href="school/index.html#us">台北美國學校</a></li></ul></section>
+    <section class="gate" style="--dc:var(--dC)"><h2><a href="school/index.html#tw">國內學校</a></h2><p>國中六冊章節、段考範圍、各校進度。</p>
+      <ul><li><a href="school/index.html#tw">國中六冊章節</a></li><li><a href="school/index.html#fuhsing">復興段考範圍</a></li><li><a href="school/index.html#schools">各校進度比較</a></li></ul></section>
   </div>
+  <h2>競賽數學怎麼用</h2>
+  <p class="lead" style="margin-top:-16px">把散落在書籍與講義裡的競賽數學，整理成可以自己找路的地圖：每個單元補上思路，每道題標出處、分難度，一題多解互相連結。</p>
   <div class="stats"><span><b>4</b> 領域</span><span><b>${nCls}</b> 大類</span><span><b>${nUnits}</b> 單元</span>
     <span>示範版：<b>${HAS_CONTENT.size}</b> 個單元有內容、<b>${PROBLEMS.length}</b> 道題</span></div>
-  <div class="panel prose"><h3>怎麼用</h3>
+  <div class="panel prose">
   <ul><li><b>從單元找</b>：在<a href="#map">單元地圖</a>點開一個單元，讀觀念與思路，底下列出用到它的題目，依難度排好。</li>
   <li><b>跟著課程走</b>：<a href="#amc">AMC 課程</a>依 AMC 10／12 講義的章節編排，每章連回對應單元，題目附中譯與答案。</li>
   <li><b>從題庫找</b>：<a href="#problems">題庫</a>依領域列出有詳解的題目，可以用難度和階段篩選。</li>
@@ -1135,7 +1160,7 @@ function viewBoard() {
 }
 
 function viewSources() {
-  return `<div><h1>資料來源</h1><p class="lead">題目一律標原始競賽與資料來源，詳解由本站重寫。下表也是之後擴充題庫的抓取清單。</p></div>
+  return `<div><h1>資料來源</h1><p class="lead">題目一律標原始競賽與資料來源，詳解由本站重寫。下表也是之後擴充題庫的抓取清單。學校進度與課綱的來源另列在<a href="school/index.html#sources">學校資料來源</a>。</p></div>
   <section class="panel"><div class="tablewrap"><table class="rate"><thead><tr><th>來源</th><th>內容</th><th>抓取方式</th><th>狀態</th></tr></thead><tbody>
     <tr><td><a href="https://www.imo-official.org/problems/2008/" target="_blank" rel="noopener">IMO 官網</a></td><td>1959–2026 歷屆題目（1980 停辦）；繁中版 2006 起；預選題（Shortlist，含解答）2006–2025；正式賽無官方解答</td><td>PDF <span class="mono">/assets/documents/problems/年份/年份_eng.pdf</span>（繁中 <span class="mono">_cht</span>），預選題 <span class="mono">IMO年份SL.pdf</span></td><td>已入庫 67 屆 404 題（英文原文，待核對）</td></tr>
     <tr><td><a href="https://apmo-official.org/problems" target="_blank" rel="noopener">APMO 官網</a></td><td>1989–2026 歷屆題目與官方解答</td><td>PDF <span class="mono">/static/problems/apmo年份_prb.pdf</span>、<span class="mono">/static/solutions/apmo年份_sol.pdf</span></td><td>已入庫 38 屆 190 題（英文原文，待核對）</td></tr>
@@ -1675,6 +1700,7 @@ function learnStrip(root) {
 if (BOOK_SITE) {
   document.title = '競賽學習站';
   document.querySelector('.brand').textContent = '競賽學習站';
+  document.getElementById('site').remove();
   document.getElementById('nav').innerHTML = '<a href="#books" data-k="books">書本</a><a href="#book-cz" data-k="cz">初中教程</a><a href="#book-gz" data-k="gz">高中教程</a><a href="#book-ys" data-k="ys">排容專欄</a><a href="#book-tk" data-k="tk">圖論入門</a><a href="#amc" data-k="amc">AMC 講義</a>';
 }
 function route(keep) {
@@ -1703,6 +1729,7 @@ function route(keep) {
   app.innerHTML = html;
   if (BOOK_SITE && /^book-(cz|gz|ys|tk)/.test(h)) key = h.slice(5, 7);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
+  document.querySelector('#site a')?.classList.toggle('on', !['home', '', 'basic'].includes(key));
   if (keep !== true) window.scrollTo(0, 0);
   addStudyButtons(app);
   if (BOOK_SITE) learnStrip(app);

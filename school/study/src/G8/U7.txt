@@ -1,0 +1,176 @@
+@quiz 1 | 29 | 15.1 | M15
+#15 Simplify.
+(a) $x^4\cdot x^5$
+(b) $(y^3)^4$
+(c) $(2m)^5$
+! (a) $x^9$
+! (b) $y^{12}$
+! (c) $32m^5$
+~ expand(x**4*x**5 - x**9) == 0
+~ expand((y**3)**4 - y**12) == 0 and expand((2*m)**5 - 32*m**5) == 0
+#15 Simplify. Show work.
+(a) $(5p^2)(-7p^6)$
+(b) $(-4ab^2)(-2a^3b)$
+! (a) $-35p^8$
+! (b) $8a^4b^3$
+~ expand((5*p**2)*(-7*p**6) + 35*p**8) == 0
+~ expand((-4*a*b**2)*(-2*a**3*b) - 8*a**4*b**3) == 0
+#15 Simplify.
+$$(-2k^2)^3\,(3k)^2$$
+! $(-8k^6)(9k^2)=-72k^8$
+~ expand((-2*k**2)**3*(3*k)**2 + 72*k**8) == 0
+#15 Determine the missing monomial.
+(a) $(6x^3)\cdot\square=42x^{10}$
+(b) $(\square)^2=81y^8$, where the coefficient is positive.
+! (a) $7x^7$
+! (b) $9y^4$
+~ expand(6*x**3*7*x**7 - 42*x**10) == 0
+~ expand((9*y**4)**2 - 81*y**8) == 0
+#20 A rectangle has length $6t^3$ cm and width $4t^2$ cm.
+(a) Write its area as a monomial.
+(b) Determine the area when $t=2$.
+(c) The length is doubled and the width is tripled. Determine how many times as large the new area is, and justify.
+! (a) $24t^5$ cm$^2$
+! (b) $24(32)=768$ cm$^2$
+! (c) $6$ times, because $(2\cdot6t^3)(3\cdot4t^2)=6\cdot24t^5$.
+~ expand(6*t**3*4*t**2 - 24*t**5) == 0 and 24*2**5 == 768
+~ expand(12*t**3*12*t**2 - 6*24*t**5) == 0
+#20 A cube has edge length $3n^2$.
+(a) Write its volume.
+(b) Write its total surface area.
+(c) A student says doubling $n$ makes the volume $2$ times as large. Determine the correct factor and explain.
+! (a) $(3n^2)^3=27n^6$
+! (b) $6(3n^2)^2=54n^4$
+! (c) $27(2n)^6=64\cdot27n^6$, so $64$ times. The exponent $6$ applies to the factor $2$.
+~ expand((3*n**2)**3 - 27*n**6) == 0 and expand(6*(3*n**2)**2 - 54*n**4) == 0
+~ expand(27*(2*n)**6 - 64*27*n**6) == 0
+@quiz 2 | 30 | 15.2-15.3 | M15
+#15 Expand.
+(a) $4x(2x^2-3x+5)$
+(b) $-2a(a-7)$
+! (a) $8x^3-12x^2+20x$
+! (b) $-2a^2+14a$
+~ expand(4*x*(2*x**2-3*x+5) - (8*x**3-12*x**2+20*x)) == 0 and expand(-2*a*(a-7) - (-2*a**2+14*a)) == 0
+#15 Expand and simplify. Show work.
+$$(2x+5)(x-3)$$
+! $2x^2-6x+5x-15=2x^2-x-15$
+~ expand((2*x+5)*(x-3) - (2*x**2-x-15)) == 0
+#15 Expand using a special product.
+(a) $(x+7)^2$
+(b) $(2y-3)(2y+3)$
+! (a) $x^2+14x+49$
+! (b) $4y^2-9$
+~ expand((x+7)**2 - (x**2+14*x+49)) == 0 and expand((2*y-3)*(2*y+3) - (4*y**2-9)) == 0
+#15 Expand and simplify.
+$$(m+4)(m^2-2m+3)$$
+! $m^3-2m^2+3m+4m^2-8m+12=m^3+2m^2-5m+12$
+~ expand((m+4)*(m**2-2*m+3) - (m**3+2*m**2-5*m+12)) == 0
+#20 A photo is $x+6$ cm long and $x$ cm wide. A frame $2$ cm wide goes all around it.
+%fig win -1 13 -1 10 noaxes equal; poly 0 0 12 0 12 9 0 9; poly 2 2 10 2 10 7 2 7 fill; txt 6 4.5 "photo"; txt 6 2.6 "x + 6"; txt 9.2 4.5 "x"; txt 1 4.5 "2"; txt 11 4.5 "2"
+(a) Write the outer length and width.
+(b) Write the total area in standard form.
+(c) Write the area of the frame only and determine it when $x=10$.
+! (a) Length $x+10$, width $x+4$.
+! (b) $(x+10)(x+4)=x^2+14x+40$
+! (c) $x^2+14x+40-x(x+6)=8x+40$, which is $120$ cm$^2$.
+~ expand((x+6+4)*(x+4) - x*(x+6) - (8*x+40)) == 0 and 8*10+40 == 120
+#20 Use special products.
+(a) Calculate $31^2$ by writing it as $(30+1)^2$.
+(b) Calculate $64\times56$.
+(c) Explain why $(n+1)^2-n^2$ is always odd when $n$ is a whole number.
+! (a) $900+60+1=961$
+! (b) $(60+4)(60-4)=3600-16=3584$
+! (c) It equals $2n+1$, one more than an even number.
+~ (30+1)**2 == 961 and 64*56 == 3584
+~ expand((n+1)**2-n**2 - (2*n+1)) == 0
+@quiz 3 | 31 | 16.1-16.2 | M16
+#15 Add. Write the answer in standard form.
+$$(4y^2+7-3y)+(2y-9y^2+1)$$
+! $-5y^2-y+8$
+~ expand((4*y**2+7-3*y)+(2*y-9*y**2+1) - (-5*y**2-y+8)) == 0
+#15 Subtract. Show work.
+$$(8a^3-2a+6)-(3a^3+5a^2-4a-1)$$
+! $8a^3-2a+6-3a^3-5a^2+4a+1=5a^3-5a^2+2a+7$
+~ expand((8*a**3-2*a+6)-(3*a**3+5*a**2-4*a-1) - (5*a**3-5*a**2+2*a+7)) == 0
+#15 Determine the polynomial that must be added to $x^2-4x+9$ to get $3x^2+x+2$.
+! $(3x^2+x+2)-(x^2-4x+9)=2x^2+5x-7$
+~ expand((x**2-4*x+9)+(2*x**2+5*x-7) - (3*x**2+x+2)) == 0
+#15 A triangle has sides $2x+1$, $3x-2$ and $x+5$.
+(a) Write the perimeter.
+(b) Determine the perimeter when $x=4$.
+! (a) $6x+4$
+! (b) $28$
+~ expand((2*x+1)+(3*x-2)+(x+5) - (6*x+4)) == 0 and 6*4+4 == 28
+#20 A square garden has side $2x+3$ m. A square pond of side $x$ m is dug inside it.
+(a) Write the area of the garden and of the pond.
+(b) Write the area of grass that remains, in standard form.
+(c) Determine the grass area when $x=5$.
+! (a) $4x^2+12x+9$ and $x^2$
+! (b) $3x^2+12x+9$
+! (c) $75+60+9=144$ m$^2$
+~ expand((2*x+3)**2 - x**2 - (3*x**2+12*x+9)) == 0 and (2*5+3)**2-5**2 == 144
+#20 A club sells $n$ calendars. The revenue is $15n-0.05n^2$ dollars and the cost is $120+4n$ dollars.
+(a) Write a polynomial for the profit.
+(b) Determine the profit for $n=60$.
+(c) Determine whether selling $10$ calendars makes a profit. Explain.
+! (a) $-0.05n^2+11n-120$
+! (b) $-180+660-120=360$, so \$360.
+! (c) No. The value is $-5+110-120=-15$, a loss of \$15.
+~ expand((15*n-R(5,100)*n**2)-(120+4*n) - (-R(1,20)*n**2+11*n-120)) == 0
+~ -R(1,20)*60**2+11*60-120 == 360 and -R(1,20)*10**2+11*10-120 == -15
+@test Unit 7 | 32 | 15.1-16.2 | A
+@crit A
+#4 Simplify $7w^3\cdot 5w^4$.
+! $35w^7$
+~ expand(7*w**3*5*w**4 - 35*w**7) == 0
+#4 Simplify $(-5c^4d)^2$.
+! $25c^8d^2$
+~ expand((-5*c**4*d)**2 - 25*c**8*d**2) == 0
+#6 Simplify $(4x^2)^2\cdot(-x^3)$.
+! $16x^4\cdot(-x^3)=-16x^7$
+~ expand((4*x**2)**2*(-x**3) + 16*x**7) == 0
+#4 Add $(x^2+9x-2)+(5x^2-x+2)$.
+! $6x^2+8x$
+~ expand((x**2+9*x-2)+(5*x**2-x+2) - (6*x**2+8*x)) == 0
+#6 Subtract $(2n^2-7)-(6n^2-3n+4)$.
+! $-4n^2+3n-11$
+~ expand((2*n**2-7)-(6*n**2-3*n+4) - (-4*n**2+3*n-11)) == 0
+#6 Expand $-3y^2(2y^2+y-4)$.
+! $-6y^4-3y^3+12y^2$
+~ expand(-3*y**2*(2*y**2+y-4) - (-6*y**4-3*y**3+12*y**2)) == 0
+#6 Expand $(x-8)(x+5)$.
+! $x^2-3x-40$
+~ expand((x-8)*(x+5) - (x**2-3*x-40)) == 0
+#6 Expand $(5a-2)^2$.
+! $25a^2-20a+4$
+~ expand((5*a-2)**2 - (25*a**2-20*a+4)) == 0
+#6 Expand $(3k+7)(3k-7)$.
+! $9k^2-49$
+~ expand((3*k+7)*(3*k-7) - (9*k**2-49)) == 0
+#8 Expand and simplify $(2x-1)(x^2+4x-5)$.
+! $2x^3+8x^2-10x-x^2-4x+5=2x^3+7x^2-14x+5$
+~ expand((2*x-1)*(x**2+4*x-5) - (2*x**3+7*x**2-14*x+5)) == 0
+#8 Simplify $(x+6)^2-(x-6)^2$. Show work.
+! $(x^2+12x+36)-(x^2-12x+36)=24x$
+~ expand((x+6)**2-(x-6)**2 - 24*x) == 0
+#10 Determine the values of $p$ and $q$ if $(x+p)(x-4)=x^2+3x+q$ for all $x$.
+! $(x+p)(x-4)=x^2+(p-4)x-4p$
+! $p-4=3$, so $p=7$ and $q=-28$.
+~ solve(Poly((x+p)*(x-4)-(x**2+3*x+k),x).coeffs(),[p,k]) == {p:7,k:-28}
+#12 A trapezoid has parallel sides $x+2$ and $3x+4$, and height $2x$.
+(a) Write its area as a polynomial in standard form.
+(b) Determine the area when $x=3$.
+(c) A rectangle has width $2x$ and the same area. Determine its length.
+! (a) $\dfrac12\cdot2x\cdot(4x+6)=4x^2+6x$
+! (b) $36+18=54$
+! (c) $\dfrac{4x^2+6x}{2x}=2x+3$
+~ expand(R(1,2)*((x+2)+(3*x+4))*(2*x) - (4*x**2+6*x)) == 0 and 4*3**2+6*3 == 54
+~ expand((2*x)*(2*x+3) - (4*x**2+6*x)) == 0
+#14 A box with no lid is made from a square sheet of side $20$ cm by cutting a square of side $x$ cm from each corner and folding up the sides.
+(a) Write the side length of the base and the volume in standard form.
+(b) Determine the volume when $x=3$.
+(c) Explain why $x$ must be less than $10$.
+! (a) Base side $20-2x$. $V=x(20-2x)^2=4x^3-80x^2+400x$
+! (b) $3\times14^2=588$ cm$^3$
+! (c) If $x\ge10$, then $20-2x\le0$ and there is no base.
+~ expand(x*(20-2*x)**2 - (4*x**3-80*x**2+400*x)) == 0 and 3*(20-6)**2 == 588

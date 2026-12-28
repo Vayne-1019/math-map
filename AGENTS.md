@@ -40,7 +40,12 @@
 
 | 位置 | 內容 |
 |---|---|
-| `math-map.html` | 網站本體（單元地圖、書本、AMC 課程、依考卷、畫板）。`index.html` 轉到這裡 |
+| `math-map.html` | 網站本體（單元地圖、書本、AMC 課程、依考卷、畫板）。`index.html` 轉到這裡；`#home` 是全站唯一的總入口 |
+| `school/index.html` | 進度總覽，給家長看：各校什麼時間上什麼、競賽日曆。資料在 `hub/*.js`。不放出卷方式、學費、給老師看的字眼；推估的進度要標明 |
+| `school/study.html` | 學習站：G7–G9 逐章重點、每週小考、單元考、延伸到 AMC。進度總覽只列標題，點了連到這裡 |
+| `school/study/src/<G7\|G8\|G9>/*.txt` | 學習站來源，一章一檔、一單元一檔，格式見 `docs/學習站編寫規範.md`；`school/study/*.js` 是建置產物 |
+| `school/nav.js`、`school/site.css` | `school/` 兩頁共用的選單與樣式。選單和 `math-map.html` 相同，改一邊要同步改另一邊 |
+| `school/materials/` | AMC 8 講義，改寫自歷屆題目；使用者確認前只留本機，不要 commit |
 | `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |
 | `data/books/<cz\|gz>/L<NN>.txt` | 書本入口：初中／高中教程逐講重寫 |
 | `data/units/<單元>/<book>-L<NN>.txt` | 單元入口：消化後的重點圖卡 |
@@ -63,7 +68,8 @@ Python 一律加 `-I`。改了來源檔就重建對應產物，並和來源一�
 | `data/amc_zh/` | `python -I tools/build_amc_course.py` |
 | `data/bank_zh/` | `python -I tools/build_bank_zh.py` |
 | `data/curriculum.txt` | `python -I tools/build_curriculum.py` |
-| 任何 `books/`、`bank/`、`amc/course.js`、`curric.js`、`board.js` 有變動 | `python -I tools/stamp.py`（更新 `math-map.html` 裡的版本號，否則瀏覽器會沿用舊快取；`build_books.py` 結束時會自動跑） |
+| `school/study/src/` | `python -I tools/build_study.py`（單檔檢查加 `--check <檔案>`），再 `python -I tools/stamp.py` |
+| 任何 `books/`、`bank/`、`amc/course.js`、`curric.js`、`board.js`、`school/` 的 js 有變動 | `python -I tools/stamp.py`（更新 `math-map.html` 與 `school/` 兩頁的版本號，否則瀏覽器會沿用舊快取；`build_books.py` 結束時會自動跑） |
 | IMO／APMO 原題 | `ext.py` → `parse_imo.py`／`parse_apmo.py` → `build_bank.py` |
 | AMC 講義重抽 | `parse_amc_book.py` → `amc_figs.py` → `build_amc_course.py` |
 | OCR | `render_pages.py` → `ocr_win.ps1` → `ocr_clean.py` |

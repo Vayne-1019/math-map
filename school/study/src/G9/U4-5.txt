@@ -1,0 +1,336 @@
+@quiz 1 | 11 | 7.1-7.2 | M7
+#15 The two triangles are congruent, and matching tick marks show equal sides. Write a congruence statement and list the three pairs of corresponding angles.
+%fig win -1 11 -1 4 noaxes equal; poly 0 0 4 0 1 3; poly 10 0 6 0 9 3; txt -0.4 -0.4 "A"; txt 4.2 -0.4 "B"; txt 1 3.4 "C"; txt 10.4 -0.4 "D"; txt 5.8 -0.4 "E"; txt 9 3.4 "F"; tick 0 0 4 0 1; tick 10 0 6 0 1; tick 0 0 1 3 2; tick 10 0 9 3 2; tick 4 0 1 3 3; tick 6 0 9 3 3
+! $\triangle ABC\cong\triangle DEF$; $\angle A\cong\angle D$, $\angle B\cong\angle E$, $\angle C\cong\angle F$.
+~ Point(0,0).distance(Point(1,3)) == Point(10,0).distance(Point(9,3)) and Point(4,0).distance(Point(1,3)) == Point(6,0).distance(Point(9,3))
+#15 $\triangle ABC\cong\triangle DEF$, $m\angle A=52^\circ$ and $m\angle B=71^\circ$. Determine $m\angle F$.
+! $\angle F$ corresponds to $\angle C$: $180-52-71=57$, so $m\angle F=57^\circ$.
+~ 180-52-71 == 57
+#15 $ABCD\cong PQRS$. $AB=2x+3$, $PQ=17$, $m\angle C=(5y)^\circ$ and $m\angle R=110^\circ$. Determine $x$ and $y$.
+! $2x+3=17$, so $x=7$. $5y=110$, so $y=22$.
+~ solve(Eq(2*x+3,17),x) == [7] and solve(Eq(5*y,110),y) == [22]
+#15 Determine whether each statement is true or false. If false, give a counterexample.
+(a) Congruent figures have equal areas.
+(b) Rectangles with equal areas are congruent.
+! (a) True.
+! (b) False. A $2$ by $6$ and a $3$ by $4$ rectangle both have area $12$ but are not congruent.
+~ 2*6 == 3*4 and {2,6} != {3,4}
+#20 $\triangle JKL\cong\triangle MNP$. $JK=3x-2$, $MN=x+10$, $KL=x+5$ and $JL=2x$. (Figure not to scale.)
+%fig win -1 37 -2 11 noaxes equal; poly 0 0 16 0 8.7 8.2; poly 20 0 36 0 28.7 8.2; txt -0.7 -1.2 "J"; txt 16 -1.2 "K"; txt 8.7 9.5 "L"; txt 20 -1.2 "M"; txt 36 -1.2 "N"; txt 28.7 9.5 "P"
+(a) Determine $x$.
+(b) Determine all three side lengths of $\triangle JKL$.
+(c) Determine the perimeter of $\triangle MNP$.
+! (a) $3x-2=x+10$, so $x=6$.
+! (b) $JK=16$, $KL=11$, $JL=12$
+! (c) $39$
+~ solve(Eq(3*x-2,x+10),x) == [6]
+~ (3*6-2)+(6+5)+2*6 == 39
+#20 Given: $\angle A\cong\angle D$ and $\angle B\cong\angle E$. Prove: $\angle C\cong\angle F$ (Third Angles Theorem).
+%fig win -1 11 -1 4 noaxes equal; poly 0 0 4 0 1 3; poly 6 0 10 0 7 3; txt -0.4 -0.4 "A"; txt 4.2 -0.4 "B"; txt 1 3.4 "C"; txt 5.6 -0.4 "D"; txt 10.2 -0.4 "E"; txt 7 3.4 "F"
+%table Statements | Reasons
+%table 1. $\angle A\cong\angle D$, $\angle B\cong\angle E$ | ______
+%table 2. $m\angle A+m\angle B+m\angle C=180^\circ$ | ______
+%table 3. ______ | Triangle Sum Theorem
+%table 4. $m\angle C=m\angle F$ | ______
+! %table Statements | Reasons
+! %table 1. $\angle A\cong\angle D$, $\angle B\cong\angle E$ | Given
+! %table 2. $m\angle A+m\angle B+m\angle C=180^\circ$ | Triangle Sum Theorem
+! %table 3. $m\angle D+m\angle E+m\angle F=180^\circ$ | Triangle Sum Theorem
+! %table 4. $m\angle C=m\angle F$ | Substitution and Subtraction Property of Equality
+~ solve([Eq(a+b+c,180),Eq(a+b+d,180)],[c,d],dict=True)[0][c] - solve([Eq(a+b+c,180),Eq(a+b+d,180)],[c,d],dict=True)[0][d] == 0
+@quiz 2 | 12 | 7.3-8.1 | M7 M8
+#15 Describe one rigid motion that maps $\triangle ABC$ to $\triangle DEF$.
+%fig win -1 5 -5 5 equal; poly 1 1 3 1 1 4; poly 1 -1 3 -1 1 -4; pt 1 1 "A"; pt 3 1 "B"; pt 1 4 "C"; pt 1 -1 "D"; pt 3 -1 "E"; pt 1 -4 "F"
+! Reflection over the $x$-axis.
+~ [(p,-q) for p,q in ((1,1),(3,1),(1,4))] == [(1,-1),(3,-1),(1,-4)]
+#15 $\triangle PQR$ has vertices $(1,1)$, $(4,1)$, $(2,3)$ and $\triangle STU$ has vertices $(-4,-2)$, $(-1,-2)$, $(-3,0)$ in matching order. Describe a rigid motion that shows the triangles are congruent.
+%fig win -5 5 -3 4 equal; poly 1 1 4 1 2 3; poly -4 -2 -1 -2 -3 0; txt 2.4 1.6 "PQR"; txt -2.6 -1.4 "STU"
+! The translation $(x,y)\to(x-5,\,y-3)$.
+~ [(p-5,q-3) for p,q in ((1,1),(4,1),(2,3))] == [(-4,-2),(-1,-2),(-3,0)]
+#15 In $\triangle ABC$ and $\triangle DEF$, $\angle A\cong\angle D$ and $\overline{AB}\cong\overline{DE}$. What additional pair of angles is needed to prove congruence by ASA? Explain.
+%fig win -1 11 -1 4 noaxes equal; poly 0 0 4 0 3 3; poly 6 0 10 0 9 3; txt -0.4 -0.4 "A"; txt 4.2 -0.4 "B"; txt 3 3.4 "C"; txt 5.6 -0.4 "D"; txt 10.2 -0.4 "E"; txt 9 3.4 "F"; tick 0 0 4 0 1; tick 6 0 10 0 1
+! $\angle B\cong\angle E$, because $\overline{AB}$ is the side included between $\angle A$ and $\angle B$.
+~ True
+#15 $\triangle ABC\cong\triangle DEF$ by ASA with $A\leftrightarrow D$, $B\leftrightarrow E$. $m\angle B=(2x+10)^\circ$, $m\angle E=54^\circ$, $AC=2y-1$ and $DF=y+6$. Determine $x$ and $y$.
+! $2x+10=54$, so $x=22$. Corresponding sides are congruent: $2y-1=y+6$, so $y=7$.
+~ solve(Eq(2*x+10,54),x) == [22] and solve(Eq(2*y-1,y+6),y) == [7]
+#20 Given: $\overline{AC}$ bisects $\angle BAD$ and $\angle BCD$. Prove: $\triangle ABC\cong\triangle ADC$.
+%fig win -1 9 0 6 noaxes equal; poly 0 3 3 5 8 3 3 1; seg 0 3 8 3; txt -0.5 3 "A"; txt 3 5.4 "B"; txt 8.5 3 "C"; txt 3 0.5 "D"
+%table Statements | Reasons
+%table 1. $\overline{AC}$ bisects $\angle BAD$ and $\angle BCD$ | ______
+%table 2. $\angle BAC\cong\angle DAC$ | ______
+%table 3. ______ | Definition of angle bisector
+%table 4. $\overline{AC}\cong\overline{AC}$ | ______
+%table 5. $\triangle ABC\cong\triangle ADC$ | ______
+! %table Statements | Reasons
+! %table 1. $\overline{AC}$ bisects $\angle BAD$ and $\angle BCD$ | Given
+! %table 2. $\angle BAC\cong\angle DAC$ | Definition of angle bisector
+! %table 3. $\angle BCA\cong\angle DCA$ | Definition of angle bisector
+! %table 4. $\overline{AC}\cong\overline{AC}$ | Reflexive Property
+! %table 5. $\triangle ABC\cong\triangle ADC$ | ASA
+~ Point(3,5).reflect(Line(Point(0,3),Point(8,3))) == Point(3,1)
+#20 $\triangle ABC$ has $A(2,1)$, $B(5,1)$, $C(5,3)$ and $\triangle DEF$ has $D(-1,2)$, $E(-1,5)$, $F(-3,5)$.
+%fig win -5 7 -1 7 equal; poly 2 1 5 1 5 3; poly -1 2 -1 5 -3 5; pt 2 1 "A"; pt 5 1 "B"; pt 5 3 "C"; pt -1 2 "D"; pt -1 5 "E"; pt -3 5 "F"
+(a) Write a rule for a rotation that maps $A$ to $D$.
+(b) Verify that the rule maps $B$ to $E$ and $C$ to $F$.
+(c) Explain why $\triangle ABC\cong\triangle DEF$.
+! (a) $90^\circ$ counterclockwise about the origin: $(x,y)\to(-y,x)$
+! (b) $(5,1)\to(-1,5)$ and $(5,3)\to(-3,5)$
+! (c) A rotation is a rigid motion, so it preserves lengths and angles.
+~ [Point(*p).rotate(pi/2) for p in ((2,1),(5,1),(5,3))] == [Point(-1,2),Point(-1,5),Point(-3,5)]
+@quiz 3 | 13 | 8.2-8.4 | M8
+#15 Which congruence criterion proves $\triangle ABC\cong\triangle ADC$? Name the three pairs of congruent parts.
+%fig win -1 8 -3 3 noaxes equal; poly 0 0 2 2 7 0 2 -2; seg 0 0 7 0; tick 0 0 2 2 1; tick 0 0 2 -2 1; tick 7 0 2 2 2; tick 7 0 2 -2 2; txt -0.4 0 "A"; txt 2 2.4 "B"; txt 7.4 0 "C"; txt 2 -2.4 "D"
+! SSS: $AB=AD$, $CB=CD$, $AC=AC$.
+~ Point(0,0).distance(Point(2,2)) == Point(0,0).distance(Point(2,-2)) and Point(7,0).distance(Point(2,2)) == Point(7,0).distance(Point(2,-2))
+#15 $E$ is the midpoint of both $\overline{AC}$ and $\overline{BD}$. Which criterion proves $\triangle ABE\cong\triangle CDE$? Justify each pair of parts.
+%fig win -1 9 -1 5 noaxes equal; seg 0 0 8 4; seg 1 4 7 0; seg 0 0 1 4; seg 8 4 7 0; txt -0.4 -0.3 "A"; txt 1 4.4 "B"; txt 8.4 4.2 "C"; txt 7.2 -0.4 "D"; txt 4 2.7 "E"
+! SAS: $AE=CE$, $BE=DE$ (definition of midpoint), and $\angle AEB\cong\angle CED$ (vertical angles).
+~ Point(0,0).midpoint(Point(8,4)) == Point(1,4).midpoint(Point(7,0))
+#15 Two right triangles each have a hypotenuse of $13$ and one leg of $5$.
+%fig win -1 30 -1 7 noaxes equal; poly 0 0 12 0 0 5; poly 16 0 28 0 28 5; right 0 0 0; right 28 0 90; txt 7 3.5 "13"; txt -0.8 2.5 "5"; txt 21 3.5 "13"; txt 28.8 2.5 "5"
+(a) Which criterion shows they are congruent?
+(b) Determine the length of the other leg.
+! (a) HL
+! (b) $\sqrt{13^2-5^2}=12$
+~ sqrt(13**2-5**2) == 12
+#15 Which of these sets of information is not enough to guarantee congruent triangles? Explain each choice. (i) SSS (ii) SSA (iii) AAA (iv) AAS
+! (ii) and (iii). SSA can give two different triangles, and AAA fixes only the shape, not the size. SSS and AAS are criteria.
+~ len([r0 for r0 in solve(Eq((x-5*sqrt(3))**2+25,36),x) if r0>0]) == 2
+#20 Given: $\overline{AB}\parallel\overline{CD}$ and $\overline{AB}\cong\overline{CD}$. Prove: $\overline{BC}\cong\overline{DA}$.
+%fig win -1 9 -1 5 noaxes equal; poly 0 0 6 0 8 4 2 4; seg 0 0 8 4; txt -0.4 -0.3 "A"; txt 6.3 -0.4 "B"; txt 8.4 4.2 "C"; txt 1.7 4.4 "D"
+%table Statements | Reasons
+%table 1. $\overline{AB}\parallel\overline{CD}$, $\overline{AB}\cong\overline{CD}$ | Given
+%table 2. $\angle BAC\cong\angle DCA$ | ______
+%table 3. ______ | Reflexive Property
+%table 4. $\triangle ABC\cong\triangle CDA$ | ______
+%table 5. $\overline{BC}\cong\overline{DA}$ | ______
+! %table Statements | Reasons
+! %table 1. $\overline{AB}\parallel\overline{CD}$, $\overline{AB}\cong\overline{CD}$ | Given
+! %table 2. $\angle BAC\cong\angle DCA$ | Alternate Interior Angles Theorem
+! %table 3. $\overline{AC}\cong\overline{CA}$ | Reflexive Property
+! %table 4. $\triangle ABC\cong\triangle CDA$ | SAS
+! %table 5. $\overline{BC}\cong\overline{DA}$ | CPCTC
+~ Point(6,0).distance(Point(8,4)) == Point(2,4).distance(Point(0,0))
+#20 Given: $\overrightarrow{BD}$ bisects $\angle ABC$ and $\angle A\cong\angle C$. Prove: $\overline{AD}\cong\overline{CD}$. Write a two-column proof.
+%fig win -1 7 -1 6 noaxes equal; poly 0 0 3 5 6 0; seg 3 5 3 0; txt -0.4 -0.3 "A"; txt 3 5.4 "B"; txt 6.4 -0.3 "C"; txt 3 -0.5 "D"
+! %table Statements | Reasons
+! %table 1. $\overrightarrow{BD}$ bisects $\angle ABC$, $\angle A\cong\angle C$ | Given
+! %table 2. $\angle ABD\cong\angle CBD$ | Definition of angle bisector
+! %table 3. $\overline{BD}\cong\overline{BD}$ | Reflexive Property
+! %table 4. $\triangle ABD\cong\triangle CBD$ | AAS
+! %table 5. $\overline{AD}\cong\overline{CD}$ | CPCTC
+~ Point(0,0).distance(Point(3,0)) == Point(6,0).distance(Point(3,0))
+@quiz 4 | 14 | 9.1-9.2 | M9
+#15 The angles of a triangle are $(2x)^\circ$, $(3x)^\circ$ and $(4x)^\circ$. Determine all three angles.
+%fig win -1 11 -1 6.5 noaxes equal; poly 0 0 10 0 6.74 5.65; txt 1.6 0.5 "2x°"; txt 8.7 0.55 "3x°"; txt 6.6 4.5 "4x°"
+! $9x=180$, so $x=20$. The angles are $40^\circ$, $60^\circ$, $80^\circ$.
+~ solve(Eq(2*x+3*x+4*x,180),x) == [20]
+#15 In the figure, the two remote interior angles are $48^\circ$ and $(2x+5)^\circ$, and the exterior angle is $(4x-13)^\circ$.
+%fig win -1 14 -1 11.5 noaxes equal; poly 0 0 10 0 7.23 8.03; seg 7.23 8.03 9.76 10.84; txt 1.7 0.7 "48°"; txt 8.3 0.7 "(2x+5)°"; txt 10 7.6 "(4x−13)°"
+(a) Determine $x$.
+(b) Determine the exterior angle.
+! (a) $4x-13=48+2x+5$, so $x=33$.
+! (b) $119^\circ$
+~ solve(Eq(4*x-13,48+2*x+5),x) == [33] and 4*33-13 == 119
+#15 $\triangle ABC$ has $AB=AC$ and $m\angle A=38^\circ$. Determine $m\angle B$.
+%fig win -1 5 -1 6.5 noaxes equal; poly 0 0 4 0 2 5.81; txt -0.4 -0.3 "B"; txt 4.4 -0.3 "C"; txt 2 6.2 "A"; tick 0 0 2 5.81 1; tick 4 0 2 5.81 1
+! $m\angle B=m\angle C=\dfrac{180-38}{2}=71^\circ$
+~ solve(Eq(2*x+38,180),x) == [71]
+#15 $P$ is on the perpendicular bisector of $\overline{AB}$. $PA=4x-3$ and $PB=2x+11$. Determine $PA$. (Figure not to scale.)
+%fig win -1 9 -1 6 noaxes equal; seg 0 0 8 0; seg 4 0 4 5.5; seg 0 0 4 5; seg 8 0 4 5; right 4 0 0; txt -0.4 -0.3 "A"; txt 8.4 -0.3 "B"; txt 4.4 5.2 "P"
+! $4x-3=2x+11$, so $x=7$ and $PA=25$.
+~ solve(Eq(4*x-3,2*x+11),x) == [7] and 4*7-3 == 25
+#20 Triangle vertices are $A(0,0)$, $B(8,0)$ and $C(2,6)$.
+%fig win -1 9 -1 7 equal; poly 0 0 8 0 2 6; pt 0 0 "A"; pt 8 0 "B"; pt 2 6 "C"
+(a) Determine the equations of the perpendicular bisectors of $\overline{AB}$ and $\overline{AC}$.
+(b) Determine the circumcenter $O$.
+(c) Verify that $OA=OC$.
+! (a) $x=4$ and $y-3=-\dfrac13(x-1)$
+! (b) $O(4,2)$
+! (c) $OA=\sqrt{20}$ and $OC=\sqrt{20}$
+~ solve([Eq(x,4),Eq(y-3,-(x-1)/3)],[x,y]) == {x:4,y:2}
+~ Point(4,2).distance(Point(0,0)) == Point(4,2).distance(Point(2,6)) and Point(4,2).distance(Point(8,0)) == sqrt(20)
+#20 Given: $PA=PB$ and $M$ is the midpoint of $\overline{AB}$. Prove: $\overline{PM}\perp\overline{AB}$ (Converse of the Perpendicular Bisector Theorem). Write a two-column proof.
+%fig win -1 9 -1 6 noaxes equal; poly 0 0 8 0 4 5; seg 4 5 4 0; txt -0.4 -0.3 "A"; txt 8.4 -0.3 "B"; txt 4 5.4 "P"; txt 4 -0.5 "M"; tick 0 0 4 0 1; tick 4 0 8 0 1
+! %table Statements | Reasons
+! %table 1. $PA=PB$, $M$ is the midpoint of $\overline{AB}$ | Given
+! %table 2. $AM=BM$ | Definition of midpoint
+! %table 3. $PM=PM$ | Reflexive Property
+! %table 4. $\triangle PAM\cong\triangle PBM$ | SSS
+! %table 5. $\angle PMA\cong\angle PMB$ | CPCTC
+! %table 6. $\overline{PM}\perp\overline{AB}$ | Congruent linear pair implies perpendicular
+~ (Point(4,5)-Point(4,0)).dot(Point(8,0)-Point(0,0)) == 0
+@quiz 5 | 15 | 9.3-9.4 | M9
+#15 $P$ is on the bisector of $\angle AOB$. The distances from $P$ to the sides are $3x+1$ and $5x-9$. Determine the distance. (Figure not to scale.)
+%fig win -1 10 -1 8 noaxes equal; seg 0 0 9 0; seg 0 0 4.2 7.27; seg 0 0 8.2 4.73 dash; seg 6.93 4 6.93 0; seg 6.93 4 3.46 6; right 6.93 0 90; right 3.46 6 -120; txt -0.4 -0.3 "O"; txt 9.4 0 "A"; txt 4.4 7.7 "B"; txt 7.3 4.3 "P"
+! $3x+1=5x-9$, so $x=5$. The distance is $16$.
+~ solve(Eq(3*x+1,5*x-9),x) == [5] and 3*5+1 == 16
+#15 $I$ is the incenter of $\triangle ABC$ and $m\angle A=64^\circ$. Determine $m\angle BIC$. Show work.
+%fig win -1 11 -1 9 noaxes equal; poly 0 0 10 0 6.53 7.79; seg 0 0 5.82 2.72; seg 10 0 5.82 2.72; txt -0.4 -0.3 "B"; txt 10.4 -0.3 "C"; txt 6.6 8.3 "A"; txt 5.8 3.4 "I"
+! $m\angle B+m\angle C=116^\circ$. Half of it is $58^\circ$, so $m\angle BIC=180-58=122^\circ$.
+~ 180-Rational(180-64,2) == 122
+#15 In $\triangle ABC$, medians $\overline{AD}$ and $\overline{BE}$ meet at $G$. $AD=24$ and $BG=10$. Determine $AG$, $GD$ and $GE$.
+%fig win -1 10 -1 7 noaxes equal; poly 0 0 9 0 3 6; seg 3 6 4.5 0; seg 0 0 6 3; txt -0.4 -0.3 "B"; txt 9.4 -0.3 "C"; txt 3 6.4 "A"; txt 4.5 -0.5 "D"; txt 6.4 3.3 "E"; txt 3.45 2.35 "G"
+! $AG=16$, $GD=8$, $GE=5$
+~ (R(2,3)*24, R(1,3)*24, R(1,2)*10) == (16,8,5)
+#15 Determine the centroid of the triangle with vertices $(0,0)$, $(9,0)$ and $(3,6)$.
+%fig win -1 10 -1 7 equal; poly 0 0 9 0 3 6
+! $\left(\dfrac{0+9+3}{3},\dfrac{0+0+6}{3}\right)=(4,2)$
+~ Triangle(Point(0,0),Point(9,0),Point(3,6)).centroid == Point(4,2)
+#20 $\triangle ABC$ has $A(0,0)$, $B(8,0)$ and $C(2,4)$.
+%fig win -1 9 -1 5 equal; poly 0 0 8 0 2 4; pt 0 0 "A"; pt 8 0 "B"; pt 2 4 "C"
+(a) Write the equation of the altitude from $C$.
+(b) Write the equation of the altitude from $A$.
+(c) Determine the orthocenter.
+! (a) $x=2$
+! (b) The slope of $\overline{BC}$ is $-\dfrac23$, so $y=\dfrac32x$.
+! (c) $(2,3)$
+~ Triangle(Point(0,0),Point(8,0),Point(2,4)).orthocenter == Point(2,3)
+#20 Given: $AB=AC$ and $\overline{AD}$ is a median. Prove: $\overline{AD}\perp\overline{BC}$ and $\overline{AD}$ bisects $\angle BAC$.
+%fig win -1 7 -1 6 noaxes equal; poly 0 0 6 0 3 5; seg 3 5 3 0; txt -0.4 -0.3 "B"; txt 6.4 -0.3 "C"; txt 3 5.4 "A"; txt 3 -0.5 "D"; tick 0 0 3 5 1; tick 6 0 3 5 1
+%table Statements | Reasons
+%table 1. $AB=AC$, $\overline{AD}$ is a median | Given
+%table 2. $BD=CD$ | ______
+%table 3. $AD=AD$ | ______
+%table 4. $\triangle ABD\cong\triangle ACD$ | ______
+%table 5. ______ | CPCTC
+%table 6. $\overline{AD}\perp\overline{BC}$; $\overline{AD}$ bisects $\angle BAC$ | ______
+! %table Statements | Reasons
+! %table 1. $AB=AC$, $\overline{AD}$ is a median | Given
+! %table 2. $BD=CD$ | Definition of median
+! %table 3. $AD=AD$ | Reflexive Property
+! %table 4. $\triangle ABD\cong\triangle ACD$ | SSS
+! %table 5. $\angle ADB\cong\angle ADC$, $\angle BAD\cong\angle CAD$ | CPCTC
+! %table 6. $\overline{AD}\perp\overline{BC}$; $\overline{AD}$ bisects $\angle BAC$ | Congruent linear pair; definition of angle bisector
+~ (Point(3,5)-Point(3,0)).dot(Point(6,0)-Point(0,0)) == 0
+@quiz 6 | 16 | 9.5-10.2 | M9 M10
+#15 $D$ and $E$ are the midpoints of $\overline{AB}$ and $\overline{AC}$. $DE=2x+1$ and $BC=5x-4$. Determine $DE$ and $BC$.
+%fig win -1 9 -1 7 noaxes equal; poly 0 0 8 0 3 6; seg 1.5 3 5.5 3; txt -0.4 -0.3 "B"; txt 8.4 -0.3 "C"; txt 3 6.4 "A"; txt 1.0 3.1 "D"; txt 6.0 3.1 "E"
+! $BC=2\cdot DE$: $5x-4=4x+2$, so $x=6$, $DE=13$, $BC=26$.
+~ solve(Eq(5*x-4,2*(2*x+1)),x) == [6] and (2*6+1, 5*6-4) == (13,26)
+#15 $\triangle ABC$ has $AB=7$, $BC=11$ and $CA=9$. List the angles from smallest to largest.
+%fig win -1 12 -1 6.5 noaxes equal; poly 0 0 11 0 4.14 5.65; txt -0.4 -0.3 "B"; txt 11.4 -0.3 "C"; txt 4.1 6.1 "A"
+! $\angle C<\angle B<\angle A$
+~ 7 < 9 < 11
+#15 Two sides of a triangle are $6$ and $14$. Determine the range of possible lengths $x$ of the third side.
+! $8<x<20$
+~ (14-6, 14+6) == (8,20)
+#15 Two triangles each have sides of length $5$ and $8$. The included angle is $40^\circ$ in the first and $70^\circ$ in the second. Which has the longer third side? Justify.
+%fig win -1 20 -1 8 noaxes equal; poly 0 0 8 0 3.83 3.21; poly 11 0 19 0 12.71 4.70; txt 1.7 0.55 "40°"; txt 12.6 0.8 "70°"
+! The second, by the Hinge Theorem: a larger included angle gives a longer opposite side.
+~ 5**2+8**2-2*5*8*cos(rad(70)) > 5**2+8**2-2*5*8*cos(rad(40))
+#20 $\triangle ABC$ has $A(0,0)$, $B(10,0)$, $C(4,8)$. $D$, $E$, $F$ are the midpoints of $\overline{AB}$, $\overline{BC}$, $\overline{AC}$.
+%fig win -1 11 -1 9 equal; poly 0 0 10 0 4 8; poly 5 0 7 4 2 4; pt 0 0 "A"; pt 10 0 "B"; pt 4 8 "C"; pt 5 0 "D"; pt 7 4 "E"; pt 2 4 "F"
+(a) Determine $D$, $E$, $F$.
+(b) Verify that $\overline{DE}\parallel\overline{AC}$ and $DE=\dfrac12AC$.
+(c) Determine the perimeter of $\triangle DEF$.
+! (a) $(5,0)$, $(7,4)$, $(2,4)$
+! (b) Both slopes are $2$. $DE=\sqrt{20}$ and $AC=\sqrt{80}=2\sqrt{20}$.
+! (c) $5+5+\sqrt{20}=10+2\sqrt5$
+~ Point(5,0).distance(Point(7,4))*2 == Point(0,0).distance(Point(4,8)) and Rational(4,2) == Rational(8,4)
+~ simplify(Point(5,0).distance(Point(7,4))+Point(7,4).distance(Point(2,4))+Point(2,4).distance(Point(5,0)) - (10+2*sqrt(5))) == 0
+#20 Use an indirect proof to show that a triangle cannot have two obtuse angles.
+(a) State the assumption.
+(b) Show the contradiction.
+(c) Write the conclusion.
+! (a) Assume $\triangle ABC$ has two obtuse angles, $\angle A$ and $\angle B$.
+! (b) Then $m\angle A+m\angle B>180^\circ$, so $m\angle A+m\angle B+m\angle C>180^\circ$. This contradicts the Triangle Sum Theorem.
+! (c) The assumption is false, so a triangle cannot have two obtuse angles.
+~ 90+90 == 180
+@test Unit 4–5 | 17 | 7.1-10.2 | B C
+@crit B
+#8 The midpoints of a triangle with perimeter $48$ are joined to form a new triangle, and the process is repeated.
+%fig win -1 9 -1 8 noaxes equal; poly 0 0 8 0 4 7; poly 4 0 6 3.5 2 3.5; poly 4 3.5 3 1.75 5 1.75
+(a) Determine the perimeters $P_1$, $P_2$, $P_3$ of the first three new triangles.
+(b) Write a general rule for $P_n$.
+(c) Verify the rule for $n=4$ and explain why it works.
+! (a) $24$, $12$, $6$
+! (b) $P_n=\dfrac{48}{2^n}$
+! (c) $P_4=3$, half of $P_3$. Each midsegment is half of the parallel side, so each step halves the perimeter.
+~ [R(48,2**j) for j in (1,2,3,4)] == [24,12,6,3]
+#8 Joining the midpoints of a triangle splits it into $4$ congruent triangles. The same is then done in every small triangle.
+(a) Determine the number of smallest triangles after $1$, $2$ and $3$ steps.
+(b) Write a rule for $n$ steps and justify it.
+! (a) $4$, $16$, $64$
+! (b) $4^n$, because each triangle is replaced by $4$ at every step.
+~ [4**j for j in (1,2,3)] == [4,16,64]
+#8 Diagonals drawn from one vertex split a polygon into triangles.
+%table sides | 4 | 5 | 6 | n
+%table triangles | 2 | 3 |  |
+(a) Complete the table.
+(b) Write a formula for the interior angle sum of an $n$-gon and verify it for $n=4$.
+(c) Determine the angle sum of a $10$-gon.
+! (a) $4$ and $n-2$
+! (b) $180(n-2)$. For $n=4$ this is $360^\circ$, the sum for a rectangle.
+! (c) $1440^\circ$
+~ 180*(4-2) == 360 and 180*(10-2) == 1440 and 4*90 == 360
+#8 $G$ is the centroid and $\overline{AD}$ is a median.
+%table AD | 9 | 12 | 15 | m
+%table AG | 6 | 8 |  |
+(a) Complete the table.
+(b) Verify the rule using the triangle with $A(0,30)$, $B(-6,0)$, $C(6,0)$.
+! (a) $10$ and $\dfrac{2m}{3}$
+! (b) $D=(0,0)$, $AD=30$, $G=(0,10)$, so $AG=20=\dfrac23(30)$.
+~ Triangle(Point(0,30),Point(-6,0),Point(6,0)).centroid == Point(0,10) and R(2,3)*30 == 20
+#8 $I$ is the incenter of $\triangle ABC$.
+%table angle A | 40 | 60 | 80 | x
+%table angle BIC | 110 | 120 |  |
+(a) Complete the table (degrees).
+(b) Explain why the rule is true.
+! (a) $130$ and $90+\dfrac x2$
+! (b) $m\angle BIC=180-\dfrac{m\angle B+m\angle C}{2}=180-\dfrac{180-x}{2}=90+\dfrac x2$.
+~ [180-R(180-j,2) for j in (40,60,80)] == [110,120,130]
+~ simplify(180-(180-x)/2-(90+x/2)) == 0
+#10 One side of a triangle is $10$ and another side is a whole number $s$, with $s\le10$. The third side is also a whole number.
+(a) Determine the number of possible third sides for $s=2,3,4$.
+(b) Write a rule in terms of $s$.
+(c) Justify the rule with the Triangle Inequality.
+! (a) $3$, $5$, $7$
+! (b) $2s-1$
+! (c) $10-s<x<10+s$. The whole numbers strictly between them number $2s-1$.
+~ [len([j for j in range(1,30) if j+s>10 and j+10>s and s+10>j]) for s in (2,3,4)] == [3,5,7]
+@crit C
+#10 Given: $AB=AC$. Prove: $\angle B\cong\angle C$ (Base Angles Theorem). Draw the bisector $\overline{AD}$ of $\angle A$.
+%fig win -1 7 -1 6 noaxes equal; poly 0 0 6 0 3 5; seg 3 5 3 0 dash; txt -0.4 -0.3 "B"; txt 6.4 -0.3 "C"; txt 3 5.4 "A"; txt 3 -0.5 "D"; tick 0 0 3 5 1; tick 6 0 3 5 1
+! %table Statements | Reasons
+! %table 1. $AB=AC$; $\overline{AD}$ bisects $\angle BAC$ | Given; construction
+! %table 2. $\angle BAD\cong\angle CAD$ | Definition of angle bisector
+! %table 3. $AD=AD$ | Reflexive Property
+! %table 4. $\triangle ABD\cong\triangle ACD$ | SAS
+! %table 5. $\angle B\cong\angle C$ | CPCTC
+~ Point(3,5).distance(Point(0,0)) == Point(3,5).distance(Point(6,0))
+#10 Given: $\overline{AB}\parallel\overline{CD}$, $\overline{AB}\cong\overline{DC}$, and $\overline{AD}$, $\overline{BC}$ meet at $O$. Prove: $O$ is the midpoint of $\overline{AD}$.
+%fig win -1 9 -1 5 noaxes equal; seg 0 4 3 4; seg 0 4 8 0; seg 5 0 8 0; seg 3 4 5 0; txt -0.4 4.2 "A"; txt 3.4 4.2 "B"; txt 4 2.6 "O"; txt 4.6 -0.4 "C"; txt 8.4 -0.3 "D"
+! %table Statements | Reasons
+! %table 1. $\overline{AB}\parallel\overline{CD}$, $AB=DC$ | Given
+! %table 2. $\angle A\cong\angle D$, $\angle B\cong\angle C$ | Alternate Interior Angles Theorem
+! %table 3. $\triangle ABO\cong\triangle DCO$ | ASA
+! %table 4. $AO=DO$ | CPCTC
+! %table 5. $O$ is the midpoint of $\overline{AD}$ | Definition of midpoint
+~ Point(0,4).midpoint(Point(8,0)) == Point(4,2) and Point(3,4).midpoint(Point(5,0)) == Point(4,2)
+#10 Given: $\angle B$ and $\angle D$ are right angles and $\overline{AB}\cong\overline{CD}$. Prove: $\overline{BC}\cong\overline{DA}$.
+%fig win -1 7 -1 5 noaxes equal; poly 0 0 6 0 6 4 0 4; seg 0 0 6 4; right 6 0 90; right 0 4 -90; txt -0.4 -0.3 "A"; txt 6.4 -0.3 "B"; txt 6.4 4.3 "C"; txt -0.4 4.3 "D"
+! %table Statements | Reasons
+! %table 1. $\angle B$, $\angle D$ are right angles; $AB=CD$ | Given
+! %table 2. $AC=CA$ | Reflexive Property
+! %table 3. $\triangle ABC\cong\triangle CDA$ | HL
+! %table 4. $BC=DA$ | CPCTC
+~ Point(6,0).distance(Point(6,4)) == Point(0,4).distance(Point(0,0))
+#10 Using the figure, where $m\angle A=30^\circ$, $AB=10$ and $BC_1=BC_2=6$, explain why SSA is not a congruence criterion.
+%fig win -1 14 -1 6 noaxes equal; seg 0 0 13 0; seg 0 0 8.66 5; seg 8.66 5 5.34 0; seg 8.66 5 11.98 0; txt -0.4 -0.3 "A"; txt 8.66 5.4 "B"; txt 5.34 -0.5 "C₁"; txt 11.98 -0.5 "C₂"
+! $\triangle ABC_1$ and $\triangle ABC_2$ share $\angle A$ and $\overline{AB}$, and $BC_1=BC_2$. But $AC_1\ne AC_2$, so the triangles are not congruent.
+~ len([r0 for r0 in solve(Eq((x-5*sqrt(3))**2+25,36),x) if r0>0]) == 2
+#10 Use an indirect proof: in $\triangle ABC$, if $m\angle A\ne m\angle B$, then $BC\ne AC$.
+! Assume $BC=AC$. Then by the Base Angles Theorem $\angle A\cong\angle B$, so $m\angle A=m\angle B$. This contradicts the given $m\angle A\ne m\angle B$. Therefore $BC\ne AC$.
+~ True
+#10 Given: $P$ is on the bisector of $\angle ABC$, $\overline{PD}\perp\overline{BA}$ and $\overline{PE}\perp\overline{BC}$. Prove: $PD=PE$.
+%fig win -1 10 -1 8 noaxes equal; seg 0 0 9 0; seg 0 0 4.2 7.27; seg 0 0 8.2 4.73 dash; seg 6.93 4 6.93 0; seg 6.93 4 3.46 6; right 6.93 0 90; right 3.46 6 -120; txt -0.4 -0.3 "B"; txt 9.4 0 "C"; txt 4.4 7.7 "A"; txt 7.3 4.3 "P"; txt 2.9 6.2 "D"; txt 6.93 -0.5 "E"
+! %table Statements | Reasons
+! %table 1. $\overrightarrow{BP}$ bisects $\angle ABC$; $\overline{PD}\perp\overline{BA}$, $\overline{PE}\perp\overline{BC}$ | Given
+! %table 2. $\angle PBD\cong\angle PBE$ | Definition of angle bisector
+! %table 3. $\angle PDB\cong\angle PEB$ | Right angles are congruent
+! %table 4. $BP=BP$ | Reflexive Property
+! %table 5. $\triangle PBD\cong\triangle PBE$ | AAS
+! %table 6. $PD=PE$ | CPCTC
+~ Line(Point(0,0),Point(1,sqrt(3))).distance(Point(4*sqrt(3),4)) == 4

@@ -1,0 +1,321 @@
+@quiz 1 | 10 | 3.1 | M3
+#15 Write $y=-\dfrac34x+2$ in standard form with integer coefficients.
+! $4y=-3x+8$, so $3x+4y=8$.
+~ solve(3*x+4*y-8, y)[0] - (-R(3,4)*x+2) == 0
+#15 Determine the $x$-intercept and $y$-intercept of $5x-2y=20$. Show work.
+! $y=0$ gives $x=4$: the point $(4,0)$.
+! $x=0$ gives $y=-10$: the point $(0,-10)$.
+~ solve(5*x-20, x) == [4] and solve(-2*y-20, y) == [-10]
+#15 The graph shows a line. Write its equation in standard form.
+%fig win -1 8 -1 5; fn -x/2+3; pt 6 0 "(6, 0)"; pt 0 3 "(0, 3)"
+! $x+2y=6$
+~ 6+2*0 == 6 and 0+2*3 == 6
+#15 Consider the line $4x+3y=7$.
+(a) Determine whether $(-2,5)$ is on the line. Show work.
+(b) The point $(k,-1)$ is on the line. Determine $k$.
+! (a) Yes: $4(-2)+3(5)=7$.
+! (b) $4k-3=7$, so $k=\dfrac52$.
+~ 4*(-2)+3*5 == 7 and solve(4*k-3-7, k) == [R(5,2)]
+#20 A jar holds only quarters (\$0.25) and dimes (\$0.10) with a total value of \$4.00. Let $q$ be the number of quarters and $d$ the number of dimes.
+(a) Write an equation in standard form with integer coefficients.
+(b) Determine both intercepts and explain what each means.
+(c) Determine the number of dimes if there are $10$ quarters.
+! (a) $25q+10d=400$, or $5q+2d=80$.
+! (b) $(16,0)$: $16$ quarters and no dimes. $(0,40)$: $40$ dimes and no quarters.
+! (c) $5(10)+2d=80$, so $d=15$.
+~ 25*16 == 400 and 10*40 == 400 and 25*10+10*15 == 400
+#20 Nuts cost \$12 per kilogram and raisins cost \$8 per kilogram. A mix uses $n$ kg of nuts and $r$ kg of raisins and costs exactly \$48.
+(a) Write an equation in standard form.
+(b) Graph it with $n$ on the horizontal axis. State the two intercepts.
+(c) Determine how many kilograms of raisins go with $2$ kg of nuts.
+(d) Explain why negative values do not make sense here.
+! (a) $12n+8r=48$, or $3n+2r=12$.
+! (b) $(4,0)$ and $(0,6)$. Join them with a segment.
+! (c) $3(2)+2r=12$, so $r=3$ kg.
+! (d) A mass of an ingredient cannot be negative.
+~ solve(12*n-48, n) == [4] and solve(8*r-48, r) == [6] and solve(12*2+8*r-48, r) == [3]
+@quiz 2 | 11 | 3.2-4.1 | M3 M4
+#15 Determine the slope of the line through $(-3,4)$ and $(5,-2)$. Show work.
+! $m=\dfrac{-2-4}{5-(-3)}=-\dfrac34$
+~ R(-2-4, 5-(-3)) == -R(3,4)
+#15 State the slope of each line, or state that it is undefined. Explain.
+(a) the line through $(2,7)$ and $(9,7)$
+(b) the line through $(-4,1)$ and $(-4,6)$
+! (a) $0$, because $y$ does not change.
+! (b) Undefined, because the run is $0$ and we cannot divide by $0$.
+~ R(7-7, 9-2) == 0 and -4-(-4) == 0
+#15 The table shows air temperature at different heights above a town.
+%table Height (km) | 0 | 1 | 2 | 3
+%table Temperature (degrees C) | 21 | 14.5 | 8 | 1.5
+Determine the rate of change, with units, and explain its meaning.
+! $14.5-21=-6.5$ and every step is the same, so the rate is $-6.5$ degrees C per km.
+! The air gets $6.5$ degrees colder for each kilometre higher.
+~ 145-210 == -65 and 80-145 == -65 and 15-80 == -65
+#15 A relation is $\{(1,4),(2,4),(3,5),(3,6)\}$.
+(a) State the domain and range.
+(b) Determine whether it is a function. Explain.
+! (a) Domain $\{1,2,3\}$, range $\{4,5,6\}$
+! (b) No. The input $3$ has two outputs, $5$ and $6$.
+~ set([1,2,3,3]) == set([1,2,3]) and set([4,4,5,6]) == set([4,5,6])
+#20 The graph shows a cyclist's distance from home.
+%fig win 0 6 0 40; step 1 5; xl "Time (hours)"; yl "Distance (km)"; seg 0 0 2 30; seg 2 30 3 30; seg 3 30 5 0; pt 2 30; pt 3 30; pt 5 0
+(a) Determine the slope of each of the three parts.
+(b) Explain what each slope tells you about the ride.
+! (a) $15$, $0$ and $-15$ (km per hour)
+! (b) Riding away from home at $15$ km/h, then resting for $1$ hour, then riding back home at $15$ km/h.
+~ (R(30-0,2-0), R(30-30,3-2), R(0-30,5-3)) == (15, 0, -15)
+#20 The graph shows a relation.
+%fig win -5 5 -5 5 equal; circ 0 0 3; pt 3 0 "(3, 0)"; pt 0 3 "(0, 3)"
+(a) State the domain and range.
+(b) Use the vertical line test to decide whether it is a function.
+(c) Write two ordered pairs that support your answer.
+! (a) Domain $-3\le x\le 3$, range $-3\le y\le 3$
+! (b) It is not a function: the line $x=0$ meets the circle twice.
+! (c) $(0,3)$ and $(0,-3)$
+~ solve(0**2+y**2-9, y) == [-3, 3]
+@quiz 3 | 12 | 4.2 | M4
+#15 Let $f(x)=4x-9$. Evaluate.
+(a) $f(3)$
+(b) $f(-2)$
+! (a) $3$
+! (b) $-17$
+~ 4*3-9 == 3 and 4*(-2)-9 == -17
+#15 Let $g(x)=-2x+7$. Solve $g(x)=15$. Show work.
+! $-2x+7=15$, so $x=-4$.
+~ solve(-2*x+7-15, x) == [-4]
+#15 Determine which of these are linear functions. Justify.
+(a) $y=3-\dfrac x5$
+(b) $y=x^2+1$
+(c) $y=\dfrac6x$
+(d) $2x-y=4$
+! Linear: (a) and (d), because each can be written as $y=mx+b$.
+! Not linear: (b) has $x^2$, and (c) has $x$ in the denominator.
+~ degree(3-x/5, x) == 1 and degree(x**2+1, x) == 2 and solve(2*x-y-4, y) == [2*x-4]
+#15 Determine whether the table represents a linear function. If it does, write the function.
+%table $x$ | 1 | 3 | 5 | 7
+%table $y$ | 4 | 10 | 16 | 22
+! Yes: $y$ increases by $6$ whenever $x$ increases by $2$.
+! $f(x)=3x+1$
+~ [3*i+1 for i in (1,3,5,7)] == [4,10,16,22]
+#20 A taxi fare in dollars is $C(d)=3.5+1.8d$, where $d$ is the distance in kilometres.
+(a) Determine $C(10)$ and explain its meaning.
+(b) Solve $C(d)=28.7$ and explain its meaning.
+! (a) $C(10)=21.5$: a $10$ km ride costs \$21.50.
+! (b) $1.8d=25.2$, so $d=14$. A fare of \$28.70 is for a $14$ km ride.
+~ R(35,10)+R(18,10)*10 == R(215,10) and solve(R(35,10)+R(18,10)*d-R(287,10), d) == [14]
+#20 A print shop's charge is a linear function of the number of flyers. $100$ flyers cost \$22 and $250$ flyers cost \$40.
+(a) Determine the rate of change and explain it.
+(b) Write $C(n)$ in function notation.
+(c) Determine $C(400)$.
+(d) State a reasonable domain.
+! (a) $\dfrac{40-22}{250-100}=0.12$: each extra flyer costs \$0.12.
+! (b) $C(n)=0.12n+10$
+! (c) $C(400)=58$, so \$58.
+! (d) Whole numbers $n\ge1$.
+~ solve([Eq(100*m+b,22), Eq(250*m+b,40)], [m,b]) == {m:R(12,100), b:10}
+~ R(12,100)*400+10 == 58
+@quiz 4 | 13 | 4.3-4.4 | M4
+#15 Consider $y=-2x+8$. State the slope, the $x$-intercept, the $y$-intercept, and whether the function is increasing or decreasing.
+! Slope $-2$; $x$-intercept $4$; $y$-intercept $8$; decreasing.
+~ solve(-2*x+8, x) == [4] and -2*0+8 == 8
+#15 A line has slope $5$ and passes through $(3,-1)$. Write its equation in point-slope form and then in slope-intercept form.
+! $y+1=5(x-3)$
+! $y=5x-16$
+~ expand(5*(x-3)-1) == 5*x-16
+#15 Determine the equation of the line through $(-4,2)$ and $(2,5)$. Show work.
+! $m=\dfrac{5-2}{2-(-4)}=\dfrac12$
+! $y-2=\dfrac12(x+4)$, so $y=\dfrac12x+4$.
+~ solve([Eq(-4*m+b,2), Eq(2*m+b,5)], [m,b]) == {m:R(1,2), b:4}
+#15 The graph shows the mass of sand left in the top of a sand timer.
+%fig win 0 10 0 16; step 1 2; xl "Time (s)"; yl "Mass (g)"; seg 0 12 8 0; pt 0 12 "(0, 12)"; pt 8 0 "(8, 0)"
+(a) State the domain and range.
+(b) State the zero of the function and explain its meaning.
+! (a) Domain $0\le t\le8$, range $0\le m\le12$
+! (b) $t=8$: the top of the timer is empty after $8$ seconds.
+~ R(-12,8)*8+12 == 0
+#20 A bean plant was $14$ cm tall in week $3$ and $24$ cm tall in week $7$. Assume the growth is linear.
+(a) Write a point-slope equation for the height $h$ in week $t$.
+(b) Explain the meaning of the slope and of the $h$-intercept.
+(c) Predict the height in week $12$.
+! (a) $h-14=2.5(t-3)$
+! (b) The plant grows $2.5$ cm per week. The model gives a height of $6.5$ cm at week $0$.
+! (c) $h=2.5(12)+6.5=36.5$ cm
+~ R(24-14,7-3) == R(5,2) and 14+R(5,2)*(12-3) == R(73,2) and 14-R(5,2)*3 == R(13,2)
+#20 A tablet's battery drains linearly. It shows $88\%$ after $1$ hour of video and $52\%$ after $4$ hours.
+(a) Write a function $B(t)$ for the battery percentage after $t$ hours.
+(b) Determine the initial percentage.
+(c) Determine when the battery reaches $0\%$.
+(d) State the domain of your model.
+! (a) $B(t)=-12t+100$
+! (b) $100\%$
+! (c) $t=\dfrac{25}{3}$ hours, which is $8$ hours $20$ minutes.
+! (d) $0\le t\le\dfrac{25}{3}$
+~ solve([Eq(m+b,88), Eq(4*m+b,52)], [m,b]) == {m:-12, b:100}
+~ solve(100-12*t, t) == [R(25,3)]
+@quiz 5 | 14 | 5.1 | M5
+#15 Describe how the graph of each function is obtained from the graph of $y=f(x)$.
+(a) $g(x)=f(x)+5$
+(b) $h(x)=f(x-4)$
+! (a) Translate $5$ units up.
+! (b) Translate $4$ units right.
+~ True
+#15 The point $(2,-3)$ is on the graph of $y=f(x)$. Determine the corresponding point on each graph.
+(a) $y=f(x+1)$
+(b) $y=-f(x)$
+(c) $y=f(-x)$
+! (a) $(1,-3)$
+! (b) $(2,3)$
+! (c) $(-2,-3)$
+~ (2-1, -(-3), -2) == (1, 3, -2)
+#15 The graph of $f$ is shown. Let $g(x)=f(x-2)-1$. Determine the new positions of the three marked points.
+%fig win -4 6 -2 5; seg -2 1 0 3; seg 0 3 3 0; pt -2 1 "(-2, 1)"; pt 0 3 "(0, 3)"; pt 3 0 "(3, 0)"
+! $(0,0)$, $(2,2)$ and $(5,-1)$
+~ [(i+2,j-1) for i,j in ((-2,1),(0,3),(3,0))] == [(0,0),(2,2),(5,-1)]
+#15 The solid graph is $y=f(x)$ and the dashed graph is $y=g(x)=f(x)+k$. Determine $k$. Explain.
+%fig win -4 5 -3 6; seg -3 3 0 0; seg 0 0 3 2; seg -3 5 0 2 dash; seg 0 2 3 4 dash; pt 0 0; pt 0 2; txt -3.3 3 "f"; txt -3.3 5 "g"
+! $k=2$: every point of $f$ moves up $2$ units, for example $(0,0)$ to $(0,2)$.
+~ (5-3, 2-0, 4-2) == (2, 2, 2)
+#20 Let $f(x)=3x-2$.
+(a) Write $g(x)=f(x)+4$ in simplest form.
+(b) Write $h(x)=f(x-4)$ in simplest form.
+(c) Determine which graph has the lower $y$-intercept, and by how much.
+! (a) $g(x)=3x+2$
+! (b) $h(x)=3x-14$
+! (c) $h$ is lower by $2-(-14)=16$ units.
+~ expand(3*x-2+4) == 3*x+2 and expand(3*(x-4)-2) == 3*x-14 and 2-(-14) == 16
+#20 $P(t)$ is the number of people in a skating rink $t$ hours after $9$ a.m. on a normal day. At $t=3$, $P(3)=40$.
+(a) On a holiday the number is $H(t)=P(t-2)$. Explain what changes.
+(b) On a weekend the number is $W(t)=P(t)+15$. Explain what changes.
+(c) Determine $H(5)$ and $W(3)$.
+! (a) The same pattern happens $2$ hours later.
+! (b) There are $15$ more people at every time.
+! (c) $H(5)=P(3)=40$ and $W(3)=40+15=55$
+~ (5-2, 40+15) == (3, 55)
+@quiz 6 | 15 | 5.2-5.3 | M5
+#15 Let $f(x)=2x+3$. Write each new function in slope-intercept form.
+(a) $g(x)=f(x)-7$
+(b) $h(x)=3f(x)$
+! (a) $g(x)=2x-4$
+! (b) $h(x)=6x+9$
+~ expand(2*x+3-7) == 2*x-4 and expand(3*(2*x+3)) == 6*x+9
+#15 Describe the transformations that change the graph of $f(x)=x$ into the graph of $g(x)=-4x+1$.
+! Stretch vertically by a factor of $4$, reflect in the $x$-axis, then translate $1$ unit up.
+~ expand(-(4*x)+1) == -4*x+1
+#15 $f(x)=5x-2$. The function $g$ is linear and is given by the table. Which function has the greater slope? Which has the greater $y$-intercept?
+%table $x$ | 0 | 2 | 4
+%table $g(x)$ | 3 | 11 | 19
+! $f$ has the greater slope ($5>4$). $g$ has the greater $y$-intercept ($3>-2$).
+~ R(11-3,2) == 4 and 5 > 4 and 3 > -2
+#15 The graph shows $f$. Let $g(x)=-x+4$.
+%fig win -1 6 -1 8; fn -2*x+6; pt 0 6 "(0, 6)"; pt 3 0 "(3, 0)"
+(a) Compare the slopes.
+(b) Determine where $f(x)=g(x)$.
+! (a) $f$ has slope $-2$ and $g$ has slope $-1$, so $f$ decreases twice as fast.
+! (b) $-2x+6=-x+4$ gives $x=2$. Both equal $2$.
+~ solve(-2*x+6-(-x+4), x) == [2]
+#20 Two tanks are draining. Tank A holds $V(t)=500-18t$ litres after $t$ minutes. Tank B is described by the table.
+%table $t$ (min) | 0 | 5 | 10
+%table Tank B (L) | 420 | 360 | 300
+(a) Write a function for Tank B.
+(b) Determine when the tanks hold the same amount.
+(c) Determine which tank empties first. Justify.
+! (a) $W(t)=420-12t$
+! (b) $500-18t=420-12t$ gives $t=\dfrac{40}{3}$ minutes.
+! (c) Tank A: $t\approx27.8$ min. Tank B: $t=35$ min. Tank A empties first.
+~ solve(500-18*t-(420-12*t), t) == [R(40,3)] and solve(420-12*t, t) == [35] and R(500,18) < 35
+#20 Courier A charges $A(x)=0.8x+6$ dollars for a parcel sent $x$ km. Courier B's charge is linear, as shown.
+%fig win 0 14 0 24; step 2 4; xl "Distance (km)"; yl "Cost (dollars)"; seg 0 3 14 21.2; pt 0 3 "(0, 3)"; pt 10 16 "(10, 16)"
+(a) Write a function $B(x)$.
+(b) Determine the distance at which the two charges are equal.
+(c) Which courier is cheaper for $12$ km, and by how much?
+! (a) $B(x)=1.3x+3$
+! (b) $1.3x+3=0.8x+6$ gives $x=6$ km.
+! (c) $A(12)=15.6$ and $B(12)=18.6$, so A is cheaper by \$3.
+~ R(16-3,10) == R(13,10) and solve(R(13,10)*x+3-(R(8,10)*x+6), x) == [6]
+~ (R(13,10)*12+3) - (R(8,10)*12+6) == 3
+@test Unit 2 | 16 | 3.1-5.3 | B C
+@crit B
+#10 Squares are built from sticks in a row, as shown for $1$, $2$ and $3$ squares.
+%fig win -0.5 8.5 -0.5 1.5 noaxes equal; poly 0 0 1 0 1 1 0 1; poly 2 0 3 0 3 1 2 1; poly 3 0 4 0 4 1 3 1; poly 5 0 6 0 6 1 5 1; poly 6 0 7 0 7 1 6 1; poly 7 0 8 0 8 1 7 1
+(a) Complete a table for $n=1,2,3,4$.
+(b) Write a rule $S(n)$ for the number of sticks and verify it for $n=5$.
+(c) Determine $S(50)$ and explain what the slope means.
+! (a) $4,7,10,13$
+! (b) $S(n)=3n+1$. For $n=5$: $16$, which is $13+3$.
+! (c) $S(50)=151$. Each new square needs $3$ more sticks.
+~ [3*i+1 for i in (1,2,3,4,5)] == [4,7,10,13,16] and 3*50+1 == 151
+#10 Translate the line $y=2x+1$ to the right by $h$ units.
+(a) Write the new equations for $h=1,2,3$.
+(b) Write a rule for the new $y$-intercept in terms of $h$, and verify it for $h=5$.
+(c) Generalize to the line $y=mx+b$ and justify your rule.
+! (a) $y=2x-1$, $y=2x-3$, $y=2x-5$
+! (b) $1-2h$. For $h=5$: $2(x-5)+1=2x-9$, and $1-10=-9$.
+! (c) $y=m(x-h)+b=mx+(b-mh)$, so the $y$-intercept is $b-mh$.
+~ [expand(2*(x-i)+1) for i in (1,2,3,5)] == [2*x-1, 2*x-3, 2*x-5, 2*x-9]
+~ expand(m*(x-h)+b) == m*x+b-m*h
+#10 Consider the lines $2x+3y=6k$ for $k=1,2,3$, and the triangle each forms with the axes.
+(a) Determine the intercepts and the area for each value of $k$.
+(b) Write a rule for the area in terms of $k$.
+(c) Test your rule for $k=4$.
+! (a) $k=1$: $(3,0)$, $(0,2)$, area $3$. $k=2$: $(6,0)$, $(0,4)$, area $12$. $k=3$: $(9,0)$, $(0,6)$, area $27$.
+! (b) Area $=3k^2$
+! (c) Intercepts $12$ and $8$: area $48=3(4^2)$.
+~ [R((3*i)*(2*i),2) for i in (1,2,3,4)] == [3,12,27,48]
+#10 Small tables are pushed together in a row. One table seats $6$ people, two seat $10$, and three seat $14$.
+(a) Write a rule for the number of seats $s$ for $n$ tables.
+(b) Explain why the rule is linear.
+(c) Determine the fewest tables needed for $60$ people.
+! (a) $s=4n+2$
+! (b) Each extra table adds the same number of seats, $4$.
+! (c) $4n+2\ge60$ gives $n\ge14.5$, so $15$ tables.
+~ [4*i+2 for i in (1,2,3)] == [6,10,14] and min(i for i in range(100) if 4*i+2>=60) == 15
+#10 Reflect the line $y=2x+5$ in the $x$-axis and then in the $y$-axis.
+(a) Determine the final equation.
+(b) Repeat with $y=-3x+4$.
+(c) Make a conjecture for $y=mx+b$ and justify it.
+! (a) $y=2x-5$
+! (b) $y=-3x-4$
+! (c) The slope stays $m$ and the $y$-intercept becomes $-b$, because $-f(-x)=-(-mx+b)=mx-b$.
+~ (-(2*x+5)).subs(x,-x) == 2*x-5 and (-(-3*x+4)).subs(x,-x) == -3*x-4
+~ expand(-(m*(-x)+b)) == m*x-b
+@crit C
+#6 Describe clearly how to graph $3x-4y=24$ using intercepts. Include the two points.
+! Set $y=0$: $x=8$, point $(8,0)$. Set $x=0$: $y=-6$, point $(0,-6)$.
+! Plot both points and draw the straight line through them, extending in both directions.
+~ 3*8-4*0 == 24 and 3*0-4*(-6) == 24
+#6 The table lists students' names and their lockers.
+%table Student | Ana | Ben | Cal | Dee
+%table Locker | 12 | 15 | 12 | 20
+(a) Is locker a function of student? Explain.
+(b) Is student a function of locker? Explain.
+! (a) Yes. Each student has exactly one locker.
+! (b) No. Locker $12$ is matched with two students, Ana and Cal.
+~ len([12,15,12,20]) == 4 and len(set([12,15,12,20])) == 3
+#6 A student found the slope through $(1,2)$ and $(4,11)$ as $\dfrac{4-1}{11-2}=\dfrac13$. Explain the error and give the correct slope with units if $x$ is in days and $y$ is in centimetres.
+! The student divided the change in $x$ by the change in $y$. Slope is the change in $y$ over the change in $x$.
+! $\dfrac{11-2}{4-1}=3$ cm per day.
+~ R(11-2,4-1) == 3
+#6 Describe in words how the graph of $g(x)=f(x+3)-2$ is obtained from the graph of $f$. Then give the image of the point $(1,4)$.
+! Translate $3$ units left and $2$ units down.
+! $(1,4)$ moves to $(-2,2)$.
+~ (1-3, 4-2) == (-2, 2)
+#8 The graph shows a delivery robot's distance from its station.
+%fig win 0 14 0 250; step 2 50; xl "Time (minutes)"; yl "Distance (m)"; seg 0 0 4 200; seg 4 200 7 200; seg 7 200 12 0; pt 4 200; pt 7 200; pt 12 0
+(a) Describe the trip in words, using the speed in each part.
+(b) State the domain and range.
+! (a) It travels away at $50$ m/min for $4$ minutes, stops for $3$ minutes, then returns at $40$ m/min for $5$ minutes.
+! (b) Domain $0\le t\le12$, range $0\le d\le200$
+~ (R(200,4), R(200,12-7)) == (50, 40)
+#9 A line passes through $(2,-5)$ and $(6,1)$. Write its equation in point-slope form, slope-intercept form and standard form. Show each step.
+! $m=\dfrac{1-(-5)}{6-2}=\dfrac32$, so $y+5=\dfrac32(x-2)$.
+! $y=\dfrac32x-8$
+! $3x-2y=16$
+~ 3*2-2*(-5) == 16 and 3*6-2*1 == 16 and R(3,2)*2-8 == -5
+#9 A drone starts $30$ m above the ground and climbs $5$ m each second. The height of a second drone is $W(t)=90-7t$ metres after $t$ seconds.
+(a) Represent the first drone with a function and with a table for $t=0,2,4,6$.
+(b) Compare the two rates of change in words.
+(c) Determine when the heights are equal and explain what this looks like on a graph.
+! (a) $V(t)=30+5t$; values $30,40,50,60$ (in metres).
+! (b) The first drone climbs $5$ m per second. The second descends $7$ m per second, so its height changes faster.
+! (c) $30+5t=90-7t$ gives $t=5$ seconds, when both are $55$ m high. The two lines intersect at $(5,55)$.
+~ [30+5*i for i in (0,2,4,6)] == [30,40,50,60] and solve(30+5*t-(90-7*t), t) == [5] and 30+5*5 == 55

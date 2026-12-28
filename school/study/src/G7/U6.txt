@@ -1,0 +1,198 @@
+@quiz 1 | 27 | 4.1-4.2 | A2-M4
+#15 Solve each equation. Show work.
+(a) $6x+11=53$
+(b) $\dfrac m4-9=-2$
+! (a) $6x=42$, so $x=7$.
+! (b) $\dfrac m4=7$, so $m=28$.
+~ solve(Eq(6*x+11,53),x) == [7]
+~ solve(Eq(m/4-9,-2),m) == [28]
+#15 Solve each equation. Show work.
+(a) $5(n+4)=45$
+(b) $-3(y-2)=18$
+! (a) $n+4=9$, so $n=5$.
+! (b) $y-2=-6$, so $y=-4$.
+~ solve(Eq(5*(n+4),45),n) == [5]
+~ solve(Eq(-3*(y-2),18),y) == [-4]
+#15 Seven less than three times a number is $29$.
+(a) Write an equation. Use $n$ for the number.
+(b) Solve the equation.
+! (a) $3n-7=29$
+! (b) $3n=36$, so $n=12$.
+~ solve(Eq(3*n-7,29),n) == [12]
+#15 A student solved $2x+10=4$ and wrote $2x=14$, so $x=7$.
+(a) Identify the error.
+(b) Determine the correct solution and verify it.
+! (a) $10$ was added to $4$. It must be subtracted from both sides.
+! (b) $2x=-6$, so $x=-3$. Check: $2(-3)+10=4$.
+~ solve(Eq(2*x+10,4),x) == [-3]
+#20 A pottery studio charges a \$150 class fee plus \$45 for each bag of clay. Lena paid \$420 in total.
+(a) Write an equation to find the number of bags $b$.
+(b) Solve the equation. Show work.
+(c) Explain whether \$500 is enough to pay for one class and $8$ bags of clay.
+! (a) $45b+150=420$
+! (b) $45b=270$, so $b=6$. Lena bought $6$ bags.
+! (c) No. $45(8)+150=510$, which is more than \$500.
+~ solve(Eq(45*b+150,420),b) == [6]
+~ 45*8+150 == 510 and 510 > 500
+#20 A water tank holds $360$ litres. A pump removes $12$ litres each minute.
+(a) Write an equation to find the time $t$, in minutes, when $96$ litres are left.
+(b) Solve the equation. Show work.
+(c) Determine the time needed to empty the full tank.
+! (a) $360-12t=96$
+! (b) $-12t=-264$, so $t=22$ minutes.
+! (c) $360-12t=0$, so $t=30$ minutes.
+~ solve(Eq(360-12*t,96),t) == [22]
+~ solve(Eq(360-12*t,0),t) == [30]
+@quiz 2 | 28 | 4.3-4.5 | A2-M4
+#15 Solve. Show work.
+$$7x-5=4x+16$$
+! $3x-5=16$, so $3x=21$ and $x=7$.
+~ solve(Eq(7*x-5,4*x+16),x) == [7]
+#15 Solve. Show work.
+$$4(2a-3)-5a=a+10$$
+! $8a-12-5a=a+10$, so $3a-12=a+10$. Then $2a=22$ and $a=11$.
+~ solve(Eq(4*(2*a-3)-5*a,a+10),a) == [11]
+#15 Solve. Show work.
+$$\dfrac{2k}{3}+\dfrac12=\dfrac{k}{2}+2$$
+! Multiply every term by $6$: $4k+3=3k+12$, so $k=9$.
+~ solve(Eq(2*k/3+R(1,2),k/2+2),k) == [9]
+#15 Determine whether each equation has one solution, no solution, or infinitely many solutions. Explain.
+(a) $6(x-1)+2=6x-4$
+(b) $3x+8=3(x+2)$
+(c) $5x+1=2x+1$
+! (a) Infinitely many. Both sides simplify to $6x-4$.
+! (b) No solution. $3x+8=3x+6$ leads to $8=6$, which is false.
+! (c) One solution, $x=0$.
+~ expand(6*(x-1)+2-(6*x-4)) == 0
+~ expand(3*x+8-3*(x+2)) == 2
+~ solve(Eq(5*x+1,2*x+1),x) == [0]
+#20 Two angles form a straight line. One angle measures $(4x+15)^\circ$ and the other measures $(2x+21)^\circ$.
+%fig win -5 5 -1 4 noaxes equal; seg -4.5 0 4.5 0; seg 0 0 1.55 3.4; pt 0 0; txt -2 0.8 "(4x + 15) deg"; txt 2.7 0.8 "(2x + 21) deg"
+(a) Write an equation.
+(b) Determine the value of $x$. Show work.
+(c) Determine the measure of each angle.
+! (a) $(4x+15)+(2x+21)=180$
+! (b) $6x+36=180$, so $x=24$.
+! (c) $111^\circ$ and $69^\circ$.
+~ solve(Eq(4*x+15+2*x+21,180),x) == [24]
+~ (4*24+15, 2*24+21) == (111, 69)
+#20 Print Shop A charges \$60 for design plus \$3 for each poster. Print Shop B charges \$5 for each poster and no design fee.
+(a) Write an expression for the cost of $p$ posters at each shop.
+(b) Determine the number of posters for which the costs are equal. Show work.
+(c) A club needs $50$ posters. Determine which shop costs less, and by how much.
+! (a) A: $3p+60$. B: $5p$.
+! (b) $3p+60=5p$, so $p=30$.
+! (c) A: \$210. B: \$250. Shop A costs \$40 less.
+~ solve(Eq(3*p+60,5*p),p) == [30]
+~ 5*50-(3*50+60) == 40
+@quiz 3 | 29 | 5.1-5.3 | A2-M5
+#15 Solve each inequality.
+(a) $x-9>-4$
+(b) $5y\le -35$
+! (a) $x>5$
+! (b) $y\le -7$
+~ solveset(x-9>-4,x,S.Reals) == Interval.open(5,oo)
+~ solveset(5*y<=-35,y,S.Reals) == Interval(-oo,-7)
+#15 Solve each inequality. Explain what happens to the inequality sign.
+(a) $-4a\ge 28$
+(b) $\dfrac{n}{-3}<2$
+! (a) $a\le -7$. The sign reverses because both sides are divided by $-4$.
+! (b) $n>-6$. The sign reverses because both sides are multiplied by $-3$.
+~ solveset(-4*a>=28,a,S.Reals) == Interval(-oo,-7)
+~ solveset(n/(-3)<2,n,S.Reals) == Interval.open(-6,oo)
+#15 The number line shows the solution of an inequality.
+%fig win -4 8 -1 1 noaxes; seg -4 0 8 0; seg -4 0.06 3 0.06; pt 3 0; txt 3 -0.35 "3"; txt 0 -0.35 "0"; seg 0 -0.08 0 0.14; seg -4 0.06 -3.6 0.2; seg -4 0.06 -3.6 -0.08
+(a) Write the inequality for the variable $x$.
+(b) Determine whether $x=3$ and $x=5$ are solutions.
+! (a) $x\le 3$
+! (b) $x=3$ is a solution because the dot is filled. $x=5$ is not.
+~ 3 <= 3 and not 5 <= 3
+#15 Solve. Show work.
+$$-2x+9<17$$
+! $-2x<8$, so $x>-4$.
+~ solveset(-2*x+9<17,x,S.Reals) == Interval.open(-4,oo)
+#20 A lift can carry at most $600$ kg. A worker who weighs $75$ kg rides in it with boxes that weigh $40$ kg each.
+(a) Write an inequality for the number of boxes $b$.
+(b) Solve the inequality. Show work.
+(c) Determine the greatest number of boxes for one trip. Explain.
+! (a) $40b+75\le 600$
+! (b) $40b\le 525$, so $b\le 13.125$.
+! (c) $13$ boxes. The number of boxes must be a whole number, and $14$ boxes would be too heavy.
+~ solveset(40*b+75<=600,b,S.Reals) == Interval(-oo,R(105,8))
+~ 40*13+75 <= 600 and 40*14+75 > 600
+#20 Noah sells hand-made bracelets for \$25 each. The materials cost \$180 in total. Noah wants a profit of at least \$500.
+(a) Write an inequality for the number of bracelets $n$.
+(b) Solve the inequality. Show work.
+(c) Determine the smallest number of bracelets Noah must sell.
+! (a) $25n-180\ge 500$
+! (b) $25n\ge 680$, so $n\ge 27.2$.
+! (c) $28$ bracelets.
+~ solveset(25*n-180>=500,n,S.Reals) == Interval(R(136,5),oo)
+~ min([i for i in range(100) if 25*i-180>=500]) == 28
+@test Unit 6 | 30 | 4.1-5.3 | -
+#8 Solve. Show work.
+$$9x-14=40$$
+! $9x=54$, so $x=6$.
+~ solve(Eq(9*x-14,40),x) == [6]
+#8 Solve. Show work.
+$$\dfrac{w+5}{3}=-4$$
+! $w+5=-12$, so $w=-17$.
+~ solve(Eq((w+5)/3,-4),w) == [-17]
+#8 Solve. Show work.
+$$2(5z+1)=3z-26$$
+! $10z+2=3z-26$, so $7z=-28$ and $z=-4$.
+~ solve(Eq(2*(5*z+1),3*z-26),z) == [-4]
+#8 Solve. Show work.
+$$0.4x+2.5=0.9x-1$$
+! $3.5=0.5x$, so $x=7$.
+~ solve(Eq(R(2,5)*x+R(5,2),R(9,10)*x-1),x) == [7]
+#8 Determine the value of $c$ so that $4(x+c)=4x+28$ has infinitely many solutions. Explain.
+! $4x+4c=4x+28$ is true for every $x$ only if $4c=28$, so $c=7$.
+~ solve(Eq(4*c,28),c) == [7]
+~ expand(4*(x+7)-(4*x+28)) == 0
+#8 Solve each inequality.
+(a) $x+12<5$
+(b) $-6x<-42$
+! (a) $x<-7$
+! (b) $x>7$
+~ solveset(x+12<5,x,S.Reals) == Interval.open(-oo,-7)
+~ solveset(-6*x<-42,x,S.Reals) == Interval.open(7,oo)
+#8 Solve. Show work.
+$$\dfrac x5-3\ge -1$$
+! $\dfrac x5\ge 2$, so $x\ge 10$.
+~ solveset(x/5-3>=-1,x,S.Reals) == Interval(10,oo)
+#8 Write an inequality for each sentence. Use $h$.
+(a) A rider must be at least $130$ cm tall.
+(b) A bag can weigh no more than $7$ kg.
+! (a) $h\ge 130$
+! (b) $h\le 7$
+~ True
+#9 The perimeter of an isosceles triangle is $47$ cm. Each of the two equal sides is $4$ cm longer than the base.
+(a) Write an equation. Use $b$ for the length of the base.
+(b) Determine the length of each side. Show work.
+! (a) $b+2(b+4)=47$
+! (b) $3b+8=47$, so $b=13$. The sides are $13$ cm, $17$ cm and $17$ cm.
+~ solve(Eq(b+2*(b+4),47),b) == [13]
+~ 13+17+17 == 47
+#9 A museum offers two plans. Plan A: pay \$90 for each visit. Plan B: pay a \$360 yearly fee and \$30 for each visit.
+(a) Determine the number of visits for which the two plans cost the same. Show work.
+(b) Emma plans $10$ visits. Recommend a plan and justify your answer.
+! (a) $90v=30v+360$, so $v=6$.
+! (b) Plan B. It costs \$660 and Plan A costs \$900.
+~ solve(Eq(90*v,30*v+360),v) == [6]
+~ (90*10, 360+30*10) == (900, 660)
+#9 A phone battery is at $96\%$. During a video it drops by $8\%$ every $30$ minutes.
+(a) Write an inequality for the number of half-hour periods $p$ for which the battery stays at least $20\%$.
+(b) Solve the inequality. Show work.
+(c) Determine the longest whole number of half-hour periods.
+! (a) $96-8p\ge 20$
+! (b) $-8p\ge -76$, so $p\le 9.5$.
+! (c) $9$ half-hour periods.
+~ solveset(96-8*p>=20,p,S.Reals) == Interval(-oo,R(19,2))
+~ 96-8*9 >= 20 and 96-8*10 < 20
+#9 A student solved $-5x+4\le 29$ and wrote $x\le -5$.
+(a) Identify the error.
+(b) Determine the correct solution and test one value to verify it.
+! (a) The inequality sign was not reversed when dividing by $-5$.
+! (b) $x\ge -5$. Test $x=0$: $4\le 29$ is true.
+~ solveset(-5*x+4<=29,x,S.Reals) == Interval(-5,oo)

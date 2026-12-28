@@ -1,0 +1,42 @@
+# M16 | Relationships in Circles | 圓的線段與角
+> 兩條弦、割線、切線互相交會時，線段長和角度都有固定關係。學完能依交點在圓內、圓上、圓外選對公式。
+@voc
+secant | 割線
+secant segment / external segment | 割線段／圓外部分
+tangent segment | 切線段
+Chord-Chord Product Theorem | 交弦定理
+Secant-Secant Product Theorem | 割線定理
+Secant-Tangent Product Theorem | 切割線定理
+@les 16.1 | Segment Relationships in Circles | 圓中的線段關係
+- 交點在圓內（兩弦）：兩段乘積相等，$a\cdot b=c\cdot d$。
+- 交點在圓外（兩割線）：**圓外段乘全長**相等。
+- 切線和割線：切線長的平方等於圓外段乘全長。
+- 三個都能用交點處的相似三角形證明。
+%fig win -7 7 -7 7 noaxes equal; circ 0 0 5; seg -4 3 3 -4; seg -4 -3 3 4; pt -1 0; txt -4.7 3.5 "A"; txt 3.6 -4.6 "B"; txt -4.7 -3.5 "C"; txt 3.6 4.6 "D"; txt -2 0 "P"
+? 弦 $AB$、$CD$ 交於 $P$，$AP=3$，$PB=8$，$CP=4$。求 $PD$。
+= $3\cdot8=4\cdot PD$
+= $PD=6$
+~ solve(Eq(3*8,4*x),x) == [6]
+@les 16.2 | Angle Relationships in Circles | 圓中的角關係
+- 頂點在圓上（弦與切線）：角是所夾弧的一半。
+- 頂點在圓內：角是兩弧**和**的一半。
+- 頂點在圓外：角是兩弧**差**的一半。
+%fig win -7 15 -7 7 noaxes equal; circ 0 0 5; seg 13 0 -3 4; seg 13 0 -3 -4; txt 14 0 "P"; txt -3.6 4.7 "A"; txt -3.6 -4.7 "C"; txt 5 2.9 "B"; txt 5 -2.9 "D"
+? 由圓外一點作兩條割線，截出的遠弧是 $110^\circ$，近弧是 $40^\circ$。求兩割線夾角。（上圖僅示意，不按比例。）
+= 頂點在圓外，用差的一半
+= $\dfrac12(110^\circ-40^\circ)=35^\circ$
+~ R(110-40,2) == 35
+@err
+- 割線定理只用「圓外段乘圓內段」 => 是圓外段乘**全長**
+- 圓內的角用兩弧相減 => 圓內相加、圓外相減
+- 交弦時把整條弦相乘 => 乘的是同一條弦被分開的兩段
+@ext
+#0 由圓外一點作割線，圓外段 $4$，全長 $9$。由同一點作切線，切線段多長？
+! $t^2=4\cdot9=36$，$t=6$。
+~ sqrt(4*9) == 6
+#0 圓中兩弦互相垂直，四段長依序是 $2$、$3$、$6$、$4$（$2$ 和 $6$ 在同一條弦）。求半徑。
+! $2\cdot6=3\cdot4$。把交點放在原點，四端點是 $(-2,0),(6,0),(0,3),(0,-4)$，圓心是 $\left(2,-\dfrac12\right)$，$r=\sqrt{16+\dfrac14}=\dfrac{\sqrt{65}}2$。
+~ (Point(-2,0).distance(Point(2,-R(1,2))), Point(6,0).distance(Point(2,-R(1,2))), Point(0,3).distance(Point(2,-R(1,2))), Point(0,-4).distance(Point(2,-R(1,2)))) == (sqrt(65)/2,)*4
+#0 圓的兩條切線夾角是 $50^\circ$。兩個切點把圓分成的兩段弧各是幾度？
+! 兩弧和 $360$，差的一半是 $50$，所以差 $100$。兩弧是 $230^\circ$ 和 $130^\circ$。
+~ solve([Eq(x+y,360),Eq((x-y)/2,50)],[x,y]) == {x:230,y:130}

@@ -1,0 +1,41 @@
+# M14 | Trigonometry with All Triangles | 正弦與餘弦定理
+> 沒有直角的三角形也能解。學完能依已知條件選正弦定理或餘弦定理，求邊、角和面積，並判斷 SSA 的兩解情形。
+@voc
+Law of Sines | 正弦定理
+Law of Cosines | 餘弦定理
+oblique triangle | 斜三角形
+included angle | 夾角
+ambiguous case | 兩解情形（SSA）
+@les 14.1 | Law of Sines | 正弦定理
+- $\dfrac{\sin A}{a}=\dfrac{\sin B}{b}=\dfrac{\sin C}{c}$，$a$ 是 $\angle A$ 的對邊。作一條高就能證明：$b\sin A=a\sin B$。
+- 適用：知道兩角一邊（AAS、ASA），或兩邊和其中一邊的對角（SSA）。
+- SSA 可能有兩個、一個或零個三角形，要檢查 $180^\circ-B$ 能不能用。
+- 面積公式：$\text{Area}=\dfrac12ab\sin C$。
+? $\triangle ABC$ 中 $m\angle A=40^\circ$，$m\angle B=60^\circ$，$a=8$。求 $b$。
+= $\dfrac{b}{\sin60^\circ}=\dfrac{8}{\sin40^\circ}$
+= $b=\dfrac{8\sin60^\circ}{\sin40^\circ}\approx10.8$
+~ round(float(8*sin(pi/3)/sin(40*pi/180)),1) == 10.8
+@les 14.2 | Law of Cosines | 餘弦定理
+- $c^2=a^2+b^2-2ab\cos C$。$C=90^\circ$ 時就是畢氏定理。
+- 適用：知道兩邊和夾角（SAS），或三邊（SSS）。
+- 求角：$\cos C=\dfrac{a^2+b^2-c^2}{2ab}$。餘弦是負的代表鈍角。
+%fig win -2 10 -1 5 noaxes equal; poly 0 0 8 0 2.5 4.33; txt -0.5 -0.3 "C"; txt 8.5 -0.3 "B"; txt 2.5 4.9 "A"; txt 4 -0.6 "8"; txt 0.6 2.3 "5"; txt 1 0.4 "60°"
+? 圖中兩邊是 $5$ 和 $8$，夾角 $60^\circ$。求第三邊。
+= $c^2=25+64-2\cdot5\cdot8\cdot\dfrac12=49$
+= $c=7$
+~ sqrt(25+64-80*cos(pi/3)) == 7
+@err
+- 邊和對角配錯 => 小寫 $a$ 一定對著大寫 $\angle A$
+- 餘弦定理先算 $a^2+b^2-2ab$ 再乘 $\cos C$ => $2ab\cos C$ 是一整項，先算它
+- SSA 只寫一個答案 => 檢查鈍角的那一個是否也成立
+- 求最大角用正弦定理得到銳角 => 最大角可能是鈍角，用餘弦定理最保險
+@ext
+#0 三邊長 $3$、$5$、$7$ 的三角形，最大角是幾度？
+! $\cos C=\dfrac{9+25-49}{30}=-\dfrac12$，$C=120^\circ$。
+~ acos(R(9+25-49,30))*180/pi == 120
+#0 $\angle A=30^\circ$，對邊 $a=6$。外接圓半徑是多少？
+! $\dfrac{a}{\sin A}=2R$，所以 $2R=12$，$R=6$。
+~ 6/sin(pi/6)/2 == 6
+#0 三角形兩邊是 $7$ 和 $8$，面積是 $14\sqrt3$。這兩邊的夾角可能是幾度？
+! $\dfrac12\cdot7\cdot8\sin C=14\sqrt3$，$\sin C=\dfrac{\sqrt3}2$，所以 $C=60^\circ$ 或 $120^\circ$。
+~ 28*sin(pi/3) == 14*sqrt(3) and 28*sin(2*pi/3) == 14*sqrt(3)

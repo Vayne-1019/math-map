@@ -1,0 +1,68 @@
+# M8 | Triangle Congruence Criteria | 全等判別
+> 不必六組邊角都比對，只要對的三個條件就能保證全等。學完能選對判別法，寫出完整的兩欄式證明。
+@voc
+included side / included angle | 夾邊／夾角
+ASA, SAS, SSS | 角邊角、邊角邊、邊邊邊
+AAS | 角角邊
+HL (Hypotenuse-Leg) | 斜邊與一股
+reflexive property | 反身性（公共邊、公共角）
+CPCTC | 全等三角形的對應部分全等
+@les 8.1 | Develop ASA Triangle Congruence | ASA 全等
+- **ASA**：兩角和它們的**夾邊**分別相等，兩三角形全等。
+- 道理：固定一條邊，兩端的角度決定兩條射線，射線只交在一點。
+- 圖上常有免費條件：對頂角相等、公共邊（Reflexive Property）、平行線的內錯角。
+%fig win -1 9 -1 5 noaxes equal; seg 0 4 3 4; seg 0 4 8 0; seg 5 0 8 0; seg 3 4 5 0; txt -0.4 4.2 "A"; txt 3.4 4.2 "B"; txt 4 2.6 "M"; txt 4.6 -0.4 "D"; txt 8.4 -0.3 "E"
+? 上圖 $M$ 是 $\overline{AE}$ 中點，$\overline{AB}\parallel\overline{DE}$，$B,M,D$ 共線。證明 $\triangle ABM\cong\triangle EDM$。
+= 1. $AM=EM$（Definition of midpoint）
+= 2. $\angle A\cong\angle E$（Alternate Interior Angles Theorem）
+= 3. $\angle AMB\cong\angle EMD$（Vertical Angles Theorem）
+= 4. $\triangle ABM\cong\triangle EDM$（ASA）
+~ Point(4,2) == Point(0,4).midpoint(Point(8,0)) and Point(3,4).midpoint(Point(5,0)) == Point(4,2) and Point(0,4).distance(Point(3,4)) == Point(8,0).distance(Point(5,0))
+@les 8.2 | Develop SAS Triangle Congruence | SAS 全等
+- **SAS**：兩邊和它們的**夾角**分別相等，兩三角形全等。
+- 角必須夾在兩邊中間。兩邊加一個不是夾角的角（SSA）**不能**保證全等。
+- 垂直給的是直角，所有直角全等。
+%fig win -1 7 -1 5 noaxes equal; poly 0 0 3 4 6 0; seg 3 4 3 0; right 3 0 0; txt -0.4 -0.3 "A"; txt 3 4.4 "C"; txt 6.4 -0.3 "B"; txt 3 -0.5 "D"
+? 上圖 $\overline{CD}$ 是 $\overline{AB}$ 的中垂線。證明 $\triangle ADC\cong\triangle BDC$。
+= 1. $AD=BD$（Definition of bisector）
+= 2. $\angle ADC\cong\angle BDC$（垂直成直角，直角全等）
+= 3. $CD=CD$（Reflexive Property）
+= 4. $\triangle ADC\cong\triangle BDC$（SAS）
+~ Point(0,0).distance(Point(3,4)) == Point(6,0).distance(Point(3,4))
+@les 8.3 | Develop SSS Triangle Congruence | SSS 全等
+- **SSS**：三邊分別相等，兩三角形全等。
+- 三邊長固定，三角形的形狀就固定了；四邊形沒有這個性質。
+- 題目只給長度或座標時，通常用 SSS。
+? $A(0,0)$、$B(4,0)$、$C(1,3)$；$D(6,2)$、$E(6,6)$、$F(3,3)$。判斷 $\triangle ABC$ 和 $\triangle DEF$ 是否全等。
+= $AB=4$，$BC=\sqrt{18}$，$CA=\sqrt{10}$
+= $DE=4$，$EF=\sqrt{18}$，$FD=\sqrt{10}$
+= 三邊對應相等，$\triangle ABC\cong\triangle DEF$（SSS）
+~ [Point(0,0).distance(Point(4,0)),Point(4,0).distance(Point(1,3)),Point(1,3).distance(Point(0,0))] == [Point(6,2).distance(Point(6,6)),Point(6,6).distance(Point(3,3)),Point(3,3).distance(Point(6,2))]
+@les 8.4 | Develop AAS and HL Triangle Congruence | AAS 與 HL 全等
+- **AAS**：兩角和一條**非夾邊**分別相等。因為第三角也會相等，就變回 ASA。
+- **HL**：兩個**直角**三角形，斜邊相等、一股相等，就全等。
+- AAA 只能保證形狀相同（相似），大小可以不同。
+%fig win -1 7 -1 5 noaxes equal; poly 0 0 3 4 6 0; seg 3 4 3 0; right 3 0 0; txt -0.4 -0.3 "R"; txt 3 4.4 "P"; txt 6.4 -0.3 "S"; txt 3 -0.5 "T"
+? 上圖 $PR=PS$，$\overline{PT}\perp\overline{RS}$。證明 $T$ 是 $\overline{RS}$ 中點。
+= 1. $\angle PTR$、$\angle PTS$ 是直角（Definition of perpendicular）
+= 2. $PR=PS$（Given），$PT=PT$（Reflexive）
+= 3. $\triangle PTR\cong\triangle PTS$（HL）
+= 4. $RT=ST$（CPCTC），所以 $T$ 是中點。
+~ Point(0,0).distance(Point(3,0)) == Point(6,0).distance(Point(3,0))
+@err
+- 用 SSA 當理由 => SSA 不是判別法；角要是夾角，或是直角三角形用 HL
+- HL 用在沒證明是直角的三角形 => 先寫出直角那一行
+- 還沒證全等就用 CPCTC => CPCTC 一定在全等那一行之後
+- 公共邊沒寫 => 寫一行 $CD=CD$（Reflexive Property）
+@ext
+#0 $\angle A=30^\circ$，$AB=10$，$BC=6$。這樣的三角形有幾個？
+! $2$ 個。$B$ 到另一邊所在射線的距離是 $5$，而 $5<6<10$，以 $B$ 為心、$6$ 為半徑的圓和射線交兩點。這就是 SSA 不能當判別法的原因。
+~ len([r0 for r0 in solve(Eq((x-5*sqrt(3))**2+25,36),x) if r0>0]) == 2
+#0 正方形 $ABCD$，$E$ 在 $\overline{BC}$ 上，$F$ 在 $\overline{CD}$ 上，$BE=CF$。$\overline{AE}$ 和 $\overline{BF}$ 夾幾度？
+! $90^\circ$。$\triangle ABE\cong\triangle BCF$（SAS），所以 $\angle BAE=\angle CBF$，而 $\angle BAE+\angle AEB=90^\circ$。
+~ Matrix([4,a]).dot(Matrix([4-a,4])-Matrix([4,0])) == 0
+#0 在 $\triangle ABC$ 外側，以 $\overline{AB}$、$\overline{AC}$ 為邊各作正三角形 $ABD$、$ACE$。證明 $CD=BE$，並求兩線的夾角。
+! $\angle DAC=60^\circ+\angle BAC=\angle BAE$，加上 $AD=AB$、$AC=AE$，由 SAS 得 $\triangle ADC\cong\triangle ABE$，所以 $CD=BE$。
+! 前者繞 $A$ 轉 $60^\circ$ 就是後者，所以兩線夾 $60^\circ$。
+~ simplify(Point(1,3).distance(Point(4,0).rotate(-pi/3)) - Point(4,0).distance(Point(1,3).rotate(pi/3))) == 0
+~ abs(float((Point(4,0).rotate(-pi/3)-Point(1,3)).dot(Point(1,3).rotate(pi/3)-Point(4,0)))/float(Point(4,0).distance(Point(1,3).rotate(pi/3)))**2 + 0.5) < 1e-9

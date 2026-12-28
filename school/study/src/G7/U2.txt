@@ -1,0 +1,354 @@
+@quiz 1 | 7 | 6.1-6.2 | M6
+#15 Determine each value.
+(a) $4^3$
+(b) $\left(\dfrac25\right)^2$
+(c) $(-2)^4$
+! (a) $64$
+! (b) $\dfrac4{25}$
+! (c) $16$
+~ 4**3 == 64 and R(2,5)**2 == R(4,25) and (-2)**4 == 16
+#15 Write each product using an exponent.
+(a) $7\times7\times7\times7\times7$
+(b) $\left(\dfrac13\right)\left(\dfrac13\right)\left(\dfrac13\right)$
+(c) $10\times10\times10\times10$
+! (a) $7^5$
+! (b) $\left(\dfrac13\right)^3$
+! (c) $10^4$
+~ 7**5 == 7*7*7*7*7 and R(1,3)**3 == R(1,3)*R(1,3)*R(1,3) and 10**4 == 10000
+#15 Determine the value. Show each step.
+(a) $3+4\times5^2$
+(b) $(18-6)^2\div8$
+! (a) $3+4\times25=103$
+! (b) $12^2\div8=18$
+~ 3+4*5**2 == 103 and Integer((18-6)**2)/8 == 18
+#15 A message is sent to $3$ people. Each of them sends it to $3$ new people, and this continues.
+(a) Write an expression with an exponent for the number of people who receive it in round $4$.
+(b) Determine that number.
+! (a) $3^4$
+! (b) $81$ people
+~ 3**4 == 81
+#20 A school theatre has $12$ rows with $12$ seats each, plus $3$ extra rows with $8$ seats each.
+(a) Write a numerical expression, using an exponent, for the total number of seats.
+(b) Determine the total number of seats.
+(c) If $150$ tickets are sold at \$7 each, determine the number of empty seats and the money collected.
+! (a) $12^2+3\times8$
+! (b) $144+24=168$ seats
+! (c) $168-150=18$ empty seats, and $150\times7=1050$, so \$1050.
+~ 12**2+3*8 == 168 and 168-150 == 18 and 150*7 == 1050
+#20 A sheet of paper is folded in half again and again. Each fold doubles the number of layers.
+(a) Write an expression for the number of layers after $n$ folds, then determine it for $5$ folds.
+(b) Each layer is $0.1$ mm thick. Determine the thickness after $8$ folds.
+(c) Determine the fewest folds that give more than $100$ layers.
+! (a) $2^n$. For $n=5$: $32$ layers.
+! (b) $2^8=256$ layers, so $256\times0.1=25.6$ mm.
+! (c) $2^6=64$ and $2^7=128$, so $7$ folds.
+~ 2**5 == 32 and 2**8*R("0.1") == R("25.6")
+~ min(t for t in range(20) if 2**t > 100) == 7
+@quiz 2 | 8 | 6.3-6.5 | M6
+#15 Write an algebraic expression for each.
+(a) $9$ less than a number $n$
+(b) twice a number $m$, increased by $5$
+(c) a number $p$ divided by $6$
+! (a) $n-9$
+! (b) $2m+5$
+! (c) $\dfrac p6$
+~ (n-9).subs(n,20) == 11 and (2*m+5).subs(m,4) == 13 and (p/6).subs(p,42) == 7
+#15 For the expression $7x^2-4x+9$:
+(a) Write the terms.
+(b) Identify the coefficient of $x$ and the constant.
+(c) Determine the value when $x=-2$.
+! (a) $7x^2$, $-4x$, $9$
+! (b) The coefficient of $x$ is $-4$ and the constant is $9$.
+! (c) $7(4)+8+9=45$
+~ (7*x**2-4*x+9).subs(x,-2) == 45
+#15 Determine whether $4(y+3)-2y$ and $2y+12$ are equivalent. Show work.
+! $4y+12-2y=2y+12$, so they are equivalent.
+~ expand(4*(y+3)-2*y) == 2*y+12
+#15 A student says $5+3x$ is the same as $8x$. Substitute $x=2$ into both expressions and explain the mistake.
+! $5+3(2)=11$ but $8(2)=16$. A constant and an $x$-term are not like terms, so they cannot be combined.
+~ 5+3*2 == 11 and 8*2 == 16 and expand(5+3*x-8*x) != 0
+#20 A food truck sells wraps for \$8 and drinks for \$2.
+(a) Write an expression for the money from $w$ wraps and $d$ drinks.
+(b) Determine the value when $w=35$ and $d=50$.
+(c) Interpret what the term $2d$ means.
+! (a) $8w+2d$
+! (b) $280+100=380$, so \$380.
+! (c) The money collected from selling $d$ drinks.
+~ (8*w+2*d).subs({w:35,d:50}) == 380
+#20 A rectangle has width $w$ cm and length $2w+3$ cm.
+%fig win -2 14 -2 8 noaxes equal; poly 0 0 11 0 11 4 0 4; txt 5.5 -1.2 "2w + 3"; txt -1.2 2 "w"
+(a) Write an expression for the perimeter.
+(b) Write an equivalent simplified expression.
+(c) Determine the perimeter and the area when $w=4$.
+! (a) $w+(2w+3)+w+(2w+3)$
+! (b) $6w+6$
+! (c) Perimeter $30$ cm, and area $4\times11=44$ square cm.
+~ expand(2*(w+2*w+3)) == 6*w+6 and (6*w+6).subs(w,4) == 30 and 4*(2*4+3) == 44
+@quiz 3 | 9 | 6.6-7.1 | M6 M7
+#15 Simplify.
+(a) $(5x-3)+(2x+9)$
+(b) $(7y+4)-(3y-6)$
+! (a) $7x+6$
+! (b) $4y+10$
+~ expand(5*x-3+2*x+9) == 7*x+6 and expand(7*y+4-(3*y-6)) == 4*y+10
+#15 Expand and factor.
+(a) Expand $-3(2a-5)$.
+(b) Factor $12m+18$.
+! (a) $-6a+15$
+! (b) $6(2m+3)$
+~ expand(-3*(2*a-5)) == -6*a+15 and expand(6*(2*m+3)) == 12*m+18
+#15 Write an equation for each situation.
+(a) Lena had some stickers, gave away $17$, and has $46$ left.
+(b) Each of $8$ tables seats $g$ guests and there are $72$ guests.
+! (a) $s-17=46$, where $s$ is the number of stickers at the start.
+! (b) $8g=72$
+~ solve(Eq(s-17,46),s) == [63] and solve(Eq(8*m,72),m) == [9]
+#15 A student says $x=9$ is the solution of $4x+5=41$. Determine whether this is correct. Show work.
+! $4(9)+5=41$, so both sides are equal. Yes, $x=9$ is a solution.
+~ 4*9+5 == 41
+#20 A triangle has side lengths $3x+1$, $2x+5$, and $4x-2$ (in cm).
+(a) Write and simplify an expression for the perimeter.
+(b) The perimeter is $49$ cm. Write an equation to represent this.
+(c) Determine whether $x=5$ is the solution, and if so, find the three side lengths.
+! (a) $9x+4$
+! (b) $9x+4=49$
+! (c) $9(5)+4=49$, so yes. The sides are $16$, $15$, and $18$ cm.
+~ expand((3*x+1)+(2*x+5)+(4*x-2)) == 9*x+4 and 9*5+4 == 49
+~ [3*5+1,2*5+5,4*5-2] == [16,15,18]
+#20 A bowling alley charges \$12 per game plus a \$5 shoe fee paid once.
+(a) Write an expression for the cost of $k$ games.
+(b) A player pays \$137. Write an equation.
+(c) Determine whether the player bowled $10$ or $11$ games. Justify your answer.
+! (a) $12k+5$
+! (b) $12k+5=137$
+! (c) $12(11)+5=137$, so $11$ games. $10$ games would cost only \$125.
+~ 12*11+5 == 137 and 12*10+5 == 125
+@quiz 4 | 10 | 7.2-7.4 | M7
+#15 Solve and check.
+(a) $x+17=42$
+(b) $y-8.5=13.25$
+! (a) $x=25$
+! (b) $y=21.75$
+~ solve(Eq(x+17,42),x) == [25] and solve(Eq(y-R("8.5"),R("13.25")),y) == [R("21.75")]
+#15 Solve.
+(a) $7a=91$
+(b) $\dfrac m6=14$
+! (a) $a=13$
+! (b) $m=84$
+~ solve(Eq(7*a,91),a) == [13] and solve(Eq(m/6,14),m) == [84]
+#15 Solve. Show the inverse operation used.
+(a) $\dfrac23k=18$
+(b) $1.5n=12$
+! (a) Multiply both sides by $\dfrac32$: $k=27$.
+! (b) Divide both sides by $1.5$: $n=8$.
+~ solve(Eq(R(2,3)*k,18),k) == [27] and solve(Eq(R("1.5")*n,12),n) == [8]
+#15 A puppy gained $3.4$ kg and now weighs $10$ kg.
+(a) Write an equation.
+(b) Determine the puppy's earlier weight.
+! (a) $d+3.4=10$
+! (b) $d=6.6$ kg
+~ solve(Eq(d+R("3.4"),10),d) == [R("6.6")]
+#20 A community garden divides soil equally into $6$ beds. Each bed receives $22.5$ liters.
+(a) Write and solve an equation for the total soil $s$.
+(b) The garden buys soil in bags of $20$ liters. Determine the number of bags needed.
+(c) Determine how much soil is left over.
+! (a) $\dfrac s6=22.5$, so $s=135$ liters.
+! (b) $135\div20=6.75$, so $7$ bags.
+! (c) $140-135=5$ liters
+~ solve(Eq(s/6,R("22.5")),s) == [135] and ceiling(R(135,20)) == 7 and 7*20-135 == 5
+#20 The perimeter of a regular pentagon is $62.5$ cm.
+%fig win -3.6 3.6 -3 3.6 noaxes equal; poly 0 3 -2.853 0.927 -1.763 -2.427 1.763 -2.427 2.853 0.927; txt 0 -2.85 "x cm"
+(a) Write an equation for the side length $x$.
+(b) Determine $x$.
+(c) A square has the same side length. Determine its perimeter and how much shorter it is than the pentagon's perimeter.
+! (a) $5x=62.5$
+! (b) $x=12.5$
+! (c) $4\times12.5=50$ cm, which is $12.5$ cm shorter.
+~ solve(Eq(5*x,R("62.5")),x) == [R("12.5")] and 4*R("12.5") == 50 and R("62.5")-50 == R("12.5")
+@quiz 5 | 11 | 7.5-7.6 | M7
+#15 Write an inequality for each.
+(a) A number $x$ is greater than $-3$.
+(b) The weight $w$ of a drone's package is at most $4.5$ kg.
+(c) A score $s$ is at least $70$.
+! (a) $x>-3$
+! (b) $w\le4.5$
+! (c) $s\ge70$
+~ (-2 > -3) and (R("4.5") <= R("4.5")) and (70 >= 70)
+#15 Write the inequality shown on the number line. The variable is $n$.
+%fig win -3 7 -1 1.3 noaxes equal; seg -3 0 7 0; seg -2 -0.12 -2 0.12; seg -1 -0.12 -1 0.12; seg 0 -0.12 0 0.12; seg 1 -0.12 1 0.12; seg 2 -0.12 2 0.12; seg 3 -0.12 3 0.12; seg 4 -0.12 4 0.12; seg 5 -0.12 5 0.12; seg 6 -0.12 6 0.12; txt -2 -0.5 "-2"; txt 0 -0.5 "0"; txt 2 -0.5 "2"; txt 4 -0.5 "4"; txt 6 -0.5 "6"; seg 4 0.5 -2.6 0.5; seg -2.6 0.5 -2.3 0.68; seg -2.6 0.5 -2.3 0.32; pt 4 0.5 open
+(a) Write the inequality.
+(b) Determine whether $4$ is a solution. Explain.
+! (a) $n<4$
+! (b) No. The circle at $4$ is open, so $4$ is not included.
+~ not (4 < 4)
+#15 Solve. Show work.
+(a) $x+9=-4$
+(b) $y-(-3)=-8$
+! (a) $x=-13$
+! (b) $y+3=-8$, so $y=-11$.
+~ solve(Eq(x+9,-4),x) == [-13] and solve(Eq(y-(-3),-8),y) == [-11]
+#15 Solve. Check each answer.
+(a) $-6a=42$
+(b) $\dfrac{b}{-4}=-2.5$
+! (a) $a=-7$
+! (b) $b=10$
+~ solve(Eq(-6*a,42),a) == [-7] and solve(Eq(b/(-4),R("-2.5")),b) == [10]
+#20 A shelf can hold at most $30$ kg. It already holds $7.4$ kg of books, and a box weighing $b$ kg is added.
+(a) Write an inequality.
+(b) Determine whether boxes of $22$ kg and of $23$ kg are allowed.
+(c) Determine the greatest allowed weight of the box and describe the graph of the solutions.
+! (a) $7.4+b\le30$
+! (b) $22$ kg: $29.4\le30$, allowed. $23$ kg: $30.4>30$, not allowed.
+! (c) $22.6$ kg. Closed circle at $22.6$, shaded to the left; since weight cannot be negative, the graph stops at $0$.
+~ R("7.4")+22 <= 30 and R("7.4")+23 > 30 and 30-R("7.4") == R("22.6")
+#20 A tablet battery starts at $100$ percent. Its level changes by $-12$ percent every hour of video.
+(a) Write an equation for the time $t$ when the total change is $-60$ percent.
+(b) Solve it.
+(c) A warning appears unless the level $h$ is greater than $20$ percent. Write an inequality and determine whether the level after $6$ hours satisfies it.
+! (a) $-12t=-60$
+! (b) $t=5$ hours
+! (c) $h>20$. After $6$ hours $h=100-72=28$, and $28>20$, so yes.
+~ solve(Eq(-12*t,-60),t) == [5] and 100-12*6 == 28 and 28 > 20
+@quiz 6 | 12 | 8.1-8.3 | M8
+#15 A printer prints $18$ pages each minute. Let $m$ be the minutes and $p$ the pages.
+(a) Identify the independent and dependent variables.
+(b) Write an equation.
+! (a) $m$ is independent and $p$ is dependent.
+! (b) $p=18m$
+~ (18*m).subs(m,5) == 90
+#15 Complete the table for $y=3x-1$.
+%table x | 1 | 2 | 4 | 7
+%table y | ? | ? | ? | ?
+! $2,\ 5,\ 11,\ 20$
+~ [3*t-1 for t in (1,2,4,7)] == [2,5,11,20]
+#15 Write an equation for the table.
+%table x | 3 | 5 | 8 | 10
+%table y | 10 | 12 | 15 | 17
+! $y=x+7$
+~ [t+7 for t in (3,5,8,10)] == [10,12,15,17]
+#15 The graph shows the cost $y$ of $x$ kilograms of apples.
+%fig win 0 6 0 18; step 1 3; xl "kg"; yl "dollars"; fn 2.5*x; pt 2 5 "(2, 5)"; pt 4 10 "(4, 10)"
+(a) Write an equation.
+(b) Determine the cost of $6$ kg.
+! (a) $y=2.5x$
+! (b) $15$ dollars
+~ R(5,2) == R(10,4) and R("2.5")*6 == 15
+#20 A sunflower is $14$ cm tall and grows $6$ cm each week.
+(a) Write an equation for the height $h$ after $w$ weeks.
+(b) Make a table for $w=0,1,2,3$.
+(c) Determine the week when the height is $62$ cm.
+! (a) $h=6w+14$
+! (b) $(0,14)$, $(1,20)$, $(2,26)$, $(3,32)$
+! (c) $6w+14=62$, so $6w=48$ and $w=8$.
+~ [6*t+14 for t in range(4)] == [14,20,26,32] and solve(Eq(6*w+14,62),w) == [8]
+#20 Two stores sell the same notebooks. Store A's prices are in the table. Store B uses $y=1.8x$.
+%table Notebooks | 2 | 5 | 10
+%table Cost A (dollars) | 3.5 | 8.75 | 17.5
+(a) Write an equation for Store A.
+(b) Determine the cost of $20$ notebooks at each store.
+(c) Explain which store is cheaper per notebook.
+! (a) $y=1.75x$
+! (b) A: \$35. B: \$36.
+! (c) Store A, because \$1.75 is less than \$1.80.
+~ [R("1.75")*t for t in (2,5,10)] == [R("3.5"),R("8.75"),R("17.5")] and R("1.75")*20 == 35 and R("1.8")*20 == 36
+@test Unit 2 | 13 | 6.1-8.3 | D
+@crit D
+#5 A toy company packs cubes with edge length $4$ cm into a cube-shaped box with edge length $12$ cm.
+(a) Determine how many cubes fit along one edge of the box.
+(b) Write an expression with an exponent for the total number of cubes and determine it.
+(c) Check your answer using volumes.
+! (a) $12\div4=3$
+! (b) $3^3=27$ cubes
+! (c) $12^3\div4^3=1728\div64=27$
+~ 12//4 == 3 and 3**3 == 27 and Integer(12**3)/4**3 == 27
+#5 A museum trip costs \$9 per student plus \$60 for the bus. A class of $28$ students goes.
+(a) Write a numerical expression for the total cost.
+(b) Determine the cost per student if it is shared equally. Round to the nearest cent.
+(c) Explain whether your answer is reasonable.
+! (a) $9\times28+60$
+! (b) $312\div28\approx11.14$, so about \$11.14.
+! (c) Yes. It is a little more than \$9 because each student also pays about \$2 for the bus.
+~ 9*28+60 == 312 and round(312*100/Integer(28)) == 1114
+#5 A ski shop charges \$25 to rent boots and \$18 per day to rent skis.
+(a) Write an expression for $d$ days, with the boots paid once.
+(b) Jordan says $3$ days cost $3(25+18)$. Explain whether Jordan is correct.
+(c) Determine the correct cost of $3$ days.
+! (a) $18d+25$
+! (b) No. Jordan charged the boots three times.
+! (c) $18(3)+25=79$, so \$79.
+~ (18*d+25).subs(d,3) == 79 and 3*(25+18) != 79
+#5 A rectangular tablecloth has width $x$ m and length $x+4$ m. Lace is sewn around its edge.
+(a) Write and simplify an expression for the length of lace.
+(b) Determine the length of lace when $x=6.5$.
+(c) Lace is sold in $5$ m rolls. Determine the number of rolls needed.
+! (a) $2x+2(x+4)=4x+8$
+! (b) $34$ m
+! (c) $34\div5=6.8$, so $7$ rolls.
+~ expand(2*x+2*(x+4)) == 4*x+8 and 4*R("6.5")+8 == 34 and ceiling(R(34,5)) == 7
+#5 A snack stand sells $3$ identical boxes, each with $2n$ granola bars and $5$ fruit cups.
+(a) Write an expression for the total number of items and expand it.
+(b) Determine the total when $n=8$.
+(c) Factor your expanded expression.
+! (a) $3(2n+5)=6n+15$
+! (b) $63$ items
+! (c) $3(2n+5)$
+~ expand(3*(2*n+5)) == 6*n+15 and 6*8+15 == 63
+#5 A volunteer has stuffed $138$ envelopes and the goal is $300$ envelopes.
+(a) Write an equation for the number $p$ of envelopes left.
+(b) Solve it.
+(c) The volunteer stuffs $27$ envelopes per day. Determine whether $6$ days are enough.
+! (a) $138+p=300$
+! (b) $p=162$
+! (c) $6\times27=162$, so yes, exactly enough.
+~ solve(Eq(138+p,300),p) == [162] and 6*27 == 162
+#5 A rope is cut into $5$ equal pieces, and each piece is $7.8$ m long.
+(a) Write an equation for the original length $c$.
+(b) Solve it.
+(c) If the same rope is cut into $6$ equal pieces instead, determine the new length and how much shorter each piece is.
+! (a) $\dfrac c5=7.8$
+! (b) $c=39$, so $39$ m.
+! (c) $39\div6=6.5$ m, which is $1.3$ m shorter.
+~ solve(Eq(c/5,R("7.8")),c) == [39] and Integer(39)/6 == R("6.5") and R("7.8")-R("6.5") == R("1.3")
+#5 A savings jar has \$90. The same amount is taken out each week, and after $6$ weeks the total change is $-\$51$.
+(a) Write an equation for the weekly change $a$.
+(b) Solve it.
+(c) Determine the money left and whether another $5$ such weeks are possible.
+! (a) $6a=-51$
+! (b) $a=-8.5$
+! (c) \$39 is left. $5$ weeks need \$42.50, so it is not possible.
+~ solve(Eq(6*a,-51),a) == [R("-8.5")] and 90-51 == 39 and 5*R("8.5") > 39
+#5 A delivery van can carry at most $900$ kg. It already has $285$ kg of goods, and each crate weighs $40$ kg.
+(a) Write an inequality for the number of crates $c$.
+(b) Determine whether $15$ crates and $16$ crates are allowed.
+(c) State the greatest number of crates.
+! (a) $285+40c\le900$
+! (b) $15$ crates: $885$ kg, allowed. $16$ crates: $925$ kg, not allowed.
+! (c) $15$ crates, a whole number.
+~ 285+40*15 == 885 and 285+40*16 == 925 and max(t for t in range(100) if 285+40*t <= 900) == 15
+#5 A transit card has \$6 and may go below zero. Its balance changes by $-\$1.50$ each ride.
+(a) Write an equation for the number of rides $t$ when the balance is $-\$9$, using the total change.
+(b) Solve it.
+(c) Explain why the answer is reasonable.
+! (a) $-1.5t=-15$
+! (b) $t=10$ rides
+! (c) $6-10(1.5)=-9$, and a drop of \$15 at \$1.50 per ride takes $10$ rides.
+~ solve(Eq(6+R("-1.5")*t,-9),t) == [10]
+#5 A tank has $12$ liters of water. A hose adds $8$ liters each minute.
+%fig win 0 6 0 64; step 1 8; xl "minutes"; yl "liters"; fn 12+8*x; pt 0 12; pt 5 52
+(a) Write an equation for the water $y$ after $x$ minutes.
+(b) Make a table for $x=1,2,3$.
+(c) The tank holds $80$ liters. Determine when it is full.
+! (a) $y=8x+12$
+! (b) $20,\ 28,\ 36$
+! (c) $8x+12=80$, so $x=8.5$ minutes.
+~ [8*t+12 for t in (1,2,3)] == [20,28,36] and solve(Eq(8*x+12,80),x) == [R("8.5")]
+#5 A dog walker records the money earned.
+%table Walks | 4 | 7 | 9
+%table Earnings (dollars) | 34 | 59.5 | 76.5
+(a) Determine whether the earnings per walk are constant.
+(b) Write an equation for earnings $y$ after $x$ walks.
+(c) The walker wants at least \$200. Determine the fewest walks needed.
+! (a) Yes, each ratio is $8.5$.
+! (b) $y=8.5x$
+! (c) $200\div8.5\approx23.5$, so $24$ walks.
+~ [R(34,4), R("59.5")/7, R("76.5")/9] == [R("8.5")]*3 and ceiling(200/R("8.5")) == 24

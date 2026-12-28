@@ -1,0 +1,168 @@
+@quiz 1 | 18 | 20.1 | M20
+#15 A fair number cube labeled $1$ to $6$ is rolled once. Let $A$ be "an even number" and $B$ be "a number greater than $3$".
+(a) List the outcomes in $A\cap B$ and in $A\cup B$.
+(b) Determine $P(A\cup B)$.
+! (a) $A\cap B=\{4,6\}$ and $A\cup B=\{2,4,5,6\}$
+! (b) $\dfrac46=\dfrac23$
+~ set([i for i in range(1,7) if i%2==0 or i>3]) == {2,4,5,6}
+~ R(4,6) == R(2,3)
+#15 A card is drawn at random from cards numbered $1$ to $25$. Determine the probability that the number is **not** a perfect square. Show work.
+! There are $5$ squares: $1,4,9,16,25$. $P=1-\dfrac5{25}=\dfrac45$.
+~ R(len([i for i in range(1,26) if int(i**0.5)**2!=i]),25) == R(4,5)
+#15 Evaluate each and explain what it counts for a club with $8$ members.
+(a) ${}_8P_3$
+(b) ${}_8C_3$
+! (a) $8\cdot7\cdot6=336$. It counts ways to choose a president, a secretary, and a treasurer.
+! (b) $\dfrac{336}{6}=56$. It counts ways to choose a committee of $3$ with no roles.
+~ 8*7*6 == 336 and binomial(8,3) == 56
+#15 Three fair coins are tossed. Determine the probability of getting at least one head. Justify your method.
+! The complement is "no heads" (TTT), with probability $\dfrac18$. So $P=1-\dfrac18=\dfrac78$.
+~ R(len([i for i in range(8) if i>0]),8) == R(7,8)
+#20 A team has $5$ juniors and $4$ seniors. Two players are chosen at random to carry the flag.
+(a) Determine the number of possible pairs.
+(b) Determine the probability that both are seniors.
+(c) Determine the probability that at least one is a junior.
+! (a) $\mathrm C^9_2=36$
+! (b) $\dfrac{\mathrm C^4_2}{36}=\dfrac6{36}=\dfrac16$
+! (c) $1-\dfrac16=\dfrac56$
+~ binomial(9,2) == 36
+~ R(binomial(4,2),binomial(9,2)) == R(1,6)
+~ 1-R(1,6) == R(5,6)
+#20 A password uses $2$ different letters chosen from A, B, C, D, E followed by $1$ digit from $0$ to $9$.
+(a) Determine the size of the sample space. Show work.
+(b) A password is chosen at random. Determine the probability that it starts with A.
+(c) Determine the probability that it contains the letter A or ends in $0$.
+! (a) $5\cdot4\cdot10=200$
+! (b) $\dfrac{1\cdot4\cdot10}{200}=\dfrac15$
+! (c) Without A: $4\cdot3=12$ letter pairs, so $P(\text{A})=1-\dfrac{12}{20}=\dfrac25$. $P(0)=\dfrac1{10}$ and $P(\text{both})=\dfrac25\cdot\dfrac1{10}=\dfrac1{25}$. Total $\dfrac25+\dfrac1{10}-\dfrac1{25}=\dfrac{23}{50}$.
+~ 5*4*10 == 200
+~ R(len([1 for i in range(5) for j in range(5) for d in range(10) if i!=j and i==0]),200) == R(1,5)
+~ R(len([1 for i in range(5) for j in range(5) for d in range(10) if i!=j and (i==0 or j==0 or d==0)]),200) == R(23,50)
+@quiz 2 | 19 | 20.2-21.1 | M20 M21
+#15 Events $A$ and $B$ have $P(A)=0.45$, $P(B)=0.30$, and $P(A\text{ and }B)=0.10$. Determine $P(A\text{ or }B)$.
+! $0.45+0.30-0.10=0.65$
+~ R(45,100)+R(30,100)-R(10,100) == R(65,100)
+#15 A card is drawn from a standard deck of $52$ cards. Determine the probability of drawing a heart or a king. Show work.
+! $\dfrac{13}{52}+\dfrac4{52}-\dfrac1{52}=\dfrac{16}{52}=\dfrac4{13}$
+~ R(13+4-1,52) == R(4,13)
+#15 Explain whether each pair of events is disjoint when one number cube is rolled.
+(a) "odd" and "a $4$"
+(b) "prime" and "even"
+! (a) Disjoint. $4$ is not odd, so they cannot happen together.
+! (b) Not disjoint. $2$ is both prime and even.
+~ set([1,3,5]) & set([4]) == set() and set([2,3,5]) & set([2,4,6]) == {2}
+#15 In a survey, $P(\text{has a dog})=0.4$ and $P(\text{has a dog and a cat})=0.1$. Given that a student has a dog, determine the probability that the student also has a cat.
+! $\dfrac{0.1}{0.4}=0.25$
+~ R(1,10)/R(4,10) == R(1,4)
+#20 The table shows how $60$ students travel to school.
+%table | Bus | Walk | Total
+%table Grade 9 | 18 | 12 | 30
+%table Grade 10 | 9 | 21 | 30
+%table Total | 27 | 33 | 60
+(a) Determine $P(\text{Bus}\mid\text{Grade 9})$.
+(b) Determine $P(\text{Grade 9}\mid\text{Bus})$.
+(c) Determine $P(\text{Bus or Grade 10})$.
+! (a) $\dfrac{18}{30}=\dfrac35$
+! (b) $\dfrac{18}{27}=\dfrac23$
+! (c) $\dfrac{27+30-9}{60}=\dfrac45$
+~ R(18,18+12) == R(3,5)
+~ R(18,18+9) == R(2,3)
+~ R(27+30-9,60) == R(4,5)
+#20 Of $50$ people at a fair, $28$ bought a drink, $22$ bought a snack, and $8$ bought neither.
+(a) Determine how many bought both. Show work.
+(b) One person is chosen at random. Determine $P(\text{drink or snack})$.
+(c) Given that the person bought a snack, determine the probability that the person also bought a drink.
+! (a) $50-8=42$ bought at least one, so $28+22-42=8$ bought both.
+! (b) $\dfrac{42}{50}=\dfrac{21}{25}$
+! (c) $\dfrac8{22}=\dfrac4{11}$
+~ solve(Eq(28+22-x,50-8),x) == [8]
+~ R(42,50) == R(21,25) and R(8,22) == R(4,11)
+@quiz 3 | 20 | 21.2-21.3 | M21
+#15 A coin is tossed and a number cube is rolled. Determine the probability of heads and a number greater than $4$.
+! The events are independent: $\dfrac12\cdot\dfrac26=\dfrac16$.
+~ R(1,2)*R(2,6) == R(1,6)
+#15 $P(A)=\dfrac25$, $P(B)=\dfrac34$, and $P(A\text{ and }B)=\dfrac14$. Determine whether $A$ and $B$ are independent. Justify.
+! $P(A)\cdot P(B)=\dfrac3{10}\ne\dfrac14$, so they are not independent.
+~ R(2,5)*R(3,4) == R(3,10) and R(3,10) != R(1,4)
+#15 A drawer has $6$ black socks and $4$ white socks. Two socks are taken without replacement. Determine the probability that both are white.
+! $\dfrac4{10}\cdot\dfrac39=\dfrac2{15}$
+~ R(4,10)*R(3,9) == R(2,15)
+#15 A spinner has $4$ equal sections: $1,2,3,4$. It is spun twice. Determine the probability that the sum is $5$. Show work.
+! The pairs $(1,4),(2,3),(3,2),(4,1)$ give $\dfrac4{16}=\dfrac14$.
+~ R(len([1 for i in range(1,5) for j in range(1,5) if i+j==5]),16) == R(1,4)
+#20 A bag has $4$ green and $5$ yellow tiles. Two tiles are drawn one at a time.
+(a) With replacement, determine $P(\text{two green})$.
+(b) Without replacement, determine $P(\text{two green})$.
+(c) Without replacement, determine the probability of one tile of each color.
+! (a) $\left(\dfrac49\right)^2=\dfrac{16}{81}$
+! (b) $\dfrac49\cdot\dfrac38=\dfrac16$
+! (c) $\dfrac49\cdot\dfrac58+\dfrac59\cdot\dfrac48=\dfrac59$
+~ R(4,9)**2 == R(16,81)
+~ R(4,9)*R(3,8) == R(1,6)
+~ R(4,9)*R(5,8)+R(5,9)*R(4,8) == R(5,9)
+#20 On any morning, the probability of rain is $0.3$. If it rains, the probability that Leo is late is $0.4$. If it does not rain, the probability is $0.1$.
+(a) Determine $P(\text{rain and late})$.
+(b) Determine $P(\text{late})$.
+(c) Given that Leo is late, determine the probability that it rained.
+! (a) $0.3\cdot0.4=0.12$
+! (b) $0.12+0.7\cdot0.1=0.19$
+! (c) $\dfrac{0.12}{0.19}=\dfrac{12}{19}$
+~ R(3,10)*R(4,10) == R(12,100)
+~ R(12,100)+R(7,10)*R(1,10) == R(19,100)
+~ R(12,100)/R(19,100) == R(12,19)
+@test Unit 10 | 21 | 20.1-21.3 | A C D
+@crit A
+#6 A number cube is rolled once. Determine $P(\text{not a }6)$.
+! $1-\dfrac16=\dfrac56$
+~ 1-R(1,6) == R(5,6)
+#6 Evaluate ${}_6C_2$ and ${}_6P_2$.
+! $15$ and $30$
+~ binomial(6,2) == 15 and 6*5 == 30
+#7 $P(A)=0.5$, $P(B)=0.2$, and $A$ and $B$ are disjoint. Determine $P(A\text{ or }B)$ and $P(A\text{ and }B)$.
+! $P(A\text{ or }B)=0.7$ and $P(A\text{ and }B)=0$
+~ R(5,10)+R(2,10) == R(7,10)
+#7 $P(C)=0.6$ and $P(C\text{ and }D)=0.24$. Determine $P(D\mid C)$.
+! $\dfrac{0.24}{0.6}=0.4$
+~ R(24,100)/R(6,10) == R(4,10)
+#5 $E$ and $F$ are independent with $P(E)=\dfrac13$ and $P(F)=\dfrac35$. Determine $P(E\text{ and }F)$ and $P(E\text{ or }F)$.
+! $P(E\text{ and }F)=\dfrac15$. $P(E\text{ or }F)=\dfrac13+\dfrac35-\dfrac15=\dfrac{11}{15}$.
+~ R(1,3)*R(3,5) == R(1,5) and R(1,3)+R(3,5)-R(1,5) == R(11,15)
+#5 A box has $7$ pens, of which $2$ are red. Two pens are chosen without replacement. Determine the probability that neither is red.
+! $\dfrac57\cdot\dfrac46=\dfrac{10}{21}$
+~ R(5,7)*R(4,6) == R(10,21)
+#6 A letter is chosen at random from the word MATHEMATICS. Determine the probability that it is an M.
+! $\dfrac2{11}$
+~ R('MATHEMATICS'.count('M'),len('MATHEMATICS')) == R(2,11)
+@crit C
+#8 Explain the difference between disjoint events and independent events. Give one example of each using number cubes.
+! Disjoint events cannot happen together, for example rolling a $2$ and rolling a $5$ on the same cube. Independent events do not affect each other's probability, for example rolling a $2$ on one cube and a $5$ on another.
+~ True
+#10 In a group of $30$ students, $16$ play music, $12$ play a sport, and $5$ do both.
+(a) Describe the four regions of a Venn diagram and give the number in each.
+(b) Write $P(\text{music or sport})$ using the addition rule and evaluate it.
+! (a) Music only $11$, both $5$, sport only $7$, neither $7$.
+! (b) $\dfrac{16}{30}+\dfrac{12}{30}-\dfrac5{30}=\dfrac{23}{30}$
+~ (16-5, 12-5, 30-(16+12-5)) == (11,7,7)
+~ R(16+12-5,30) == R(23,30)
+#10 A student says, "Without replacement, the probability of two aces from $52$ cards is $\dfrac4{52}\cdot\dfrac4{52}$." Explain the error and write the correct calculation.
+! After one ace is removed, $3$ aces remain among $51$ cards. The correct value is $\dfrac4{52}\cdot\dfrac3{51}=\dfrac1{221}$.
+~ R(4,52)*R(3,51) == R(1,221)
+@crit D
+#15 A factory has two machines. Machine X makes $60\%$ of the parts and $2\%$ of its parts are defective. Machine Y makes the rest and $4\%$ of its parts are defective.
+(a) Determine the probability that a random part is defective.
+(b) A part is defective. Determine the probability that it came from Machine Y, to the nearest percent.
+(c) The manager wants to check only one machine first. Recommend one and justify.
+! (a) $0.6(0.02)+0.4(0.04)=0.028$
+! (b) $\dfrac{0.016}{0.028}=\dfrac47\approx57\%$
+! (c) Machine Y. Although it makes fewer parts, most defective parts come from it.
+~ R(6,10)*R(2,100)+R(4,10)*R(4,100) == R(28,1000)
+~ R(16,1000)/R(28,1000) == R(4,7) and round(R(4,7)*100) == 57
+#15 A game costs \$2 to play. You draw two marbles without replacement from a bag with $3$ gold and $7$ white. You win \$10 if both are gold.
+(a) Determine the probability of winning.
+(b) The booth is played $150$ times. Predict the number of wins and the booth's profit.
+(c) Explain whether the game is good for the player.
+! (a) $\dfrac3{10}\cdot\dfrac29=\dfrac1{15}$
+! (b) $10$ wins. Money in \$300, prizes \$100, profit \$200.
+! (c) No. On average a player receives $\dfrac{10}{15}\approx0.67$ dollars for each \$2 paid.
+~ R(3,10)*R(2,9) == R(1,15)
+~ 150*R(1,15) == 10 and 150*2-10*10 == 200

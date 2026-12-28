@@ -1,0 +1,66 @@
+# M2 | Fraction Division | 分數除法
+> 弄懂「除以一個分數」到底在算什麼。學完能熟練計算分數與帶分數的除法，並用它解切割、分裝、配方這類問題。
+@voc
+quotient | 商
+reciprocal | 倒數
+mixed number | 帶分數
+improper fraction | 假分數
+like / unlike denominators | 同分母／異分母
+simplest form | 最簡分數
+@les 2.1 | Explore Division of Fractions with Like and Unlike Denominators | 同分母與異分母分數除法
+- $\dfrac68\div\dfrac28$ 是問「$6$ 個八分之一裡有幾個 $2$ 個八分之一」，答案是 $6\div 2=3$。**同分母相除，分子相除就好。**
+- 異分母先通分。例如 $\dfrac34\div\dfrac18=\dfrac68\div\dfrac18=6$。
+- 由此得到一般作法：除以一個分數，等於乘它的**倒數**：$\dfrac ab\div\dfrac cd=\dfrac ab\times\dfrac dc$。
+%fig win 0 8 -1 1.4 noaxes equal; poly 0 0 6 0 6 1 0 1 fill; poly 0 0 8 0 8 1 0 1; seg 1 0 1 1; seg 2 0 2 1; seg 3 0 3 1; seg 4 0 4 1; seg 5 0 5 1; seg 6 0 6 1; seg 7 0 7 1; txt 3 -0.4 "6/8"
+? 一條緞帶長 $\dfrac56$ 公尺，每 $\dfrac1{12}$ 公尺剪成一段。可以剪幾段？
+= 通分：$\dfrac56=\dfrac{10}{12}$
+= $\dfrac{10}{12}\div\dfrac1{12}=10$，可以剪 $10$ 段
+~ R(5,6)/R(1,12) == 10
+? 計算 $\dfrac23\div\dfrac45$。
+= $\dfrac23\times\dfrac54=\dfrac{10}{12}=\dfrac56$
+~ R(2,3)/R(4,5) == R(5,6)
+@les 2.2 | Explore Division of Mixed Numbers | 帶分數除法
+- 帶分數先化成**假分數**，再照分數除法做。例如 $2\dfrac14=\dfrac94$。
+- 整數也可以看成分母是 $1$ 的分數，$6=\dfrac61$，倒數是 $\dfrac16$。
+- 先估一下：被除數比除數大，商就大於 $1$；反過來就小於 $1$。
+? 一批鬆餅要用 $1\dfrac12$ 杯麵粉。袋子裡有 $5\dfrac14$ 杯麵粉，可以做幾批？
+= $5\dfrac14=\dfrac{21}4$，$1\dfrac12=\dfrac32$
+= $\dfrac{21}4\div\dfrac32=\dfrac{21}4\times\dfrac23=\dfrac72$
+= 可以做 $3\dfrac12$ 批
+~ (5+R(1,4))/(1+R(1,2)) == 3+R(1,2)
+@les 2.3 | Practice and Apply Division of Fractions and Mixed Numbers | 分數與帶分數除法應用
+- 先分清楚要問什麼：「裡面有幾份」是**總量 $\div$ 一份的量**；「平均每份多少」是**總量 $\div$ 份數**。
+- 除完有分數時，要看情境決定：問「裝滿幾個」要捨去，問「至少要幾個」要進位。
+- 最後用乘法檢查：商 $\times$ 除數 $=$ 被除數。
+? 一條步道長 $4\dfrac12$ 公里，每隔 $\dfrac34$ 公里設一個補給站，起點不設、終點要設。共有幾個補給站？
+= $\dfrac92\div\dfrac34=\dfrac92\times\dfrac43=6$
+= 每一段的終點各一站，共 $6$ 個
+~ R(9,2)/R(3,4) == 6
+? $3\dfrac15$ 公升的豆漿平均倒進 $8$ 個杯子，每杯多少公升？
+= $\dfrac{16}5\div 8=\dfrac{16}5\times\dfrac18=\dfrac25$
+= 每杯 $\dfrac25$ 公升。檢查：$\dfrac25\times 8=3\dfrac15$
+~ (3+R(1,5))/8 == R(2,5)
+@les 2.4 | Practice Fraction Operations | 分數四則練習
+- 加減要**通分**，乘法分子乘分子、分母乘分母，除法乘倒數。
+- 運算順序：括號、乘除、加減。乘除由左到右。
+- 乘法前可以先約分，數字會小很多。
+? 計算 $\left(\dfrac34-\dfrac13\right)\div\dfrac56+\dfrac12$。
+= 括號：$\dfrac9{12}-\dfrac4{12}=\dfrac5{12}$
+= 除法：$\dfrac5{12}\times\dfrac65=\dfrac12$
+= 加法：$\dfrac12+\dfrac12=1$
+~ (R(3,4)-R(1,3))/R(5,6)+R(1,2) == 1
+@err
+- $\dfrac34\div\dfrac25=\dfrac43\times\dfrac25$ => 倒過來的是**除數**：$\dfrac34\times\dfrac52$
+- $2\dfrac12\div 1\dfrac14=2\div 1$ 再加 $\dfrac12\div\dfrac14$ => 帶分數要先化成假分數：$\dfrac52\div\dfrac54=2$
+- 異分母直接分子除分子 => 先通分，或改成乘倒數
+- 問「最多裝滿幾瓶」卻回答 $7\dfrac12$ 瓶 => 只能算裝滿的 $7$ 瓶
+@ext
+#0 水桶裝了 $\dfrac34$ 桶水，倒掉其中的 $\dfrac25$ 之後剩 $9$ 公升。這個桶子裝滿是幾公升？
+! 剩下的是 $\dfrac34\times\dfrac35=\dfrac9{20}$ 桶，所以裝滿是 $9\div\dfrac9{20}=20$ 公升。
+~ 9/(R(3,4)*(1-R(2,5))) == 20
+#0 計算 $\dfrac{1}{1+\dfrac{1}{2+\dfrac13}}$。
+! 由最裡面開始：$2+\dfrac13=\dfrac73$，倒數是 $\dfrac37$；$1+\dfrac37=\dfrac{10}7$，再取倒數得 $\dfrac7{10}$。
+~ 1/(1+1/(2+R(1,3))) == R(7,10)
+#0 油漆一面牆，甲單獨要 $6$ 小時，乙單獨要 $3$ 小時。兩人一起漆 $1$ 小時後甲離開，乙還要幾小時才能漆完？
+! 一起 $1$ 小時漆了 $\dfrac16+\dfrac13=\dfrac12$。剩下 $\dfrac12\div\dfrac13=\dfrac32$ 小時。
+~ (1-(R(1,6)+R(1,3)))/R(1,3) == R(3,2)

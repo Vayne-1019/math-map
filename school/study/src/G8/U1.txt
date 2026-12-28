@@ -1,0 +1,401 @@
+@quiz 1 | 1 | A | Set
+#15 Write each set by listing its elements.
+(a) $A=\{x\in\mathbb Z\mid -3<x\le 2\}$
+(b) $B$ is the set of positive multiples of $4$ that are less than $22$. State $n(B)$ as well.
+! (a) $A=\{-2,-1,0,1,2\}$
+! (b) $B=\{4,8,12,16,20\}$ and $n(B)=5$.
+~ [i for i in range(-9,9) if -3<i<=2] == [-2,-1,0,1,2]
+~ len([i for i in range(1,22) if i%4==0]) == 5
+#15 Let $C=\{2,3,5,7,11\}$. Determine whether each statement is true or false. Explain.
+(a) $5\in C$
+(b) $\{2,4\}\subseteq C$
+(c) $\varnothing\subseteq C$
+! (a) True, because $5$ is one of the elements of $C$.
+! (b) False, because $4$ is not an element of $C$.
+! (c) True. The empty set is a subset of every set.
+~ 5 in set([2,3,5,7,11]) and not set([2,4]) <= set([2,3,5,7,11]) and set() <= set([2,3,5,7,11])
+#15 Write each set in set-builder notation.
+(a) $\{1,4,9,16,25\}$
+(b) $\{-1,1,3,5,7\}$
+! (a) $\{n^2\mid n\in\mathbb Z,\ 1\le n\le 5\}$
+! (b) $\{2k+1\mid k\in\mathbb Z,\ -1\le k\le 3\}$
+~ [i**2 for i in range(1,6)] == [1,4,9,16,25]
+~ [2*i+1 for i in range(-1,4)] == [-1,1,3,5,7]
+#15 Let $D=\{p,q,r\}$.
+(a) Write all the subsets of $D$.
+(b) State the number of proper subsets of $D$.
+! (a) $\varnothing$, $\{p\}$, $\{q\}$, $\{r\}$, $\{p,q\}$, $\{p,r\}$, $\{q,r\}$, $\{p,q,r\}$
+! (b) $7$, because every subset except $D$ itself is a proper subset.
+~ 2**3 - 1 == 7
+#20 The universal set is $U=\{x\in\mathbb Z\mid 1\le x\le 12\}$. $E$ is the set of even numbers in $U$ and $P$ is the set of prime numbers in $U$.
+(a) List the elements of $E$ and $P$.
+(b) List the elements of $E'$ and $P'$.
+(c) Determine whether $P\subseteq E'$. Justify your answer.
+! (a) $E=\{2,4,6,8,10,12\}$, $P=\{2,3,5,7,11\}$
+! (b) $E'=\{1,3,5,7,9,11\}$, $P'=\{1,4,6,8,9,10,12\}$
+! (c) No. $2\in P$ but $2\notin E'$ because $2$ is even.
+~ [i for i in range(1,13) if i not in (2,3,5,7,11)] == [1,4,6,8,9,10,12]
+~ [i for i in range(1,13) if isprime(i)] == [2,3,5,7,11]
+#20 Let $U$ be the set of the seven days of the week. A pool gives lessons on the days in $L=\{\text{Tue},\text{Thu},\text{Sat}\}$. It is open to the public every day except Monday; call this set $N$.
+(a) Determine whether $L\subseteq N$. Explain.
+(b) Write $N'$ and describe it in words.
+(c) Determine $n(L')$.
+! (a) Yes. Tuesday, Thursday and Saturday are all days other than Monday.
+! (b) $N'=\{\text{Mon}\}$: the day on which the pool is closed to the public.
+! (c) $n(L')=7-3=4$
+~ 7-3 == 4
+@quiz 2 | 2 | B | Set
+#15 The Venn diagram shows sets $A$ and $B$.
+%fig win 0 10.4 0 7 noaxes equal; poly 0 0 10.4 0 10.4 7 0 7; circ 4 3.4 2.4; circ 6.4 3.4 2.4; txt 2 6.1 "A"; txt 8.4 6.1 "B"; txt 9.8 0.5 "U"; txt 2.7 3.9 "2"; txt 2.7 2.9 "8"; txt 5.2 3.9 "4"; txt 5.2 2.9 "6"; txt 7.7 3.9 "3"; txt 7.7 2.9 "9"; txt 1 0.8 "5"; txt 9.4 2 "7"
+(a) Write $A\cap B$.
+(b) Write $A\cup B$.
+(c) Write $(A\cup B)'$.
+! (a) $\{4,6\}$
+! (b) $\{2,3,4,6,8,9\}$
+! (c) $\{5,7\}$
+~ set([2,8,4,6]) & set([4,6,3,9]) == set([4,6])
+~ set([2,3,4,5,6,7,8,9]) - set([2,3,4,6,8,9]) == set([5,7])
+#15 The four regions of the diagram are labelled I, II, III and IV. State the region or regions that represent each set.
+%fig win 0 10.4 0 7 noaxes equal; poly 0 0 10.4 0 10.4 7 0 7; circ 4 3.4 2.4; circ 6.4 3.4 2.4; txt 2 6.1 "A"; txt 8.4 6.1 "B"; txt 2.8 3.4 "I"; txt 5.2 3.4 "II"; txt 7.6 3.4 "III"; txt 9.4 0.8 "IV"
+(a) $A\cap B'$
+(b) $(A\cup B)'$
+(c) $B'$
+! (a) Region I (in $A$ and not in $B$)
+! (b) Region IV
+! (c) Regions I and IV
+~ set([1,2]) - set([2,3]) == set([1]) and set([1,2,3,4]) - set([2,3]) == set([1,4])
+#15 Let $U=\{1,2,3,4,5,6,7,8,9,10\}$, $A=\{1,3,5,7,9\}$ and $B=\{3,6,9\}$. Draw a Venn diagram and write the elements in each region.
+! Both: $\{3,9\}$. Only $A$: $\{1,5,7\}$. Only $B$: $\{6\}$. Outside both circles: $\{2,4,8,10\}$.
+~ set([1,3,5,7,9]) & set([3,6,9]) == set([3,9]) and set([1,3,5,7,9]) - set([3,6,9]) == set([1,5,7])
+~ set(range(1,11)) - set([1,3,5,6,7,9]) == set([2,4,8,10])
+#15 The numbers in the diagram show how many elements are in each region.
+%fig win 0 10.4 0 7 noaxes equal; poly 0 0 10.4 0 10.4 7 0 7; circ 4 3.4 2.4; circ 6.4 3.4 2.4; txt 2 6.1 "P"; txt 8.4 6.1 "Q"; txt 2.8 3.4 "7"; txt 5.2 3.4 "5"; txt 7.6 3.4 "9"; txt 9.4 0.8 "4"
+(a) Determine $n(P)$.
+(b) Determine $n(P\cup Q)$.
+(c) Determine $n(Q')$.
+! (a) $7+5=12$
+! (b) $7+5+9=21$
+! (c) $7+4=11$
+~ (7+5, 7+5+9, 7+5+9+4-(5+9)) == (12, 21, 11)
+#20 In a class poll, $R$ is the set of students who like reading, $D$ drawing, and $M$ music. The numbers show how many students are in each region.
+%fig win 0 10.4 0 7.4 noaxes equal; poly 0 0 10.4 0 10.4 7.4 0 7.4; circ 4 4.6 2.2; circ 6.4 4.6 2.2; circ 5.2 2.6 2.2; txt 1.5 6.7 "R"; txt 8.9 6.7 "D"; txt 7.9 1 "M"; txt 2.9 5.2 "6"; txt 7.5 5.2 "4"; txt 5.2 1.3 "7"; txt 5.2 5.4 "3"; txt 3.9 3.2 "5"; txt 6.5 3.2 "1"; txt 5.2 3.9 "2"; txt 9.6 0.5 "3"
+(a) Determine the number of students who like exactly two of the three activities.
+(b) Determine $n(R\cap M)$.
+(c) Determine the total number of students in the class.
+! (a) $3+5+1=9$
+! (b) $5+2=7$
+! (c) $6+4+7+3+5+1+2+3=31$
+~ (3+5+1, 5+2, 6+4+7+3+5+1+2+3) == (9, 7, 31)
+#20 Each diagram shows one way that two sets can be related. Match each pair of sets with Diagram 1, 2 or 3. Justify each choice with an example.
+%fig win 0 18 0 6 noaxes equal; circ 3 3.3 2.3; circ 3 2.7 1.1; circ 7.8 3.3 1.3; circ 10.8 3.3 1.3; circ 14 3.3 1.7; circ 15.8 3.3 1.7; txt 3 0.4 "Diagram 1"; txt 9.3 0.4 "Diagram 2"; txt 14.9 0.4 "Diagram 3"
+(a) multiples of $6$ and multiples of $3$
+(b) even integers and odd integers
+(c) multiples of $4$ and multiples of $6$
+! (a) Diagram 1. Every multiple of $6$ is a multiple of $3$, but $9$ is a multiple of $3$ only.
+! (b) Diagram 2. No integer is both even and odd, so the sets are disjoint.
+! (c) Diagram 3. $12$ is in both, $8$ is only a multiple of $4$, and $18$ is only a multiple of $6$.
+~ all(i%3==0 for i in range(0,600,6)) and 9%6 != 0
+~ 12%4==0 and 12%6==0 and 8%6!=0 and 18%4!=0
+@quiz 3 | 3 | C-1.1 | Set M1
+#15 List all of the sets $\mathbb N$, $\mathbb Z$, $\mathbb Q$, irrational numbers, that each number belongs to.
+(a) $-7$
+(b) $\sqrt{16}$
+(c) $\dfrac{\pi}{2}$
+! (a) $\mathbb Z$ and $\mathbb Q$
+! (b) $\sqrt{16}=4$, so $\mathbb N$, $\mathbb Z$ and $\mathbb Q$
+! (c) Irrational
+~ sqrt(16) == 4 and (pi/2).is_rational == False
+#15 A sports club has $32$ members. $18$ swim, $15$ run and $6$ do neither. Determine the number of members who both swim and run. Show work.
+! Members who do at least one: $32-6=26$.
+! $26=18+15-x$, so $x=7$.
+~ solve(18+15-x-(32-6), x) == [7]
+#15 Write $0.\overline{36}$ as a fraction in simplest form, and explain why it is a rational number.
+! $x=0.3636\ldots$, $100x=36.3636\ldots$, so $99x=36$ and $x=\dfrac{4}{11}$.
+! It is rational because it is a ratio of two integers.
+~ solve(99*x-36, x) == [R(4,11)]
+#15 Determine whether each result is rational or irrational. Justify.
+(a) $3+\sqrt2$
+(b) $\sqrt8\times\sqrt2$
+(c) $\sqrt9+\sqrt7$
+! (a) Irrational: a rational number plus an irrational number.
+! (b) Rational: $\sqrt{16}=4$.
+! (c) Irrational: $3+\sqrt7$ is a rational number plus an irrational number.
+~ sqrt(8)*sqrt(2) == 4 and sqrt(9)+sqrt(7) == 3+sqrt(7)
+#20 A museum asked $60$ visitors which halls they entered: dinosaurs $D$, space $S$, ocean $O$. $30$ entered $D$, $28$ entered $S$, $22$ entered $O$, $12$ entered both $D$ and $S$, $10$ both $D$ and $O$, $9$ both $S$ and $O$, and $5$ entered all three.
+(a) Draw a Venn diagram showing the number in each region.
+(b) Determine how many visitors entered exactly one hall.
+(c) Determine how many entered none of the three halls.
+! (a) All three: $5$. Only $D,S$: $7$. Only $D,O$: $5$. Only $S,O$: $4$. Only $D$: $13$. Only $S$: $12$. Only $O$: $8$. None: $6$.
+! (b) $13+12+8=33$
+! (c) $60-54=6$
+~ 60-(30+28+22-12-10-9+5) == 6
+~ (30-7-5-5) + (28-7-4-5) + (22-5-4-5) == 33
+#20 Let $A=\{x\in\mathbb R\mid -2\le x<3\}$ and $B=\{x\in\mathbb R\mid x>1\}$.
+(a) Write $A\cap B$ in set-builder notation.
+(b) Write $A\cup B$ in set-builder notation.
+(c) List the elements of $A\cap\mathbb Z$.
+(d) Is $\sqrt{10}\in A$? Explain.
+! (a) $\{x\in\mathbb R\mid 1<x<3\}$
+! (b) $\{x\in\mathbb R\mid x\ge -2\}$
+! (c) $\{-2,-1,0,1,2\}$
+! (d) No. $\sqrt{10}>\sqrt9=3$.
+~ Intersection(Interval.Ropen(-2,3), Interval.open(1,oo)) == Interval.open(1,3)
+~ Union(Interval.Ropen(-2,3), Interval.open(1,oo)) == Interval(-2,oo)
+~ bool(sqrt(10) > 3)
+@quiz 4 | 4 | 1.2 | M1
+#15 Simplify.
+(a) $\sqrt{72}$
+(b) $\sqrt[3]{54}$
+! (a) $\sqrt{36\times2}=6\sqrt2$
+! (b) $\sqrt[3]{27\times2}=3\sqrt[3]{2}$
+~ sqrt(72) == 6*sqrt(2)
+~ cbrt(54) == 3*cbrt(2)
+#15 Evaluate without a calculator. Show work.
+(a) $27^{2/3}$
+(b) $16^{-3/4}$
+! (a) $\left(\sqrt[3]{27}\right)^2=3^2=9$
+! (b) $\dfrac{1}{\left(\sqrt[4]{16}\right)^3}=\dfrac18$
+~ 27**R(2,3) == 9
+~ 16**(-R(3,4)) == R(1,8)
+#15 Rewrite each expression in the other form, where $x>0$.
+(a) $\sqrt[4]{x^3}$ using a rational exponent
+(b) $5^{2/3}$ using a radical
+(c) $\dfrac{1}{\sqrt{x}}$ using a rational exponent
+! (a) $x^{3/4}$
+! (b) $\sqrt[3]{25}$
+! (c) $x^{-1/2}$
+~ (81**R(1,4))**3 == 81**R(3,4) and 5**R(2,3) == cbrt(25)
+#15 Simplify $2\sqrt{27}-\sqrt{12}+\sqrt3$. Show work.
+! $6\sqrt3-2\sqrt3+\sqrt3=5\sqrt3$
+~ 2*sqrt(27)-sqrt(12)+sqrt(3) == 5*sqrt(3)
+#20 Rationalize the denominator and simplify. Show work.
+(a) $\dfrac{6}{\sqrt3}$
+(b) $\dfrac{4}{\sqrt5-1}$
+! (a) $\dfrac{6\sqrt3}{3}=2\sqrt3$
+! (b) $\dfrac{4(\sqrt5+1)}{5-1}=\sqrt5+1$
+~ radsimp(6/sqrt(3)) == 2*sqrt(3)
+~ simplify(radsimp(4/(sqrt(5)-1)) - (sqrt(5)+1)) == 0
+#20 A cube-shaped gift box has a volume of $1728\text{ cm}^3$.
+(a) Determine the length of one edge.
+(b) Determine the surface area of the box.
+(c) A second cube has twice the volume. Write its edge length in simplest radical form.
+! (a) $\sqrt[3]{1728}=12$ cm
+! (b) $6\times12^2=864\text{ cm}^2$
+! (c) $\sqrt[3]{2\times12^3}=12\sqrt[3]{2}$ cm
+~ 1728**R(1,3) == 12 and 6*12**2 == 864
+~ (12*cbrt(2))**3 == 3456
+@quiz 5 | 5 | 1.3 | M1
+#15 State the number of significant figures in each measurement.
+(a) $0.00520$ m
+(b) $30.60$ s
+(c) $2.5\times10^3$ g
+! (a) $3$
+! (b) $4$
+! (c) $2$
+~ (len("520"), len("3060"), len("25")) == (3, 4, 2)
+#15 Round $48.3678$ to the accuracy given.
+(a) $3$ significant figures
+(b) $2$ decimal places
+(c) $1$ significant figure
+! (a) $48.4$
+! (b) $48.37$
+! (c) $50$
+~ (round(48.3678,1), round(48.3678,2), round(48.3678,-1)) == (48.4, 48.37, 50.0)
+#15 A rectangular card measures $12.4$ cm by $3.1$ cm. Determine its area and give the answer to an appropriate accuracy. Explain.
+! $12.4\times3.1=38.44$, so the area is $38\text{ cm}^2$.
+! $3.1$ has only $2$ significant figures, so the answer has $2$.
+~ round(12.4*3.1) == 38
+#15 Three liquids are poured into one jug: $15.2$ mL, $3.46$ mL and $0.815$ mL. Determine the total volume to an appropriate accuracy. Explain.
+! $15.2+3.46+0.815=19.475$, so the total is $19.5$ mL.
+! $15.2$ is known to only $1$ decimal place.
+~ round(15.2+3.46+0.815, 1) == 19.5
+#20 A skater covers $200$ m (to the nearest metre) in $27.4$ s (to the nearest $0.1$ s).
+(a) Write the lower and upper bounds of the distance and the time.
+(b) Determine the greatest possible average speed, to $3$ significant figures.
+(c) Determine the least possible average speed, to $3$ significant figures.
+! (a) $199.5\le d<200.5$ and $27.35\le t<27.45$
+! (b) $200.5\div27.35\approx 7.33$ m/s
+! (c) $199.5\div27.45\approx 7.27$ m/s
+~ round(200.5/27.35, 2) == 7.33 and round(199.5/27.45, 2) == 7.27
+#20 A standard mass of exactly $50.00$ g is weighed four times on two scales.
+%table Scale X (g) | 52.1 | 52.2 | 52.1 | 52.2
+%table Scale Y (g) | 49.2 | 50.9 | 49.6 | 50.3
+(a) Determine the mean and the range for each scale.
+(b) Which scale is more precise? Which is more accurate on average? Justify.
+! (a) X: mean $52.15$ g, range $0.1$ g. Y: mean $50.0$ g, range $1.7$ g.
+! (b) X is more precise because its readings are close together. Y is more accurate on average because its mean is at the true value.
+~ (521+522+521+522)*R(1,40) == R(5215,100) and (492+509+496+503)*R(1,40) == 50
+~ 509-492 == 17 and 522-521 == 1
+@quiz 6 | 6 | 2.1-2.2 | M2
+#15 Simplify $4(2x-3)-3(x-5)$. Show work.
+! $8x-12-3x+15=5x+3$
+~ expand(4*(2*x-3)-3*(x-5)) == 5*x+3
+#15 The cost in dollars of renting a kayak for $h$ hours is $12+8h$.
+(a) Explain what $12$ and $8$ mean.
+(b) Determine the cost of renting for $3.5$ hours.
+! (a) \$12 is a fixed fee and \$8 is the charge for each hour.
+! (b) $12+8(3.5)=40$, so \$40.
+~ 12+8*R(7,2) == 40
+#15 Solve $5x-7=2x+11$. Show work.
+! $3x=18$, so $x=6$.
+~ solve(Eq(5*x-7,2*x+11), x) == [6]
+#15 Solve $\dfrac{x+3}{4}-\dfrac{x-1}{6}=2$. Show work.
+! Multiply by $12$: $3(x+3)-2(x-1)=24$.
+! $x+11=24$, so $x=13$.
+~ solve((x+3)/4-(x-1)/6-2, x) == [13]
+#20 The sum of three consecutive even integers is $138$.
+(a) Define a variable and write an equation.
+(b) Solve the equation and state the three integers.
+! (a) Let $n$ be the smallest: $n+(n+2)+(n+4)=138$.
+! (b) $3n+6=138$, so $n=44$. The integers are $44$, $46$ and $48$.
+~ solve(n+(n+2)+(n+4)-138, n) == [44]
+#20 Leo has \$230 and spends \$14 each week. Nora has \$50 and saves \$16 each week.
+(a) Write an expression for each person's amount after $w$ weeks.
+(b) Determine when they have the same amount, and state that amount. Show work.
+! (a) Leo: $230-14w$. Nora: $50+16w$.
+! (b) $230-14w=50+16w$, so $30w=180$ and $w=6$. After $6$ weeks each has \$146.
+~ solve(230-14*w-(50+16*w), w) == [6]
+~ 230-14*6 == 146 and 50+16*6 == 146
+@quiz 7 | 7 | 2.3 | M2
+#15 The volume of a cylinder is $V=\pi r^2h$. Solve for $h$.
+! $h=\dfrac{V}{\pi r^2}$
+~ solve(Eq(v,pi*r**2*h), h) == [v/(pi*r**2)]
+#15 The perimeter of a rectangle is $P=2(l+w)$. Express $w$ in terms of $P$ and $l$.
+! $\dfrac P2=l+w$, so $w=\dfrac P2-l$.
+~ simplify(solve(Eq(p,2*(k+w)), w)[0] - (p/2-k)) == 0
+#15 Solve $y=\dfrac{3x-5}{4}$ for $x$. Show work.
+! $4y=3x-5$, so $x=\dfrac{4y+5}{3}$.
+~ simplify(solve(Eq(y,(3*x-5)/4), x)[0] - (4*y+5)/3) == 0
+#15 The formula $F=\dfrac95C+32$ converts Celsius to Fahrenheit.
+(a) Solve the formula for $C$.
+(b) Determine $C$ when $F=86$.
+! (a) $C=\dfrac59(F-32)$
+! (b) $C=\dfrac59(54)=30$
+~ solve(Eq(86,R(9,5)*c+32), c) == [30]
+#20 Consider the equation $ax+b=cx+d$.
+(a) Solve for $x$ in terms of $a$, $b$, $c$ and $d$.
+(b) State the condition needed for your formula.
+(c) Describe the solutions when $a=c$ and $b\ne d$.
+! (a) $(a-c)x=d-b$, so $x=\dfrac{d-b}{a-c}$.
+! (b) $a\ne c$
+! (c) There is no solution, because the equation becomes $b=d$, which is false.
+~ simplify(solve(Eq(a*x+b,c*x+d), x)[0] - (d-b)/(a-c)) == 0
+#20 With simple interest, an amount $P$ grows to $A=P(1+rt)$ after $t$ years at yearly rate $r$.
+(a) Solve the formula for $t$. Show work.
+(b) Determine how long it takes \$800 to become \$896 at $4\%$ per year.
+! (a) $\dfrac AP=1+rt$, so $t=\dfrac{A-P}{Pr}$.
+! (b) $t=\dfrac{896-800}{800\times0.04}=3$ years
+~ simplify(solve(Eq(a,p*(1+r*t)), t)[0] - (a-p)/(p*r)) == 0
+~ solve(Eq(896,800*(1+R(4,100)*t)), t) == [3]
+@quiz 8 | 8 | 2.4-2.5 | M2
+#15 Solve $-3x+5\ge 20$ and describe the graph of the solution on a number line.
+! $-3x\ge15$, so $x\le -5$.
+! Closed dot at $-5$ with an arrow to the left.
+~ solveset(-3*x+5>=20, x, S.Reals) == Interval(-oo,-5)
+#15 Solve $2(x-4)<5x+1$. Show work.
+! $2x-8<5x+1$, so $-3x<9$ and $x>-3$.
+~ solveset(2*(x-4)<5*x+1, x, S.Reals) == Interval.open(-3,oo)
+#15 Solve $-1<2x+3\le 11$. Then list the integer solutions.
+! $-4<2x\le8$, so $-2<x\le4$.
+! Integers: $-1,0,1,2,3,4$
+~ [i for i in range(-20,20) if -1<2*i+3<=11] == [-1,0,1,2,3,4]
+#15 Solve $3x-2<-8$ or $\dfrac x2+1\ge 4$. Show work.
+! $3x<-6$ gives $x<-2$. $\dfrac x2\ge3$ gives $x\ge6$.
+! Solution: $x<-2$ or $x\ge6$.
+~ Union(solveset(3*x-2<-8, x, S.Reals), solveset(x/2+1>=4, x, S.Reals)) == Union(Interval.open(-oo,-2), Interval(6,oo))
+#20 A lift can carry at most $600$ kg. A worker of mass $75$ kg rides with crates of $28$ kg each.
+(a) Write an inequality for the number of crates $n$.
+(b) Determine the greatest number of crates that can be taken in one trip. Show work.
+! (a) $75+28n\le600$
+! (b) $28n\le525$, so $n\le18.75$. The greatest number is $18$ crates.
+~ max(i for i in range(100) if 75+28*i<=600) == 18
+#20 The water in a fish tank must be at least $24$ and at most $28$ degrees Celsius. Use $C=\dfrac59(F-32)$.
+(a) Write a compound inequality in terms of $F$.
+(b) Solve it.
+(c) A Fahrenheit thermometer reads $84$. Is the water suitable? Explain.
+! (a) $24\le\dfrac59(F-32)\le28$
+! (b) $43.2\le F-32\le50.4$, so $75.2\le F\le82.4$.
+! (c) No. $84>82.4$, so the water is too warm.
+~ (24*R(9,5)+32, 28*R(9,5)+32) == (R(752,10), R(824,10))
+~ bool(R(5,9)*(84-32) > 28)
+@test Unit 1 | 9 | A-2.5 | A C D
+@crit A
+#5 List the elements of $\{x\in\mathbb Z\mid x^2<10\}$.
+! $\{-3,-2,-1,0,1,2,3\}$
+~ [i for i in range(-20,20) if i*i<10] == [-3,-2,-1,0,1,2,3]
+#5 $U=\{1,2,\ldots,10\}$, $A=\{2,4,6,8,10\}$ and $B=\{3,6,9\}$. Write $A\cap B$ and $(A\cup B)'$.
+! $A\cap B=\{6\}$
+! $(A\cup B)'=\{1,5,7\}$
+~ set([2,4,6,8,10]) & set([3,6,9]) == set([6]) and set(range(1,11)) - set([2,3,4,6,8,9,10]) == set([1,5,7])
+#5 Simplify $\sqrt{45}+\sqrt{80}-\sqrt{20}$.
+! $3\sqrt5+4\sqrt5-2\sqrt5=5\sqrt5$
+~ sqrt(45)+sqrt(80)-sqrt(20) == 5*sqrt(5)
+#5 Evaluate $81^{3/4}+32^{-2/5}$.
+! $27+\dfrac14=\dfrac{109}{4}$
+~ 81**R(3,4) + 32**(-R(2,5)) == R(109,4)
+#5 Solve $3(2x-1)-4=2(x+5)+3$.
+! $6x-7=2x+13$, so $4x=20$ and $x=5$.
+~ solve(3*(2*x-1)-4-(2*(x+5)+3), x) == [5]
+#5 Solve $m=\dfrac{a+3b}{2}$ for $b$.
+! $2m=a+3b$, so $b=\dfrac{2m-a}{3}$.
+~ simplify(solve(Eq(m,(a+3*b)/2), b)[0] - (2*m-a)/3) == 0
+#5 Solve $7-2x>13$ or $4x-1\ge 15$.
+! $x<-3$ or $x\ge4$
+~ Union(solveset(7-2*x>13, x, S.Reals), solveset(4*x-1>=15, x, S.Reals)) == Union(Interval.open(-oo,-3), Interval(4,oo))
+#5 Solve $-4\le 3-\dfrac x2<5$.
+! $-7\le-\dfrac x2<2$. Multiply by $-2$ and reverse both signs: $-4<x\le14$.
+~ Intersection(solveset(3-x/2>=-4, x, S.Reals), solveset(3-x/2<5, x, S.Reals)) == Interval.Lopen(-4,14)
+@crit C
+#6 The four regions of the diagram are labelled I to IV. Write each of the following using $A$, $B$, $\cap$, $\cup$ and complement notation.
+%fig win 0 10.4 0 7 noaxes equal; poly 0 0 10.4 0 10.4 7 0 7; circ 4 3.4 2.4; circ 6.4 3.4 2.4; txt 2 6.1 "A"; txt 8.4 6.1 "B"; txt 2.8 3.4 "I"; txt 5.2 3.4 "II"; txt 7.6 3.4 "III"; txt 9.4 0.8 "IV"
+(a) region III only
+(b) regions I, III and IV together
+! (a) $B\cap A'$
+! (b) $(A\cap B)'$
+~ set([2,3]) - set([1,2]) == set([3]) and set([1,2,3,4]) - (set([1,2]) & set([2,3])) == set([1,3,4])
+#6 Explain why $\sqrt2\times\sqrt{18}$ is rational but $\sqrt2+\sqrt{18}$ is irrational.
+! $\sqrt2\times\sqrt{18}=\sqrt{36}=6$, an integer.
+! $\sqrt2+\sqrt{18}=\sqrt2+3\sqrt2=4\sqrt2$, a nonzero rational number times an irrational number, so it is irrational.
+~ sqrt(2)*sqrt(18) == 6 and sqrt(2)+sqrt(18) == 4*sqrt(2)
+#6 A student solved $-2(x-3)>10$ as follows: $-2x+6>10$, $-2x>4$, $x>-2$. Identify the error, correct it, and check your answer with one value.
+! The inequality sign must be reversed when dividing by $-2$. The correct solution is $x<-2$.
+! Check $x=-3$: $-2(-6)=12>10$, which is true.
+~ solveset(-2*(x-3)>10, x, S.Reals) == Interval.open(-oo,-2)
+#6 A student claims that $\sqrt{a^2+b^2}=a+b$ for all positive $a$ and $b$. Use a numerical example to show that this is false, and explain what your example shows.
+! For $a=5$ and $b=12$: $\sqrt{25+144}=13$, but $a+b=17$.
+! One counterexample is enough to show that a statement about all values is false.
+~ sqrt(5**2+12**2) == 13 and 5+12 != 13
+@crit D
+#9 In a survey of $80$ commuters, $45$ take the bus, $30$ ride a bicycle and $17$ use neither.
+(a) Determine how many use both.
+(b) Determine how many take the bus only.
+(c) A newspaper says that more than half of the commuters use exactly one of these two. Is this correct? Justify.
+! (a) $45+30-x=80-17$, so $x=12$.
+! (b) $45-12=33$
+! (c) Exactly one: $33+18=51$. Since $51>40$, the statement is correct.
+~ solve(45+30-x-(80-17), x) == [12]
+~ (45-12)+(30-12) == 51 and 51 > 40
+#9 A painter plans a rectangular mural whose length is $1.5$ m less than twice its width. The frame around it is $21$ m long.
+(a) Write and solve an equation to determine the width and length.
+(b) One tin of paint covers $8\text{ m}^2$. Determine the number of tins needed. Explain your rounding.
+! (a) $2w+2(2w-1.5)=21$, so $6w=24$ and $w=4$. The length is $6.5$ m.
+! (b) Area $=26\text{ m}^2$ and $26\div8=3.25$, so $4$ tins are needed. Round up, because $3$ tins cover only $24\text{ m}^2$.
+~ solve(2*w+2*(2*w-R(3,2))-21, w) == [4]
+~ ceiling(R(4*13,2*8)) == 4
+#9 A food truck sells wraps for \$7.50 each. Each wrap costs \$3.20 to make, and the truck pays a daily parking fee of \$86.
+(a) Write an inequality for the number of wraps $n$ needed for a daily profit of at least \$200.
+(b) Solve it and interpret the answer.
+(c) The truck can make at most $60$ wraps a day. Is the target possible? Explain.
+! (a) $7.5n-3.2n-86\ge200$
+! (b) $4.3n\ge286$, so $n\ge66.5\ldots$ At least $67$ wraps must be sold.
+! (c) No, because $67>60$. With $60$ wraps the profit is only \$172.
+~ min(i for i in range(200) if 75*i-32*i-860>=2000) == 67
+~ (750*60-320*60-8600) == 17200
+#9 A circular table top has radius $0.65$ m, measured to the nearest $0.01$ m.
+(a) Determine its area to an appropriate accuracy.
+(b) Edging is to go around the table. Determine the greatest possible circumference, to $3$ significant figures.
+(c) Is a $4.1$ m strip of edging certainly long enough? Justify.
+! (a) $\pi(0.65)^2\approx1.327$, so about $1.3\text{ m}^2$ ($2$ significant figures).
+! (b) The radius is less than $0.655$ m, so the circumference is less than $2\pi(0.655)\approx4.12$ m.
+! (c) No. The circumference could be as large as about $4.12$ m, which is more than $4.1$ m.
+~ round(float(pi*0.65**2), 1) == 1.3 and round(float(2*pi*0.655), 2) == 4.12

@@ -1,0 +1,270 @@
+@quiz 1 | 16 | 9.1 | M9
+#15 The graph shows the two lines of a linear system.
+%fig win -2 6 -3 6; fn x-1; fn -2*x+5
+(a) Determine the solution of the system.
+(b) Verify your answer in both equations, $y=x-1$ and $y=-2x+5$. Show work.
+! (a) $(2,1)$
+! (b) $2-1=1$ and $-2(2)+5=1$. Both are true.
+~ solve([Eq(y,x-1),Eq(y,-2*x+5)],[x,y]) == {x:2,y:1}
+#15 Consider the system $x+y=1$ and $2x-y=8$. Determine whether each point is a solution of the system. Justify.
+(a) $(3,-2)$
+(b) $(4,-3)$
+! (a) Yes. $3+(-2)=1$ and $2(3)-(-2)=8$.
+! (b) No. $4+(-3)=1$ is true, but $2(4)-(-3)=11$, not $8$.
+~ solve([Eq(x+y,1),Eq(2*x-y,8)],[x,y]) == {x:3,y:-2}
+~ 4-3 == 1 and 2*4+3 != 8
+#15 Without graphing, determine whether each system has one solution, no solution, or infinitely many solutions. Explain.
+(a) $y=3x+2$ and $y=3x-4$
+(b) $y=-2x+1$ and $4x+2y=2$
+! (a) No solution. The slopes are equal and the $y$-intercepts are different, so the lines are parallel.
+! (b) Infinitely many. $4x+2y=2$ becomes $y=-2x+1$, the same line.
+~ solve([Eq(y,3*x+2),Eq(y,3*x-4)],[x,y]) == []
+~ expand((2-4*x)/2 - (-2*x+1)) == 0
+#15 Solve the system by graphing. Show the two lines and check your answer.
+$$\begin{cases}y=\dfrac12x+3\\ y=-x\end{cases}$$
+! The first line has $y$-intercept $3$ and slope $\dfrac12$. The second passes through $(0,0)$ with slope $-1$.
+! %fig win -6 3 -2 6; fn x/2+3; fn -x; pt -2 2 "(-2, 2)"
+! The solution is $(-2,2)$. Check: $\dfrac12(-2)+3=2$ and $-(-2)=2$.
+~ solve([Eq(y,x/2+3),Eq(y,-x)],[x,y]) == {x:-2,y:2}
+#20 Candle P is $20$ cm tall and burns $2$ cm per hour. Candle Q is $14$ cm tall and burns $0.5$ cm per hour. They are lit at the same time.
+(a) Write an equation for the height $y$ of each candle after $x$ hours.
+(b) Graph the system and determine when the candles have the same height, and what that height is.
+(c) Determine which candle is taller after $6$ hours, and by how much.
+! (a) P: $y=20-2x$. Q: $y=14-0.5x$.
+! (b) %fig win 0 8 0 22; step 1 2; xl "Hours"; yl "Height (cm)"; fn 20-2*x; fn 14-0.5*x; pt 4 12 "(4, 12)"
+! After $4$ hours both are $12$ cm tall.
+! (c) P is $8$ cm and Q is $11$ cm, so Q is $3$ cm taller.
+~ solve([Eq(y,20-2*x),Eq(y,14-x/2)],[x,y]) == {x:4,y:12}
+~ (14-R(1,2)*6) - (20-2*6) == 3
+#20 The graph shows the money Ana and Ben have saved after $x$ weeks.
+%fig win 0 8 0 55; step 1 5; xl "Weeks"; yl "Dollars"; fn 10+5*x; fn 30+x; pt 0 10; pt 0 30; pt 5 35; txt 7 50 "Ana"; txt 1.5 36 "Ben"
+(a) Write an equation for each person. Ana starts with \$10 and Ben starts with \$30.
+(b) Determine the intersection point and explain what it means.
+(c) Determine who has more money after $8$ weeks, and by how much.
+! (a) Ana: $y=5x+10$. Ben: $y=x+30$.
+! (b) $(5,35)$. After $5$ weeks each of them has \$35.
+! (c) Ana has $5(8)+10=50$ and Ben has $8+30=38$, so Ana has \$12 more.
+~ solve([Eq(y,5*x+10),Eq(y,x+30)],[x,y]) == {x:5,y:35}
+~ (5*8+10)-(8+30) == 12
+@quiz 2 | 17 | 9.2-9.3 | M9
+#15 Solve by substitution. Show work.
+$$\begin{cases}y=x+4\\ 3x+2y=23\end{cases}$$
+! $3x+2(x+4)=23$, so $5x=15$ and $x=3$.
+! $y=7$. The solution is $(3,7)$.
+~ solve([Eq(y,x+4),Eq(3*x+2*y,23)],[x,y]) == {x:3,y:7}
+#15 A student solved $\begin{cases}y=2x-5\\ 3x-2y=4\end{cases}$ and wrote $3x-4x-10=4$ as the first step.
+(a) Identify the error.
+(b) Determine the correct solution.
+! (a) The product of $-2$ and $-5$ is $+10$, not $-10$. It should be $3x-2(2x-5)=3x-4x+10$.
+! (b) $-x+10=4$, so $x=6$ and $y=7$. The solution is $(6,7)$.
+~ solve([Eq(y,2*x-5),Eq(3*x-2*y,4)],[x,y]) == {x:6,y:7}
+#15 Solve by adding. Show work.
+$$\begin{cases}4x+3y=18\\ 2x-3y=0\end{cases}$$
+! Adding gives $6x=18$, so $x=3$.
+! $4(3)+3y=18$, so $y=2$. The solution is $(3,2)$.
+~ solve([Eq(4*x+3*y,18),Eq(2*x-3*y,0)],[x,y]) == {x:3,y:2}
+#15 Solve by subtracting. Show work.
+$$\begin{cases}7x+2y=1\\ 3x+2y=-3\end{cases}$$
+! Subtracting the second equation from the first gives $4x=4$, so $x=1$.
+! $3(1)+2y=-3$, so $y=-3$. The solution is $(1,-3)$.
+~ solve([Eq(7*x+2*y,1),Eq(3*x+2*y,-3)],[x,y]) == {x:1,y:-3}
+#20 Gym A charges a \$40 joining fee and \$15 per month. Gym B charges a \$10 joining fee and \$20 per month.
+(a) Write an equation for the total cost $y$ after $x$ months for each gym.
+(b) Use substitution to determine when the total costs are equal, and the cost at that time.
+(c) Mia plans to stay for one year. Determine which gym costs less, and by how much.
+! (a) A: $y=15x+40$. B: $y=20x+10$.
+! (b) $15x+40=20x+10$, so $x=6$. After $6$ months both cost \$130.
+! (c) A: $15(12)+40=220$. B: $20(12)+10=250$. Gym A costs \$30 less.
+~ solve([Eq(y,15*x+40),Eq(y,20*x+10)],[x,y]) == {x:6,y:130}
+~ (20*12+10)-(15*12+40) == 30
+#20 The perimeter of a rectangular garden is $46$ m. The length is $2$ m more than twice the width.
+(a) Define two variables and write a system of equations.
+(b) Solve the system by substitution. Show work.
+(c) Fencing costs \$18 per metre. Determine the cost of fencing the two long sides only.
+! (a) $w$ is the width and $l$ is the length, in metres. $2l+2w=46$ and $l=2w+2$.
+! (b) $2(2w+2)+2w=46$, so $6w=42$ and $w=7$. Then $l=16$. The garden is $16$ m by $7$ m.
+! (c) $2(16)(18)=576$, so the cost is \$576.
+~ solve([Eq(2*p+2*w,46),Eq(p,2*w+2)],[p,w]) == {p:16,w:7}
+~ 2*16*18 == 576
+@quiz 3 | 18 | 9.4 | M9
+#15 Solve by multiplying first. Show work.
+$$\begin{cases}3x+2y=12\\ 5x-y=7\end{cases}$$
+! Multiply the second equation by $2$: $10x-2y=14$.
+! Adding gives $13x=26$, so $x=2$ and $y=3$. The solution is $(2,3)$.
+~ solve([Eq(3*x+2*y,12),Eq(5*x-y,7)],[x,y]) == {x:2,y:3}
+#15 Solve. Show work.
+$$\begin{cases}4x+3y=1\\ 3x+5y=-13\end{cases}$$
+! Multiply the first by $3$ and the second by $4$: $12x+9y=3$ and $12x+20y=-52$.
+! Subtracting gives $11y=-55$, so $y=-5$ and $x=4$. The solution is $(4,-5)$.
+~ solve([Eq(4*x+3*y,1),Eq(3*x+5*y,-13)],[x,y]) == {x:4,y:-5}
+#15 Determine whether each system has one solution, no solution, or infinitely many solutions. Show work.
+(a) $2x-3y=5$ and $6x-9y=15$
+(b) $4x+2y=7$ and $2x+y=1$
+! (a) $3$ times the first equation is the second one, so subtracting gives $0=0$. Infinitely many solutions.
+! (b) $2$ times the second is $4x+2y=2$. Subtracting gives $0=5$. No solution.
+~ expand(3*(2*x-3*y-5) - (6*x-9*y-15)) == 0
+~ solve([Eq(4*x+2*y,7),Eq(2*x+y,1)],[x,y]) == []
+#15 Consider the system $3x+4y=10$ and $kx+8y=20$.
+(a) Determine the value of $k$ for which there are infinitely many solutions.
+(b) Using that value of $k$, the number $20$ is changed to $25$. Determine the number of solutions. Explain.
+! (a) The second equation must be $2$ times the first, so $k=6$.
+! (b) No solution. $6x+8y=25$ but $2$ times the first gives $6x+8y=20$.
+~ expand(2*(3*x+4*y-10) - (6*x+8*y-20)) == 0
+~ solve([Eq(3*x+4*y,10),Eq(6*x+8*y,25)],[x,y]) == []
+#20 A jar contains $34$ coins, all dimes ($10$ cents) and quarters ($25$ cents). The total value is \$5.50.
+(a) Write a system of equations.
+(b) Determine the number of each coin. Show work.
+(c) Determine how many more cents the quarters are worth than the dimes.
+! (a) $d+q=34$ and $10d+25q=550$.
+! (b) $10d+10q=340$. Subtracting gives $15q=210$, so $q=14$ and $d=20$.
+! (c) $14\times25-20\times10=350-200=150$ cents.
+~ solve([Eq(d+t,34),Eq(10*d+25*t,550)],[d,t]) == {d:20,t:14}
+~ 14*25-20*10 == 150
+#20 At a bakery, $3$ muffins and $2$ cookies cost \$13. Also, $4$ muffins and $5$ cookies cost \$22.
+(a) Write a system of equations.
+(b) Determine the price of one muffin and of one cookie.
+(c) A box of $6$ muffins and $6$ cookies is sold at $10\%$ off. Determine the price of the box.
+! (a) $3m+2c=13$ and $4m+5c=22$.
+! (b) $15m+10c=65$ and $8m+10c=44$, so $7m=21$. A muffin is \$3 and a cookie is \$2.
+! (c) $(6\times3+6\times2)\times0.9=27$, so the box costs \$27.
+~ solve([Eq(3*m+2*c,13),Eq(4*m+5*c,22)],[m,c]) == {m:3,c:2}
+~ (6*3+6*2)*R(9,10) == 27
+@quiz 4 | 19 | 10.1-10.2 | M10
+#15 Determine whether each point is a solution of $2x-y>3$. Show work.
+(a) $(3,1)$
+(b) $(1,-1)$
+(c) $(0,-5)$
+! (a) $6-1=5>3$. Yes.
+! (b) $2+1=3$, and $3>3$ is false. No.
+! (c) $0+5=5>3$. Yes.
+~ 2*3-1 > 3 and not (2*1-(-1) > 3) and 2*0-(-5) > 3
+#15 Graph $y\le -x+4$. State whether the boundary line is solid or dashed, and explain how you chose the side to shade.
+! The line is solid because of $\le$. Test $(0,0)$: $0\le4$ is true, so shade the side with the origin.
+! %fig win -2 7 -2 7; shade < -x+4; fn -x+4
+~ 0 <= -0+4
+#15 Write the inequality shown by the graph.
+%fig win -4 4 -4 6; shade > 2*x+1; fn 2*x+1 dash; pt 0 1 "(0, 1)"; pt 1 3 "(1, 3)"
+! The boundary has slope $2$ and $y$-intercept $1$. It is dashed and the region is above it, so $y>2x+1$.
+~ (3-1)/(1-0) == 2
+#15 Consider the system $y\ge x$ and $y<3$.
+(a) Graph the system.
+(b) Determine whether $(1,2)$ and $(3,3)$ are solutions.
+! (a) %fig win -3 6 -3 6; shade > x; shade < 3; fn x; fn 3 dash
+! The solution is the overlap: on or above $y=x$ and below $y=3$.
+! (b) $(1,2)$ is a solution. $(3,3)$ is not, because $3<3$ is false.
+~ 2 >= 1 and 2 < 3 and not (3 < 3)
+#20 Kai has at most \$18 to buy granola bars at \$2 each and bottles of juice at \$3 each.
+(a) Write an inequality for $x$ bars and $y$ bottles.
+(b) Graph the inequality in the first quadrant.
+(c) Determine whether Kai can buy $4$ bars and $4$ bottles.
+(d) Kai buys $6$ bars. Determine the greatest number of bottles he can buy.
+! (a) $2x+3y\le18$, with $x\ge0$ and $y\ge0$.
+! (b) %fig win 0 11 0 8; shade < (18-2*x)/3; fn (18-2*x)/3 0 9; pt 9 0 "(9, 0)"; pt 0 6 "(0, 6)"
+! (c) No. $2(4)+3(4)=20>18$.
+! (d) $12+3y\le18$ gives $y\le2$. He can buy $2$ bottles.
+~ 2*4+3*4 > 18
+~ max([j for j in range(20) if 2*6+3*j <= 18]) == 2
+#20 Lena earns \$12 per hour babysitting and \$9 per hour walking dogs. She can work at most $15$ hours and wants to earn at least \$144.
+(a) Write a system of inequalities. Let $x$ be babysitting hours and $y$ be dog-walking hours.
+(b) Determine whether working $10$ hours babysitting and $4$ hours walking dogs meets both conditions.
+(c) Lena works exactly $15$ hours. Determine the least number of babysitting hours she needs.
+! (a) $x+y\le15$, $12x+9y\ge144$, $x\ge0$, $y\ge0$.
+! (b) Yes. $14\le15$ and $120+36=156\ge144$.
+! (c) $12x+9(15-x)\ge144$, so $3x\ge9$ and $x\ge3$. She needs at least $3$ hours.
+~ 10+4 <= 15 and 12*10+9*4 >= 144
+~ min([i for i in range(16) if 12*i+9*(15-i) >= 144]) == 3
+@test Unit 3 | 20 | 9.1-10.2 | C D
+@crit C
+#6 Solve the system $y=x+1$ and $y=-x+5$ by graphing. Explain why the intersection point is the solution.
+! %fig win -2 6 -2 7; fn x+1; fn -x+5; pt 2 3 "(2, 3)"
+! The solution is $(2,3)$. This point lies on both lines, so it makes both equations true.
+~ solve([Eq(y,x+1),Eq(y,-x+5)],[x,y]) == {x:2,y:3}
+#6 The tables show values of two linear functions.
+%table x | 0 | 1 | 2 | 3 | 4
+%table y = 2x + 1 | 1 | 3 | 5 | 7 | 9
+%table y = 10 - x | 10 | 9 | 8 | 7 | 6
+(a) Determine the solution of the system $y=2x+1$, $y=10-x$.
+(b) Explain how the table shows the solution.
+! (a) $(3,7)$
+! (b) When $x=3$, both rows give $y=7$, so the pair satisfies both equations.
+~ solve([Eq(y,2*x+1),Eq(y,10-x)],[x,y]) == {x:3,y:7}
+#8 Solve each system. State the method you chose and explain why it is efficient.
+(a) $y=3x-2$ and $2x+y=13$
+(b) $5x+4y=2$ and $3x-4y=14$
+! (a) Substitution, because $y$ is already isolated. $2x+3x-2=13$ gives $(3,7)$.
+! (b) Adding, because $4y$ and $-4y$ are opposites. $8x=16$ gives $(2,-2)$.
+~ solve([Eq(y,3*x-2),Eq(2*x+y,13)],[x,y]) == {x:3,y:7}
+~ solve([Eq(5*x+4*y,2),Eq(3*x-4*y,14)],[x,y]) == {x:2,y:-2}
+#8 Solve. Show each step and check your answer.
+$$\begin{cases}2x+5y=4\\ 3x+4y=-1\end{cases}$$
+! $6x+15y=12$ and $6x+8y=-2$. Subtracting gives $7y=14$, so $y=2$.
+! $2x+10=4$, so $x=-3$. Check: $3(-3)+4(2)=-1$. The solution is $(-3,2)$.
+~ solve([Eq(2*x+5*y,4),Eq(3*x+4*y,-1)],[x,y]) == {x:-3,y:2}
+#8 The graph shows the solution region of a system of two inequalities.
+%fig win -3 7 -4 7; shade > x-2; shade < -x+4; fn x-2; fn -x+4 dash
+The solution region is where the two shaded areas overlap. It contains $(0,0)$.
+(a) Write the system.
+(b) Determine whether $(3,1)$ is a solution. Explain.
+! (a) $y\ge x-2$ and $y<-x+4$.
+! (b) No. $1\ge1$ is true but $1<1$ is false. The point is on the dashed line.
+~ 0 >= 0-2 and 0 < -0+4
+~ 1 >= 3-2 and not (1 < -3+4)
+#8 One equation of a system is $y=4x-1$.
+(a) Write a second equation so that the system has no solution.
+(b) Write a second equation so that the system has infinitely many solutions.
+(c) Explain both answers using slopes and $y$-intercepts.
+! Sample answers: (a) $y=4x+3$ (b) $2y=8x-2$
+! (c) For no solution the slopes are equal and the intercepts differ. For infinitely many, both slope and intercept are equal.
+~ solve([Eq(y,4*x-1),Eq(y,4*x+3)],[x,y]) == []
+~ expand((8*x-2)/2 - (4*x-1)) == 0
+@crit D
+#8 A parking lot holds $45$ vehicles, all cars ($4$ wheels) and motorcycles ($2$ wheels). There are $150$ wheels.
+(a) Write a system of equations.
+(b) Determine the number of each vehicle.
+(c) Explain why your answer makes sense.
+! (a) $c+m=45$ and $4c+2m=150$.
+! (b) $2c+2m=90$, so $2c=60$. There are $30$ cars and $15$ motorcycles.
+! (c) Both are whole numbers, and $120+30=150$ wheels.
+~ solve([Eq(c+m,45),Eq(4*c+2*m,150)],[c,m]) == {c:30,m:15}
+#8 Plan A costs \$20 per month plus \$5 per GB. Plan B costs \$35 per month plus \$2 per GB.
+(a) Determine the number of GB for which the plans cost the same.
+(b) Sam uses about $8$ GB each month. Recommend a plan and justify.
+! (a) $20+5g=35+2g$ gives $g=5$. Both cost \$45.
+! (b) A costs \$60 and B costs \$51. Plan B is \$9 cheaper.
+~ solve(Eq(20+5*x,35+2*x),x) == [5]
+~ (20+5*8)-(35+2*8) == 9
+#8 A shop mixes nuts costing \$14 per kg with raisins costing \$6 per kg to make $10$ kg of a mix worth \$9 per kg.
+(a) Write a system of equations.
+(b) Determine the mass of each ingredient.
+(c) Explain why there must be more raisins than nuts.
+! (a) $n+r=10$ and $14n+6r=90$.
+! (b) $6n+6r=60$, so $8n=30$. Nuts $3.75$ kg and raisins $6.25$ kg.
+! (c) \$9 is closer to \$6 than to \$14, so the mix uses more of the cheaper item.
+~ solve([Eq(n+r,10),Eq(14*n+6*r,90)],[n,r]) == {n:R(15,4),r:R(25,4)}
+#8 A farm has chickens and goats. There are $28$ heads and $80$ legs.
+(a) Determine the number of each animal. Show work.
+(b) Explain whether $28$ heads and $81$ legs would be possible.
+! (a) $c+g=28$ and $2c+4g=80$. So $2g=24$: $12$ goats and $16$ chickens.
+! (b) No. Every chicken and goat has an even number of legs, so the total is even.
+~ solve([Eq(c+r,28),Eq(2*c+4*r,80)],[c,r]) == {c:16,r:12}
+~ 81 % 2 == 1
+#10 A van carries small boxes of $10$ kg and large boxes of $25$ kg. The load can be at most $500$ kg, and at least $8$ large boxes must be carried.
+(a) Write a system of inequalities for $x$ small and $y$ large boxes.
+(b) Determine whether $20$ small and $10$ large boxes can be carried.
+(c) Determine the greatest number of small boxes when exactly $8$ large boxes are carried.
+(d) Explain why only some points in the solution region of the system make sense.
+! (a) $10x+25y\le500$, $y\ge8$, $x\ge0$.
+! (b) Yes. $200+250=450\le500$ and $10\ge8$.
+! (c) $10x+200\le500$, so $x\le30$. The greatest is $30$.
+! (d) Numbers of boxes must be whole numbers.
+~ 10*20+25*10 <= 500 and 10 >= 8
+~ max([i for i in range(100) if 10*i+25*8 <= 500]) == 30
+#10 Shop X charges a \$50 setup fee plus \$4 per T-shirt. Shop Y charges \$6 per T-shirt with no setup fee.
+(a) Write an equation for each shop and solve the system.
+(b) A club needs $40$ shirts and has \$220. Determine which shop it can use.
+(c) State the range of shirt numbers for which Shop Y is cheaper.
+! (a) $y=4x+50$ and $y=6x$. $x=25$, $y=150$.
+! (b) X costs \$210 and Y costs \$240, so only Shop X is within \$220.
+! (c) Y is cheaper for fewer than $25$ shirts.
+~ solve([Eq(y,4*x+50),Eq(y,6*x)],[x,y]) == {x:25,y:150}
+~ 4*40+50 <= 220 and 6*40 > 220

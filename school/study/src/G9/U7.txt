@@ -1,0 +1,150 @@
+@quiz 1 | 27 | 13.1-13.2 | M13
+#15 In right $\triangle ABC$ with $\angle C=90^\circ$, $AC=12$, $BC=5$, and $AB=13$. Write $\sin A$, $\cos A$, and $\tan A$ as fractions.
+%fig win -1 14 -1.5 6 noaxes equal; poly 0 0 12 0 12 5; right 12 0 90; txt -0.6 -0.4 "A"; txt 12.6 -0.4 "C"; txt 12.5 5.4 "B"; txt 6 -0.8 "12"; txt 12.8 2.5 "5"; txt 5.6 3.2 "13"
+! $\sin A=\dfrac5{13}$, $\cos A=\dfrac{12}{13}$, $\tan A=\dfrac5{12}$
+~ 12**2+5**2 == 13**2
+#15 Solve for $x$ to the nearest tenth. The triangle has a $38^\circ$ angle, the leg adjacent to it is $15$, and the opposite leg is $x$. (Not to scale.)
+%fig win -1 12 -1.5 7 noaxes equal; poly 0 0 9 0 9 5.5; right 9 0 90; txt 1.8 0.4 "38°"; txt 4.5 -0.8 "15"; txt 9.6 2.7 "x"
+! $x=15\tan38^\circ\approx11.7$
+~ round(float(15*tan(38*pi/180)),1) == 11.7
+#15 Determine $m\angle P$ to the nearest degree if the side opposite $\angle P$ is $7$ and the hypotenuse is $20$. Show work.
+! $\sin P=\dfrac7{20}$, so $m\angle P=\sin^{-1}0.35\approx20^\circ$.
+~ round(float(asin(R(7,20))*180/pi)) == 20
+#15 Explain why $\sin25^\circ=\cos65^\circ$ using a right triangle.
+! The two acute angles are $25^\circ$ and $65^\circ$. The leg opposite $25^\circ$ is the leg adjacent to $65^\circ$, and both ratios use the same hypotenuse.
+~ 25+65 == 90
+#20 A $20$ ft ladder leans against a wall and makes a $72^\circ$ angle with level ground.
+(a) Determine how high up the wall the ladder reaches, to the nearest tenth.
+(b) Determine the distance from the wall to the foot of the ladder.
+(c) Check your answers with the Pythagorean Theorem.
+! (a) $20\sin72^\circ\approx19.0$ ft
+! (b) $20\cos72^\circ\approx6.2$ ft
+! (c) $19.02^2+6.18^2\approx400$
+~ round(float(20*sin(72*pi/180)),1) == 19.0 and round(float(20*cos(72*pi/180)),1) == 6.2
+~ abs(19.02**2+6.18**2-400) < 0.1
+#20 A ramp must rise $3$ ft. The building code allows an angle of at most $4.8^\circ$ with the ground.
+(a) Determine the shortest horizontal length that meets the code, in whole feet.
+(b) For that horizontal length, determine the length of the ramp surface to the nearest tenth.
+(c) A builder uses a horizontal length of $30$ ft. Determine whether it meets the code. Justify.
+! (a) $\dfrac3{\tan4.8^\circ}\approx35.73$ ft. Round up, because a shorter ramp is too steep: $36$ ft.
+! (b) $\sqrt{3^2+36^2}=\sqrt{1305}\approx36.1$ ft
+! (c) No. The angle would be $\tan^{-1}0.1\approx5.7^\circ>4.8^\circ$.
+~ ceiling(3/tan(48*pi/1800)) == 36 and round(float(sqrt(9+36**2)),1) == 36.1
+~ round(float(atan(R(1,10))*180/pi),1) == 5.7
+@quiz 2 | 28 | 13.3-13.4 | M13
+#15 A square has side length $9$. Determine the length of its diagonal. Give an exact answer.
+! $9\sqrt2$
+~ sqrt(81+81) == 9*sqrt(2)
+#15 In a $30^\circ$-$60^\circ$-$90^\circ$ triangle, the side opposite $60^\circ$ is $12$. Determine the exact lengths of the other two sides.
+! Short leg $\dfrac{12}{\sqrt3}=4\sqrt3$, hypotenuse $8\sqrt3$.
+~ (4*sqrt(3))**2+144 == (8*sqrt(3))**2
+#15 An equilateral triangle has side length $10$. Determine its exact area.
+! The height is $5\sqrt3$, so the area is $25\sqrt3$.
+~ Triangle(Point(0,0),Point(10,0),Point(5,5*sqrt(3))).area == 25*sqrt(3)
+#15 From the top of a $45$ m lighthouse, the angle of depression to a boat is $18^\circ$. Determine the horizontal distance to the boat, to the nearest meter.
+%fig win -3 16 -2 6 noaxes equal; seg 0 0 0 4.5; seg 0 0 13.85 0; seg 0 4.5 13.85 0; seg 0 4.5 13.85 4.5 dash; txt -1.3 2.2 "45 m"; txt 3.6 3.9 "18°"; pt 13.85 0; txt 14 -0.9 "boat"
+! $\dfrac{45}{\tan18^\circ}\approx138$ m
+~ round(float(45/tan(18*pi/180))) == 138
+#20 A kite string is $60$ m long and makes a $48^\circ$ angle with the ground. The holder's hand is $1.2$ m above the ground.
+(a) Sketch the situation and label the known values.
+(b) Determine the height of the kite, to the nearest tenth.
+(c) State one assumption in your model.
+! (a) A right triangle with hypotenuse $60$ and angle $48^\circ$, sitting $1.2$ m above the ground.
+! (b) $60\sin48^\circ+1.2\approx45.8$ m
+! (c) The string is straight.
+~ round(float(60*sin(48*pi/180)+R(12,10)),1) == 45.8
+#20 Two buildings are $30$ m apart. From the roof of the shorter building, $20$ m tall, the angle of elevation to the top of the taller building is $40^\circ$.
+(a) Determine the height of the taller building, to the nearest tenth.
+(b) Determine the straight-line distance between the two roofs.
+(c) Determine the angle of depression from the taller roof to the shorter roof.
+! (a) $20+30\tan40^\circ\approx45.2$ m
+! (b) $\dfrac{30}{\cos40^\circ}\approx39.2$ m
+! (c) $40^\circ$, because the two horizontal lines are parallel.
+~ round(float(20+30*tan(40*pi/180)),1) == 45.2 and round(float(30/cos(40*pi/180)),1) == 39.2
+@quiz 3 | 29 | 14.1-14.2 | M14
+#15 In $\triangle ABC$, $m\angle A=35^\circ$, $m\angle B=80^\circ$, and $a=10$. Determine $b$ to the nearest tenth.
+! $b=\dfrac{10\sin80^\circ}{\sin35^\circ}\approx17.2$
+~ round(float(10*sin(80*pi/180)/sin(35*pi/180)),1) == 17.2
+#15 Determine the third side to the nearest tenth: two sides are $7$ and $10$ and the included angle is $50^\circ$.
+%fig win -2 12 -1.5 7 noaxes equal; poly 0 0 10 0 4.5 5.36; txt 5 -0.8 "10"; txt 1.6 3 "7"; txt 1.4 0.5 "50°"; txt 8 3 "c"
+! $c^2=149-140\cos50^\circ\approx59.01$, so $c\approx7.7$.
+~ round(float(sqrt(149-140*cos(50*pi/180))),1) == 7.7
+#15 A triangle has sides $8$, $13$, and $15$. Determine the measure of the angle opposite the side of length $13$.
+! $\cos\theta=\dfrac{64+225-169}{240}=\dfrac12$, so $\theta=60^\circ$.
+~ acos(R(64+225-169,240))*180/pi == 60
+#15 Determine the area of a triangle with sides $8$ and $11$ and an included angle of $30^\circ$.
+! $\dfrac12(8)(11)\sin30^\circ=22$
+~ R(1,2)*8*11*sin(pi/6) == 22
+#20 In $\triangle PQR$, $m\angle P=30^\circ$, $p=6$, and $q=10$.
+(a) Determine both possible measures of $\angle Q$, to the nearest tenth.
+(b) Explain why both give a triangle.
+(c) Determine the two possible lengths of side $r$, to the nearest tenth.
+! (a) $\sin Q=\dfrac56$, so $Q\approx56.4^\circ$ or $123.6^\circ$.
+! (b) Each value plus $30^\circ$ is less than $180^\circ$.
+! (c) $r^2-20r\cos30^\circ+64=0$, so $r=5\sqrt3\pm\sqrt{11}$, about $12.0$ or $5.3$.
+~ round(float(asin(R(5,6))*180/pi),1) == 56.4
+~ expand((5*sqrt(3)+sqrt(11))**2-10*sqrt(3)*(5*sqrt(3)+sqrt(11))+64) == 0
+~ round(float(5*sqrt(3)+sqrt(11)),1) == 12.0 and round(float(5*sqrt(3)-sqrt(11)),1) == 5.3
+#20 Two hikers leave the same point. One walks $5$ km and the other walks $8$ km. Their paths form a $120^\circ$ angle.
+(a) Determine the distance between them, to the nearest tenth.
+(b) Determine the area enclosed by the two paths and the line joining them.
+(c) Determine the angle at the hiker who walked $8$ km, between that path and the joining line.
+! (a) $\sqrt{25+64+40}=\sqrt{129}\approx11.4$ km
+! (b) $\dfrac12(5)(8)\sin120^\circ=10\sqrt3\approx17.3$ km$^2$
+! (c) $\sin\theta=\dfrac{5\sin120^\circ}{\sqrt{129}}$, so $\theta\approx22.4^\circ$.
+~ sqrt(25+64-80*cos(2*pi/3)) == sqrt(129) and 20*sin(2*pi/3) == 10*sqrt(3)
+~ round(float(asin(5*sin(2*pi/3)/sqrt(129))*180/pi),1) == 22.4
+@test Unit 7 | 30 | 13.1-14.2 | A D
+@crit A
+#6 A right triangle has legs $9$ and $40$. Determine the tangent of the smaller acute angle.
+! $\dfrac9{40}$
+~ 9**2+40**2 == 41**2
+#6 Determine $\cos28^\circ$ to three decimals and name a sine with the same value.
+! $0.883$; $\sin62^\circ$
+~ round(float(cos(28*pi/180)),3) == 0.883 and 90-28 == 62
+#6 A $45^\circ$-$45^\circ$-$90^\circ$ triangle has hypotenuse $14$. Determine the exact length of a leg.
+! $7\sqrt2$
+~ 2*(7*sqrt(2))**2 == 14**2
+#7 The legs of a right triangle are $11$ and $6$. Determine both acute angles to the nearest degree.
+! $\tan^{-1}\dfrac6{11}\approx29^\circ$ and $61^\circ$
+~ round(float(atan(R(6,11))*180/pi)) == 29
+#7 In $\triangle ABC$, $m\angle A=50^\circ$, $m\angle C=70^\circ$, and $c=12$. Determine $a$ to the nearest tenth.
+! $a=\dfrac{12\sin50^\circ}{\sin70^\circ}\approx9.8$
+~ round(float(12*sin(50*pi/180)/sin(70*pi/180)),1) == 9.8
+#8 A triangle has sides $4$, $6$, and $8$. Determine its largest angle to the nearest degree.
+! $\cos C=\dfrac{16+36-64}{48}=-\dfrac14$, so $C\approx104^\circ$.
+~ round(float(acos(R(16+36-64,48))*180/pi)) == 104
+#8 A triangle has sides $9$ and $14$ with an included angle of $110^\circ$. Determine its area to the nearest tenth.
+! $\dfrac12(9)(14)\sin110^\circ\approx59.2$
+~ round(float(63*sin(110*pi/180)),1) == 59.2
+#8 State whether you would use the Law of Sines or the Law of Cosines first, and why: (i) SAS, (ii) AAS.
+! (i) Cosines, because no side and opposite angle are both known. (ii) Sines, because a side and its opposite angle are known.
+~ True
+@crit D
+#11 A drone hovers $80$ m above level ground. The angle of depression to its pilot is $25^\circ$.
+(a) Determine the horizontal distance to the pilot, to the nearest meter.
+(b) The drone's signal reaches $200$ m in a straight line. Determine whether it stays connected.
+! (a) $\dfrac{80}{\tan25^\circ}\approx172$ m
+! (b) Yes. The straight distance is $\dfrac{80}{\sin25^\circ}\approx189$ m, less than $200$ m.
+~ round(float(80/tan(25*pi/180))) == 172 and round(float(80/sin(25*pi/180))) == 189
+#11 A surveyor wants the width of a lake $\overline{AB}$. From point $C$, $CA=250$ m, $CB=310$ m, and $m\angle ACB=72^\circ$.
+(a) Determine $AB$ to the nearest meter.
+(b) Explain whether the answer is reasonable.
+! (a) $AB^2=250^2+310^2-2(250)(310)\cos72^\circ$, so $AB\approx333$ m.
+! (b) Yes. It is between $310-250=60$ and $310+250=560$, and $72^\circ$ is the largest angle of the triangle, so $AB$ is the longest side.
+~ round(float(sqrt(250**2+310**2-2*250*310*cos(72*pi/180)))) == 333
+#11 Two fire towers $P$ and $Q$ are $12$ km apart. A fire $F$ is seen with $m\angle FPQ=54^\circ$ and $m\angle FQP=67^\circ$.
+(a) Determine the distance from each tower to the fire, to the nearest tenth.
+(b) Recommend which tower should send help.
+! (a) $m\angle F=59^\circ$. $PF=\dfrac{12\sin67^\circ}{\sin59^\circ}\approx12.9$ km and $QF=\dfrac{12\sin54^\circ}{\sin59^\circ}\approx11.3$ km.
+! (b) Tower $Q$, because it is closer.
+~ round(float(12*sin(67*pi/180)/sin(59*pi/180)),1) == 12.9 and round(float(12*sin(54*pi/180)/sin(59*pi/180)),1) == 11.3
+#11 A roof is $24$ ft wide and symmetric. Each side rises at $32^\circ$ from the horizontal.
+(a) Determine the height of the peak above the base of the roof, to the nearest tenth.
+(b) Determine the length of each sloping side.
+(c) The roof is $40$ ft long. A bundle of shingles covers $33$ ft$^2$. Determine how many bundles to buy.
+! (a) $12\tan32^\circ\approx7.5$ ft
+! (b) $\dfrac{12}{\cos32^\circ}\approx14.15$ ft
+! (c) Area $\approx2(14.15)(40)=1132$ ft$^2$, and $1132\div33\approx34.3$, so buy $35$ bundles.
+~ round(float(12*tan(32*pi/180)),1) == 7.5 and round(float(12/cos(32*pi/180)),2) == 14.15
+~ ceiling(80*12/cos(32*pi/180)/33) == 35

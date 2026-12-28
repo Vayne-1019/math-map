@@ -1,0 +1,216 @@
+@quiz 1 | 1 | 1.1-1.2 | M1
+#15 Use the figure. Points $A$, $B$, $C$ lie on one line and $D$ does not.
+%fig win -1 9 -1 4.5 noaxes equal; seg -0.5 0 8.5 0; pt 0 0; pt 3 0; pt 7 0; pt 4 3; txt 0 -0.5 "A"; txt 3 -0.5 "B"; txt 7 -0.5 "C"; txt 4 3.5 "D"
+(a) Write the name of the ray opposite to $\overrightarrow{BA}$.
+(b) Determine how many different lines can be drawn through pairs of the points $A$, $B$, $C$, $D$. List them.
+! (a) $\overrightarrow{BC}$
+! (b) $4$ lines: $\overleftrightarrow{AB}$ (which also contains $C$), $\overleftrightarrow{AD}$, $\overleftrightarrow{BD}$, $\overleftrightarrow{CD}$.
+~ binomial(4,2) - binomial(3,2) + 1 == 4
+#15 $Q$ is between $P$ and $R$. $PQ=4x-3$, $QR=2x+5$ and $PR=38$. Determine $x$, $PQ$ and $QR$. Show work.
+%fig win -1 15 -1 1.5 noaxes equal; seg 0 0 14 0; pt 0 0; pt 7.7 0; pt 14 0; txt 0 0.7 "P"; txt 7.7 0.7 "Q"; txt 14 0.7 "R"
+! $(4x-3)+(2x+5)=38$, so $6x+2=38$ and $x=6$.
+! $PQ=21$ and $QR=17$.
+~ solve(Eq((4*x-3)+(2*x+5),38),x) == [6]
+~ (4*6-3, 2*6+5) == (21, 17)
+#15 In the figure, $m\angle AOB=35^\circ$ and $m\angle AOC=110^\circ$.
+%fig win -2.5 5 -0.8 4.5 noaxes equal; seg 0 0 4 0; seg 0 0 3.28 2.29; seg 0 0 -1.37 3.76; txt -0.3 -0.4 "O"; txt 4.4 0 "A"; txt 3.6 2.55 "B"; txt -1.5 4.1 "C"
+(a) Determine $m\angle BOC$.
+(b) Classify $\angle AOC$ and $\angle BOC$ as acute, right or obtuse.
+! (a) $110^\circ-35^\circ=75^\circ$ (Angle Addition Postulate).
+! (b) $\angle AOC$ is obtuse and $\angle BOC$ is acute.
+~ 110-35 == 75 and 110 > 90 and 75 < 90
+#15 The supplement of an angle is $20^\circ$ more than three times its complement. Determine the angle. Show work.
+! Let the angle be $x^\circ$. Then $180-x=3(90-x)+20$.
+! $180-x=290-3x$, so $x=55$. The angle is $55^\circ$.
+~ solve(Eq(180-x,3*(90-x)+20),x) == [55]
+#20 In the figure, $\overrightarrow{OB}$ bisects $\angle AOC$, and $\overrightarrow{OA}$, $\overrightarrow{OD}$ are opposite rays. $m\angle AOB=(5x-4)^\circ$ and $m\angle BOC=(3x+20)^\circ$.
+%fig win -5 5 -0.8 4.6 noaxes equal; seg -4.3 0 4.3 0; seg 0 0 2.24 3.32; seg 0 0 -1.5 3.71; txt 0 -0.45 "O"; txt 4.65 0 "A"; txt 2.45 3.75 "B"; txt -1.65 4.15 "C"; txt -4.65 0 "D"
+(a) Determine $x$.
+(b) Determine $m\angle AOC$.
+(c) Determine $m\angle COD$ and classify it.
+! (a) $5x-4=3x+20$, so $x=12$.
+! (b) Each half is $56^\circ$, so $m\angle AOC=112^\circ$.
+! (c) $180^\circ-112^\circ=68^\circ$, an acute angle.
+~ solve(Eq(5*x-4,3*x+20),x) == [12]
+~ 2*(5*12-4) == 112 and 180-112 == 68
+#20 Points $E$, $F$, $G$, $H$ lie on a line in that order. $EH=30$, $EF=GH$, and $FG$ is $6$ more than $EF$.
+%fig win -2 32 -3 3 noaxes equal; seg 0 0 30 0; pt 0 0; pt 8 0; pt 22 0; pt 30 0; txt 0 1.5 "E"; txt 8 1.5 "F"; txt 22 1.5 "G"; txt 30 1.5 "H"
+(a) Let $EF=x$. Write an equation for $EH$.
+(b) Determine $EF$ and $FG$.
+(c) Determine whether $F$ is the midpoint of $\overline{EG}$. Justify.
+! (a) $x+(x+6)+x=30$
+! (b) $3x+6=30$, so $EF=8$ and $FG=14$.
+! (c) No. $EF=8$ but $FG=14$, so $EF\ne FG$.
+~ solve(Eq(x+(x+6)+x,30),x) == [8]
+~ 8 != 8+6
+@quiz 2 | 2 | 1.3-2.1 | M1 M2
+#15 $A(-2,1)$ and $B(4,9)$ are shown.
+%fig win -4 6 -1 10; seg -2 1 4 9; pt -2 1 "A"; pt 4 9 "B"
+(a) Determine the length $AB$.
+(b) Determine the midpoint of $\overline{AB}$.
+! (a) $\sqrt{6^2+8^2}=10$
+! (b) $(1,5)$
+~ Point(-2,1).distance(Point(4,9)) == 10 and Point(-2,1).midpoint(Point(4,9)) == Point(1,5)
+#15 $M(3,-2)$ is the midpoint of $\overline{AB}$ and $A$ is $(-1,4)$. Determine the coordinates of $B$. Show work.
+%fig win -3 6 -4 6 equal; seg -1 4 3 -2; pt -1 4 "A"; pt 3 -2 "M"
+! $\dfrac{-1+x}{2}=3$ gives $x=7$, and $\dfrac{4+y}{2}=-2$ gives $y=-8$. So $B(7,-8)$.
+~ solve([Eq((-1+x)/2,3),Eq((4+y)/2,-2)],[x,y]) == {x:7,y:-8}
+#15 A polygon is shown, and a separate regular octagon has two sides of lengths $x+3$ and $3x-7$.
+%fig win -1 7 -1 5 noaxes equal; poly 0 0 6 0 6 4 3 1.5 0 4
+(a) Classify the polygon in the figure by its number of sides, and state whether it is convex or concave.
+(b) Determine the perimeter of the regular octagon.
+! (a) A concave pentagon.
+! (b) $x+3=3x-7$, so $x=5$. Each side is $8$ and the perimeter is $64$.
+~ solve(Eq(x+3,3*x-7),x) == [5]
+~ 8*(5+3) == 64
+#15 Consider the statement "All squares are rectangles."
+(a) Write it in if-then form.
+(b) Write the converse. Determine whether the converse is true. If it is false, give a counterexample.
+! (a) If a figure is a square, then it is a rectangle.
+! (b) If a figure is a rectangle, then it is a square. False: a $2$ by $5$ rectangle is not a square.
+~ 2 != 5
+#20 Triangle $ABC$ has vertices $A(0,0)$, $B(6,0)$ and $C(3,4)$.
+%fig win -1 7 -1 5.5; poly 0 0 6 0 3 4; pt 0 0 "A"; pt 6 0 "B"; pt 3 4 "C"
+(a) Determine the three side lengths.
+(b) Determine the perimeter and state whether the triangle is scalene, isosceles or equilateral.
+(c) $M$ is the midpoint of $\overline{AB}$. Determine $CM$.
+! (a) $AB=6$, $BC=5$, $CA=5$
+! (b) The perimeter is $16$. The triangle is isosceles.
+! (c) $M(3,0)$, so $CM=4$.
+~ [Point(0,0).distance(Point(6,0)), Point(6,0).distance(Point(3,4)), Point(3,4).distance(Point(0,0))] == [6,5,5]
+~ 6+5+5 == 16 and Point(3,4).distance(Point(3,0)) == 4
+#20 Use the statement "If two angles are complementary, then the sum of their measures is $90^\circ$."
+%fig win -0.5 5 -0.5 4.5 noaxes equal; seg 0 0 4 0; seg 0 0 0 4; seg 0 0 3.2 2.4; right 0 0 0
+(a) Write the converse.
+(b) Write the contrapositive.
+(c) Determine whether a biconditional can be written. If so, write it.
+! (a) If the sum of two angle measures is $90^\circ$, then the angles are complementary.
+! (b) If the sum of two angle measures is not $90^\circ$, then the angles are not complementary.
+! (c) Yes, because the statement and its converse are both true: two angles are complementary if and only if the sum of their measures is $90^\circ$.
+~ True
+@quiz 3 | 3 | 2.2-2.4 | M2
+#15 The figures are made of dots.
+%fig win -0.5 17 -1 4 noaxes equal; pt 0 0; pt 1 0; pt 0 1; pt 4 0; pt 5 0; pt 6 0; pt 7 0; pt 4 1; pt 4 2; pt 4 3; pt 10 0; pt 11 0; pt 12 0; pt 13 0; pt 14 0; pt 15 0; pt 10 1; pt 10 2; pt 10 3; pt 10 3.8; pt 10 2.9; txt 0.5 -0.7 "1"; txt 5.5 -0.7 "2"; txt 12.5 -0.7 "3"
+(a) The numbers of dots are $3$, $7$, $11$. Write the next two numbers.
+(b) Write a conjecture for the number of dots in figure $n$.
+(c) State whether your conjecture was reached by inductive or deductive reasoning.
+! (a) $15$, $19$
+! (b) $4n-1$
+! (c) Inductive reasoning.
+~ [4*n-1 for n in (1,2,3,4,5)] == [3,7,11,15,19]
+#15 Use these true statements: "If it is Friday, then the library closes early." "If the library closes early, then Leo studies at home."
+(a) What can you conclude from the two statements together? Name the law.
+(b) Today is Friday. What can you conclude? Name the law.
+! (a) If it is Friday, then Leo studies at home (Law of Syllogism).
+! (b) Leo studies at home (Law of Detachment).
+~ all([not ((not p0 or q0) and (not q0 or r0) and p0) or r0 for p0 in (True,False) for q0 in (True,False) for r0 in (True,False)])
+#15 Two lines intersect as shown. $m\angle1=(5x+10)^\circ$ and $m\angle3=(7x-30)^\circ$.
+%fig win -4 4 -2.6 2.6 noaxes equal; seg -3 0 3 0; seg 0.8 -2.2 -0.8 2.2; txt 0.55 0.6 "1"; txt -0.75 0.45 "2"; txt -0.55 -0.6 "3"; txt 0.75 -0.45 "4"
+(a) Determine $x$.
+(b) Determine $m\angle1$ and $m\angle2$. State the theorem or postulate you used for each.
+! (a) $5x+10=7x-30$, so $x=20$.
+! (b) $m\angle1=110^\circ$ (from $x=20$; $\angle1\cong\angle3$ by the Vertical Angles Theorem). $m\angle2=70^\circ$ (Linear Pair Postulate).
+~ solve(Eq(5*x+10,7*x-30),x) == [20]
+~ 5*20+10 == 110 and 180-110 == 70
+#15 Complete the reasons.
+%table Statements | Reasons
+%table $3(x-4)=2x+5$ |
+%table $3x-12=2x+5$ |
+%table $x-12=5$ |
+%table $x=17$ |
+! %table Statements | Reasons
+! %table $3(x-4)=2x+5$ | Given
+! %table $3x-12=2x+5$ | Distributive Property
+! %table $x-12=5$ | Subtraction Property of Equality
+! %table $x=17$ | Addition Property of Equality
+~ solve(Eq(3*(x-4),2*x+5),x) == [17]
+#20 Given: $B$ is the midpoint of $\overline{AC}$, and $C$ is the midpoint of $\overline{BD}$. Prove: $AB=CD$.
+%fig win -1 13 -1 1.5 noaxes equal; seg 0 0 12 0; pt 0 0; pt 4 0; pt 8 0; pt 12 0; txt 0 0.6 "A"; txt 4 0.6 "B"; txt 8 0.6 "C"; txt 12 0.6 "D"
+%table Statements | Reasons
+%table 1. $B$ is the midpoint of $\overline{AC}$ |
+%table 2. ______ | Definition of midpoint
+%table 3. $C$ is the midpoint of $\overline{BD}$ |
+%table 4. $BC=CD$ |
+%table 5. ______ |
+! %table Statements | Reasons
+! %table 1. $B$ is the midpoint of $\overline{AC}$ | Given
+! %table 2. $AB=BC$ | Definition of midpoint
+! %table 3. $C$ is the midpoint of $\overline{BD}$ | Given
+! %table 4. $BC=CD$ | Definition of midpoint
+! %table 5. $AB=CD$ | Transitive Property of Equality
+~ (4-0) == (8-4) and (8-4) == (12-8) and (4-0) == (12-8)
+#20 Given: $\angle1\cong\angle4$, with the angles as shown. Prove: $\angle2\cong\angle3$. Write a two-column proof.
+%fig win -3 9 -1 5 noaxes equal; seg -2.5 0 8.5 0; seg 0 0 3 4; seg 6 0 3 4; txt -0.6 0.5 "1"; txt 0.9 0.45 "2"; txt 5.1 0.45 "3"; txt 6.6 0.5 "4"
+%table Statements | Reasons
+%table 1. $\angle1$ and $\angle2$ form a linear pair; $\angle3$ and $\angle4$ form a linear pair |
+%table 2. ______ | ______
+%table 3. ______ | ______
+%table 4. $\angle2\cong\angle3$ | ______
+! %table Statements | Reasons
+! %table 1. $\angle1$, $\angle2$ and $\angle3$, $\angle4$ are linear pairs | Given (diagram)
+! %table 2. $\angle1,\angle2$ are supplementary; $\angle4,\angle3$ are supplementary | Linear Pair Postulate
+! %table 3. $\angle1\cong\angle4$ | Given
+! %table 4. $\angle2\cong\angle3$ | Congruent Supplements Theorem
+~ abs(Point(3,4).x - Point(0,0).midpoint(Point(6,0)).x) == 0
+@test Unit 1 | 4 | 1.1-2.4 | A C
+@crit A
+#6 Planes $P$ and $Q$ intersect. Points $J$ and $K$ lie in both planes.
+(a) Name the intersection of the two planes.
+(b) A point $L$ is not on that intersection. How many planes contain $J$, $K$ and $L$?
+! (a) $\overleftrightarrow{JK}$
+! (b) Exactly one, because the three points are not collinear.
+~ True
+#6 Determine the distance between $(1,-3)$ and $(6,9)$. Show work.
+%fig win -1 8 -5 11 equal; seg 1 -3 6 9; pt 1 -3; pt 6 9
+! $\sqrt{5^2+12^2}=13$
+~ Point(1,-3).distance(Point(6,9)) == 13
+#6 One endpoint of $\overline{CD}$ is $C(5,-1)$ and the midpoint is $(-2,3)$. Determine $D$.
+! $D(-9,7)$, since $\dfrac{5+x}{2}=-2$ and $\dfrac{-1+y}{2}=3$.
+~ solve([Eq((5+x)/2,-2),Eq((-1+y)/2,3)],[x,y]) == {x:-9,y:7}
+#8 $M$ is the midpoint of $\overline{PQ}$, $PM=3x+2$ and $MQ=5x-8$. Determine $PQ$. Show work.
+%fig win -1 11 -1 1.5 noaxes equal; seg 0 0 10 0; pt 0 0; pt 5 0; pt 10 0; txt 0 0.6 "P"; txt 5 0.6 "M"; txt 10 0.6 "Q"; tick 0 0 5 0 1; tick 5 0 10 0 1
+! $3x+2=5x-8$, so $x=5$. $PM=17$ and $PQ=34$.
+~ solve(Eq(3*x+2,5*x-8),x) == [5] and 2*(3*5+2) == 34
+#8 $\overrightarrow{BD}$ bisects $\angle ABC$, $m\angle ABD=(6x+1)^\circ$ and $m\angle CBD=(4x+13)^\circ$. Determine $m\angle ABC$.
+%fig win -1 6 -0.8 5.4 noaxes equal; seg 0 0 5 0; seg 0 0 4 3.02; seg 0 0 1.37 4.8; txt -0.4 -0.3 "B"; txt 5.4 0 "C"; txt 4.35 3.25 "D"; txt 1.45 5.15 "A"
+! $6x+1=4x+13$, so $x=6$. Each half is $37^\circ$ and $m\angle ABC=74^\circ$.
+~ solve(Eq(6*x+1,4*x+13),x) == [6] and 2*(6*6+1) == 74
+#6 Two supplementary angles have measures in the ratio $2:7$. Determine both measures.
+! $2k+7k=180$, so $k=20$. The angles are $40^\circ$ and $140^\circ$.
+~ solve(Eq(2*k+7*k,180),k) == [20] and (2*20,7*20) == (40,140)
+#8 Two lines intersect. A pair of vertical angles measures $(8x-6)^\circ$ and $(6x+18)^\circ$. Determine all four angle measures.
+! $8x-6=6x+18$, so $x=12$. The angles are $90^\circ$, $90^\circ$, $90^\circ$, $90^\circ$.
+~ solve(Eq(8*x-6,6*x+18),x) == [12] and 8*12-6 == 90
+#8 Determine the perimeter of the quadrilateral with vertices $(0,0)$, $(4,3)$, $(4,8)$, $(0,5)$.
+%fig win -1 6 -1 9 equal; poly 0 0 4 3 4 8 0 5
+! Each side has length $5$, so the perimeter is $20$.
+~ sum([Point(0,0).distance(Point(4,3)), Point(4,3).distance(Point(4,8)), Point(4,8).distance(Point(0,5)), Point(0,5).distance(Point(0,0))]) == 20
+@crit C
+#8 Consider "A number divisible by $10$ is divisible by $5$."
+(a) Write the statement in if-then form.
+(b) Write the converse and explain whether it is true.
+! (a) If a number is divisible by $10$, then it is divisible by $5$.
+! (b) If a number is divisible by $5$, then it is divisible by $10$. False: $15$ is divisible by $5$ but not by $10$.
+~ 15 % 5 == 0 and 15 % 10 != 0
+#8 Ana tested $n=1,2,3,4$ and saw that $n^2-n+11$ is prime. Ana concluded that it is prime for every positive integer $n$. Explain what type of reasoning was used and whether the conclusion is justified.
+! Inductive reasoning. The conclusion is not justified. For $n=11$ the value is $121=11^2$, which is not prime.
+~ all([isprime(j*j-j+11) for j in (1,2,3,4)]) and not isprime(11**2-11+11)
+#10 Given: $AC=BD$, with $A$, $B$, $C$, $D$ on a line in that order. Prove: $AB=CD$. Write a two-column proof.
+%fig win -1 13 -1 1.5 noaxes equal; seg 0 0 12 0; pt 0 0; pt 3 0; pt 9 0; pt 12 0; txt 0 0.6 "A"; txt 3 0.6 "B"; txt 9 0.6 "C"; txt 12 0.6 "D"
+! %table Statements | Reasons
+! %table 1. $AC=BD$ | Given
+! %table 2. $AC=AB+BC$, $BD=BC+CD$ | Segment Addition Postulate
+! %table 3. $AB+BC=BC+CD$ | Substitution
+! %table 4. $AB=CD$ | Subtraction Property of Equality
+~ (9-0) == (12-3) and (3-0) == (12-9)
+#10 Two lines intersect, forming $\angle1$, $\angle2$, $\angle3$ in order around the point. Prove that $\angle1\cong\angle3$ without using the Vertical Angles Theorem.
+%fig win -4 4 -2.6 2.6 noaxes equal; seg -3 0 3 0; seg -1.5 -2.1 1.5 2.1; txt 0.9 0.45 "1"; txt -0.45 0.65 "2"; txt -0.9 -0.45 "3"
+! %table Statements | Reasons
+! %table 1. $\angle1,\angle2$ form a linear pair; $\angle2,\angle3$ form a linear pair | Diagram
+! %table 2. $\angle1,\angle2$ are supplementary; $\angle3,\angle2$ are supplementary | Linear Pair Postulate
+! %table 3. $\angle1\cong\angle3$ | Congruent Supplements Theorem
+~ all([180-(180-j) == j for j in (30,55,120)])
+#8 A triangle has vertices $A(0,0)$, $B(5,1)$ and $C(4,6)$. Explain, using lengths, whether it is isosceles and whether it has a right angle.
+%fig win -1 7 -1 7 equal; poly 0 0 5 1 4 6; pt 0 0 "A"; pt 5 1 "B"; pt 4 6 "C"
+! $AB=\sqrt{26}$, $BC=\sqrt{26}$, $AC=\sqrt{52}$. It is isosceles since $AB=BC$. Since $AB^2+BC^2=AC^2$, the angle at $B$ is a right angle.
+~ Point(0,0).distance(Point(5,1)) == Point(5,1).distance(Point(4,6)) and 26+26 == 52 and Point(0,0).distance(Point(4,6))**2 == 52

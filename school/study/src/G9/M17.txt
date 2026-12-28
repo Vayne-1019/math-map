@@ -1,0 +1,47 @@
+# M17 | Circumference and Area | 弧長與扇形
+> 圓周長、面積、弧長、扇形面積，以及角度的另一種單位：弧度。學完能把「一部分的圓」算清楚，也能處理複合圖形。
+@voc
+circumference | 圓周長
+arc length | 弧長
+radian | 弧度
+sector | 扇形
+segment of a circle | 弓形
+composite figure | 複合圖形
+@les 17.1 | Measure Circumference and Area of a Circle | 圓周長與面積
+- $C=2\pi r=\pi d$，$A=\pi r^2$。
+- 題目說 exact 就保留 $\pi$；說近似才代入數值。
+- 把圓切成很多小扇形重新排，會接近底 $\pi r$、高 $r$ 的長方形，所以面積是 $\pi r^2$。
+? 圓周長是 $18\pi$。求面積。
+= $2\pi r=18\pi$，$r=9$
+= $A=81\pi$
+~ pi*(18*pi/(2*pi))**2 == 81*pi
+@les 17.2 | Measure Arc Length and Use Radians | 弧長與弧度
+- 弧長是圓周的一部分：$s=\dfrac{\theta}{360}\cdot2\pi r$。
+- 弧度：弧長等於半徑時的圓心角是 $1$ 弧度。$180^\circ=\pi$ 弧度。
+- 用弧度時 $s=r\theta$。
+? 半徑 $12$ 的圓，$150^\circ$ 圓心角的弧長是多少？換成弧度是多少？
+= $150^\circ=150\cdot\dfrac{\pi}{180}=\dfrac{5\pi}6$
+= $s=12\cdot\dfrac{5\pi}6=10\pi$
+~ 12*(150*pi/180) == 10*pi
+@les 17.3 | Measure Sector Area | 扇形面積
+- $A=\dfrac{\theta}{360}\cdot\pi r^2$（弧度時是 $\dfrac12r^2\theta$）。
+- 弓形面積 $=$ 扇形面積 $-$ 三角形面積。
+%fig win -1 8 -1 6 noaxes equal; seg 0 0 6 0; seg 0 0 3 5.2; arc 0 0 6 0 60; txt -0.4 -0.4 "O"; txt 6.4 -0.3 "A"; txt 3 5.7 "B"; txt 1.2 0.6 "60°"; txt 3 -0.6 "6"
+? 圖中扇形半徑 $6$、圓心角 $60^\circ$。求扇形面積。
+= $\dfrac{60}{360}\cdot36\pi=6\pi$
+~ R(60,360)*36*pi == 6*pi
+@err
+- 弧長和扇形面積公式混用 => 弧長是長度（用 $2\pi r$），面積用 $\pi r^2$
+- 把直徑當半徑代入 => 先除以 $2$
+- 扇形周長只寫弧長 => 還要加兩條半徑
+- 弧度制代 $s=r\theta$ 時用度數 => $\theta$ 一定要是弧度
+@ext
+#0 $4\times4$ 正方形小屋，羊綁在屋外的一個牆角，繩長 $6$。能吃到草的面積是多少？
+! 半徑 $6$ 的 $\dfrac34$ 圓是 $27\pi$；繞過兩邊牆角後各剩 $2$，兩個 $\dfrac14$ 圓共 $2\pi$。總共 $29\pi$。
+~ R(3,4)*36*pi+2*R(1,4)*4*pi == 29*pi
+#0 邊長 $10$ 的正方形，以兩個相對頂點為圓心、$10$ 為半徑在正方形內各畫 $\dfrac14$ 圓。重疊部分面積是多少？
+! 兩個 $\dfrac14$ 圓面積和是 $50\pi$，蓋滿正方形且重疊一次，所以重疊是 $50\pi-100$。
+~ 2*R(1,4)*pi*100-100 == 50*pi-100
+#0 半徑 $6$ 的圓中，$90^\circ$ 圓心角所對的弓形面積是多少？
+! $\dfrac14\cdot36\pi-\dfrac12\cdot6\cdot6=9\pi-18$。
+~ R(1,4)*36*pi-18 == 9*pi-18

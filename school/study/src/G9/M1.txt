@@ -1,0 +1,69 @@
+# M1 | Geometry in the Plane | 平面幾何基礎
+> 認識點、線、面和角的精確說法，再用座標算長度與中點。學完能看圖列式，並用正確的記號寫出理由。
+@voc
+collinear / coplanar | 共線／共面
+segment / ray | 線段／射線
+postulate / theorem | 公設／定理
+angle bisector | 角平分線
+complementary / supplementary | 互餘／互補
+polygon / regular polygon | 多邊形／正多邊形
+midpoint | 中點
+@les 1.1 | Points, Lines, and Planes | 點、線、面
+- **點、線、面**是不另外下定義的起點。兩點決定一條直線 $\overleftrightarrow{AB}$，不共線的三點決定一個平面。
+- 線段 $\overline{AB}$ 有兩個端點；射線 $\overrightarrow{AB}$ 從 $A$ 出發往 $B$ 的方向一直走；$AB$（沒有橫線）是長度，是一個數。
+- **Segment Addition Postulate 線段加法**：$B$ 在 $A$、$C$ 之間時，$AB+BC=AC$。
+- 兩條相交直線交於一點；兩個相交平面交於一條直線。
+%fig win -1 11 -1 1.6 noaxes equal; seg 0 0 10 0; pt 0 0; pt 4 0; pt 10 0; txt 0 0.6 "A"; txt 4 0.6 "B"; txt 10 0.6 "C"
+? $B$ 在 $\overline{AC}$ 上，$AB=2x+1$，$BC=3x-2$，$AC=24$。求 $x$ 和 $AB$。
+= 由線段加法：$(2x+1)+(3x-2)=24$
+= $5x-1=24$，所以 $x=5$
+= $AB=11$；檢查 $BC=13$，$11+13=24$。
+~ solve(Eq((2*x+1)+(3*x-2),24),x) == [5] and 2*5+1 == 11
+@les 1.2 | Define and Measure Angles | 角的定義與度量
+- $\angle ABC$ 由兩條射線組成，**中間的字母是頂點**。$m\angle ABC$ 表示它的度數。
+- 銳角小於 $90^\circ$，直角等於 $90^\circ$，鈍角介於 $90^\circ$ 和 $180^\circ$，平角是 $180^\circ$。
+- **Angle Addition Postulate 角度加法**：$D$ 在 $\angle ABC$ 內部時，$m\angle ABD+m\angle DBC=m\angle ABC$。
+- 角平分線把角分成兩個相等的角。兩角和 $90^\circ$ 叫互餘，和 $180^\circ$ 叫互補。
+%fig win -1 6 -0.8 5 noaxes equal; seg 0 0 5.2 0; seg 0 0 4.33 2.5; seg 0 0 2.5 4.33; txt -0.4 -0.3 "B"; txt 5.5 0 "C"; txt 4.65 2.7 "D"; txt 2.6 4.65 "A"; arc 0 0 1.2 0 30; arc 0 0 1.4 30 60
+? $\overrightarrow{BD}$ 平分 $\angle ABC$，$m\angle ABD=(3x-6)^\circ$，$m\angle DBC=(x+18)^\circ$。求 $m\angle ABC$。
+= 平分代表兩角相等：$3x-6=x+18$
+= $x=12$，所以每一半是 $30^\circ$
+= $m\angle ABC=60^\circ$
+~ solve(Eq(3*x-6,x+18),x) == [12] and (3*12-6)+(12+18) == 60
+@les 1.3 | Polygons and Other Figures in the Plane | 平面上的多邊形與圖形
+- **多邊形**是由線段首尾相接圍成的封閉圖形，邊和邊只在端點相交。圓有曲線，不是多邊形。
+- 每條邊所在的直線都不穿過內部的叫**凸多邊形**，否則是凹多邊形。
+- 所有邊等長、所有角相等才叫**正多邊形**。菱形邊都相等，但角不一定相等，所以不一定是正多邊形。
+- 周長是各邊長的和；題目給座標時，先算出每一邊。
+%fig win -1 10 -1 4 noaxes equal; poly 0 0 3 0 3 3 0 3; poly 5 0 9 0 9 3 7 1.2 5 3; txt 1.5 -0.5 "convex"; txt 7 -0.5 "concave"
+? 正六邊形的一邊長是 $2x-1$，相鄰另一邊長是 $x+4$。求周長。
+= 正多邊形的邊都相等：$2x-1=x+4$
+= $x=5$，每邊長 $9$
+= 周長 $6\times 9=54$
+~ solve(Eq(2*x-1,x+4),x) == [5] and 6*(2*5-1) == 54
+@les 1.4 | Apply the Distance Formula | 距離公式
+- 從例子看：$A(1,1)$ 到 $B(4,5)$，水平走 $3$、鉛直走 $4$，斜邊就是 $\sqrt{3^2+4^2}=5$。
+- 換成一般的兩點就是**距離公式**：$AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$。它就是畢氏定理。
+- **中點公式**：$M=\left(\dfrac{x_1+x_2}{2},\dfrac{y_1+y_2}{2}\right)$，兩個座標各自取平均。
+%fig win -1 6 -1 6; seg 1 1 4 5; seg 1 1 4 1 dash; seg 4 1 4 5 dash; pt 1 1 "A"; pt 4 5 "B"; txt 2.5 0.55 "3"; txt 4.35 3 "4"
+? $M(2,-1)$ 是 $\overline{PQ}$ 的中點，$P(-3,4)$。求 $Q$ 和 $PQ$。
+= $\dfrac{-3+x}{2}=2$，所以 $x=7$；$\dfrac{4+y}{2}=-1$，所以 $y=-6$
+= $Q(7,-6)$
+= $PQ=\sqrt{10^2+(-10)^2}=10\sqrt2$
+~ solve([Eq((-3+x)/2,2),Eq((4+y)/2,-1)],[x,y]) == {x:7,y:-6}
+~ Point(-3,4).distance(Point(7,-6)) == 10*sqrt(2)
+@err
+- 把 $\overline{AB}$ 和 $AB$ 混用 => 前者是圖形，後者是長度；寫「$AB=5$」、「$\overline{AB}\cong\overline{CD}$」
+- 寫 $\angle B$，但頂點 $B$ 有好幾個角 => 用三個字母 $\angle ABC$ 指清楚
+- 中點公式用相減 => 中點是相加除以 $2$，距離公式才是相減
+- $\sqrt{3^2+4^2}=3+4$ => 根號不能拆開相加，要先平方、相加，再開根號
+@ext
+#0 平面上 $5$ 個點，任三點不共線。兩兩相連共有幾條線段？
+! 每個點向另外 $4$ 個點連線，每條線段被兩端各數一次：$\dfrac{5\times4}{2}=10$ 條。
+~ binomial(5,2) == 10
+#0 正多邊形的一個內角是 $156^\circ$，它有幾邊？
+! 看外角：每個外角是 $180^\circ-156^\circ=24^\circ$。繞一圈外角和是 $360^\circ$，所以邊數是 $\dfrac{360}{24}=15$。
+~ solve(Eq(180*(n-2)/n,156),n) == [15]
+#0 點 $P$ 在 $x$ 軸上，和 $A(0,3)$、$B(4,5)$ 等距離。求 $P$ 的座標。
+! 設 $P(x,0)$。由 $x^2+9=(x-4)^2+25$ 得 $8x=32$，所以 $P(4,0)$。
+~ solve(Eq(x**2+9,(x-4)**2+25),x) == [4]

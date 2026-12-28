@@ -1,0 +1,184 @@
+@quiz 1 | 37 | 19.1-19.2 | A2-M19
+#15 A spinner has $8$ equal sections numbered $1$ to $8$.
+(a) Determine $P(\text{a number greater than }6)$.
+(b) Determine $P(\text{a number less than }10)$.
+! (a) $\dfrac28=\dfrac14$
+! (b) $1$. It is certain.
+~ R(len([i for i in range(1,9) if i>6]),8) == R(1,4)
+~ len([i for i in range(1,9) if i<10]) == 8
+#15 The probability that a bus arrives late is $0.08$.
+(a) Determine the probability that it is not late.
+(b) Describe how likely a late bus is. Explain.
+! (a) $0.92$
+! (b) Unlikely, because $0.08$ is close to $0$.
+~ 1-R(8,100) == R(92,100)
+#15 Place these events in order from least likely to most likely: A with probability $\dfrac35$, B with probability $45\%$, C with probability $0.7$.
+! B, A, C, since $0.45<0.6<0.7$.
+~ R(45,100) < R(3,5) < R(7,10)
+#15 A bottle cap is flipped $75$ times. It lands top side up $27$ times.
+(a) Determine the experimental probability of top side up.
+(b) Determine the experimental probability of not top side up.
+! (a) $\dfrac{27}{75}=\dfrac9{25}$
+! (b) $\dfrac{16}{25}$
+~ R(27,75) == R(9,25)
+~ 1-R(9,25) == R(16,25)
+#20 A spinner is spun $60$ times. The results are shown.
+%table Colour | Red | Blue | Yellow | Green
+%table Count | 21 | 12 | 18 | 9
+(a) Determine the experimental probability of each colour.
+(b) Determine the experimental probability of red or green.
+(c) Explain whether this proves that the four sections have different sizes.
+! (a) Red $\dfrac7{20}$, blue $\dfrac15$, yellow $\dfrac3{10}$, green $\dfrac3{20}$
+! (b) $\dfrac{30}{60}=\dfrac12$
+! (c) No. It suggests it, but $60$ trials can vary by chance. More trials are needed.
+~ 21+12+18+9 == 60
+~ [R(21,60),R(12,60),R(18,60),R(9,60)] == [R(7,20),R(1,5),R(3,10),R(3,20)]
+~ R(21+9,60) == R(1,2)
+#20 Two students test a thumb-sized wooden block that lands on a flat face or an edge. Kai tosses it $20$ times and gets $13$ flat landings. Mei tosses it $200$ times and gets $152$ flat landings.
+(a) Determine each student's experimental probability of a flat landing.
+(b) State which result is likely more reliable, and explain.
+(c) Combine both sets of data to find a new experimental probability.
+! (a) Kai: $\dfrac{13}{20}=0.65$. Mei: $\dfrac{152}{200}=0.76$.
+! (b) Mei's, because it uses many more trials.
+! (c) $\dfrac{165}{220}=\dfrac34$
+~ R(13,20) == R(65,100) and R(152,200) == R(76,100)
+~ R(13+152,20+200) == R(3,4)
+@quiz 2 | 38 | 19.3-20.1 | A2-M19 A2-M20
+#15 Students roll a number cube and toss a coin $90$ times. The pair "even number and tails" occurs $24$ times. Determine its experimental probability.
+! $\dfrac{24}{90}=\dfrac4{15}$
+~ R(24,90) == R(4,15)
+#15 A café records $50$ orders.
+%table  | Hot | Cold
+%table Tea | 12 | 8
+%table Coffee | 20 | 10
+(a) Determine $P(\text{cold tea})$.
+(b) Determine $P(\text{a hot drink})$.
+! (a) $\dfrac8{50}=\dfrac4{25}$
+! (b) $\dfrac{32}{50}=\dfrac{16}{25}$
+~ 12+8+20+10 == 50
+~ R(8,50) == R(4,25) and R(32,50) == R(16,25)
+#15 A letter is picked at random from the word STATISTICS.
+(a) Determine $P(\text{S})$.
+(b) Determine $P(\text{a vowel})$.
+! (a) $\dfrac3{10}$
+! (b) The vowels are A, I, I, so $\dfrac3{10}$.
+~ R("STATISTICS".count("S"),len("STATISTICS")) == R(3,10)
+~ R(sum("STATISTICS".count(c) for c in "AEIOU"),10) == R(3,10)
+#15 A drawer has $7$ black socks, $4$ grey socks and $1$ striped sock. One sock is taken at random.
+(a) Determine $P(\text{grey})$.
+(b) Determine $P(\text{not black})$.
+! (a) $\dfrac4{12}=\dfrac13$
+! (b) $\dfrac5{12}$
+~ R(4,7+4+1) == R(1,3)
+~ R(4+1,12) == R(5,12)
+#20 A factory tests $250$ light bulbs and finds $6$ defective.
+(a) Determine the experimental probability that a bulb is defective.
+(b) Predict the number of defective bulbs in a batch of $4000$.
+(c) Predict how many bulbs in that batch work properly.
+! (a) $\dfrac3{125}$
+! (b) $96$
+! (c) $3904$
+~ R(6,250) == R(3,125)
+~ R(3,125)*4000 == 96 and 4000-96 == 3904
+#20 A bag holds $24$ tiles. The probability of picking a blue tile is $\dfrac38$.
+(a) Determine the number of blue tiles.
+(b) $6$ more blue tiles are added. Determine the new probability of blue.
+(c) Explain whether blue is now more likely than not.
+! (a) $9$
+! (b) $\dfrac{15}{30}=\dfrac12$
+! (c) No. It is exactly as likely as not.
+~ R(3,8)*24 == 9
+~ R(9+6,24+6) == R(1,2)
+@quiz 3 | 39 | 20.2-20.4 | A2-M20
+#15 A student chooses one of $4$ sports and one of $3$ days at random.
+(a) Determine the number of possible outcomes.
+(b) Determine the probability of choosing one particular sport on one particular day.
+! (a) $12$
+! (b) $\dfrac1{12}$
+~ 4*3 == 12
+#15 A fair coin is tossed and a spinner with equal sections A, B and C is spun.
+(a) List the sample space.
+(b) Determine $P(\text{heads and not C})$.
+! (a) HA, HB, HC, TA, TB, TC
+! (b) $\dfrac26=\dfrac13$
+~ R(len([(a,c) for a in "HT" for c in "ABC" if a=="H" and c!="C"]),6) == R(1,3)
+#15 A fair number cube is rolled $420$ times. Predict how many times a multiple of $3$ appears.
+! $P=\dfrac26=\dfrac13$, so about $140$ times.
+~ R(len([i for i in range(1,7) if i%3==0]),6)*420 == 140
+#15 A basketball player makes $50\%$ of free throws. A student wants to simulate $2$ shots. Describe a suitable model using a coin.
+! Heads means a made shot and tails means a miss. Toss the coin twice for one trial, record the number of heads and repeat many times.
+~ R(1,2) == R(50,100)
+#20 Two spinners each have equal sections $1$, $2$ and $3$. Both are spun.
+(a) Draw a table of the sums.
+(b) Determine $P(\text{sum is }4)$.
+(c) Determine which sum is most likely.
+! (a) Sums: row 1: $2,3,4$; row 2: $3,4,5$; row 3: $4,5,6$.
+! (b) $\dfrac39=\dfrac13$
+! (c) $4$
+~ R(len([1 for i in range(1,4) for j in range(1,4) if i+j==4]),9) == R(1,3)
+~ max(range(2,7),key=lambda s: len([1 for i in range(1,4) for j in range(1,4) if i+j==s])) == 4
+#20 About $\dfrac14$ of the cans of a drink have a winning code. A student uses a spinner with $4$ equal sections to simulate buying $5$ cans, and repeats the trial $40$ times. In $31$ trials at least one can wins.
+(a) Explain what one section of the spinner should represent.
+(b) Determine the estimated probability of at least one winning can in $5$ cans.
+(c) Predict the number of groups with at least one winner among $200$ groups of $5$ cans.
+! (a) One section stands for a winning can and the other three for cans that do not win.
+! (b) $\dfrac{31}{40}=0.775$
+! (c) $155$
+~ R(31,40) == R(775,1000)
+~ R(31,40)*200 == 155
+@test Unit 9 | 40 | 19.1-20.4 | -
+#8 A card is chosen from cards numbered $1$ to $20$. Determine $P(\text{a multiple of }5)$.
+! $\dfrac4{20}=\dfrac15$
+~ R(len([i for i in range(1,21) if i%5==0]),20) == R(1,5)
+#8 The probability of winning a game is $\dfrac27$. Determine the probability of not winning.
+! $\dfrac57$
+~ 1-R(2,7) == R(5,7)
+#8 A goalkeeper saves $17$ of $25$ penalty kicks. Determine the experimental probability of a save as a percentage.
+! $68\%$
+~ R(17,25)*100 == 68
+#8 In $80$ days it rained on $28$ days. Predict the number of rainy days in $200$ days.
+! $\dfrac{28}{80}\times200=70$
+~ R(28,80)*200 == 70
+#8 A fair spinner has $10$ equal sections, $3$ of them purple. Predict the number of purple results in $250$ spins.
+! $75$
+~ R(3,10)*250 == 75
+#8 Explain the difference between theoretical and experimental probability.
+! Theoretical probability is found by reasoning about equally likely outcomes. Experimental probability is found from the results of trials.
+~ True
+#8 A meal has $5$ choices of sandwich and $4$ choices of fruit. Determine the number of possible meals.
+! $20$
+~ 5*4 == 20
+#8 One letter is chosen from A, B, C, D and one digit from $1$, $2$, $3$. Determine the probability of the pair B with an odd digit.
+! $\dfrac2{12}=\dfrac16$
+~ R(len([(a,c) for a in "ABCD" for c in [1,2,3] if a=="B" and c%2==1]),12) == R(1,6)
+#9 A survey asks $120$ students how they travel to school: walk $30$, bus $54$, bicycle $24$, car $12$.
+(a) Determine the probability that a random student in the survey travels by bus.
+(b) Predict the number of cyclists in a school of $900$.
+! (a) $\dfrac{54}{120}=\dfrac9{20}$
+! (b) $\dfrac{24}{120}\times900=180$
+~ 30+54+24+12 == 120
+~ R(54,120) == R(9,20) and R(24,120)*900 == 180
+#9 A bag has red and white marbles. In $150$ draws with replacement, red appears $90$ times. The bag has $20$ marbles.
+(a) Determine the experimental probability of red.
+(b) Predict the number of red marbles in the bag.
+(c) Explain why the prediction may be wrong.
+! (a) $\dfrac35$
+! (b) About $12$
+! (c) Experimental results vary by chance, so they only estimate the true probability.
+~ R(90,150) == R(3,5)
+~ R(3,5)*20 == 12
+#9 A game uses two fair number cubes, and a player wins if both numbers are the same.
+(a) Determine the number of outcomes.
+(b) Determine $P(\text{win})$.
+(c) Predict the number of wins in $90$ games.
+! (a) $36$
+! (b) $\dfrac6{36}=\dfrac16$
+! (c) $15$
+~ 6*6 == 36
+~ R(len([1 for i in range(1,7) for j in range(1,7) if i==j]),36)*90 == 15
+#9 A new baby is equally likely to be a boy or a girl. You want to estimate the probability that a family with $3$ children has exactly $2$ girls.
+(a) Describe a simulation using coins.
+(b) Determine the theoretical probability.
+! (a) Toss $3$ coins, with heads for a girl. Count trials with exactly $2$ heads, and repeat many times.
+! (b) $\dfrac38$
+~ R(len([1 for i in [0,1] for j in [0,1] for k in [0,1] if i+j+k==2]),8) == R(3,8)

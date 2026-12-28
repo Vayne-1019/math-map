@@ -1,0 +1,108 @@
+@quiz 1 | 27 | 8.2-8.3 | M8
+#15 State the vertex, the axis of symmetry and the direction of opening of $y=-3|x+2|+5$.
+! Vertex $(-2,5)$, axis $x=-2$, opens downward.
+~ -3*abs(-2+2)+5 == 5 and -3*abs(-1+2)+5 == -3*abs(-3+2)+5
+#15 The graph shows $y=a|x-h|+k$. Determine $a$, $h$ and $k$.
+%fig win -3 7 -3 6; fn 2*abs(x-2)-1; pt 2 -1 "(2, -1)"; pt 4 3 "(4, 3)"
+! The vertex gives $h=2$, $k=-1$. From $(4,3)$: $3=2a-1$, so $a=2$.
+~ solve(Eq(a*abs(4-2)-1,3),a) == [2]
+#15 Solve. Show work.
+$$|3x-6|=12$$
+! $3x-6=12$ or $3x-6=-12$, so $x=6$ or $x=-2$.
+~ solveset(Abs(3*x-6)-12,x,S.Reals) == FiniteSet(6,-2)
+#15 Solve and graph on a number line.
+$$|x+5|>2$$
+! $x<-7$ or $x>-3$.
+! %fig win -10 1 0 2 noaxes; seg -10 0.8 1 0.8 dash; seg -10 0.8 -7 0.8; seg -3 0.8 1 0.8; pt -7 0.8 open; pt -3 0.8 open; txt -7 0.3 "-7"; txt -3 0.3 "-3"
+~ all([(abs(i+5) > 2) == (i < -7 or i > -3) for i in range(-20,20)])
+#20 A town hall is at mile marker $14$ on a straight road. A cyclist's distance from it is $d(x)=|x-14|$, where $x$ is the cyclist's mile marker.
+(a) Graph $d$ for $0\le x\le 24$.
+(b) Determine all markers where the cyclist is $6$ miles from the town hall.
+(c) Determine all markers where the cyclist is at most $6$ miles from it.
+! (a) %fig win 0 26 0 16; step 2 2; xl "Mile marker"; yl "Distance (mi)"; fn abs(x-14) 0 24; pt 14 0 "(14, 0)"
+! (b) $x=8$ or $x=20$.
+! (c) $8\le x\le20$.
+~ solveset(Abs(x-14)-6,x,S.Reals) == FiniteSet(8,20)
+#20 A factory cuts rods that should be $250$ mm long. A rod is accepted if its length differs from $250$ mm by no more than $1.5$ mm.
+(a) Write an absolute value inequality for the length $L$.
+(b) Determine the accepted lengths.
+(c) A rod is $248.4$ mm long. Determine whether it is accepted, and explain.
+! (a) $|L-250|\le1.5$
+! (b) $248.5\le L\le251.5$
+! (c) No. The difference is $1.6$ mm, which is more than $1.5$ mm.
+~ 250-R(3,2) == R(497,2) and 250+R(3,2) == R(503,2)
+~ abs(R(2484,10)-250) > R(3,2)
+@test Unit 4 | 28 | 8.2-8.3 | B C
+@crit B
+#6 Complete the table for $y=|x-1|$ and describe the pattern.
+%table $x$ | $-1$ | $0$ | $1$ | $2$ | $3$
+%table $y$ |  |  |  |  | 
+! $y=2,1,0,1,2$. The values are symmetric about $x=1$.
+~ [abs(i-1) for i in range(-1,4)] == [2,1,0,1,2]
+#8 The solutions of some equations are shown.
+%table Equation | Solutions
+%table $\lvert x\rvert=3$ | $-3,\ 3$
+%table $\lvert x-2\rvert=3$ | $-1,\ 5$
+%table $\lvert x-5\rvert=3$ | $2,\ 8$
+(a) Predict the solutions of $|x-10|=3$.
+(b) Write a general rule for the solutions of $|x-h|=c$, where $c>0$.
+(c) Verify your rule with $|x+4|=7$.
+! (a) $7$ and $13$
+! (b) $x=h-c$ or $x=h+c$
+! (c) $h=-4$, $c=7$ gives $-11$ and $3$. $|-11+4|=7$ and $|3+4|=7$.
+~ solveset(Abs(x-10)-3,x,S.Reals) == FiniteSet(7,13)
+~ abs(-11+4) == 7 and abs(3+4) == 7
+#8 Investigate the number of solutions of $|x-3|=k$.
+(a) Find the number of solutions when $k=4$, $k=0$ and $k=-2$.
+(b) State a general rule.
+(c) Justify the rule using the graph of $y=|x-3|$.
+! (a) Two, one, none.
+! (b) $k>0$: two. $k=0$: one. $k<0$: none.
+! (c) The horizontal line $y=k$ meets the V twice above the vertex, once at the vertex, and never below it.
+~ len(solveset(Abs(x-3)-4,x,S.Reals)) == 2 and solveset(Abs(x-3),x,S.Reals) == FiniteSet(3) and solveset(Abs(x-3)+2,x,S.Reals) == S.EmptySet
+#8 The areas enclosed by $y=|x|$ and the lines $y=1,2,3$ are $1,4,9$.
+(a) Predict the area for $y=4$.
+(b) Write a rule for $y=n$ and prove it.
+! (a) $16$
+! (b) The base goes from $-n$ to $n$ and the height is $n$. Area $=\dfrac12(2n)(n)=n^2$.
+~ simplify(R(1,2)*(n-(-n))*n - n**2) == 0
+#8 A pattern of equations is $|x|=1$, $|x-1|=2$, $|x-2|=3$, …
+(a) Write the $n$th equation.
+(b) Determine its solutions in terms of $n$, and state what you notice.
+! (a) $|x-(n-1)|=n$
+! (b) $x=-1$ or $x=2n-1$. One solution is always $-1$.
+~ all([abs(-1-(i-1)) == i for i in range(1,20)])
+~ all([abs((2*i-1)-(i-1)) == i for i in range(1,20)])
+#8 The line $y=6$ is drawn across the graphs of $y=a\lvert x\rvert$. The distance between the two intersection points is $12$ when $a=1$, $6$ when $a=2$ and $4$ when $a=3$.
+(a) Predict the distance when $a=6$.
+(b) Write a rule for the distance in terms of $a>0$ and justify it.
+! (a) $2$
+! (b) $a\lvert x\rvert=6$ gives $x=\pm\dfrac6a$, so the distance is $\dfrac{12}a$.
+~ 2*max(solveset(6*Abs(x)-6,x,S.Reals)) == 2
+~ all([2*R(6,i) == R(12,i) for i in range(1,10)])
+@crit C
+#6 Graph $y=|x+1|-2$ and label the vertex and both $x$-intercepts.
+! %fig win -6 4 -3 4; fn abs(x+1)-2; pt -1 -2 "(-1, -2)"; pt -3 0 "(-3, 0)"; pt 1 0 "(1, 0)"
+! Vertex $(-1,-2)$. $x$-intercepts $-3$ and $1$.
+~ solveset(Abs(x+1)-2,x,S.Reals) == FiniteSet(-3,1)
+#6 Describe the transformations from $y=|x|$ to $y=-2|x-4|+1$. Use correct vocabulary.
+! Reflect in the $x$-axis, stretch vertically by a factor of $2$, then translate $4$ right and $1$ up.
+~ -2*abs(4-4)+1 == 1 and -2*abs(5-4)+1 == -1
+#8 Write $y=|2x-8|$ as a piecewise function. Explain where the rule changes.
+! $y=2x-8$ for $x\ge4$, and $y=-2x+8$ for $x<4$.
+! The rule changes where $2x-8=0$, at $x=4$.
+~ all([abs(2*i-8) == (2*i-8 if i >= 4 else -2*i+8) for i in range(-10,20)])
+#8 A student solved $|2x+1|<9$ and wrote $x<4$. Explain the error and give the correct solution.
+! The student used only one case. The value $2x+1$ must be between $-9$ and $9$: $-9<2x+1<9$, so $-5<x<4$.
+~ all([(abs(2*i+1) < 9) == (-5 < i < 4) for i in range(-20,20)])
+#8 The graph shows $y=|x-2|$ and $y=3$.
+%fig win -3 7 -1 6; fn abs(x-2); fn 3 dash; pt -1 3 "A"; pt 5 3 "B"
+(a) Determine the coordinates of $A$ and $B$.
+(b) Explain how the graph shows the solution of $|x-2|\le3$.
+! (a) $A(-1,3)$ and $B(5,3)$
+! (b) The V is on or below the line for $-1\le x\le5$.
+~ solveset(Abs(x-2)-3,x,S.Reals) == FiniteSet(-1,5)
+#8 A thermostat keeps a greenhouse within $2^\circ$C of $24^\circ$C. Write an absolute value inequality, solve it, and explain the meaning of the solution in a sentence.
+! $|T-24|\le2$, so $22\le T\le26$.
+! The temperature stays from $22^\circ$C to $26^\circ$C.
+~ 24-2 == 22 and 24+2 == 26
