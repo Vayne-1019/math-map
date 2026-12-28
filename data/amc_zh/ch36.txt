@@ -1,14 +1,14 @@
 === intro
-<p>正多邊形是角度與面積的常客：內角和公式 $(n-2)\cdot180^\circ$ 給出每個內角，邊長與外接圓、內切圓的關係由正弦與正切決定。正六邊形可分成六個正三角形，正八邊形則可以從正方形上切去四個等腰直角三角形得到。另外，等角多邊形（每個內角都相等）常可以延長各邊，形成大正三角形，再從中扣去小角。</p>
+<p>正多邊形的角度由內角和公式 $(n-2)\cdot180^\circ$ 決定，面積則靠切割：正六邊形可以從中心切成六個正三角形，正八邊形可以看成正方形切去四個角上的等腰直角三角形。等角六邊形（每個內角都是 $120^\circ$，邊長不必相等）則把間隔的三邊延長，補成一個大正三角形，再扣掉三個角上的小正三角形。</p>
 <ul>
-<li><b>內角和</b>：正 $n$ 邊形每個內角 $\dfrac{(n-2)\cdot180^\circ}{n}$，外角 $\dfrac{360^\circ}{n}$。</li>
-<li><b>正六邊形</b>分成六個正三角形，面積為 $\dfrac{3\sqrt3}{2}s^2$。</li>
-<li><b>正八邊形</b>面積為 $2(1+\sqrt2)s^2$。</li>
-<li><b>等角六邊形</b>：延長交替的邊，得到兩個大正三角形，扣去三個角上的小正三角形。</li>
+<li><b>內角與外角</b>：正 $n$ 邊形每個內角 $\dfrac{(n-2)\cdot180^\circ}{n}$，每個外角 $\dfrac{360^\circ}{n}$。</li>
+<li><b>正六邊形</b>：分成六個正三角形，邊長 $s$ 時面積為 $\dfrac{3\sqrt3}{2}s^2$。</li>
+<li><b>正八邊形</b>：邊長 $s$ 時面積為 $2(1+\sqrt2)s^2$。</li>
+<li><b>等角六邊形</b>：對邊平行；任何三條間隔的邊延長後圍成大正三角形，三個角上補的是以其餘三邊為邊長的小正三角形。</li>
 </ul>
 
 === 36.0.1 | 多邊形的內角與外角
-zh: $n$ 邊形的內角和為 $(n-2)\cdot180^\circ$；正 $n$ 邊形每個內角為 $\dfrac{(n-2)}{n}\cdot180^\circ$，每個外角為 $\dfrac{360^\circ}{n}$。
+zh: $n$ 邊形的內角和為 $(n-2)\cdot180^\circ$；正 $n$ 邊形每個內角為 $\dfrac{n-2}{n}\cdot180^\circ$，每個外角為 $\dfrac{360^\circ}{n}$。
 
 === 36.0.2 | 常見正多邊形的內角
 zh: 正三角形、正方形、正五邊形、正六邊形、正八邊形、正九邊形、正十邊形的內角分別為 $60^\circ$、$90^\circ$、$108^\circ$、$120^\circ$、$135^\circ$、$140^\circ$、$144^\circ$。
@@ -17,19 +17,36 @@ zh: 正三角形、正方形、正五邊形、正六邊形、正八邊形、正�
 zh: 正六邊形的內角和為 $720^\circ$，每個內角 $120^\circ$，每個外角 $60^\circ$。邊長為 $s$ 時，面積為 $\dfrac{3\sqrt3}{2}s^2$，長對角線為 $2s$。
 
 === 36.1
-zh: 六個正六邊形環繞邊長為 $1$ 的正六邊形，如圖。求 $\triangle ABC$ 的面積。
-sol: 本題依賴圖形（$A,B,C$ 為外圍三個頂點）。若三個外圍頂點恰形成邊長為 $3$ 的正三角形，其面積為 $\dfrac{\sqrt3}4\cdot9=\dfrac{9\sqrt3}{4}$；但本人未能依文字獨立確認 $A,B,C$ 的位置，故依原書答案為 $3\sqrt3$。
-ans: $3\sqrt3$（依原書；未獨立核對）
+zh: 六個正六邊形環繞邊長為 $1$ 的正六邊形，如圖，$A,B,C$ 是外圍相鄰兩個六邊形的共用頂點。求 $\triangle ABC$ 的面積。
+sol: <p>七個六邊形緊密相接，邊長都是 $1$。設中央六邊形的中心為 $O$。</p>
+<p>中央六邊形的每個頂點，都往外伸出一條長 $1$ 的邊，這條邊是外圍相鄰兩個六邊形的公共邊。它與中央六邊形在該頂點的兩邊各夾 $120^\circ$，所以正好在從 $O$ 往外的方向上。$A,B,C$ 就是其中三條邊的外端，因此</p>
+$$OA=OB=OC=1+1=2$$
+<p>中央六邊形相鄰頂點對中心張 $60^\circ$，$A,B,C$ 每隔一個頂點取一個，所以 $\angle AOB=\angle BOC=\angle COA=120^\circ$，$\triangle ABC$ 是正三角形。</p>
+<p>把它切成 $\triangle AOB,\triangle BOC,\triangle COA$。頂角 $120^\circ$、腰長 $2$ 的等腰三角形，高是 $1$、底是 $2\sqrt3$，面積 $\sqrt3$，所以</p>
+$$[ABC]=3\cdot\sqrt3=3\sqrt3$$
+ans: $3\sqrt3$
 
 === 36.2
 zh: 凸六邊形 $ABCDEF$ 六邊等長，$\angle A$、$\angle D$ 為直角，$\angle B,\angle C,\angle E,\angle F$ 相等。六邊形面積為 $2116(\sqrt2+1)$。求 $AB$。
-sol: 內角和 $720^\circ$ 得 $\angle B=\cdots=135^\circ$。取 $A=(0,0)$，各邊方向依次為 $0^\circ,45^\circ,90^\circ,180^\circ,225^\circ,270^\circ$，邊長為 $s$。以鞋帶公式得面積 $s^2(1+\sqrt2)$，故 $s^2=2116$，$s=46$。
-ans: $46$（與原書相同）
+sol: <p>設邊長為 $s$。六邊形內角和是 $720^\circ$，所以 $\angle B=\angle C=\angle E=\angle F=\dfrac{720^\circ-180^\circ}4=135^\circ$。</p>
+<p>連 $BF$ 與 $CE$，把六邊形切成三塊：</p>
+<ul>
+<li>$\triangle ABF$ 與 $\triangle DCE$ 是股長 $s$ 的等腰直角三角形，面積各為 $\dfrac{s^2}2$，斜邊 $BF=CE=s\sqrt2$。</li>
+<li>中間的四邊形 $BCEF$：$\angle FBC=135^\circ-45^\circ=90^\circ$，其他三個角的算法相同，所以是矩形，邊長 $s$ 與 $s\sqrt2$，面積 $\sqrt2\,s^2$。</li>
+</ul>
+<p>總面積是 $s^2+\sqrt2\,s^2=(1+\sqrt2)s^2$。與 $2116(\sqrt2+1)$ 比較，$s^2=2116=46^2$，所以 $AB=46$。</p>
+ans: $46$
 
 === 36.3
-zh: 一個內接於圓的六邊形，邊長依序為 $22,22,20,22,22,20$。圓的半徑可寫成 $p+\sqrt q$，求 $p+q$。
-sol: 設長 $22$ 的弦所對中心角為 $2u$，長 $20$ 的弦所對中心角為 $\pi-4u$（因 $4\cdot2u+2\cdot(\pi-4u)$ 合為 $2\pi$ 的條件）。由 $\sin u=\dfrac{11}R$ 與 $\cos2u=\dfrac{10}R$，得 $R^2-10R-242=0$，$R=5+\sqrt{267}$，$p+q=272$。
-ans: $272$（與原書相同）
+zh: 一個內接於圓的六邊形，邊長依序為 $22,22,20,22,22,20$。圓的半徑可寫成 $p+\sqrt q$，其中 $p,q$ 為正整數，求 $p+q$。
+sol: <p>依圖標示，$AB=CD=DE=FA=22$、$BC=EF=20$。</p>
+<p><b>先找直徑。</b>從 $A$ 經 $B,C$ 到 $D$ 的三條弦是 $22,20,22$，從 $D$ 經 $E,F$ 到 $A$ 的三條弦也是 $22,20,22$。等弦對等弧，所以這兩段弧一樣長，各是半圓，$AD$ 是直徑。設半徑為 $R$，$AD=2R$。</p>
+<p><b>看等腰梯形 $ABCD$。</b>$AB=CD$，所以 $BC\parallel AD$。從 $B$ 作 $AD$ 的垂線，垂足為 $H$，則</p>
+$$AH=\dfrac{AD-BC}2=\dfrac{2R-20}2=R-10$$
+<p>$AD$ 是直徑，$\angle ABD=90^\circ$。$\triangle ABH$ 與 $\triangle ADB$ 都有直角，又共用 $\angle A$，所以相似，$\dfrac{AB}{AD}=\dfrac{AH}{AB}$，即 $AB^2=AH\cdot AD$：</p>
+$$\begin{aligned} 22^2&=(R-10)\cdot2R\\ R^2-10R-242&=0\\ R&=5+\sqrt{25+242}=5+\sqrt{267} \end{aligned}$$
+<p>（另一根是負的，不合。）所以 $p+q=5+267=272$。</p>
+ans: $272$
 
 === 36.2.1 | 正八邊形
 zh: 正八邊形內角和為 $1080^\circ$，每個內角 $135^\circ$，每個外角 $45^\circ$。邊長為 $s$ 時，面積為 $2(1+\sqrt2)s^2$。
@@ -39,80 +56,180 @@ zh: 正六邊形可分成六個全等的正三角形。
 
 === 36.4
 zh: 正八邊形 $ABCDEFGH$ 面積為 $1$。求矩形 $ABEF$ 的面積。
-sol: 設邊長為 $s$，$2(1+\sqrt2)s^2=1$。矩形 $ABEF$ 的寬為 $s$，長為 $s(1+\sqrt2)$，面積為 $s^2(1+\sqrt2)=\dfrac12$。
-ans: $\dfrac12$（與原書相同）
+sol: <p>設正八邊形的中心為 $O$。從 $O$ 連到八個頂點，切成八個全等的三角形，每個面積是 $\dfrac18$。</p>
+<p>正八邊形中 $A$ 與 $E$、$B$ 與 $F$ 是相對的頂點，所以矩形 $ABEF$ 的對角線 $AE,BF$ 都通過 $O$，把矩形分成 $\triangle OAB,\triangle OBE,\triangle OEF,\triangle OFA$ 四塊。矩形的對角線互相平分，所以這四塊等底等高，面積相等。</p>
+<p>其中 $\triangle OAB$ 正是八個小三角形之一，面積 $\dfrac18$，所以矩形面積是 $4\cdot\dfrac18=\dfrac12$。</p>
+ans: $\dfrac12$
 
 === 36.5
-zh: 正五邊形 $ABCDE$ 中 $AG=1$（如圖）。求 $FG+JH+CD$。
-sol: 本題依賴圖形，本人未能獨立核對。依原書答案為 $1+\sqrt5$。
-ans: $1+\sqrt5$（依原書；未獨立核對）
+zh: 正五邊形 $ABCDE$ 中畫出所有對角線，$BE$ 與 $AD,AC$ 分別交於 $F,G$，$BD$ 與 $AC$ 交於 $H$，$CE$ 與 $AD$ 交於 $J$，如圖。已知 $AG=1$，求 $FG+JH+CD$。
+sol: <p><b>先標角度。</b>正五邊形的內角是 $108^\circ$。$\triangle ABE$ 是等腰三角形，底角 $\dfrac{180^\circ-108^\circ}2=36^\circ$，所以每條邊與相鄰對角線夾 $36^\circ$；$\angle EAB=108^\circ$ 也被 $AD,AC$ 分成三個 $36^\circ$。</p>
+<ul>
+<li>$\triangle GAB$ 中 $\angle GAB=\angle GBA=36^\circ$，所以 $GB=GA=1$。</li>
+<li>$\angle AGF$ 是 $\triangle GAB$ 的外角，等於 $72^\circ$；由左右對稱 $\angle AFG=72^\circ$，所以 $AF=AG=1$。</li>
+<li>$\triangle BAF$ 中 $\angle BAF=72^\circ$、$\angle AFB=72^\circ$，所以 $BA=BF$。</li>
+</ul>
+<p><b>求 $FG$。</b>設 $FG=t$，則 $AB=BF=BG+GF=1+t$。$\triangle AFG$ 與 $\triangle BAF$ 的角都是 $36^\circ,72^\circ,72^\circ$，所以相似，底比腰相等：</p>
+$$\begin{aligned} \dfrac{FG}{AF}&=\dfrac{AF}{BA}\\ \dfrac t1&=\dfrac1{1+t}\\ t^2+t-1&=0\\ t&=\dfrac{\sqrt5-1}2 \end{aligned}$$
+<p><b>求 $JH$ 與 $CD$。</b>中間的小五邊形 $FGHIJ$ 也是正五邊形，所以 $FJ=GH=FG=t$，$AJ=AH=1+t$。$\triangle AFG$ 與 $\triangle AJH$ 都是頂角 $36^\circ$ 的等腰三角形，所以相似：</p>
+$$JH=FG\cdot\dfrac{AJ}{AF}=t(1+t)=t^2+t=1$$
+<p>而 $CD=AB=1+t$。三者相加：</p>
+$$FG+JH+CD=t+1+(1+t)=2+2t=1+\sqrt5$$
+ans: $1+\sqrt5$
 
 === 36.4.1
 zh: 一條金屬線剪成兩段，長 $a$ 的一段彎成正三角形，長 $b$ 的一段彎成正六邊形，兩者面積相等。求 $\dfrac ab$。
-sol: 正三角形邊長 $\dfrac a3$，面積 $\dfrac{\sqrt3}{4}\cdot\dfrac{a^2}9=\dfrac{\sqrt3a^2}{36}$；正六邊形邊長 $\dfrac b6$，面積 $\dfrac{3\sqrt3}2\cdot\dfrac{b^2}{36}=\dfrac{\sqrt3b^2}{24}$。相等得 $\dfrac{a^2}{36}=\dfrac{b^2}{24}$，$\dfrac ab=\sqrt{\dfrac32}=\dfrac{\sqrt6}{2}$。
-ans: $\dfrac{\sqrt6}{2}$（與原書相同）
+sol: <p>正三角形的邊長是 $\dfrac a3$，正六邊形的邊長是 $\dfrac b6$。正六邊形由六個邊長 $\dfrac b6$ 的正三角形組成。面積相等：</p>
+$$\begin{aligned} \dfrac{\sqrt3}4\left(\dfrac a3\right)^2&=6\cdot\dfrac{\sqrt3}4\left(\dfrac b6\right)^2\\ \dfrac{a^2}9&=\dfrac{b^2}6\\ \dfrac{a^2}{b^2}&=\dfrac32\\ \dfrac ab&=\sqrt{\dfrac32}=\dfrac{\sqrt6}2 \end{aligned}$$
+ans: $\dfrac{\sqrt6}{2}$
 
 === 36.4.2
-zh: 與 30.2.1 相同的題目：等角六邊形，三角形面積分別為 $192\sqrt3$ 與 $324\sqrt3$，周長 $m+n\sqrt p$，求 $m+n+p$。
-sol: 同 30.2.1，答案 $55$。
-ans: $55$（與原書相同）
+zh: $ABCDEF$ 為等角六邊形。直線 $AB,CD,EF$ 圍成面積 $192\sqrt3$ 的三角形，直線 $BC,DE,FA$ 圍成面積 $324\sqrt3$ 的三角形。六邊形 $ABCDEF$ 的周長可寫成 $m+n\sqrt p$，其中 $m,n,p$ 為正整數，$p$ 沒有大於 $1$ 的平方因數。求 $m+n+p$。
+sol: <p>等角六邊形每個內角 $120^\circ$，外角 $60^\circ$。把 $AB,CD,EF$ 向兩側延長，在 $BC,DE,FA$ 外側各補上一個小三角形，它的兩個角都是 $60^\circ$，所以是正三角形；圍成的大三角形三個角也都是 $60^\circ$，是正三角形。</p>
+<p><b>大三角形的邊長。</b>正三角形面積是 $\dfrac{\sqrt3}4\cdot(\text{邊長})^2$。</p>
+<ul>
+<li>$AB,CD,EF$ 圍成的：$(\text{邊長})^2=4\cdot192=768$，邊長 $16\sqrt3$。</li>
+<li>$BC,DE,FA$ 圍成的：$(\text{邊長})^2=4\cdot324=1296$，邊長 $36$。</li>
+</ul>
+<p><b>把周長湊出來。</b>第一個大三角形在直線 $AB$ 上的那條邊，由「以 $FA$ 為邊的小正三角形的一邊、$AB$、以 $BC$ 為邊的小正三角形的一邊」組成，所以 $FA+AB+BC=16\sqrt3$。另外兩邊用同樣的方式得到 $BC+CD+DE=16\sqrt3$、$DE+EF+FA=16\sqrt3$。設周長為 $L$，三式相加時 $AB,CD,EF$ 各出現一次，$BC,DE,FA$ 各出現兩次：</p>
+$$L+(BC+DE+FA)=48\sqrt3$$
+<p>第二個大三角形的三邊相加，則是 $BC,DE,FA$ 各一次，$AB,CD,EF$ 各兩次：</p>
+$$L+(AB+CD+EF)=108$$
+<p>兩式相加，括號裡合起來又是一個 $L$，所以 $3L=108+48\sqrt3$，$L=36+16\sqrt3$。</p>
+<p>$m+n+p=36+16+3=55$。</p>
+ans: $55$
 
 === 36.4.3
-zh: 正六邊形 $ABCDEF$ 外有兩個圓。第一圓與 $AB$ 相切，第二圓與 $DE$ 相切，兩圓都與直線 $BC$、$FA$ 相切。求第二圓面積與第一圓面積之比。（（A）$18$（B）$27$（C）$36$（D）$81$（E）$108$）
-sol: 直線 $BC,FA$ 交於 $P$（$AB$ 外側的正三角形頂點），第一圓是 $\triangle PAB$ 的內切圓，半徑 $\dfrac{\sqrt3}6$。直線 $BC,DE,FA$ 圍成邊長 $3$ 的大正三角形，第二圓是對 $P$ 的旁切圓，半徑 $\dfrac{3\sqrt3}2$。半徑比為 $9$，面積比為 $81$。
-ans: (D) $81$（與原書相同）
+zh: 正六邊形 $ABCDEF$ 外有兩個圓。第一個圓與 $AB$ 相切，第二個圓與 $DE$ 相切，兩圓都與直線 $BC$、$FA$ 相切，如圖。求第二個圓與第一個圓的面積比。
+sol: <p>設六邊形邊長為 $1$，直線 $BC$ 與 $FA$ 交於 $G$。$\angle GAB=\angle GBA=180^\circ-120^\circ=60^\circ$，所以 $\triangle GAB$ 是邊長 $1$ 的正三角形，$\angle G=60^\circ$。</p>
+<p>兩個圓都與 $\angle G$ 的兩邊相切，圓心都在 $\angle G$ 的平分線上。半徑為 $r$ 的這種圓，圓心到 $G$ 的距離是斜邊、半徑是 $30^\circ$ 角的對邊，所以圓心到 $G$ 的距離是 $2r$。沿著平分線，圓上離 $G$ 最近的點距離 $2r-r=r$，最遠的點距離 $2r+r=3r$。</p>
+<p>$AB$ 和 $DE$ 都與這條平分線垂直。</p>
+<ul>
+<li><b>第一個圓</b>在 $\triangle GAB$ 內，最遠點碰到 $AB$。$G$ 到 $AB$ 的距離是 $\dfrac{\sqrt3}2$，所以 $3r_1=\dfrac{\sqrt3}2$，$r_1=\dfrac{\sqrt3}6$。</li>
+<li><b>第二個圓</b>在 $DE$ 的另一側，最近點碰到 $DE$。六邊形的對邊距離是 $\sqrt3$，所以 $G$ 到 $DE$ 的距離是 $\dfrac{\sqrt3}2+\sqrt3=\dfrac{3\sqrt3}2$，$r_2=\dfrac{3\sqrt3}2$。</li>
+</ul>
+<p>半徑比 $\dfrac{r_2}{r_1}=9$，面積比是 $9^2=81$。</p>
+ans: $81$
 
 === 36.6
 zh: 正八邊形 $ABCDEFGH$ 面積為 $n$。$m$ 為四邊形 $ACEG$ 的面積。求 $\dfrac mn$。
-sol: 設外接圓半徑為 $R$，正八邊形面積為 $2\sqrt2R^2$，正方形 $ACEG$ 面積為 $2R^2$，比為 $\dfrac{1}{\sqrt2}=\dfrac{\sqrt2}2$。
-ans: $\dfrac{\sqrt2}{2}$（與原書相同）
+sol: <p>設外接圓圓心為 $O$、半徑為 $R$，用 $R$ 表示兩個面積。</p>
+<p><b>正八邊形</b>：切成八個頂角 $45^\circ$、兩腰為 $R$ 的三角形。以其中一腰為底，另一腰的端點到底的高是等腰直角三角形的一股，斜邊為 $R$，所以高是 $\dfrac R{\sqrt2}$。</p>
+$$n=8\cdot\dfrac12\cdot R\cdot\dfrac R{\sqrt2}=2\sqrt2\,R^2$$
+<p><b>四邊形 $ACEG$</b>：每隔一個頂點取一個，相鄰兩點對圓心張 $90^\circ$，所以是正方形，對角線互相垂直，長都是 $2R$。</p>
+$$m=\dfrac12\cdot2R\cdot2R=2R^2$$
+<p>所以 $\dfrac mn=\dfrac{2}{2\sqrt2}=\dfrac{\sqrt2}2$。</p>
+ans: $\dfrac{\sqrt2}{2}$
 
 === 36.4.4
-zh: 圖中由 $11$ 條長為 $2$ 的線段構成，五邊形 $ABCDE$ 面積可寫為 $\sqrt m+\sqrt n$，求 $m+n$。
-sol: 本題依賴圖形，本人未能獨立核對。依原書答案為 $23$。
-ans: $23$（依原書；未獨立核對）
+zh: 如圖，圖形由 $11$ 條長度都是 $2$ 的線段構成。五邊形 $ABCDE$ 的面積可寫為 $\sqrt m+\sqrt n$，其中 $m,n$ 為正整數，求 $m+n$。
+sol: <p>設五邊形內右邊的點為 $P$、左邊的點為 $Q$。由圖，$P$ 與 $A,B,C$ 相連，$Q$ 與 $A,E,D$ 相連，所有線段長都是 $2$。</p>
+<p><b>左右兩塊。</b>$AB=BP=PA=2$、$BC=CP=PB=2$，所以 $\triangle ABP$ 與 $\triangle BCP$ 都是正三角形，$\angle ABC=60^\circ+60^\circ=120^\circ$。$\triangle ABC$ 是腰長 $2$、頂角 $120^\circ$ 的等腰三角形，高 $1$、底 $AC=2\sqrt3$，面積 $\sqrt3$。</p>
+<p>另一邊用 $Q$，由 $\triangle AEQ$ 與 $\triangle EDQ$ 得到 $AD=2\sqrt3$，$\triangle AED$ 的面積也是 $\sqrt3$。</p>
+<p><b>中間的 $\triangle ACD$。</b>$AC=AD=2\sqrt3$、$CD=2$，是等腰三角形，高是 $\sqrt{(2\sqrt3)^2-1^2}=\sqrt{11}$，面積 $\dfrac12\cdot2\cdot\sqrt{11}=\sqrt{11}$。</p>
+<p>五邊形面積是 $2\sqrt3+\sqrt{11}=\sqrt{12}+\sqrt{11}$，$m+n=12+11=23$。</p>
+ans: $23$
 
 === 36.4.5
-zh: 正六邊形 $ABCDEF$ 中，$W,X,Y,Z$ 分別在 $BC,CD,EF,FA$ 上，使 $AB,ZW,YX,ED$ 平行且等距。求六邊形 $WCXYFZ$ 與 $ABCDEF$ 的面積比。
-sol: 本題依賴圖形（等距平行線的位置），本人未能獨立核對。依原書答案為 $\dfrac{2}{7}$（原書寫作 $27$ 之分數記法，請對照原書）。
-ans: $\dfrac27$（依原書；未獨立核對）
+zh: 如圖，正六邊形 $ABCDEF$ 中，$X,W,Z,Y$ 分別在邊 $BC,CD,EF,FA$ 上，使直線 $AB,YX,ZW,ED$ 互相平行，且相鄰兩條的距離都相等。求六邊形 $WCXYFZ$ 與 $ABCDEF$ 的面積比。
+sol: <p>設正六邊形邊長為 $6$（取 $6$ 可以避開分數）。四條平行線把 $AB$ 到 $ED$ 的距離分成三等分，$WCXYFZ$ 就是中間那一條。連對角線 $FC=12$，它與 $AB$ 平行，位在正中間，把中間那一條再分成上下兩個全等的梯形。</p>
+<p>設 $FC$ 到 $ED$ 的距離是 $h$，則 $AB$ 到 $ED$ 的距離是 $2h$，每一條的高是 $\dfrac{2h}3$，所以 $FC$ 到 $ZW$ 的距離是它的一半，$\dfrac h3$。</p>
+<p><b>求 $ZW$。</b>從 $FC$ 往上到 $ED$，寬度從 $12$ 均勻縮短到 $6$。走了全程的 $\dfrac13$，縮短 $6\cdot\dfrac13=2$，所以 $ZW=10$。</p>
+<p><b>比較上半部的面積</b>（下半部對稱，比值一樣）：</p>
+$$\begin{aligned} [FCWZ]&=\dfrac{12+10}2\cdot\dfrac h3=\dfrac{11h}3\\ [FCDE]&=\dfrac{12+6}2\cdot h=9h \end{aligned}$$
+<p>面積比是 $\dfrac{11}3:9=\dfrac{11}{27}$。</p>
+ans: $\dfrac{11}{27}$
 
 === 36.4.6
-zh: 六個邊長為 $1$ 的正六邊形磚塊排在正六邊形外框內，如圖。磚塊頂點到外框最近頂點的距離為 $\dfrac37$。求外框內未被磚塊佔據的面積。
-sol: 本題依賴圖形，本人未能獨立核對。依原書答案為 $\dfrac{9\sqrt3}{2}$。
-ans: $\dfrac{9\sqrt3}{2}$（依原書；未獨立核對）
+zh: 六個邊長為 $1$ 的正六邊形磚塊排在一個正六邊形外框內，如圖。每個磚塊都有一邊貼著外框的一條邊，並與相鄰的兩個磚塊以邊相貼。外框的任一個角到離它最近的磚塊頂點，距離都是 $\dfrac37$。求外框內未被磚塊佔據的面積。
+sol: <p>只要求出外框的邊長就行。關鍵是算「外框中心到上方磚塊中心的高度」。</p>
+<p><b>設定。</b>邊長 $1$ 的正六邊形，中心到邊的距離是 $\dfrac{\sqrt3}2$。設外框中心為 $O=(0,0)$，貼著上方邊的磚塊中心為 $T=(p,h)$，順時針下一個磚塊的中心為 $U$。圖形轉 $60^\circ$ 後與自己重合，所以 $U$ 是 $T$ 繞 $O$ 順時針轉 $60^\circ$ 得到的點：</p>
+$$U=\left(\dfrac p2+\dfrac{\sqrt3h}2,\ -\dfrac{\sqrt3p}2+\dfrac h2\right)$$
+<p><b>兩磚塊以邊相貼。</b>由圖，相貼的是 $T$ 的右下邊與 $U$ 的左上邊，這條公共直線的垂直方向是往右下 $30^\circ$，單位向量是 $\left(\dfrac{\sqrt3}2,-\dfrac12\right)$。$T,U$ 在直線兩側，到直線的距離都是 $\dfrac{\sqrt3}2$，所以從 $T$ 到 $U$ 在這個方向上前進了 $\sqrt3$。另一方面，用坐標計算這個前進量（位移的兩個分量分別乘上單位向量的分量再相加）：</p>
+$$\begin{aligned} &\dfrac{\sqrt3}2\left(-\dfrac p2+\dfrac{\sqrt3h}2\right)-\dfrac12\left(-\dfrac{\sqrt3p}2-\dfrac h2\right)\\ &=-\dfrac{\sqrt3p}4+\dfrac{3h}4+\dfrac{\sqrt3p}4+\dfrac h4\\ &=h \end{aligned}$$
+<p>$p$ 完全消掉，得到 $h=\sqrt3$。</p>
+<p><b>外框邊長。</b>上方磚塊的上邊貼著外框，所以 $O$ 到外框上邊的距離是 $h+\dfrac{\sqrt3}2=\dfrac{3\sqrt3}2$，是小六邊形的 $3$ 倍，外框邊長就是 $3$。</p>
+<p>邊長 $3$ 的正六邊形面積是磚塊的 $9$ 倍，扣掉六個磚塊剩下 $3$ 個磚塊的面積：</p>
+$$3\cdot\dfrac{3\sqrt3}2=\dfrac{9\sqrt3}2$$
+<p>條件 $\dfrac37$ 只決定磚塊沿著外框邊滑到哪裡（也就是 $p$），不影響面積。</p>
+ans: $\dfrac{9\sqrt3}{2}$
 
 === 36.4.7
-zh: 由邊長 $2000$ 的正方形四角各切去一個等腰直角三角形，得到正八邊形。求正八邊形的邊長。
-sol: 切去的直角三角形股長為 $x$，斜邊為 $x\sqrt2$，正八邊形邊長 $2000-2x=x\sqrt2$，$x=\dfrac{2000}{2+\sqrt2}$，邊長 $=x\sqrt2=2000(\sqrt2-1)$。
-ans: $2000(\sqrt2-1)$（與原書相同）
+zh: 從邊長 $2000$ 的正方形四角各切去一個等腰直角三角形，得到正八邊形。求正八邊形的邊長。
+sol: <p>設切去的直角三角形股長為 $x$，斜邊就是 $x\sqrt2$，這也是八邊形的四條斜邊。正方形每邊兩端各少了 $x$，剩下 $2000-2x$，是八邊形的另外四條邊。正八邊形各邊相等：</p>
+$$\begin{aligned} x\sqrt2&=2000-2x\\ x(2+\sqrt2)&=2000\\ x&=\dfrac{2000}{2+\sqrt2} \end{aligned}$$
+<p>邊長是</p>
+$$x\sqrt2=\dfrac{2000\sqrt2}{\sqrt2(\sqrt2+1)}=\dfrac{2000}{\sqrt2+1}=2000(\sqrt2-1)$$
+ans: $2000(\sqrt2-1)$
 
 === 36.4.8
-zh: Spot 的狗屋底為邊長 $1$ 碼的正六邊形。他的繩子長 $2$ 碼，繫在一個頂點上。求他能到達、位於狗屋外的面積（平方碼）。
-sol: 在繫繩頂點外側可達 $240^\circ$ 的扇形（半徑 $2$），面積 $\dfrac{240}{360}\cdot4\pi=\dfrac{8\pi}{3}$。繩子繞過相鄰頂點後剩餘長 $1$，兩側各為 $60^\circ$ 的扇形（半徑 $1$），合計 $\dfrac{\pi}{3}$。總面積 $3\pi$。
-ans: $3\pi$（與原書相同）
+zh: 小狗 Spot 的狗屋底面是邊長 $1$ 碼的正六邊形。牠被一條長 $2$ 碼的繩子繫在其中一個頂點上。求牠在狗屋外能到達的區域面積（平方碼）。
+sol: <p>設繫繩的頂點為 $V$，繩子不能穿過狗屋。</p>
+<p><b>繩子沒碰到屋角的部分。</b>$V$ 處的內角是 $120^\circ$，屋外佔 $360^\circ-120^\circ=240^\circ$。繩子拉直可以掃出半徑 $2$、圓心角 $240^\circ$ 的扇形，面積 $\dfrac{240}{360}\cdot\pi\cdot2^2=\dfrac{8\pi}3$。</p>
+<p><b>繩子繞過屋角的部分。</b>繩子貼著長 $1$ 的牆拉到相鄰頂點後，還剩 $2-1=1$，可以繞著這個頂點再轉，直到碰到下一面牆。這個角度是外角 $60^\circ$，面積 $\dfrac{60}{360}\cdot\pi\cdot1^2=\dfrac\pi6$。繩長剩 $1$，剛好只到下一個頂點，不能再繞。左右兩側各一塊，共 $\dfrac\pi3$。</p>
+<p>總面積是 $\dfrac{8\pi}3+\dfrac\pi3=3\pi$。</p>
+ans: $3\pi$
 
 === 36.4.9
-zh: 邊長 $1$ 的正三角形 $ABC$ 外，分別向外作以各邊為邊的正方形，求六邊形 $DEFGHI$ 的面積。
-sol: 六邊形面積 $=\triangle ABC+3\times$正方形 $+3\times$ 三個夾角三角形。$=\dfrac{\sqrt3}4+3+3\cdot\dfrac{\sqrt3}{4}=3+\sqrt3$。
-ans: $3+\sqrt3$（與原書相同）
+zh: 正三角形 $ABC$ 邊長為 $1$，正方形 $ABDE$、$BCHI$、$CAFG$ 都在三角形外側，如圖。求六邊形 $DEFGHI$ 的面積。
+sol: <p>六邊形由中央的 $\triangle ABC$、三個正方形，以及三個角上的三角形 $\triangle AEF,\triangle BID,\triangle CGH$ 組成。</p>
+<ul>
+<li>中央正三角形：$\dfrac{\sqrt3}4$。</li>
+<li>三個正方形：$3\cdot1=3$。</li>
+<li>角上的三角形，以 $\triangle AEF$ 為例：$AE=AF=1$，$\angle EAF=360^\circ-90^\circ-90^\circ-60^\circ=120^\circ$。頂角 $120^\circ$、腰長 $1$ 的等腰三角形，高是 $\dfrac12$、底是 $\sqrt3$，面積 $\dfrac{\sqrt3}4$。另外兩個頂點的角度算法一樣，三個合計 $\dfrac{3\sqrt3}4$。</li>
+</ul>
+<p>總面積是 $\dfrac{\sqrt3}4+3+\dfrac{3\sqrt3}4=3+\sqrt3$。</p>
+ans: $3+\sqrt3$
 
 === 36.4.10
-zh: 安德烈雅在正五邊形內切一圓，並作其外接圓，算出兩圓之間區域的面積 $A$。貝瑟妮對正七邊形做同樣的事，面積為 $B$。兩個正多邊形邊長皆為 $2$。下列何者正確？（（A）$A=\tfrac{25}{49}B$（B）$A=\tfrac57B$（C）$A=B$（D）$A=\tfrac75B$（E）$A=\tfrac{49}{25}B$）
-sol: 邊長 $s$ 的正 $n$ 邊形，外接圓半徑 $R=\dfrac{s}{2\sin(\pi/n)}$，內切圓半徑 $r=\dfrac{s}{2\tan(\pi/n)}$。$R^2-r^2=\dfrac{s^2}{4}$ 與 $n$ 無關，故 $A=B$。
-ans: (C) $A=B$（與原書相同）
+zh: Andrea 作一個正五邊形的內切圓與外接圓，算出兩圓之間區域的面積 $A$。Bethany 對正七邊形做同樣的事，得到面積 $B$。兩個正多邊形的邊長皆為 $2$。下列何者正確？（（A）$A=\tfrac{25}{49}B$（B）$A=\tfrac57B$（C）$A=B$（D）$A=\tfrac75B$（E）$A=\tfrac{49}{25}B$）
+sol: <p>對任意正多邊形，內切圓與外接圓的圓心相同，設為 $O$，半徑分別為 $r$ 與 $R$。取一條邊 $PQ$，它與內切圓切於中點 $M$，所以 $OM\perp PQ$，$OM=r$、$OP=R$、$PM=\dfrac22=1$。</p>
+<p>由直角三角形 $OMP$，$R^2-r^2=PM^2=1$，所以兩圓之間的面積是</p>
+$$\pi R^2-\pi r^2=\pi(R^2-r^2)=\pi$$
+<p>這個結果只用到邊長 $2$，與邊數無關。所以正五邊形與正七邊形都得到 $\pi$，$A=B$，選（C）。</p>
+ans: (C) $A=B$
 
 === 36.4.11
-zh: 等角六邊形 $ABCDEF$ 中 $AB=CD=EF=1$，$BC=DE=FA=r$。$\triangle ACE$ 面積為六邊形面積的 $70\%$。求所有可能的 $r$ 之和。
-sol: 六邊形面積 $H=\dfrac{\sqrt3}{4}(1+4r+r^2)$，$\triangle ACE$ 面積 $=H-\dfrac{3\sqrt3}{4}r=\dfrac{\sqrt3}{4}(1+r+r^2)$。由 $1+r+r^2=0.7(1+4r+r^2)$ 得 $r^2-6r+1=0$，兩根之和為 $6$。
-ans: $6$（與原書相同）
+zh: 等角六邊形 $ABCDEF$ 中 $AB=CD=EF=1$，$BC=DE=FA=r$。$\triangle ACE$ 的面積為六邊形面積的 $70\%$。求所有可能的 $r$ 之和。
+sol: <p>等角六邊形每個內角都是 $120^\circ$。</p>
+<p><b>六邊形的面積。</b>把 $AB,CD,EF$ 延長成大正三角形，邊長是 $r+1+r=2r+1$，三個角上多出的是邊長 $r$ 的小正三角形：</p>
+$$\dfrac{\sqrt3}4\left[(2r+1)^2-3r^2\right]=\dfrac{\sqrt3}4(r^2+4r+1)$$
+<p><b>$\triangle ACE$ 的面積。</b>從六邊形切掉 $\triangle ABC,\triangle CDE,\triangle EFA$，每個都是兩邊 $1$ 與 $r$ 夾 $120^\circ$。以長 $r$ 的邊為底，高是 $1\cdot\dfrac{\sqrt3}2$，面積 $\dfrac{\sqrt3}4r$。所以</p>
+$$[ACE]=\dfrac{\sqrt3}4(r^2+4r+1-3r)=\dfrac{\sqrt3}4(r^2+r+1)$$
+<p><b>代入 $70\%$。</b></p>
+$$\begin{aligned} 10(r^2+r+1)&=7(r^2+4r+1)\\ 3r^2-18r+3&=0\\ r^2-6r+1&=0 \end{aligned}$$
+<p>兩根是 $3\pm2\sqrt2$，都是正數，都可以當邊長，和是 $6$。</p>
+ans: $6$
 
 === 36.4.12
-zh: $\triangle PQR$ 中 $\angle P=75^\circ$，$\angle Q=60^\circ$。邊長 $1$ 的正六邊形 $ABCDEF$ 畫在三角形內，使 $AB$ 落在 $PQ$ 上，$CD$ 落在 $QR$ 上，另一頂點落在 $RP$ 上。$\triangle PQR$ 的面積可寫為 $\dfrac{a+b\sqrt c}{d}$，$a,d$ 互質，求 $a+b+c+d$。
-sol: 本人未能在此獨立核對。依原書答案為 $21$。
-ans: $21$（依原書；未獨立核對）
+zh: $\triangle PQR$ 中 $\angle P=75^\circ$，$\angle Q=60^\circ$。邊長為 $1$ 的正六邊形 $ABCDEF$ 畫在 $\triangle PQR$ 內，使 $AB$ 落在 $PQ$ 上，$CD$ 落在 $QR$ 上，且其餘頂點中有一個落在 $RP$ 上。$\triangle PQR$ 的面積可寫為 $\dfrac{a+b\sqrt c}{d}$，其中 $a,b,c,d$ 為正整數，$a,d$ 互質，$c$ 沒有大於 $1$ 的平方因數。求 $a+b+c+d$。
+sol: <p>$\angle R=180^\circ-75^\circ-60^\circ=45^\circ$。取 $Q=(0,0)$，$QR$ 在 $x$ 軸的正向，$P$ 在上方。</p>
+<p><b>放好六邊形。</b>$B,C$ 是最靠近 $Q$ 的兩個頂點。六邊形在 $B,C$ 的內角是 $120^\circ$，所以 $\angle QBC=\angle QCB=60^\circ$，$\triangle QBC$ 是邊長 $1$ 的正三角形。因此 $QC=1$、$QD=2$、$QB=1$、$QA=2$：</p>
+$$C=(1,0),\quad D=(2,0),\quad A=(1,\sqrt3)$$
+<p>$DE$ 與 $QP$ 平行（六邊形的對邊平行），$AF$ 與 $QR$ 平行，長度都是 $1$，所以</p>
+$$E=\left(\dfrac52,\dfrac{\sqrt3}2\right),\quad F=(2,\sqrt3)$$
+<p><b>決定哪個頂點在 $RP$ 上。</b>$\angle R=45^\circ$，直線 $RP$ 的方程式是 $x+y=k$，而六邊形要在 $x+y\le k$ 的一側。$E$ 的 $x+y=\dfrac{5+\sqrt3}2\approx3.37$，$F$ 的 $x+y=2+\sqrt3\approx3.73$ 比較大，所以碰到 $RP$ 的是 $F$，$k=2+\sqrt3$，$R=(2+\sqrt3,0)$，$QR=2+\sqrt3$。</p>
+<p><b>求高。</b>設 $P$ 到 $QR$ 的高是 $h$，垂足把 $QR$ 分成兩段：$60^\circ$ 角那段是 $\dfrac h{\sqrt3}$，$45^\circ$ 角那段是 $h$。</p>
+$$\begin{aligned} \dfrac h{\sqrt3}+h&=2+\sqrt3\\ h&=\dfrac{\sqrt3(2+\sqrt3)}{1+\sqrt3}=\dfrac{(3+2\sqrt3)(\sqrt3-1)}2=\dfrac{3+\sqrt3}2 \end{aligned}$$
+<p>面積是</p>
+$$\dfrac12(2+\sqrt3)\cdot\dfrac{3+\sqrt3}2=\dfrac{9+5\sqrt3}4$$
+<p>$a+b+c+d=9+5+3+4=21$。</p>
+ans: $21$
 
 === 36.4.13
-zh: 等角六邊形 $ABCDEF$ 中 $AB=6$，$BC=8$，$CD=10$，$DE=12$。以 $d$ 表示可放入六邊形內最大圓的直徑，求 $d^2$。
-sol: 由等角條件 $a+b=d+e$、$b+c=e+f$ 得 $EF=2$、$FA=16$。兩組延長線所成大正三角形的內切圓半徑受限，最大圓的直徑 $d^2$ 由兩個三角形的內切條件決定。本人未能獨立完成此計算。依原書答案為 $147$。
-ans: $147$（依原書；未獨立核對）
+zh: 等角六邊形 $ABCDEF$ 中 $AB=6$，$BC=8$，$CD=10$，$DE=12$。以 $d$ 表示能放進六邊形內的最大圓的直徑，求 $d^2$。
+sol: <p>等角六邊形的對邊互相平行，圓夾在每一組對邊之間，所以直徑不會超過任一組對邊的距離。先求三個距離，再確認最小的那個真的放得進去。</p>
+<p><b>對邊的距離。</b>從直線 $FA$ 走到直線 $CD$，可以走 $AB$ 再走 $BC$，這兩條邊與 $CD$ 都夾 $60^\circ$，所以距離是 $\dfrac{\sqrt3}2(AB+BC)=7\sqrt3$。走另一側 $DE,EF$ 也要得到同一個距離，所以 $DE+EF=AB+BC=14$，$EF=2$。另外兩組用同樣的算法：</p>
+<ul>
+<li>$AB$ 與 $DE$ 的距離：$\dfrac{\sqrt3}2(BC+CD)=9\sqrt3$，並由 $EF+FA=BC+CD=18$ 得 $FA=16$。</li>
+<li>$BC$ 與 $EF$ 的距離：$\dfrac{\sqrt3}2(CD+DE)=11\sqrt3$。</li>
+</ul>
+<p>最小的是 $7\sqrt3$，所以 $d\le7\sqrt3$。</p>
+<p><b>確認 $7\sqrt3$ 做得到。</b>要在六邊形內找一點 $X$，到六邊的距離都至少是 $\dfrac{7\sqrt3}2=3.5\sqrt3$。取 $X$ 在 $CD$ 與 $FA$ 的正中間，到兩線都是 $3.5\sqrt3$；再讓它到 $AB$ 的距離是 $5\sqrt3$，於是到 $DE$ 的距離是 $9\sqrt3-5\sqrt3=4\sqrt3$。這兩個條件給出兩條相交的直線，$X$ 就是交點。</p>
+<p>剩下 $EF$ 與 $BC$，用這個事實：正三角形內一點到三邊的距離和等於高（把三角形用這一點切成三塊，比較面積就得到）。</p>
+<ul>
+<li>$AB,CD,EF$ 延長成邊長 $FA+AB+BC=30$ 的正三角形，高 $15\sqrt3$，所以 $X$ 到 $EF$ 的距離是 $(15-5-3.5)\sqrt3=6.5\sqrt3$。</li>
+<li>$BC,DE,FA$ 延長成邊長 $AB+BC+CD=24$ 的正三角形，高 $12\sqrt3$，所以 $X$ 到 $BC$ 的距離是 $(12-4-3.5)\sqrt3=4.5\sqrt3$。</li>
+</ul>
+<p>六個距離都不小於 $3.5\sqrt3$，所以以 $X$ 為圓心、$3.5\sqrt3$ 為半徑的圓放得進去，$d=7\sqrt3$，$d^2=49\cdot3=147$。</p>
+ans: $147$
