@@ -1,171 +1,507 @@
 === intro
-<p>複合圖形的面積通常可以拆成「簡單圖形的和或差」：三角形、正方形、扇形與弓形（圓與弦之間的部分）。常見的技巧是先算出整體面積，再扣掉不需要的部分；或者把某個變數（高、內切圓半徑、外接圓半徑）用面積表示後解方程。周長與弧長題則常用相切、相似與勾股定理找出線段長。</p>
+<p>複合圖形的面積通常可以拆成「簡單圖形的和或差」：三角形、正方形、扇形與弓形（圓弧與弦之間的部分）。常見的技巧是先算出整體面積，再扣掉不需要的部分；或者把某個變數（高、內切圓半徑、外接圓半徑）用面積表示後解方程式。周長與弧長的題目則常用相切、相似與畢氏定理找出線段長。</p>
 <ul>
-<li><b>先分割</b>：把不規則區域切成三角形、扇形與弓形。</li>
-<li><b>集合運算</b>：$|C\setminus T|-|T\setminus C|=|C|-|T|$，遇到「圓與三角形」的差集題常可直接用。</li>
-<li><b>扇形面積</b>與圓心角成正比。</li>
-<li><b>相切</b>的圓心連線與切點半徑垂直，常是找長度的關鍵。</li>
+<li><b>先分割</b>：把不規則區域切成三角形、扇形與弓形；弓形面積＝扇形面積－三角形面積。</li>
+<li><b>兩塊差集相減</b>：圓面積記為 $|C|$、三角形面積記為 $|T|$，則（圓內三角形外）－（三角形內圓外）$=|C|-|T|$，因為重疊的部分各被扣一次，相減後消去。</li>
+<li><b>扇形面積</b>與圓心角成正比：半徑 $r$、圓心角 $\theta^\circ$ 的扇形面積是 $\pi r^2\cdot\dfrac{\theta}{360}$。</li>
+<li><b>相切</b>：圓的切線垂直於過切點的半徑；兩圓相切時，兩圓心與切點在同一直線上。這兩件事常是找長度的關鍵。</li>
 </ul>
 
 === 38.1.2
 zh: 常見做法是先求出圖形的面積，再把面積用某個變數（高、內切圓半徑、外接圓半徑等）表示，最後解出該變數。
 
 === 38.1
-zh: 兩個邊長 $1$ 的正方形有相同的中心 $O$。$AB$ 的長為 $\dfrac{43}{99}$，八邊形 $ABCDEFGH$ 的面積為 $\dfrac mn$（互質），求 $m+n$。
-sol: 本題依賴圖形（兩正方形的相對旋轉角與交點位置），本人未能獨立核對。依原書答案為 $185$。
-ans: $185$（依原書；未獨立核對）
+zh: 如圖，兩個邊長 $1$ 的正方形有相同的中心 $O$，它們的邊交於 $A,B,C,D,E,F,G,H$ 八點。已知 $AB=\dfrac{43}{99}$，八邊形 $ABCDEFGH$ 的面積為 $\dfrac mn$，其中 $m,n$ 為互質的正整數。求 $m+n$。
+sol: <p><b>想法。</b>把八邊形從中心 $O$ 切成八個三角形。八邊形的每一邊都在某個正方形的邊上，而邊長 $1$ 的正方形，中心到每一邊的距離都是 $\dfrac12$，所以八個三角形的高都是 $\dfrac12$。只差各邊的長度。</p>
+<p><b>八個邊都一樣長。</b>看頂點 $B$：它是兩個正方形各一條邊（$AB$ 所在的邊與 $BC$ 所在的邊）的交點，而 $O$ 到這兩條邊等距，所以直線 $OB$ 平分兩邊的夾角 $\angle ABC$。沿 $OB$ 對摺，這兩條邊所在的直線互換。中心和一條邊所在的直線就決定了整個正方形，所以兩個正方形也互換，重疊的八邊形摺到自己身上，於是 $AB$ 摺到 $BC$，$AB=BC$。在 $C,D,\dots$ 各頂點做一樣的對摺，得到八個邊都等於 $\dfrac{43}{99}$。</p>
+<p><b>計算。</b>
+$$\begin{aligned}
+[ABCDEFGH]&=8\cdot\dfrac12\cdot\dfrac{43}{99}\cdot\dfrac12\\
+&=\dfrac{86}{99}
+\end{aligned}$$
+$86=2\cdot43$ 與 $99=3^2\cdot11$ 互質，所以 $m+n=86+99=185$。</p>
+ans: $185$
 
 === 38.2
-zh: 圓心分別為 $A,B$ 的兩圓半徑都是 $2$。$O$ 為 $AB$ 中點，$OA=2\sqrt2$。$OC$、$OD$ 分別與圓 $A$、圓 $B$ 相切，$EF$ 為公切線。求陰影區域 $ECODF$ 的面積。
-sol: 取矩形 $EABF$ 面積 $4\sqrt2\cdot2=8\sqrt2$，扣去兩個四分之一圓（共 $\pi$）與兩個直角三角形 $ACO$、$BDO$（各面積 $2$）後得 $8\sqrt2-\pi-4$。
-ans: $8\sqrt2-4-\pi$（與原書相同）
+zh: 如圖，圓心分別為 $A,B$ 的兩圓半徑都是 $2$，$O$ 為 $AB$ 中點，$OA=2\sqrt2$。$OC$、$OD$ 分別與圓 $A$、圓 $B$ 切於 $C,D$，$EF$ 為兩圓的公切線（$E,F$ 為切點）。求陰影區域 $ECODF$ 的面積。
+sol: <p><b>想法。</b>陰影是矩形 $ABFE$ 扣掉左右兩邊各「一個三角形＋一個扇形」。</p>
+<p><b>矩形。</b>$EF$ 是切線，所以 $AE\perp EF$、$BF\perp EF$，又 $AE=BF=2$，四邊形 $ABFE$ 是矩形。$AB=2\cdot2\sqrt2=4\sqrt2$，面積為 $4\sqrt2\cdot2=8\sqrt2$。</p>
+<p><b>三角形 $ACO$。</b>$OC$ 是切線，所以 $\angle ACO=90^\circ$。由畢氏定理
+$$OC=\sqrt{(2\sqrt2)^2-2^2}=2=AC$$
+因此 $\triangle ACO$ 是等腰直角三角形，面積 $\dfrac12\cdot2\cdot2=2$，且 $\angle CAO=45^\circ$。</p>
+<p><b>扇形 $AEC$。</b>$\angle EAO=90^\circ$，所以 $\angle EAC=90^\circ-45^\circ=45^\circ$，扇形是整個圓的 $\dfrac18$，面積 $\dfrac18\cdot4\pi=\dfrac\pi2$。</p>
+<p>圖形左右對稱，右邊要扣掉的面積和左邊一樣，所以
+$$\begin{aligned}
+[ECODF]&=8\sqrt2-2\left(2+\dfrac\pi2\right)\\
+&=8\sqrt2-4-\pi
+\end{aligned}$$</p>
+ans: $8\sqrt2-4-\pi$
 
 === 38.3
-zh: 等角八邊形 $CAROLINE$ 中 $CA=RO=LI=NE=\sqrt2$，$AR=OL=IN=EC=1$。自交八邊形 $CORNELIA$ 圍出六個互不重疊的三角形區域，其總面積為 $K=\dfrac ab$（互質），求 $a+b$。
-sol: 本題依賴圖形（六個三角形的組成），本人未能獨立核對。依原書答案為 $23$。
-ans: $23$（依原書；未獨立核對）
+zh: 等角八邊形 $CAROLINE$ 中，$CA=RO=LI=NE=\sqrt2$，$AR=OL=IN=EC=1$。依 $C\to O\to R\to N\to E\to L\to I\to A\to C$ 的順序連線，得到自己相交的八邊形 $CORNELIA$，它圍出六個互不重疊的三角形區域。設這六個三角形的總面積為 $K=\dfrac ab$，其中 $a,b$ 為互質的正整數，求 $a+b$。
+sol: <p><b>先放上坐標。</b>等角八邊形的每個內角是 $135^\circ$，所以相鄰兩邊的方向差 $45^\circ$。讓長 $1$ 的邊放成水平或鉛直，長 $\sqrt2$ 的邊就是斜 $45^\circ$，水平、鉛直各走 $1$。因此這個八邊形是 $3\times3$ 的正方形切掉四個腰長 $1$ 的角，可取
+$$\begin{aligned}
+&C=(0,2),\quad A=(1,3),\quad R=(2,3),\quad O=(3,2),\\
+&L=(3,1),\quad I=(2,0),\quad N=(1,0),\quad E=(0,1)
+\end{aligned}$$</p>
+<p><b>畫出 $CORNELIA$。</b>它的邊有兩條水平線 $CO$（$y=2$）與 $EL$（$y=1$）、兩條斜線 $RN$ 與 $IA$，以及 $OR$、$NE$、$LI$、$AC$ 四條短邊。</p>
+<p><b>找交點。</b>$IA$ 從 $(2,0)$ 到 $(1,3)$，每往上 $3$ 就往左 $1$，在 $y=2$ 時 $x=2-\dfrac23=\dfrac43$，記為 $P\left(\dfrac43,2\right)$。$RN$ 從 $(1,0)$ 到 $(2,3)$，在 $y=2$ 時 $x=1+\dfrac23=\dfrac53$，記為 $Q\left(\dfrac53,2\right)$。這兩條斜線對直線 $x=\dfrac32$ 對稱，交於中心 $M\left(\dfrac32,\dfrac32\right)$。</p>
+<p><b>上半部的三個三角形。</b></p>
+<ul>
+<li>$\triangle ACP$：底 $CP=\dfrac43$，高 $3-2=1$，面積 $\dfrac23$。</li>
+<li>$\triangle ROQ$：底 $QO=3-\dfrac53=\dfrac43$，高 $1$，面積 $\dfrac23$。</li>
+<li>$\triangle PQM$：底 $PQ=\dfrac13$，高 $2-\dfrac32=\dfrac12$，面積 $\dfrac1{12}$。</li>
+</ul>
+<p>整個圖形繞 $M$ 轉 $180^\circ$ 會和自己重合，下半部也有面積相同的三個三角形，所以
+$$\begin{aligned}
+K&=2\left(\dfrac23+\dfrac23+\dfrac1{12}\right)\\
+&=2\cdot\dfrac{17}{12}\\
+&=\dfrac{17}6
+\end{aligned}$$
+$a+b=17+6=23$。</p>
+ans: $23$
 
 === 38.4
-zh: $\triangle ABC$ 中 $\angle C=90^\circ$，$AB=12$。向外作正方形 $ABXY$ 與 $CBWZ$。$X,Y,Z,W$ 共圓。求三角形的周長。
-sol: 本人未能在此完成完整的共圓條件推導。依原書答案為 $12+12\sqrt2$。（以等腰直角情形檢驗，四點並不共圓，故此答案需對照原書的圖形與條件。）
-ans: $12+12\sqrt2$（依原書；未獨立核對，對照時請留意）
+zh: $\triangle ABC$ 中 $\angle C=90^\circ$，$AB=12$。在三角形外側作正方形 $ABXY$ 與 $CBWZ$（如圖）。已知 $X,Y,Z,W$ 四點共圓，求 $\triangle ABC$ 的周長。
+sol: <p><b>第一步：找圓心。</b>圓心在每條弦的中垂線上，所以看弦 $XY$ 與弦 $WZ$ 的中垂線。設 $M$ 為斜邊 $AB$ 的中點。</p>
+<ul>
+<li>$XY$ 與 $AB$ 是正方形 $ABXY$ 的對邊，它們有同一條中垂線，這條線通過 $M$。</li>
+<li>$WZ$ 與 $CB$ 是正方形 $CBWZ$ 的對邊，也有同一條中垂線。直角三角形斜邊中點到三頂點等距，$MC=MB$，所以 $M$ 在 $CB$ 的中垂線上。</li>
+</ul>
+<p>$AB$ 與 $CB$ 不平行，兩條中垂線只有一個交點，所以圓心就是 $M$。</p>
+<p><b>第二步：用兩種方法寫半徑。</b>設 $BC=a$，$AC=b$，則 $a^2+b^2=144$。</p>
+<p>算 $MX$：$MB\perp BX$，$MB=6$，$BX=12$，所以
+$$MX^2=6^2+12^2=180$$</p>
+<p>算 $MW$：設 $E$ 為 $WZ$ 的中點（如圖）。$M$ 到 $BC$ 的距離是 $\dfrac b2$（中點連線等於 $AC$ 的一半），再往外走一個正方形的邊長 $a$ 才到 $WZ$，所以 $ME=a+\dfrac b2$；又 $EW=\dfrac a2$。因此
+$$\begin{aligned}
+MW^2&=\left(a+\dfrac b2\right)^2+\left(\dfrac a2\right)^2\\
+&=\dfrac54a^2+ab+\dfrac14b^2
+\end{aligned}$$</p>
+<p><b>第三步：令兩者相等。</b>$180=\dfrac54\cdot144=\dfrac54(a^2+b^2)$，所以
+$$\begin{aligned}
+\dfrac54a^2+ab+\dfrac14b^2&=\dfrac54a^2+\dfrac54b^2\\
+ab&=b^2\\
+a&=b
+\end{aligned}$$
+最後一步因為 $b\gt0$ 可以約去。所以三角形是等腰直角三角形，$a=b=\dfrac{12}{\sqrt2}=6\sqrt2$。反過來，$a=b$ 時 $MX=MW$，再由 $M$ 在兩條中垂線上得 $MX=MY$、$MW=MZ$，四點確實共圓。</p>
+<p>周長為 $12+6\sqrt2+6\sqrt2=12+12\sqrt2$。</p>
+ans: $12+12\sqrt2$
 
 === 38.5
-zh: 半徑 $4$ 的圓桌上放六張長方形餐墊，每張寬 $1$、長 $x$，每張有兩個角在桌緣上（且為同一長邊的兩端點），內側角與相鄰餐墊的內側角相接。求 $x$。
-sol: 本人未能在此獨立核對。依原書答案為 $\dfrac{\sqrt7-\sqrt3}{2}$。
-ans: $\dfrac{\sqrt7-\sqrt3}{2}$（依原書；未獨立核對）
+zh: 半徑 $4$ 的圓桌上放了六張長方形餐墊，每張寬 $1$、長 $x$（如圖）。每張餐墊有兩個角在桌緣上，這兩個角是同一條長 $x$ 的邊的兩端點；而且每張餐墊內側的角都與相鄰餐墊內側的角相接。求 $x$。
+sol: <p><b>第一步：六條內側邊圍成正六邊形。</b>設桌子的圓心為 $O$。六張餐墊全等，外側邊都是長 $x$ 的弦，所以每張餐墊和 $O$ 的相對位置都一樣：從 $O$ 看，每條內側邊張開的角相同。內側邊一條接一條繞 $O$ 一圈，所以每個角是 $360^\circ\div6=60^\circ$。內側邊的兩端到 $O$ 等距，頂角又是 $60^\circ$，因此 $O$ 與每條內側邊構成邊長 $x$ 的正三角形。</p>
+<p><b>第二步：從 $O$ 向一張餐墊作垂線。</b>正三角形的高是 $\dfrac{\sqrt3}2x$，再穿過寬 $1$ 的餐墊，所以 $O$ 到外側邊的距離為 $\dfrac{\sqrt3}2x+1$，垂足是外側邊的中點。外側邊的一端在桌緣，到 $O$ 的距離為 $4$。</p>
+<p><b>第三步：畢氏定理。</b>
+$$\begin{aligned}
+\left(\dfrac{\sqrt3}2x+1\right)^2+\left(\dfrac x2\right)^2&=4^2\\
+\dfrac34x^2+\sqrt3\,x+1+\dfrac14x^2&=16\\
+x^2+\sqrt3\,x-15&=0
+\end{aligned}$$
+取正根
+$$\begin{aligned}
+x&=\dfrac{-\sqrt3+\sqrt{3+60}}2\\
+&=\dfrac{3\sqrt7-\sqrt3}2
+\end{aligned}$$</p>
+ans: $\dfrac{3\sqrt7-\sqrt3}{2}$
 
 === 38.3.1
-zh: 凸四邊形 $ABCD$ 中 $AB=3$，$BC=4$，$CD=13$，$AD=12$，$\angle ABC=90^\circ$。求其面積。
-sol: 同 34.6.1，面積為 $36$。
-ans: $36$（與原書相同）
+zh: 如圖，凸四邊形 $ABCD$ 中 $AB=3$，$BC=4$，$CD=13$，$AD=12$，$\angle ABC=90^\circ$。求四邊形的面積。
+sol: <p>連對角線 $AC$，把四邊形切成兩個三角形。</p>
+<p>$\triangle ABC$ 是直角三角形，所以 $AC=\sqrt{3^2+4^2}=5$，面積為 $\dfrac12\cdot3\cdot4=6$。</p>
+<p>$\triangle ACD$ 的三邊為 $5,12,13$，而 $5^2+12^2=25+144=169=13^2$，所以 $\angle CAD=90^\circ$，面積為 $\dfrac12\cdot5\cdot12=30$。</p>
+<p>四邊形是凸的，對角線 $AC$ 在內部，兩塊面積相加得 $6+30=36$。</p>
+ans: $36$
 
 === 38.3.2
-zh: 正八邊形 $ABCDEFGH$ 面積為 $n$，四邊形 $ACEG$ 面積為 $m$。求 $\dfrac mn$。
-sol: 同 36.6，$\dfrac{m}{n}=\dfrac{\sqrt2}2$。
-ans: $\dfrac{\sqrt2}{2}$（與原書相同）
+zh: 正八邊形 $ABCDEFGH$ 的面積為 $n$，四邊形 $ACEG$ 的面積為 $m$。求 $\dfrac mn$。
+sol: <p>設正八邊形的中心為 $O$，$O$ 到各頂點的距離為 $R$，分別用 $R$ 表示兩個面積。</p>
+<p><b>四邊形 $ACEG$。</b>每隔一個頂點取一點，相鄰兩點從 $O$ 看的角是 $2\cdot45^\circ=90^\circ$。所以它由四個兩股都是 $R$ 的等腰直角三角形組成：
+$$m=4\cdot\dfrac12R^2=2R^2$$</p>
+<p><b>正八邊形。</b>它由八個全等的三角形組成，每個有兩邊為 $R$、夾角 $45^\circ$。以其中一邊 $R$ 為底，從另一頂點作高，高是斜邊為 $R$ 的等腰直角三角形的股，等於 $\dfrac R{\sqrt2}$。所以
+$$n=8\cdot\dfrac12\cdot R\cdot\dfrac R{\sqrt2}=2\sqrt2\,R^2$$</p>
+<p>相除得 $\dfrac mn=\dfrac{2R^2}{2\sqrt2\,R^2}=\dfrac{\sqrt2}2$。</p>
+ans: $\dfrac{\sqrt2}{2}$
 
 === 38.3.3
-zh: 六個半圓在邊長 $2$ 的正六邊形內部，半圓直徑恰為六邊形的各邊。求六邊形內、所有半圓外的陰影面積。
-sol: 正六邊形面積 $\dfrac{3\sqrt3}{2}\cdot4=6\sqrt3$；六個半徑 $1$ 的半圓共 $6\cdot\dfrac\pi2=3\pi$。陰影面積為 $6\sqrt3-3\pi$。（原書答案欄的文字擷取為「$3\sqrt3-\pi$」，與本人計算不同，請對照原書。）
-ans: $6\sqrt3-3\pi$（本人計算；與原書擷取之答案不一致，待核對）
+zh: 如圖，邊長 $2$ 的正六邊形內部有六個半圓，它們的直徑恰為六邊形的六個邊。求六邊形內、所有半圓外的陰影面積。
+sol: <p><b>注意重疊。</b>相鄰兩個半圓在頂點附近有重疊，如果直接用六邊形減六個半圓，重疊的部分會被扣兩次。所以改成把六邊形從中心切開，一塊一塊算。</p>
+<p><b>切成六個正三角形。</b>設中心為 $O$，取一條邊 $PQ$，中點為 $M$。$\triangle OPQ$ 是邊長 $2$ 的正三角形，面積為 $\dfrac{\sqrt3}4\cdot2^2=\sqrt3$。</p>
+<p><b>這個三角形內被半圓蓋住的部分。</b>以 $M$ 為圓心、半徑 $1$ 的半圓與 $OP$ 交於 $U$（異於 $P$）。因為 $MP=MU=1$ 且 $\angle MPU=60^\circ$，$\triangle MPU$ 是邊長 $1$ 的正三角形。把左右對調，半圓與 $OQ$ 的交點 $V$ 也使 $\triangle MQV$ 是邊長 $1$ 的正三角形。於是 $\angle UMV=180^\circ-60^\circ-60^\circ=60^\circ$。</p>
+<p>所以這個半圓在 $\triangle OPQ$ 內蓋住的部分，是兩個邊長 $1$ 的正三角形和一個半徑 $1$、圓心角 $60^\circ$ 的扇形。</p>
+<p><b>鄰邊的半圓會不會多蓋住別的地方？</b>不會。左邊相鄰的半圓與這個半圓對 $OP$ 對稱，而這個半圓超出 $OP$ 的只有弦 $PU$ 外的弓形，所以相鄰半圓伸進來的，就是這個弓形對 $PU$ 翻摺過來的樣子。弓形的圓弧在兩端與弦 $PU$ 的夾角是圓心角的一半，即 $30^\circ$，小於 $60^\circ$，所以翻摺後整個落在正三角形 $MPU$ 裡，本來就已經蓋住了。把左右對調，$OQ$ 那一側也一樣。</p>
+<p><b>計算。</b>每個 $\triangle OPQ$ 中的陰影面積為
+$$\sqrt3-2\cdot\dfrac{\sqrt3}4-\dfrac\pi6=\dfrac{\sqrt3}2-\dfrac\pi6$$
+乘以 $6$ 得 $3\sqrt3-\pi$。</p>
+ans: $3\sqrt3-\pi$
 
 === 38.4.1
-zh: 圓心 $A$、半徑 $2$ 的圓。邊長 $4$ 的正三角形有一頂點在 $A$。求「圓內且在三角形外」的面積與「三角形內且在圓外」的面積之差。
-sol: 兩者之差為圓面積減三角形面積，即 $4\pi-4\sqrt3=4(\pi-\sqrt3)$。
-ans: $4(\pi-\sqrt3)$（與原書相同）
+zh: 圓 $A$ 的圓心為 $A$、半徑為 $2$。邊長 $4$ 的正三角形有一個頂點在 $A$。求「圓內且在三角形外」的面積減去「三角形內且在圓外」的面積。
+sol: <p>設圓與三角形重疊部分的面積為 $S$。不必算出 $S$：</p>
+<ul>
+<li>圓內且在三角形外的面積 $=$ 圓面積 $-S=4\pi-S$。</li>
+<li>三角形內且在圓外的面積 $=$ 三角形面積 $-S=\dfrac{\sqrt3}4\cdot4^2-S=4\sqrt3-S$。</li>
+</ul>
+<p>相減時 $S$ 消去：
+$$\begin{aligned}
+(4\pi-S)-(4\sqrt3-S)&=4\pi-4\sqrt3\\
+&=4(\pi-\sqrt3)
+\end{aligned}$$</p>
+ans: $4(\pi-\sqrt3)$
 
 === 38.4.2
-zh: 長方形邊長為 $a$ 與 $36$。在各頂點與長為 $36$ 的每邊中點裝鉸鏈，使長為 $a$ 的兩邊可以互相壓近而成為凸六邊形，平行的兩長為 $a$ 的邊相距 $24$ 時，六邊形面積與原長方形相同。求 $a^2$。
-sol: 長為 $36$ 的邊被中點鉸鏈分成兩段 $18$，中點外推的水平位移 $\delta$ 滿足 $\delta^2+12^2=18^2$，$\delta=6\sqrt5$。六邊形面積 $=24a+144\sqrt5$，令其等於 $36a$，得 $a=12\sqrt5$，$a^2=720$。
-ans: $720$（與原書相同）
+zh: 長方形的邊長為 $a$ 與 $36$。在四個頂點以及兩條長 $36$ 的邊的中點都裝上鉸鏈，讓兩條長 $a$ 的邊保持平行、互相壓近，長方形就變成如圖的凸六邊形。當兩條長 $a$ 的邊相距 $24$ 時，六邊形的面積與原長方形相同。求 $a^2$。
+sol: <p><b>看壓近之後的形狀。</b>每條長 $36$ 的邊被中點的鉸鏈分成兩段，每段長 $18$，壓近後向外折成「＜」形。六邊形由中間 $a\times24$ 的長方形，加上左右兩個腰長 $18$、底 $24$ 的等腰三角形組成。</p>
+<p><b>等腰三角形。</b>底的一半是 $12$，所以高為
+$$\sqrt{18^2-12^2}=\sqrt{180}=6\sqrt5$$
+面積為 $\dfrac12\cdot24\cdot6\sqrt5=72\sqrt5$。</p>
+<p><b>列方程式。</b>原長方形面積為 $36a$，所以
+$$\begin{aligned}
+24a+2\cdot72\sqrt5&=36a\\
+12a&=144\sqrt5\\
+a&=12\sqrt5
+\end{aligned}$$
+$a^2=144\cdot5=720$。</p>
+ans: $720$
 
 === 38.4.3
-zh: 與 34.6.27 相同的題目：矩形 $ABCD$ 摺疊，$B$ 落在 $AD$ 上的 $B'$，摺痕 $EF$，$AE=8$，$BE=17$，$CF=3$。求矩形周長的 $m+n$。
-sol: 同 34.6.27，答案 $293$。
-ans: $293$（與原書相同）
+zh: 長方形紙片 $ABCD$ 摺疊後，頂點 $B$ 落在邊 $AD$ 上的 $B'$（如圖），摺痕為 $EF$，$E$ 在 $AB$ 上、$F$ 在 $CD$ 上。已知 $AE=8$，$BE=17$，$CF=3$。長方形 $ABCD$ 的周長為 $\dfrac mn$，其中 $m,n$ 為互質的正整數，求 $m+n$。
+sol: <p><b>先找 $AB'$。</b>摺疊不改變長度，所以 $EB'=EB=17$。直角三角形 $AEB'$ 中
+$$AB'=\sqrt{17^2-8^2}=\sqrt{225}=15$$
+又 $AB=8+17=25$，所以只剩 $BC$ 要求。</p>
+<p><b>作垂線。</b>從 $F$ 作 $FG\perp AB$ 於 $G$，則 $FG=BC$，$BG=CF=3$，$EG=17-3=14$。</p>
+<p><b>找相似。</b>$B$ 與 $B'$ 對摺痕對稱，所以 $EF\perp BB'$。設 $EF$ 與 $BB'$ 交於 $K$。在直角三角形 $EKB$ 與直角三角形 $EGF$ 中，$\angle E$ 是同一個角，因此 $\angle EBK=\angle EFG$。也就是 $\angle ABB'=\angle GFE$，加上 $\angle A=\angle G=90^\circ$，得 $\triangle ABB'\sim\triangle GFE$，所以
+$$\begin{aligned}
+\dfrac{AB}{AB'}&=\dfrac{GF}{GE}\\
+\dfrac{25}{15}&=\dfrac{GF}{14}\\
+GF&=\dfrac{70}3
+\end{aligned}$$</p>
+<p>周長為 $2\left(25+\dfrac{70}3\right)=\dfrac{290}3$，$290$ 與 $3$ 互質，$m+n=293$。</p>
+ans: $293$
 
 === 38.4.4
-zh: 正三角形 $ABC$ 的邊 $AB,AC$ 分別在 $B,C$ 與一圓相切。求 $\triangle ABC$ 中在圓外的面積佔比。
-sol: 圓心 $O$ 到 $A$ 的距離為 $\dfrac2{\sqrt3}$，半徑 $\dfrac1{\sqrt3}$，$\angle BOC=120^\circ$。圓內於三角形中的弓形面積 $=\dfrac\pi9-\dfrac{\sqrt3}{12}$，三角形面積 $\dfrac{\sqrt3}4$。圓外比例 $=1-\dfrac{\pi/9-\sqrt3/12}{\sqrt3/4}=\dfrac43-\dfrac{4\sqrt3\pi}{27}$。
-ans: $\dfrac43-\dfrac{4\sqrt3\pi}{27}$（與原書相同）
+zh: 正三角形 $ABC$ 的邊 $AB,AC$ 分別在 $B,C$ 與一圓相切。$\triangle ABC$ 的面積中，在圓外的部分佔幾分之幾？
+sol: <p>設圓心為 $O$，正三角形邊長取 $1$（比例與大小無關）。</p>
+<p><b>角度與半徑。</b>切線垂直半徑，$\angle OBA=\angle OCA=90^\circ$，所以四邊形 $ABOC$ 中 $\angle BOC=360^\circ-90^\circ-90^\circ-60^\circ=120^\circ$。$\angle OBC=90^\circ-60^\circ=30^\circ$。設 $BC$ 中點為 $N$，$BN=\dfrac12$，$\triangle OBN$ 是 $30^\circ$–$60^\circ$–$90^\circ$ 三角形，所以
+$$ON=\dfrac1{2\sqrt3},\qquad OB=\dfrac1{\sqrt3}$$</p>
+<p><b>三角形在圓內的部分。</b>$A$ 和 $O$ 在 $BC$ 的兩側，而圓在 $AB,AC$ 的同一側，所以圓落在 $\triangle ABC$ 內的恰是弦 $BC$ 與劣弧圍成的弓形：
+$$\begin{aligned}
+\text{弓形}&=\text{扇形 }OBC-\triangle OBC\\
+&=\dfrac13\pi\cdot\dfrac13-\dfrac12\cdot1\cdot\dfrac1{2\sqrt3}\\
+&=\dfrac\pi9-\dfrac{\sqrt3}{12}
+\end{aligned}$$</p>
+<p><b>比例。</b>三角形面積為 $\dfrac{\sqrt3}4$，圓外的比例為
+$$\begin{aligned}
+1-\dfrac{\frac\pi9-\frac{\sqrt3}{12}}{\frac{\sqrt3}4}&=1-\dfrac{4\pi}{9\sqrt3}+\dfrac13\\
+&=\dfrac43-\dfrac{4\sqrt3\,\pi}{27}
+\end{aligned}$$</p>
+ans: $\dfrac43-\dfrac{4\sqrt3\pi}{27}$
 
 === 38.4.5
-zh: 在單位正方形每邊向外作邊長 $1$ 的正三角形，再在這些三角形的每條新邊上作邊長 $1$ 的正三角形（共 $12$ 個）。令 $R$ 為正方形與所有三角形的聯集，$S$ 為包住 $R$ 的最小凸多邊形。求 $S$ 內且 $R$ 外的面積。
-sol: 本人未能在此獨立核對。依原書答案為 $1$。
-ans: $1$（依原書；未獨立核對）
+zh: 在單位正方形的每一邊向外作邊長 $1$ 的正三角形，再在這些三角形的每條新邊上向外作邊長 $1$ 的正三角形，共 $12$ 個三角形。正方形與這 $12$ 個三角形的內部互不重疊。令 $R$ 為正方形與所有三角形的聯集，$S$ 為包含 $R$ 的最小凸多邊形。求在 $S$ 內但在 $R$ 外的面積。
+sol: <p><b>先看一邊。</b>在正方形的一邊上，三個正三角形（中間一個、左右各一個）排成一排，拼成上底 $2$、下底 $1$ 的梯形，下底就是正方形的邊。四邊各有一個這樣的梯形。</p>
+<p><b>看正方形的一個頂點。</b>圍繞這個頂點，有正方形的一個 $90^\circ$ 角；相鄰兩邊的梯形在這裡各有兩個正三角形的角，共 $4\cdot60^\circ=240^\circ$。還剩
+$$360^\circ-90^\circ-240^\circ=30^\circ$$
+所以相鄰兩個梯形之間有一個 $30^\circ$ 的缺口，缺口的兩邊都是正三角形的邊，長 $1$。</p>
+<p><b>$S$ 是什麼。</b>把四個缺口的外端連起來，就得到一個八邊形。它在每個頂點的內角是正三角形的 $60^\circ$ 加上缺口等腰三角形的底角 $75^\circ$，共 $135^\circ$，小於 $180^\circ$，所以是凸多邊形。它的頂點都屬於 $R$，因此它就是 $S$。</p>
+<p><b>面積。</b>$S$ 內且 $R$ 外的部分是四個腰長 $1$、頂角 $30^\circ$ 的等腰三角形。以一腰為底，高是斜邊為 $1$ 的 $30^\circ$–$60^\circ$–$90^\circ$ 三角形中 $30^\circ$ 的對邊，等於 $\dfrac12$，所以每個面積為 $\dfrac12\cdot1\cdot\dfrac12=\dfrac14$。四個共 $1$。</p>
+ans: $1$
 
 === 38.4.6
-zh: 正方形 $ABCD$ 內部有一頂點 $E$ 使 $\triangle ABE$ 為正三角形。令 $R$ 為正方形內、三角形外、且到 $AD$ 的距離介於 $\dfrac13$ 與 $\dfrac23$ 之間的點集。求 $R$ 的面積。
-sol: 取 $A=(0,0)$、$B=(1,0)$，$E=\left(\tfrac12,\tfrac{\sqrt3}2\right)$，條帶 $\tfrac13\le x\le\tfrac23$ 的面積為 $\tfrac13$。三角形在條帶內的面積為 $\dfrac{5\sqrt3}{36}$。故 $[R]=\dfrac13-\dfrac{5\sqrt3}{36}=\dfrac{12-5\sqrt3}{36}$。
-ans: $\dfrac{12-5\sqrt3}{36}$（與原書相同）
+zh: 單位正方形 $ABCD$ 的內部有一點 $E$，使 $\triangle ABE$ 為正三角形。令 $R$ 為在正方形內、$\triangle ABE$ 外，且到 $AD$ 的距離介於 $\dfrac13$ 與 $\dfrac23$ 之間的所有點組成的區域。求 $R$ 的面積。
+sol: <p><b>想法。</b>「到 $AD$ 的距離介於 $\dfrac13$ 與 $\dfrac23$」是一條寬 $\dfrac13$、長 $1$ 的直條，面積為 $\dfrac13$。只要扣掉三角形落在直條內的部分。</p>
+<p><b>三角形在直條內的部分。</b>作一條與 $AD$ 平行、距離為 $t$ 的直線（$0\le t\le\dfrac12$），它與 $AB$ 垂直，並與 $AE$ 相交。因為 $\angle EAB=60^\circ$，這條線在三角形內的長度是 $\sqrt3\,t$。</p>
+<p>所以在 $t=\dfrac13$ 時長度為 $\dfrac{\sqrt3}3$，在正中央 $t=\dfrac12$ 時長度為 $\dfrac{\sqrt3}2$。直條左半邊的三角形部分是上下底為 $\dfrac{\sqrt3}3,\dfrac{\sqrt3}2$、高 $\dfrac12-\dfrac13=\dfrac16$ 的梯形，面積為
+$$\dfrac12\left(\dfrac{\sqrt3}3+\dfrac{\sqrt3}2\right)\cdot\dfrac16=\dfrac{5\sqrt3}{72}$$
+圖形左右對稱，兩半共 $\dfrac{5\sqrt3}{36}$。</p>
+<p>因此
+$$[R]=\dfrac13-\dfrac{5\sqrt3}{36}=\dfrac{12-5\sqrt3}{36}$$</p>
+ans: $\dfrac{12-5\sqrt3}{36}$
 
 === 38.4.7
 zh: $\triangle ABC$ 中 $AC=3$，$BC=4$，$AB=5$。$D$ 在 $AB$ 上，$CD$ 平分直角 $\angle C$。$\triangle ADC$ 與 $\triangle BCD$ 的內切圓半徑分別為 $r_a,r_b$，求 $\dfrac{r_a}{r_b}$。
-sol: $AD=\dfrac{15}7$，$BD=\dfrac{20}7$，$CD=\dfrac{12\sqrt2}7$。$[ADC]=\dfrac{18}7$，$s_a=\dfrac{36+12\sqrt2}{14}$，$r_a=\dfrac6{3+\sqrt2}$；$[BCD]=\dfrac{24}7$，$s_b=\dfrac{48+12\sqrt2}{14}$，$r_b=\dfrac4{4+\sqrt2}$。$\dfrac{r_a}{r_b}=\dfrac{3(10-\sqrt2)}{14}$（數值約 $1.84$，與原書擷取之答案的寫法不同，請對照原書）。
-ans: $\dfrac{3(10-\sqrt2)}{14}$（本人計算；待核對原書）
+sol: <p><b>工具。</b>三角形面積 $=\dfrac12\times$ 周長 $\times$ 內切圓半徑，所以 $r=\dfrac{2\times\text{面積}}{\text{周長}}$。要先求兩個三角形的面積與三邊長。</p>
+<p><b>求長度。</b>$D$ 在角平分線上，到 $AC$、$BC$ 的距離相等，設為 $d$。由面積
+$$\begin{aligned}
+\dfrac12\cdot3d+\dfrac12\cdot4d&=\dfrac12\cdot3\cdot4\\
+d&=\dfrac{12}7
+\end{aligned}$$
+$CD$ 是邊長 $d$ 的正方形的對角線，$CD=\dfrac{12\sqrt2}7$。由角平分線定理 $AD:DB=3:4$，所以 $AD=\dfrac{15}7$，$DB=\dfrac{20}7$。</p>
+<p><b>求半徑。</b>$\triangle ADC$ 面積的兩倍是 $3d=\dfrac{36}7$，$\triangle BCD$ 面積的兩倍是 $4d=\dfrac{48}7$：
+$$\begin{aligned}
+r_a&=\dfrac{\frac{36}7}{3+\frac{15}7+\frac{12\sqrt2}7}=\dfrac{36}{36+12\sqrt2}=\dfrac3{3+\sqrt2}\\
+r_b&=\dfrac{\frac{48}7}{4+\frac{20}7+\frac{12\sqrt2}7}=\dfrac{48}{48+12\sqrt2}=\dfrac4{4+\sqrt2}
+\end{aligned}$$</p>
+<p><b>相除並有理化。</b>
+$$\begin{aligned}
+\dfrac{r_a}{r_b}&=\dfrac{3(4+\sqrt2)}{4(3+\sqrt2)}\\
+&=\dfrac{3(4+\sqrt2)(3-\sqrt2)}{4\cdot7}\\
+&=\dfrac{3(10-\sqrt2)}{28}
+\end{aligned}$$
+約為 $0.92$，與圖中圓 $O_A$ 略小於圓 $O_B$ 相符。</p>
+ans: $\dfrac{3(10-\sqrt2)}{28}$
 
 === 38.4.8
-zh: 圓心 $O$ 的圓面積為 $156\pi$。$\triangle ABC$ 為正三角形，$BC$ 為圓的弦，$OA=4\sqrt3$，且 $O$ 在三角形外。求 $\triangle ABC$ 的邊長。
-sol: 圓半徑 $R=\sqrt{156}$。設邊長 $s$、$BC$ 中點到 $O$ 的距離為 $t$（帶正負號），由 $\dfrac{s^2}4+t^2=156$ 與 $\left(\dfrac{\sqrt3}2s-t\right)^2=48$ 得 $s^2-12s-108=0$，取正根 $s=6$ 代入驗證成立。
-ans: $6$（與原書相同）
+zh: 圓心為 $O$ 的圓面積為 $156\pi$。$\triangle ABC$ 為正三角形，$BC$ 為圓的弦，$OA=4\sqrt3$，且 $O$ 在 $\triangle ABC$ 外。求 $\triangle ABC$ 的邊長。
+sol: <p><b>設未知數。</b>圓半徑的平方是 $156$。設邊長為 $s$，$X$ 為 $BC$ 中點。$OB=OC$ 且 $AB=AC$，所以 $O$ 與 $A$ 都在 $BC$ 的中垂線上，$O,A,X$ 共線，$AX=\dfrac{\sqrt3}2s$，$BX=\dfrac s2$。</p>
+<p><b>判斷三點的順序。</b></p>
+<ul>
+<li>若 $A$ 在 $O$ 與 $X$ 之間（如圖），$OX=4\sqrt3+\dfrac{\sqrt3}2s$。</li>
+<li>若 $O$ 與 $X$ 在 $A$ 的同側，因為 $O$ 在三角形外，必須 $OA\gt AX$，此時 $X$ 在 $O,A$ 之間，$OX=4\sqrt3-\dfrac{\sqrt3}2s$，其中 $s\lt8$。</li>
+</ul>
+<p><b>第一種情形。</b>在直角三角形 $OXB$ 中
+$$\begin{aligned}
+\left(4\sqrt3+\dfrac{\sqrt3}2s\right)^2+\left(\dfrac s2\right)^2&=156\\
+48+12s+\dfrac34s^2+\dfrac14s^2&=156\\
+s^2+12s-108&=0\\
+(s-6)(s+18)&=0
+\end{aligned}$$
+所以 $s=6$。</p>
+<p><b>第二種情形。</b>把 $12s$ 換成 $-12s$，得 $s^2-12s-108=0$，即 $(s-18)(s+6)=0$，正根 $s=18$ 不滿足 $s\lt8$，不合。</p>
+<p>因此邊長為 $6$。</p>
+ans: $6$
 
 === 38.4.9
-zh: 由全等正三角形的各邊向外作扇形所構成的「三葉形」（trefoil）。若水平底邊長 $2$，求此三葉形面積。
-sol: 本人未能在此獨立核對三葉形的組成與扇形角度。依原書答案為 $\dfrac23\pi$（原書以「2/3π」擷取，請對照原書）。
-ans: $\dfrac{2}{3}\pi$（依原書；未獨立核對）
+zh: 如圖的「三葉形」以全等正三角形為骨架：水平底邊長 $2$ 的大正三角形被三條中位線分成四個邊長 $1$ 的小正三角形；再以底邊中點為圓心作左右兩段弧，並以兩腰的中點為圓心作上方兩段弧，每段弧的半徑都是 $1$、圓心角都是 $60^\circ$。求此三葉形的面積。
+sol: <p><b>拆成扇形。</b>四段弧各對應一個小正三角形的一邊，在那條邊外側多出一個弓形。</p>
+<ul>
+<li>左下、右下兩個小三角形外側各有一個弓形，圓心都在底邊中點。</li>
+<li>最上面的小三角形，左右兩邊外側各有一個弓形，圓心分別在對面腰的中點。</li>
+</ul>
+<p>所以三葉形的面積 $=$ $4$ 個小正三角形 $+$ $4$ 個弓形。而一個小正三角形加一個弓形，面積恰等於一個半徑 $1$、圓心角 $60^\circ$ 的扇形。於是
+$$\begin{aligned}
+\text{面積}&=4\cdot\dfrac{60}{360}\cdot\pi\cdot1^2\\
+&=\dfrac{2\pi}3
+\end{aligned}$$</p>
+ans: $\dfrac{2\pi}{3}$
 
 === 38.4.10
-zh: 與 36.4.3 相同：正六邊形外兩圓分別與 $AB$、$DE$ 相切，且都與 $BC$、$FA$ 相切。求第二圓與第一圓面積之比。
-sol: 同 36.4.3，比為 $81$。
-ans: $81$（與原書相同）
+zh: 兩個圓都在正六邊形 $ABCDEF$ 的外部。第一個圓與 $AB$ 相切，第二個圓與 $DE$ 相切，兩圓都與直線 $BC$、$FA$ 相切。求第二個圓與第一個圓的面積比。
+sol: <p><b>先找三條切線圍成的圖形。</b>設正六邊形邊長為 $1$，延長 $CB$ 與 $FA$ 交於 $G$。正六邊形外角為 $60^\circ$，所以 $\angle GAB=\angle GBA=60^\circ$，$\triangle GAB$ 是邊長 $1$ 的正三角形，$\angle G=60^\circ$。</p>
+<p><b>第一個圓。</b>它在六邊形外，與 $AB$ 及直線 $GB$、$GA$ 相切，就是 $\triangle GAB$ 的內切圓。正三角形的高是 $\dfrac{\sqrt3}2$，內切圓半徑是高的 $\dfrac13$：
+$$r_1=\dfrac{\sqrt3}6$$</p>
+<p><b>第二個圓。</b>它與直線 $GB$、$GA$ 相切，圓心 $P$ 在 $\angle G$ 的平分線上。從 $P$ 向 $GB$ 作垂線，得到一個角為 $30^\circ$ 的直角三角形，所以 $GP=2r_2$。</p>
+<p>$DE$ 與 $AB$ 平行，距離是六邊形兩對邊的距離 $\sqrt3$，所以 $G$ 到 $DE$ 的距離為 $\dfrac{\sqrt3}2+\sqrt3=\dfrac{3\sqrt3}2$。圓在 $DE$ 的另一側並與它相切，因此
+$$\begin{aligned}
+GP&=\dfrac{3\sqrt3}2+r_2\\
+2r_2&=\dfrac{3\sqrt3}2+r_2\\
+r_2&=\dfrac{3\sqrt3}2
+\end{aligned}$$</p>
+<p>半徑比為 $\dfrac{r_2}{r_1}=\dfrac{3\sqrt3}2\cdot\dfrac6{\sqrt3}=9$，面積比為 $9^2=81$。</p>
+ans: $81$
 
 === 38.4.11
-zh: 邊長 $1$ 的正方形與半徑 $\dfrac{\sqrt3}3$ 的圓同心。求圓內但在正方形外的面積。
-sol: 圓半徑 $r=\dfrac1{\sqrt3}$ 大於半邊長 $\dfrac12$。每邊外的弓形對應弦距中心 $\dfrac12$，中心角 $\dfrac\pi3$，弓形面積 $\dfrac{\pi}{18}-\dfrac{\sqrt3}{12}$。四個相加為 $\dfrac{2\pi}9-\dfrac{\sqrt3}3$。
-ans: $\dfrac{2\pi}{9}-\dfrac{\sqrt3}{3}$（與原書相同）
+zh: 邊長 $1$ 的正方形與半徑 $\dfrac{\sqrt3}3$ 的圓有相同的中心。求在圓內但在正方形外的面積。
+sol: <p><b>先確認形狀。</b>中心 $O$ 到正方形各邊的距離是 $\dfrac12$，到頂點的距離是 $\dfrac{\sqrt2}2$，而 $\dfrac12\lt\dfrac{\sqrt3}3\lt\dfrac{\sqrt2}2$。所以圓超出每一邊，但碰不到頂點，要求的是四個全等的弓形。</p>
+<p><b>一個弓形。</b>設圓與上邊交於 $A,B$，$X$ 為 $AB$ 中點，則 $OX=\dfrac12$，
+$$AX=\sqrt{\dfrac13-\dfrac14}=\dfrac1{2\sqrt3}=\dfrac{\sqrt3}6$$
+所以 $AB=\dfrac{\sqrt3}3=OA=OB$，$\triangle OAB$ 是正三角形，$\angle AOB=60^\circ$。弓形面積為
+$$\begin{aligned}
+\dfrac16\pi\cdot\dfrac13-\dfrac12\cdot\dfrac{\sqrt3}3\cdot\dfrac12&=\dfrac\pi{18}-\dfrac{\sqrt3}{12}
+\end{aligned}$$</p>
+<p>四個共 $4\left(\dfrac\pi{18}-\dfrac{\sqrt3}{12}\right)=\dfrac{2\pi}9-\dfrac{\sqrt3}3$。</p>
+ans: $\dfrac{2\pi}{9}-\dfrac{\sqrt3}{3}$
 
 === 38.4.12
-zh: 邊長 $6$ 的正三角形。求在三角形外、且與三角形上某點距離不超過 $3$ 的區域面積。
-sol: 此區域為三角形向外擴張 $3$ 所增加的部分，面積 $=3\cdot$周長$+\pi\cdot3^2=3\cdot18+9\pi=54+9\pi$。
-ans: $54+9\pi$（與原書相同）
+zh: 正三角形的邊長為 $6$。考慮所有在三角形外、且與三角形上某一點的距離不超過 $3$ 的點，求這些點組成的區域面積。
+sol: <p><b>這個區域長什麼樣子。</b></p>
+<ul>
+<li>最近點落在某條邊上的外部點：在邊的外側形成 $6\times3$ 的長方形，共三個，面積 $3\cdot18=54$。</li>
+<li>最近點是某個頂點的外部點：在頂點外側形成半徑 $3$ 的扇形。頂點四周的 $360^\circ$ 扣掉三角形的 $60^\circ$ 與兩個長方形的 $90^\circ$，扇形的圓心角為 $360^\circ-60^\circ-90^\circ-90^\circ=120^\circ$。</li>
+</ul>
+<p>三個 $120^\circ$ 的扇形合起來正好是一個半徑 $3$ 的圓，面積 $9\pi$。</p>
+<p>總面積為 $54+9\pi$。</p>
+ans: $54+9\pi$
 
 === 38.4.13
-zh: 閉曲線由 $9$ 段全等圓弧組成，每段弧長 $\dfrac{2\pi}3$，各圓心為邊長 $2$ 的正六邊形的頂點。求此曲線所圍面積。
-sol: 本人未能在此獨立核對。依原書答案為 $\pi+6\sqrt3$。
-ans: $\pi+6\sqrt3$（依原書；未獨立核對）
+zh: 如圖，封閉曲線由 $9$ 段全等的圓弧組成，每段弧長為 $\dfrac{2\pi}3$，各弧的圓心都是邊長 $2$ 的正六邊形的頂點。求此曲線所圍的面積。
+sol: <p><b>先看懂圖。</b>六邊形的六個頂點（圖中的小圓圈）交替分成兩種：</p>
+<ul>
+<li>有三個頂點，曲線在它外側繞過去，由兩段弧組成，曲線把它包在裡面。</li>
+<li>另外三個頂點，曲線在它內側凹進去，由一段弧組成，頂點在曲線外面。</li>
+</ul>
+<p>相鄰兩頂點的弧在六邊形邊的中點相接，所以半徑是邊長的一半，等於 $1$。每段弧長 $\dfrac{2\pi}3$ 是圓周 $2\pi$ 的 $\dfrac13$，圓心角為 $120^\circ$，正好等於正六邊形的內角。</p>
+<p><b>和六邊形比較。</b></p>
+<ul>
+<li>凹進去的三個頂點，各從六邊形挖掉一個 $120^\circ$ 的扇形，每個面積 $\dfrac\pi3$，共少了 $\pi$。</li>
+<li>凸出來的三個頂點，外側的弧共 $2\cdot120^\circ=240^\circ$，各在六邊形外多出一個 $240^\circ$ 的扇形，每個面積 $\dfrac{2\pi}3$，共多了 $2\pi$。</li>
+</ul>
+<p>邊長 $2$ 的正六邊形由六個邊長 $2$ 的正三角形組成，面積為 $6\cdot\sqrt3=6\sqrt3$。所以曲線所圍面積為
+$$6\sqrt3-\pi+2\pi=6\sqrt3+\pi$$</p>
+ans: $\pi+6\sqrt3$
 
 === 38.4.14
-zh: 正六邊形邊長 $6$。以各頂點為圓心、半徑 $3$ 的全等圓弧畫出扇形（如圖）。六邊形內、扇形外的陰影面積為何？
-sol: 六邊形面積 $54\sqrt3$；每個頂點的扇形圓心角 $120^\circ$、半徑 $3$，面積 $3\pi$，六個共 $18\pi$。陰影面積為 $54\sqrt3-18\pi$。
-ans: $54\sqrt3-18\pi$（與原書相同）
+zh: 正六邊形的邊長為 $6$。以各頂點為圓心、$3$ 為半徑畫出全等的圓弧，形成六個扇形（如圖）。求六邊形內、扇形外的陰影面積。
+sol: <p><b>六邊形。</b>它由六個邊長 $6$ 的正三角形組成，面積為 $6\cdot\dfrac{\sqrt3}4\cdot6^2=54\sqrt3$。</p>
+<p><b>扇形。</b>正六邊形的內角是 $120^\circ$，所以每個扇形是半徑 $3$ 的圓的 $\dfrac13$，面積 $\dfrac13\cdot9\pi=3\pi$。相鄰兩頂點相距 $6=3+3$，兩扇形只在邊的中點相碰，沒有重疊，因此六個扇形共 $18\pi$。</p>
+<p>陰影面積為 $54\sqrt3-18\pi$。</p>
+ans: $54\sqrt3-18\pi$
 
 === 38.4.15
-zh: 直徑 $1$ 的半圓坐在直徑 $2$ 的半圓頂端（如圖）。陰影月牙形（小半圓內、大半圓外）的面積為何？
-sol: 本人未能在此獨立核對月牙形的幾何（依圖形的放置方式）。依原書答案為 $\dfrac{\sqrt3}4-\dfrac{\pi}{24}$。
-ans: $\dfrac{\sqrt3}{4}-\dfrac{\pi}{24}$（依原書；未獨立核對）
+zh: 如圖，直徑 $1$ 的半圓放在直徑 $2$ 的半圓頂端，小半圓的直徑是大半圓的一條弦。在小半圓內、大半圓外的陰影部分稱為「月牙形」，求它的面積。
+sol: <p><b>想法。</b>小半圓的直徑是大圓的弦，這條弦與大圓的弧之間夾著一個弓形。月牙形就是小半圓扣掉這個弓形。</p>
+<p><b>小半圓。</b>半徑為 $\dfrac12$，面積為 $\dfrac12\cdot\pi\cdot\dfrac14=\dfrac\pi8$。</p>
+<p><b>弓形。</b>大圓半徑為 $1$，弦長也是 $1$，所以弦的兩端與大圓圓心構成邊長 $1$ 的正三角形，圓心角為 $60^\circ$。弓形面積為
+$$\dfrac16\pi-\dfrac{\sqrt3}4$$</p>
+<p><b>月牙形。</b>
+$$\begin{aligned}
+\dfrac\pi8-\left(\dfrac\pi6-\dfrac{\sqrt3}4\right)&=\dfrac{\sqrt3}4+\dfrac{3\pi-4\pi}{24}\\
+&=\dfrac{\sqrt3}4-\dfrac\pi{24}
+\end{aligned}$$</p>
+ans: $\dfrac{\sqrt3}{4}-\dfrac{\pi}{24}$
 
 === 38.4.16
-zh: 正方形 $ABCD$ 邊長 $2$。以 $AB$ 為直徑在正方形內作半圓，從 $C$ 作此半圓的切線交 $AD$ 於 $E$。求 $CE$。
-sol: 半圓圓心 $(1,0)$，半徑 $1$。$CB$ 為切線；另一條切線斜率 $\tfrac34$，交 $AD$ 於 $E=\left(0,\tfrac12\right)$。$CE=\sqrt{4+\tfrac94}=\dfrac52$。
-ans: $\dfrac52$（與原書相同）
+zh: 正方形 $ABCD$ 的邊長為 $2$。以 $AB$ 為直徑在正方形內作半圓，從 $C$ 作此半圓的切線交邊 $AD$ 於 $E$。求 $CE$ 的長。
+sol: <p><b>關鍵：圓外一點到圓的兩條切線段等長。</b>設 $CE$ 與半圓切於 $T$。$CB\perp AB$，$DA\perp AB$，而 $AB$ 是直徑，所以 $CB$ 與 $EA$ 也都是這個圓的切線，切點為 $B$、$A$。</p>
+<p>因此 $CT=CB=2$。設 $EA=x$，則 $ET=x$，
+$$CE=CT+TE=2+x,\qquad DE=2-x$$</p>
+<p><b>畢氏定理。</b>在直角三角形 $CDE$ 中
+$$\begin{aligned}
+(2+x)^2&=2^2+(2-x)^2\\
+4+4x+x^2&=8-4x+x^2\\
+x&=\dfrac12
+\end{aligned}$$
+所以 $CE=2+\dfrac12=\dfrac52$。</p>
+ans: $\dfrac52$
 
 === 38.4.17
-zh: 半徑 $1$ 的圓與兩個半徑 $2$ 的圓分別在 $A,B$ 內切，$AB$ 為半徑 $1$ 圓的直徑。求陰影區域面積（在小圓外、兩大圓內）。
-sol: 兩大圓中心分別為 $A,B$（距離 $2$，半徑 $2$），其交集（透鏡）面積 $8\cdot\dfrac\pi3-2\sqrt3=\dfrac{8\pi}3-2\sqrt3$。扣去半徑 $1$ 的小圓面積 $\pi$，得 $\dfrac{5\pi}3-2\sqrt3$。
-ans: $\dfrac{5\pi}{3}-2\sqrt3$（與原書相同）
+zh: 半徑 $1$ 的小圓分別在 $A,B$ 兩點內切於兩個半徑 $2$ 的大圓，其中 $AB$ 是小圓的直徑。求同時在兩個大圓內、但在小圓外的區域（圖中陰影）的面積。
+sol: <p><b>先找大圓的圓心。</b>兩圓內切時，兩圓心與切點在同一直線上，圓心距等於半徑差 $2-1=1$。小圓圓心在 $AB$ 的中點，與 $A$ 內切的大圓，圓心在從 $A$ 往小圓圓心方向走 $2$ 的地方，正好是 $B$。把 $A,B$ 對調，在 $B$ 內切的大圓圓心是 $A$。所以兩個大圓的圓心就是 $A,B$，圓心距 $AB=2$。</p>
+<p><b>兩大圓的重疊部分。</b>設兩大圓交於 $P,Q$。$AP=BP=AB=2$，所以 $\triangle ABP$ 與 $\triangle ABQ$ 都是邊長 $2$ 的正三角形，$\angle PAQ=\angle PBQ=120^\circ$。重疊部分是扇形 $APQ$ 與扇形 $BPQ$ 的聯集，兩扇形的重疊恰是菱形 $APBQ$：
+$$\begin{aligned}
+\text{重疊面積}&=2\cdot\dfrac13\cdot4\pi-2\cdot\dfrac{\sqrt3}4\cdot2^2\\
+&=\dfrac{8\pi}3-2\sqrt3
+\end{aligned}$$</p>
+<p><b>扣掉小圓。</b>小圓內切於兩個大圓，整個在重疊部分裡，面積為 $\pi$。所以陰影面積為
+$$\dfrac{8\pi}3-2\sqrt3-\pi=\dfrac{5\pi}3-2\sqrt3$$</p>
+ans: $\dfrac{5\pi}{3}-2\sqrt3$
 
 === 38.4.18
-zh: 半徑 $2$ 的圓心為 $O$。正方形 $OABC$ 邊長 $1$。$AB$ 與 $CB$ 延長後分別交圓於 $D,E$。求由 $BD$、$BE$ 與劣弧 $DE$ 所圍陰影區域面積。
-sol: 取 $O=(0,0)$、$A=(1,0)$、$B=(1,1)$、$C=(0,1)$，則 $D=(1,\sqrt3)$，$E=(\sqrt3,1)$。扇形 $ODE$ 面積 $\dfrac\pi3$，四邊形 $ODBE$ 面積 $\sqrt3-1$。陰影 $=\dfrac\pi3+1-\sqrt3$。
-ans: $\dfrac\pi3+1-\sqrt3$（與原書相同）
+zh: 圓心為 $O$、半徑為 $2$ 的圓內有邊長 $1$ 的正方形 $OABC$。將 $AB$、$CB$ 分別過 $B$ 延長，交圓於 $D$、$E$。求由 $BD$、$BE$ 與劣弧 $DE$ 所圍陰影區域的面積。
+sol: <p><b>想法。</b>連 $OD,OE,OB$。扇形 $ODE$ 扣掉 $\triangle OBD$ 與 $\triangle OBE$，剩下的就是陰影。</p>
+<p><b>角度與長度。</b>直角三角形 $OAD$ 中 $OA=1$，$OD=2$，所以 $\angle AOD=60^\circ$，$AD=\sqrt3$，$BD=\sqrt3-1$。直角三角形 $OCE$ 中 $OC=1$，$OE=2$，所以 $\angle COE=60^\circ$，$BE=\sqrt3-1$。</p>
+<p>$\angle AOC=90^\circ$，所以 $\angle AOE=90^\circ-60^\circ=30^\circ$，$\angle DOE=60^\circ-30^\circ=30^\circ$。</p>
+<p><b>面積。</b>扇形 $ODE$ 的面積為 $\dfrac{30}{360}\cdot4\pi=\dfrac\pi3$。$\triangle OBD$ 以 $BD$ 為底，$O$ 到直線 $AD$ 的距離是 $OA=1$，面積為 $\dfrac{\sqrt3-1}2$；$\triangle OBE$ 以 $BE$ 為底，高是 $OC=1$，面積也是 $\dfrac{\sqrt3-1}2$。所以陰影面積為
+$$\begin{aligned}
+\dfrac\pi3-2\cdot\dfrac{\sqrt3-1}2&=\dfrac\pi3+1-\sqrt3
+\end{aligned}$$</p>
+ans: $\dfrac\pi3+1-\sqrt3$
 
 === 38.4.19
-zh: 一支畫筆沿正方形的兩條對角線掃過，形成對稱的塗色區域（如圖）。塗色面積為正方形面積的一半。求正方形邊長與畫筆寬度之比。
-sol: 本人未能在此獨立核對。依原書答案為 $2+\sqrt2$。
-ans: $2+\sqrt2$（依原書；未獨立核對）
+zh: 一支畫筆沿正方形的兩條對角線各掃過一次，留下對稱的塗色區域（如圖）。塗色面積恰為正方形面積的一半。求正方形邊長與畫筆寬度的比值。
+sol: <p><b>看沒塗到的部分。</b>設正方形邊長為 $s$，畫筆寬度為 $w$。沒塗到的是四個全等的等腰直角三角形，斜邊都在正方形的邊上。它們的總面積是 $\dfrac{s^2}2$，所以每個面積為 $\dfrac{s^2}8$。</p>
+<p>設等腰直角三角形的股長為 $\ell$，則
+$$\begin{aligned}
+\dfrac12\ell^2&=\dfrac{s^2}8\\
+\ell&=\dfrac s2
+\end{aligned}$$
+斜邊長為 $\sqrt2\,\ell=\dfrac{\sqrt2}2s$。</p>
+<p><b>看正方形的一個角。</b>在角落，塗色帶的兩條邊線與對角線平行，彼此距離為 $w$，分別交角的兩邊於一點。這兩點的連線垂直於對角線，長度就是 $w$，它是角落等腰直角三角形的斜邊，所以角落的每條股長為 $\dfrac w{\sqrt2}$。</p>
+<p><b>沿正方形的一邊相加。</b>一邊由兩段角落的股和中間一段三角形的斜邊組成：
+$$\begin{aligned}
+2\cdot\dfrac w{\sqrt2}+\dfrac{\sqrt2}2s&=s\\
+\sqrt2\,w&=\dfrac{2-\sqrt2}2s\\
+\dfrac sw&=\dfrac{2\sqrt2}{2-\sqrt2}\\
+&=\dfrac{2\sqrt2(2+\sqrt2)}2\\
+&=2\sqrt2+2
+\end{aligned}$$</p>
+ans: $2\sqrt2+2$
 
 === 38.4.20
-zh: 與 38.2 相同的題目：圓心 $A,B$ 半徑 $2$ 的兩圓，$O$ 為中點，$OA=2\sqrt2$，求陰影區域 $ECODF$ 的面積。
-sol: 同 38.2，答案 $8\sqrt2-4-\pi$。
-ans: $8\sqrt2-4-\pi$（與原書相同）
+zh: 如圖，圓心分別為 $A,B$ 的兩圓半徑都是 $2$，$O$ 為 $AB$ 的中點，$OA=2\sqrt2$。線段 $OC$、$OD$ 分別與圓 $A$、圓 $B$ 切於 $C,D$，$EF$ 為兩圓的公切線（$E,F$ 為切點）。求陰影區域 $ECODF$ 的面積。
+sol: <p><b>由外往內扣。</b>半徑 $AE,BF$ 都垂直於切線 $EF$ 且長度都是 $2$，所以 $ABFE$ 是矩形，長 $AB=4\sqrt2$、寬 $2$，面積 $8\sqrt2$。</p>
+<p>只看左半邊要扣掉什麼。$AC\perp OC$，$AC=2$，$AO=2\sqrt2$，所以 $OC=\sqrt{8-4}=2$，$\triangle ACO$ 是等腰直角三角形：</p>
+<ul>
+<li>$\triangle ACO$ 的面積為 $\dfrac12\cdot2\cdot2=2$。</li>
+<li>$\angle CAO=45^\circ$，剩下 $\angle EAC=90^\circ-45^\circ=45^\circ$，扇形 $AEC$ 的面積為 $\dfrac{45}{360}\cdot4\pi=\dfrac\pi2$。</li>
+</ul>
+<p>右半邊與左半邊對稱，所以陰影面積為
+$$8\sqrt2-2\cdot2-2\cdot\dfrac\pi2=8\sqrt2-4-\pi$$</p>
+ans: $8\sqrt2-4-\pi$
 
 === 38.4.21
-zh: 單位正方形繞中心旋轉 $45^\circ$。正方形內部掃過的區域面積為何？
-sol: 本人未能在此獨立核對。依原書答案為 $2-\sqrt2+\dfrac\pi4$。
-ans: $2-\sqrt2+\dfrac\pi4$（依原書；未獨立核對）
+zh: 單位正方形繞它的中心旋轉 $45^\circ$。求正方形內部所掃過的區域面積。
+sol: <p><b>把掃過的區域從中心 $O$ 切成兩類。</b></p>
+<p><b>第一類：頂點掃出的扇形。</b>$O$ 到頂點的距離為 $\dfrac{\sqrt2}2$。每個頂點繞 $O$ 轉 $45^\circ$，$O$ 到頂點的線段掃出一個 $45^\circ$ 的扇形（圖中深色）。四個合起來是半圓的大小：
+$$4\cdot\dfrac{45}{360}\cdot\pi\cdot\dfrac12=\dfrac\pi4$$</p>
+<p><b>第二類：扇形之間的四個空隙。</b>每個空隙也是 $45^\circ$，旋轉過程中沒有任何頂點進到空隙裡。從 $O$ 往空隙中某個方向看，正方形在這個方向能伸多遠，由這個方向與最近頂點的夾角決定，夾角越小就伸得越遠。頂點始終在空隙外，所以夾角最小的時刻，不是剛開始就是剛結束。因此空隙裡掃過的範圍，就是起始正方形與結束正方形的聯集。</p>
+<p>設空隙兩側的頂點為 $P$（結束位置）與 $Q$（起始位置），兩正方形在空隙中的邊交於 $K$，那麼這塊區域是 $\triangle OPK$ 與 $\triangle OQK$，兩者對 $OK$ 對稱。以 $PK$ 為底，高是 $O$ 到正方形一邊的距離 $\dfrac12$。</p>
+<p><b>求 $PK$。</b>兩個相差 $45^\circ$ 的正方形重疊時，互相切掉四個全等的等腰直角三角形的角，股長就是頂點到最近交點的距離 $PK$，設為 $\ell$。正方形的一邊被分成「股、斜邊、股」三段；圖形對稱，斜邊那段就是另一個正方形切出來的，長 $\sqrt2\,\ell$，所以
+$$\begin{aligned}
+\ell+\sqrt2\,\ell+\ell&=1\\
+\ell&=\dfrac1{2+\sqrt2}=\dfrac{2-\sqrt2}2
+\end{aligned}$$</p>
+<p>四個空隙共有八個全等的三角形，面積為
+$$8\cdot\dfrac12\cdot\dfrac{2-\sqrt2}2\cdot\dfrac12=2-\sqrt2$$</p>
+<p>總面積為 $2-\sqrt2+\dfrac\pi4$。</p>
+ans: $2-\sqrt2+\dfrac\pi4$
 
 === 38.4.22
-zh: 與 38.4.4 相同：正三角形 $ABC$ 的邊 $AB,AC$ 與圓相切於 $B,C$，求在圓外的面積比例。
-sol: 同 38.4.4，答案 $\dfrac43-\dfrac{4\sqrt3\pi}{27}$。
-ans: $\dfrac43-\dfrac{4\sqrt3\pi}{27}$（與原書相同）
+zh: 如圖，正三角形 $ABC$ 的邊 $AB,AC$ 分別在 $B,C$ 與圓 $O$ 相切。$\triangle ABC$ 的面積中，在圓外的部分佔幾分之幾？
+sol: <p>這次設圓的半徑為 $1$，計算較簡單。</p>
+<p><b>三角形。</b>$OB\perp AB$，$OC\perp AC$，$\angle A=60^\circ$，所以 $\angle BOC=360^\circ-90^\circ-90^\circ-60^\circ=120^\circ$。$OA$ 平分 $\angle A$，直角三角形 $OBA$ 中 $\angle OAB=30^\circ$、$OB=1$，所以 $AB=\sqrt3$，
+$$[ABC]=\dfrac{\sqrt3}4\cdot3=\dfrac{3\sqrt3}4$$</p>
+<p><b>四邊形 $ABOC$。</b>它由兩個股長 $1,\sqrt3$ 的直角三角形組成，面積為 $2\cdot\dfrac12\cdot1\cdot\sqrt3=\sqrt3$。</p>
+<p><b>圓外的部分。</b>$AB,AC$ 是切線，四邊形 $ABOC$ 在圓內的部分恰是扇形 $OBC$，面積 $\dfrac{120}{360}\pi=\dfrac\pi3$。而 $\triangle OBC$ 整個在圓內，所以 $\triangle ABC$ 在圓外的部分就是四邊形扣掉扇形：
+$$\sqrt3-\dfrac\pi3$$</p>
+<p><b>比例。</b>
+$$\begin{aligned}
+\dfrac{\sqrt3-\frac\pi3}{\frac{3\sqrt3}4}&=\dfrac43-\dfrac{4\pi}{9\sqrt3}\\
+&=\dfrac43-\dfrac{4\sqrt3\,\pi}{27}
+\end{aligned}$$</p>
+ans: $\dfrac43-\dfrac{4\sqrt3\pi}{27}$
 
 === 38.4.23
-zh: 三圓 $\omega_1,\omega_2,\omega_3$ 半徑皆為 $4$，兩兩外切。$P_1,P_2,P_3$ 分別在三圓上，使 $P_1P_2=P_2P_3=P_3P_1$，且直線 $P_iP_{i+1}$ 與 $\omega_i$ 相切。$\triangle P_1P_2P_3$ 面積可寫為 $\sqrt a+\sqrt b$，求 $a+b$。
-sol: 本人未能在此獨立核對。依原書答案為 $552$。
-ans: $552$（依原書；未獨立核對）
+zh: 三圓 $\omega_1,\omega_2,\omega_3$ 的半徑都是 $4$，且兩兩外切。點 $P_1,P_2,P_3$ 分別在 $\omega_1,\omega_2,\omega_3$ 上，使 $P_1P_2=P_2P_3=P_3P_1$，且對 $i=1,2,3$，直線 $P_iP_{i+1}$ 與 $\omega_i$ 相切，其中 $P_4=P_1$（如圖）。$\triangle P_1P_2P_3$ 的面積可寫成 $\sqrt a+\sqrt b$，其中 $a,b$ 為正整數，求 $a+b$。
+sol: <p><b>第一步：兩個正三角形同中心。</b>設三圓圓心為 $O_1,O_2,O_3$，兩兩相距 $8$，所以 $\triangle O_1O_2O_3$ 是邊長 $8$ 的正三角形。設 $\triangle P_1P_2P_3$ 的邊長為 $t$，中心為 $Q$。</p>
+<p>直線 $P_1P_2$ 與 $\omega_1$ 相切，而 $P_1$ 在 $\omega_1$ 上，所以 $P_1$ 就是切點，$O_1P_1\perp P_1P_2$，$O_1P_1=4$。由圖，$O_1$ 與 $P_3$ 在直線 $P_1P_2$ 的同一側。另外兩個圓的情形也一樣。</p>
+<p>把圖形繞 $Q$ 轉 $120^\circ$，讓 $P_1\to P_2\to P_3\to P_1$，則「垂直於 $P_1P_2$、長 $4$、朝向內側」的線段 $P_1O_1$ 會轉到 $P_2O_2$，再轉到 $P_3O_3$。所以 $O_1\to O_2\to O_3$，$Q$ 也是 $\triangle O_1O_2O_3$ 的中心。</p>
+<p>正三角形中心到頂點的距離是邊長的 $\dfrac1{\sqrt3}$ 倍，所以 $QP_1=\dfrac t{\sqrt3}$，$QO_1=\dfrac8{\sqrt3}$。</p>
+<p><b>第二步：在 $\triangle QP_1O_1$ 中列式。</b>$\angle QP_1P_2=30^\circ$，$\angle O_1P_1P_2=90^\circ$，$Q$ 與 $O_1$ 在 $P_1P_2$ 同側，所以 $\angle QP_1O_1=60^\circ$。從 $Q$ 向直線 $P_1O_1$ 作垂線，垂足為 $H$：
+$$P_1H=\dfrac12\cdot\dfrac t{\sqrt3}=\dfrac t{2\sqrt3},\qquad QH=\dfrac{\sqrt3}2\cdot\dfrac t{\sqrt3}=\dfrac t2$$
+$H$ 與 $O_1$ 的距離是 $\left|4-\dfrac t{2\sqrt3}\right|$，由畢氏定理
+$$\begin{aligned}
+\left(\dfrac t2\right)^2+\left(4-\dfrac t{2\sqrt3}\right)^2&=\left(\dfrac8{\sqrt3}\right)^2\\
+\dfrac{t^2}4+16-\dfrac{4t}{\sqrt3}+\dfrac{t^2}{12}&=\dfrac{64}3\\
+t^2-4\sqrt3\,t-16&=0
+\end{aligned}$$
+取正根
+$$t=\dfrac{4\sqrt3+\sqrt{48+64}}2=2\sqrt3+2\sqrt7$$</p>
+<p><b>第三步：面積。</b>
+$$\begin{aligned}
+\dfrac{\sqrt3}4t^2&=\dfrac{\sqrt3}4\cdot4\left(\sqrt3+\sqrt7\right)^2\\
+&=\sqrt3\left(10+2\sqrt{21}\right)\\
+&=10\sqrt3+6\sqrt7\\
+&=\sqrt{300}+\sqrt{252}
+\end{aligned}$$
+所以 $a+b=300+252=552$。</p>
+ans: $552$
 
 === 38.4.24
-zh: 正方形 $S_1$、$S_2$ 內接於直角三角形 $ABC$（如圖）。若 $[S_1]=441$，$[S_2]=440$，求 $AC+CB$。
-sol: 設兩股為 $a,b$、斜邊為 $c$、斜邊上的高為 $h$。$S_1$ 邊長 $\dfrac{ab}{a+b}=21$，$S_2$ 邊長 $\dfrac{ch}{c+h}=\sqrt{440}$，且 $ch=ab$。令 $s=a+b$，由 $c^2=s^2-42s$ 與兩式消去 $c$ 得 $s^2-42s-194040=0$，正根 $s=462$。
-ans: $462$（與原書相同）
+zh: 直角三角形 $ABC$ 的直角在 $C$。正方形 $S_1$ 內接於三角形，有一個頂點在 $C$、兩邊在兩股上；正方形 $S_2$ 也內接於三角形，有一邊在斜邊 $AB$ 上（如圖）。若 $S_1$ 的面積為 $441$，$S_2$ 的面積為 $440$，求 $AC+CB$。
+sol: <p>設 $BC=a$，$AC=b$，$AB=c$，要求 $s=a+b$。</p>
+<p><b>用 $S_1$。</b>$S_1$ 的邊長為 $\sqrt{441}=21$。連 $C$ 與它在斜邊上的頂點 $E$，把三角形切成兩塊，高都是 $21$：
+$$\begin{aligned}
+\dfrac12\cdot21a+\dfrac12\cdot21b&=\dfrac12ab\\
+ab&=21s
+\end{aligned}$$
+因此
+$$c^2=a^2+b^2=s^2-2ab=s^2-42s$$</p>
+<p><b>用 $S_2$。</b>設 $S_2$ 的邊長為 $x$，$x^2=440$。斜邊被分成三段 $AX,XY,YB$。$\triangle AXW$ 與 $\triangle ACB$ 都有直角且共用 $\angle A$，兩者相似，所以 $AX=x\cdot\dfrac ba$；對 $B$ 那邊，$\triangle ZYB\sim\triangle ACB$，$YB=x\cdot\dfrac ab$。相加得
+$$\begin{aligned}
+c&=x\left(\dfrac ba+1+\dfrac ab\right)=x\cdot\dfrac{c^2+ab}{ab}\\
+x&=\dfrac{abc}{c^2+ab}=\dfrac{21s\,c}{s^2-42s+21s}=\dfrac{21c}{s-21}
+\end{aligned}$$</p>
+<p><b>合起來。</b>平方後代入 $c^2=s^2-42s$，並注意 $(s-21)^2=s^2-42s+441$。令 $u=s^2-42s$：
+$$\begin{aligned}
+440(s-21)^2&=441c^2\\
+440(u+441)&=441u\\
+u&=440\cdot441
+\end{aligned}$$
+於是
+$$\begin{aligned}
+(s-21)^2&=440\cdot441+441\\
+&=441\cdot441
+\end{aligned}$$
+$s\gt21$，所以 $s-21=441$，$s=462$。</p>
+<p>檢查存在：$ab=21\cdot462$，而 $s^2-4ab=462\cdot(462-84)\gt0$，所以 $a,b$ 確實是兩個正數。</p>
+ans: $462$
