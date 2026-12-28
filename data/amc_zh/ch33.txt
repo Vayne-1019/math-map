@@ -9,198 +9,416 @@
 </ul>
 
 === 33.0.1 | 相似三角形的性質
-zh: 兩三角形相似時：(1) 對應角相等；(2) 對應邊成相同比例；(3) 面積比等於邊長比的平方。
+zh: 兩三角形相似時：(1) 對應角相等；(2) 對應邊的比都相等；(3) 面積比等於對應邊長比的平方。
 
 === 33.0.2 | 相似的判定
-zh: 兩三角形相似的常用判定：AA（兩角相等）；SAS（兩邊成比例且夾角相等）；SSS（三邊成比例）；直角三角形的斜邊與一股成比例（HL）；直角三角形的兩股成比例（LL）。兩邊與其中一邊之對角相等（SSA）不能保證相似。若兩底平行且各邊共線，常可看出相似三角形。
+zh: 兩三角形相似的常用判定：AA（兩組角對應相等，第三組角就跟著相等）；SAS（兩組邊成比例且夾角相等）；SSS（三組邊成比例）；兩個直角三角形的斜邊與一股成比例（HL）；兩個直角三角形的兩股成比例（LL）。注意：兩組邊成比例、但相等的角不是夾角（SSA）時，不能保證相似。圖形中若兩個三角形的底互相平行，且另外兩邊分別在同一條直線上，這兩個三角形就相似。
 
 === 33.1
-zh: 三角形 $ABC$ 內部取一點 $P$，過 $P$ 作三邊的平行線，切出三個小三角形 $t_1,t_2,t_3$，面積分別為 $4$、$9$、$49$。求 $\triangle ABC$ 的面積。
-sol: 過 $P$ 的三條平行線把 $\triangle ABC$ 切成三個與 $\triangle ABC$ 相似的小三角形，它們的邊長比為 $\sqrt{4}:\sqrt{9}:\sqrt{49}=2:3:7$。原三角形的邊長等於三個小三角形邊長之和，因此其相似比為 $2+3+7=12$，面積為 $12^2=144$。
-ans: $144$（與原書相同）
+zh: 三角形 $ABC$ 內部取一點 $P$，過 $P$ 作三邊的平行線，切出三個小三角形 $t_1,t_2,t_3$（如圖），面積分別為 $4$、$9$、$49$。求 $\triangle ABC$ 的面積。
+sol: <p>每個小三角形的三邊都分別平行於 $\triangle ABC$ 的三邊，所以三組角對應相等，$t_1,t_2,t_3$ 都和 $\triangle ABC$ 相似。</p>
+<p>面積比是邊長比的平方，因此三個小三角形平行於 $BC$ 的那一邊，長度比為
+$$\sqrt4:\sqrt9:\sqrt{49}=2:3:7.$$
+設這三邊長為 $2k,3k,7k$。</p>
+<p>接著看這三段怎麼拼成 $BC$。$t_3$ 的底邊 $7k$ 本來就在 $BC$ 上。$BC$ 上在它左邊的那一段，和 $t_1$ 的底邊是同一個平行四邊形的對邊（四邊由平行線圍成），所以長 $2k$；右邊的那一段和 $t_2$ 的底邊也是一個平行四邊形的對邊，長 $3k$。因此
+$$BC=2k+7k+3k=12k.$$</p>
+<p>$\triangle ABC$ 與 $t_3$ 的邊長比是 $12:7$，面積比是 $12^2:7^2$，所以
+$$[ABC]=49\cdot\dfrac{12^2}{7^2}=144.$$</p>
+ans: $144$
 
 === 33.0.3 | 直角三角形的特殊性質
-zh: 直角三角形 $ABC$（直角在 $B$）中，$\triangle ABC\sim\triangle ADB\sim\triangle BDC$，其中 $BD$ 為斜邊上的高，$BD=\dfrac{AB\cdot BC}{AC}$。並且 $AD\cdot CD=BD^2$，$AD\cdot AC=AB^2$，$CD\cdot CA=CB^2$。
+zh: 直角三角形 $ABC$（直角在 $B$）中，$BD$ 為斜邊 $AC$ 上的高，則 $\triangle ABC\sim\triangle ADB\sim\triangle BDC$，且 $BD=\dfrac{AB\cdot BC}{AC}$。由對應邊成比例還可得到 $AD\cdot CD=BD^2$，$AD\cdot AC=AB^2$，$CD\cdot CA=CB^2$。
 
 === 33.2
 zh: 正方形 $ABCD$ 中，$P,Q$ 分別在 $AD,AB$ 上。線段 $BP$ 與 $CQ$ 互相垂直，交於 $R$，$BR=6$，$PR=7$。求正方形面積。
-sol: $BP=13$。設正方形邊長為 $s$，$AP=BQ=t$，則 $s^2+t^2=169$。$\triangle BCQ$ 為直角三角形，$BR$ 為斜邊 $CQ$ 上的高，故 $st=6\cdot13=78$。由 $s^2+t^2=169$ 與 $st=78$，$s^2=\dfrac{169+\sqrt{169^2-4\cdot78^2}}{2}=\dfrac{169+65}{2}=117$。
-ans: $117$（與原書相同）
+sol: <p>設正方形邊長為 $s$，並設 $AP=t$。$BP=BR+RP=13$。</p>
+<p><b>找相似。</b>在直角三角形 $PAB$ 中，$\angle APB=90^\circ-\angle ABP$。又 $\angle ABC=90^\circ$，所以 $\angle RBC=90^\circ-\angle ABP$。兩者相等，再加上 $\angle PAB=\angle BRC=90^\circ$，由 AA 得 $\triangle PAB\sim\triangle BRC$。</p>
+<p>對應邊成比例：
+$$\dfrac{PA}{BR}=\dfrac{PB}{BC}\quad\Rightarrow\quad\dfrac t6=\dfrac{13}s\quad\Rightarrow\quad st=78.$$</p>
+<p>直角三角形 $PAB$ 的畢氏定理給 $s^2+t^2=169$。把 $t=\dfrac{78}s$ 代入並乘上 $s^2$：
+$$\begin{aligned} s^4-169s^2+6084&=0\\ (s^2-117)(s^2-52)&=0 \end{aligned}$$</p>
+<p>因為 $P$ 在邊 $AD$ 上，$t\le s$，所以 $s^2\ge t^2$，而 $s^2+t^2=169$，兩個數值中較大的才是 $s^2$。正方形面積為 $s^2=117$。</p>
+ans: $117$
 
 === 33.3
 zh: 四邊形 $ABCD$ 中 $\angle ABC=\angle ACD=90^\circ$，$AC=20$，$CD=30$。對角線 $AC$ 與 $BD$ 交於 $E$，$AE=5$。求四邊形 $ABCD$ 的面積。
-sol: 取 $A=(0,0)$、$C=(20,0)$、$E=(5,0)$、$D=(20,30)$。$B$ 在以 $AC$ 為直徑的圓上，且在直線 $DE$ 上（斜率為 $2$）。解得 $B=(2,-6)$（$E$ 位於 $BD$ 之間）。依鞋帶公式，頂點依序 $A,B,C,D$ 的交叉乘積和為 $720$，故面積為 $\dfrac12\cdot720=360$。
-ans: $360$（與原書相同）
+sol: <p>把四邊形沿 $AC$ 切成兩個三角形。$\triangle ACD$ 的面積是 $\dfrac12\cdot20\cdot30=300$，只差 $\triangle ABC$ 的高。</p>
+<p><b>作高。</b>從 $B$ 作 $BF\perp AC$，垂足為 $F$。因為 $DC\perp AC$，所以 $BF\parallel DC$，$\triangle EFB\sim\triangle ECD$。又 $EC=20-5=15$，於是
+$$\dfrac{BF}{EF}=\dfrac{DC}{EC}=\dfrac{30}{15}=2.$$
+設 $EF=x$，則 $BF=2x$。$B$、$D$ 在 $AC$ 的兩側，所以 $F$ 與 $C$ 在 $E$ 的兩側，也就是 $F$ 在 $A$、$E$ 之間，得 $AF=5-x$，$FC=15+x$。</p>
+<p><b>用直角。</b>$\angle ABC=90^\circ$，$BF$ 是斜邊上的高，所以 $BF^2=AF\cdot FC$：
+$$\begin{aligned} (2x)^2&=(5-x)(15+x)\\ 4x^2&=75-10x-x^2\\ x^2+2x-15&=0\\ (x-3)(x+5)&=0 \end{aligned}$$
+長度為正，$x=3$，所以 $BF=6$。</p>
+<p>$[ABC]=\dfrac12\cdot20\cdot6=60$，四邊形面積為 $300+60=360$。</p>
+ans: $360$
 
 === 33.1.1 | 角平分線定理
 zh: 若 $AD$ 平分 $\angle A$（$D$ 在 $BC$ 上），則 $\dfrac{AB}{BD}=\dfrac{AC}{CD}$。
 
 === 33.4
 zh: $\triangle ABC$ 中 $AB=6$，$BC=7$，$CA=8$。$D$ 在 $BC$ 上使 $AD$ 平分 $\angle BAC$；$E$ 在 $AC$ 上使 $BE$ 平分 $\angle ABC$。兩條角平分線交於 $F$。求 $AF:FD$。
-sol: $F$ 為內心。由內心的性質（或兩次角平分定理）$\dfrac{AF}{FD}=\dfrac{AB+AC}{BC}=\dfrac{6+8}{7}=2$。
-ans: $2:1$（與原書相同）
+sol: <p>連續用兩次角平分線定理。</p>
+<p><b>第一次</b>，在 $\triangle ABC$ 中用 $AD$：
+$$BD:DC=AB:AC=6:8=3:4,$$
+而 $BD+DC=7$，所以 $BD=3$。</p>
+<p><b>第二次</b>，看 $\triangle ABD$。$BE$ 平分 $\angle ABC$，也就是平分 $\angle ABD$，它和對邊 $AD$ 交於 $F$，所以
+$$AF:FD=AB:BD=6:3=2:1.$$</p>
+ans: $2:1$
 
 === 33.5
-zh: $\triangle ABC$ 中 $AB=20$，$AC=11$。$\angle A$ 的角平分線交 $BC$ 於 $D$，$M$ 為 $AD$ 中點。令 $P$ 為 $AC$ 與 $BM$ 的交點。$\dfrac{CP}{PA}=\dfrac mn$，$m,n$ 互質。求 $m+n$。
-sol: 取 $A$ 為原點，$\vec b=\vec{AB}$、$\vec c=\vec{AC}$。由角平分線 $BD:DC=20:11$，$D=\dfrac{11\vec b+20\vec c}{31}$，$M=\dfrac{11\vec b+20\vec c}{62}$。在直線 $BM$ 上取點 $P=\vec b+\lambda(M-\vec b)$，要使 $P$ 在 $AC$ 上，需 $\vec b$ 係數為 $0$，得 $\lambda=\dfrac{62}{51}$，$P=\dfrac{20}{51}\vec c$。故 $AP:AC=20:51$，$CP:PA=31:20$。但題目問的是 $\dfrac{CP}{PA}$ 的既約分數，得 $\dfrac{31}{20}$，故 $m+n=51$。
-ans: $51$（與原書相同）
+zh: $\triangle ABC$ 中 $AB=20$，$AC=11$。$\angle A$ 的角平分線交 $BC$ 於 $D$，$M$ 為 $AD$ 中點。令 $P$ 為 $AC$ 與直線 $BM$ 的交點。$\dfrac{CP}{PA}=\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。
+sol: <p>由角平分線定理，$BD:DC=AB:AC=20:11$。</p>
+<p><b>作平行線。</b>想把 $BC$ 上的比搬到 $AC$ 上，所以過 $D$ 作 $BP$ 的平行線，交 $AC$ 於 $D'$。</p>
+<ul>
+<li>在 $\triangle ADD'$ 中，$M$ 是 $AD$ 的中點，且 $MP\parallel DD'$，所以 $P$ 是 $AD'$ 的中點，$AP=PD'$。</li>
+<li>在 $\triangle CBP$ 中，$DD'\parallel BP$，所以 $PD':D'C=BD:DC=20:11$。</li>
+</ul>
+<p>設 $PD'=20k$、$D'C=11k$，則 $AP=20k$，$CP=20k+11k=31k$。</p>
+<p>$\dfrac{CP}{PA}=\dfrac{31}{20}$，已是最簡分數，$m+n=31+20=51$。</p>
+ans: $51$
 
 === 33.2.1
-zh: 一張 $3,4,5$（單位：吋）的直角三角形紙片，把點 $A$ 摺到點 $B$ 上，求摺痕長度。
-sol: 取直角頂點 $C=(0,0)$、$A=(4,0)$、$B=(0,3)$。摺痕為 $AB$ 的中垂線，過中點 $(2,\tfrac32)$，方向 $(3,4)$。它與 $CA$ 交於 $(\tfrac78,0)$。摺痕長為 $\sqrt{(2-\tfrac78)^2+(\tfrac32)^2}=\dfrac{15}8$。
-ans: $\dfrac{15}{8}$（與原書相同；依上述設定 $A,B$ 為一股一斜端點，若圖形不同需對照）
+zh: 一張三邊長為 $3,4,5$ 吋的直角三角形紙片，$C$ 為直角頂點，$AC=4$，$BC=3$，$AB=5$。把點 $A$ 摺到點 $B$ 上，求摺痕的長度（吋）。
+sol: <p>把 $A$ 摺到 $B$ 上，摺痕就是 $AB$ 的中垂線落在紙片內的部分。設 $AB$ 的中點為 $M$，則 $AM=\dfrac52$。</p>
+<p>摺痕從 $M$ 出發，垂直於 $AB$。因為 $AC\gt BC$，$C$ 離 $B$ 較近，和 $B$ 在中垂線的同一側，所以中垂線會和 $AC$ 相交；設交點為 $N$，要求的就是 $MN$。</p>
+<p>$\triangle AMN$ 與 $\triangle ACB$ 有共同的 $\angle A$，又 $\angle AMN=\angle ACB=90^\circ$，所以兩者相似：
+$$\begin{aligned} \dfrac{MN}{AM}&=\dfrac{CB}{AC}=\dfrac34\\ MN&=\dfrac34\cdot\dfrac52=\dfrac{15}8 \end{aligned}$$</p>
+ans: $\dfrac{15}{8}$ 吋
 
 === 33.2.2
-zh: 三個單位正方形與兩條連接頂點的線段如圖所示，求 $\triangle ABC$ 的面積。
-sol: 本題依賴圖形，文字無法唯一重建。依原書答案為 $\dfrac15$。（本條未能獨立核對，請對照圖形。）
-ans: $\dfrac15$（依原書；未獨立核對）
+zh: 三個單位正方形排成 L 形，左上角的正方形右邊接一個、下面接一個。$A$、$B$ 分別是左上角那個正方形的左上、右上頂點。從 $A$ 連到右邊正方形的右下頂點，從 $B$ 連到下面正方形的左下頂點，兩線段交於 $C$（如圖）。求 $\triangle ABC$ 的面積。
+sol: <p>設 $A$ 連到的點為 $M$，$B$ 連到的點為 $N$。</p>
+<p>$AM$ 是「長 $2$、高 $1$」的長方形的對角線：往右 $2$ 格、往下 $1$ 格。$BN$ 是「長 $1$、高 $2$」的長方形的對角線：往左 $1$ 格、往下 $2$ 格。</p>
+<p><b>先看角。</b>$\angle CAB$ 所在的直角三角形兩股為 $1$（對邊）與 $2$（鄰邊）；$\angle CBA$ 所在的直角三角形兩股為 $2$（對邊）與 $1$（鄰邊）。這兩個直角三角形全等，$\angle CAB$ 和 $\angle CBA$ 恰好是其中的兩個銳角，相加為 $90^\circ$。所以 $\angle ACB=90^\circ$，而且 $\triangle ABC$ 和股長 $1,2$ 的直角三角形相似。</p>
+<p><b>再看面積。</b>股長 $1,2$ 的直角三角形斜邊為 $\sqrt5$、面積為 $1$；$\triangle ABC$ 的斜邊是 $AB=1$。邊長比 $1:\sqrt5$，面積比 $1:5$，所以
+$$[ABC]=\dfrac15\cdot1=\dfrac15.$$</p>
+ans: $\dfrac15$
 
 === 33.2.3
-zh: 梯形 $ABCD$ 中 $AB\parallel CD$，$BC=CD=43$，$AD\perp BD$。令 $O$ 為 $AC$ 與 $BD$ 的交點，$P$ 為 $BD$ 中點，已知 $OP=11$。$AD$ 可寫成 $m\sqrt n$，求 $m+n$。
-sol: 取 $D=(0,0)$、$B=(d,0)$、$A=(0,a)$，$C=(\tfrac d2,-\tfrac a2)$（由 $BC=CD$ 與 $AB\parallel CD$）。$CD=43$ 得 $d^2+a^2=7396$。$AC$ 與 $BD$ 交於 $O=(\tfrac d3,0)$，$OP=\dfrac d6=11$，$d=66$，$a^2=3040$，$a=4\sqrt{190}$。$m+n=4+190=194$。
-ans: $194$（與原書相同）
+zh: 梯形 $ABCD$ 中 $AB\parallel CD$，$BC=CD=43$，$AD\perp BD$。令 $O$ 為對角線 $AC$ 與 $BD$ 的交點，$P$ 為 $BD$ 中點，已知 $OP=11$。$AD$ 可寫成 $m\sqrt n$，其中 $m,n$ 為正整數，且 $n$ 不被任何質數的平方整除。求 $m+n$。
+sol: <p><b>第一步：求 $AB$。</b>$BC=CD$，所以等腰三角形 $BCD$ 的中線 $CP$ 也是高，$CP\perp BD$。</p>
+<p>比較 $\triangle CPD$ 與 $\triangle ADB$：$\angle CPD=\angle ADB=90^\circ$；又 $AB\parallel CD$，內錯角 $\angle CDP=\angle ABD$。所以 $\triangle CPD\sim\triangle ADB$，
+$$\dfrac{CD}{AB}=\dfrac{PD}{DB}=\dfrac12\quad\Rightarrow\quad AB=86.$$</p>
+<p><b>第二步：求 $BD$。</b>$AB\parallel CD$，所以 $\triangle OCD\sim\triangle OAB$，$OD:OB=CD:AB=1:2$，$OD=\dfrac13BD$。而 $PD=\dfrac12BD$，因此
+$$\begin{aligned} OP&=PD-OD=\dfrac12BD-\dfrac13BD=\dfrac16BD\\ BD&=6\cdot11=66 \end{aligned}$$</p>
+<p><b>第三步：畢氏定理。</b>在直角三角形 $ADB$ 中
+$$\begin{aligned} AD^2&=86^2-66^2=(86-66)(86+66)\\ &=20\cdot152=3040=16\cdot190 \end{aligned}$$
+$AD=4\sqrt{190}$，而 $190=2\cdot5\cdot19$ 沒有平方因數，所以 $m+n=4+190=194$。</p>
+ans: $194$
 
 === 33.2.4
-zh: 直角三角形 $ABC$ 中 $AB=20$，$BC=21$（直角在 $B$）。包含 $AB$ 與 $BC$ 在內，從 $B$ 到斜邊 $AC$ 上某點、長度為整數的線段共有幾條？
-sol: $AC=29$，$B$ 到 $AC$ 的高為 $\dfrac{420}{29}\approx14.48$。長度 $15,\dots,19$ 各對應兩條；長度 $20$ 有 $BA$ 與另一條，共兩條；長度 $21$ 只有 $BC$ 一條。合計 $5\cdot2+2+1=13$。
-ans: $13$（與原書相同）
+zh: 直角三角形 $ABC$ 的兩股為 $AB=20$，$BC=21$。包含 $AB$ 與 $BC$ 在內，從 $B$ 到斜邊 $AC$ 上某點、長度為整數的線段共有幾條？
+sol: <p>斜邊 $AC=\sqrt{20^2+21^2}=29$。從 $B$ 到 $AC$ 最短的線段是高 $BH$，用面積算：
+$$BH=\dfrac{20\cdot21}{29}=\dfrac{420}{29}.$$
+因為 $29\cdot14=406$、$29\cdot15=435$，所以 $14\lt BH\lt15$。</p>
+<p>讓點 $X$ 沿斜邊移動，垂足 $H$ 把斜邊分成兩段：</p>
+<ul>
+<li>$X$ 從 $H$ 走到 $A$，$BX$ 由約 $14.5$ 一路增加到 $20$，經過整數 $15,16,17,18,19,20$，共 $6$ 條。</li>
+<li>$X$ 從 $H$ 走到 $C$，$BX$ 由約 $14.5$ 一路增加到 $21$，經過整數 $15,16,\dots,21$，共 $7$ 條。</li>
+</ul>
+<p>（$X$ 離 $H$ 越遠，$BX=\sqrt{BH^2+HX^2}$ 越大，所以每個整數在每一側只出現一次。）總共 $6+7=13$ 條。</p>
+ans: $13$
 
 === 33.2.5
-zh: 四邊形 $ABCD$ 中 $\angle BAD\cong\angle ADC$，$\angle ABD\cong\angle BCD$，$AB=8$，$BD=10$，$BC=6$。$CD$ 可寫成 $\dfrac mn$，求 $m+n$。
-sol: 本題的角度條件需同時使用正弦定理於 $\triangle ABD$ 與 $\triangle BCD$，解出的 $CD=\dfrac{m}{n}$ 由原書推得 $m+n=69$。（本條未能獨立核對。）
-ans: $69$（依原書；未獨立核對）
+zh: 四邊形 $ABCD$ 中 $\angle BAD=\angle ADC$，$\angle ABD=\angle BCD$，$AB=8$，$BD=10$，$BC=6$。$CD$ 可寫成 $\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。
+sol: <p>$\angle A$ 與 $\angle D$ 相等，所以把 $AB$、$DC$ 分別延長，相交於 $F$，就得到以 $AD$ 為底的等腰三角形，$FA=FD$。</p>
+<p><b>找相似。</b>$F,B,A$ 共線，所以 $\angle FBD=180^\circ-\angle ABD$；$F,C,D$ 共線，所以 $\angle FCB=180^\circ-\angle BCD$。題目說 $\angle ABD=\angle BCD$，因此 $\angle FBD=\angle FCB$。再加上共同的 $\angle F$，得 $\triangle FBD\sim\triangle FCB$：
+$$\dfrac{FD}{FB}=\dfrac{FB}{FC}=\dfrac{BD}{CB}=\dfrac{10}6=\dfrac53.$$</p>
+<p><b>解長度。</b>設 $FB=y$，則 $FD=FA=y+8$：
+$$\begin{aligned} \dfrac{y+8}y&=\dfrac53\\ 3y+24&=5y\\ y&=12 \end{aligned}$$
+所以 $FD=20$，$FC=\dfrac35\cdot12=\dfrac{36}5$，
+$$CD=FD-FC=20-\dfrac{36}5=\dfrac{64}5.$$</p>
+<p><b>其他位置不會發生。</b>若 $\angle A=\angle D\gt90^\circ$，兩線會交在 $AD$ 的另一側，這時 $FD=FA=FB-8\lt FB$；但用和上面一樣的兩組角（$\angle FBD=\angle FCB$ 與共同的 $\angle F$）仍會得到 $FD:FB=5:3$，矛盾。若 $\angle A=\angle D=90^\circ$，則 $AB\parallel DC$，$\angle BDC=\angle ABD=\angle BCD$，會得到 $BC=BD$，與 $6\ne10$ 矛盾。</p>
+<p>因此 $CD=\dfrac{64}5$，$m+n=64+5=69$。</p>
+ans: $69$
 
 === 33.2.6
 zh: 直角三角形 $ABC$ 在 $C$ 為直角，$D$ 在 $AB$ 內部，$E$ 在 $BC$ 內部，使 $AC=CD$，$DE=EB$，且 $AC:DE=4:3$。求 $AD:DB$。
-sol: 取 $DE=3$、$AC=4$（$CD=4$、$EB=3$）。設 $C=(0,0)$、$A=(0,4)$、$B=(8,0)$、$E=(5,0)$，由 $CD=4$、$DE=3$ 及 $D$ 在 $AB$ 上，解得 $D=(3.2,2.4)$。$AD:DB=0.4:0.6=2:3$。
-ans: $2:3$（與原書相同）
+sol: <p>設 $AC=CD=4$，$DE=EB=3$。</p>
+<p><b>先看 $D$ 處的角。</b>$AC=CD$，所以 $\angle ADC=\angle A$；$DE=EB$，所以 $\angle EDB=\angle B$。而 $\angle A+\angle B=90^\circ$，因此
+$$\angle CDE=180^\circ-\angle ADC-\angle EDB=180^\circ-90^\circ=90^\circ.$$
+由畢氏定理 $CE=\sqrt{4^2+3^2}=5$，$BC=5+3=8$，$AB=\sqrt{4^2+8^2}=4\sqrt5$。</p>
+<p><b>再求 $AD$。</b>作 $CH\perp AB$ 於 $H$。等腰三角形 $ACD$ 中 $H$ 是 $AD$ 的中點。由直角三角形斜邊上的高的性質 $AH\cdot AB=AC^2$：
+$$AH=\dfrac{16}{4\sqrt5}=\dfrac4{\sqrt5},\qquad AD=2AH=\dfrac8{\sqrt5}.$$</p>
+<p>$AB=4\sqrt5=\dfrac{20}{\sqrt5}$，所以 $DB=\dfrac{20}{\sqrt5}-\dfrac8{\sqrt5}=\dfrac{12}{\sqrt5}$，
+$$AD:DB=8:12=2:3.$$</p>
+ans: $2:3$
 
 === 33.2.7
-zh: $\triangle ABC$ 中 $AB=50$，$AC=10$，面積為 $120$。$D,E$ 分別為 $AB,AC$ 中點，$\angle BAC$ 的角平分線與 $DE$ 交於 $F$、與 $BC$ 交於 $G$。求四邊形 $FDBG$ 的面積。
-sol: 以 $\vec b=\vec{AB}$、$\vec c=\vec{AC}$ 為基底，$F=\dfrac1{12}\vec b+\dfrac5{12}\vec c$，$G=\dfrac16\vec b+\dfrac56\vec c$，$D=\dfrac12\vec b$，$B=\vec b$。以係數做鞋帶公式，四邊形在係數平面的面積為 $\dfrac5{16}$，而 $\triangle ABC$ 在同一平面的面積為 $\dfrac12$，故四邊形面積為 $\dfrac{5/16}{1/2}\cdot120=75$。
-ans: $75$（與原書相同）
+zh: $\triangle ABC$ 中 $AB=50$，$AC=10$，面積為 $120$。$D,E$ 分別為 $AB,AC$ 的中點，$\angle BAC$ 的角平分線與 $DE$ 交於 $F$、與 $BC$ 交於 $G$。求四邊形 $FDBG$ 的面積。
+sol: <p>四邊形 $FDBG$ 是 $\triangle ABG$ 去掉 $\triangle ADF$，分別求這兩塊即可。</p>
+<p><b>$\triangle ABG$。</b>由角平分線定理 $BG:GC=AB:AC=50:10=5:1$，所以 $BG=\dfrac56BC$。$\triangle ABG$ 與 $\triangle ABC$ 從 $A$ 出發的高相同，
+$$[ABG]=\dfrac56\cdot120=100.$$</p>
+<p><b>$\triangle ADF$。</b>$D,E$ 是兩邊中點，所以 $DE\parallel BC$，$\triangle ADF\sim\triangle ABG$，邊長比 $AD:AB=1:2$，面積比 $1:4$，
+$$[ADF]=\dfrac14\cdot100=25.$$</p>
+<p>$[FDBG]=100-25=75$。</p>
+ans: $75$
 
 === 33.2.8
-zh: 矩形 $ABCD$ 中 $AB=6$，$BC=3$。$E$ 在 $BC$ 上，$F$ 在 $EC$ 上，使 $BE=EF=FC$。$AE$、$AF$ 分別與 $BD$ 交於 $P$、$Q$。$BP:PQ:QD=r:s:t$（既約），求 $r+s+t$。
-sol: 取 $A=(0,0)$、$B=(6,0)$、$C=(6,3)$、$D=(0,3)$，則 $E=(6,1)$、$F=(6,2)$。解得 $P$、$Q$ 在 $BD$ 上的參數分別為 $\tfrac14$、$\tfrac25$，故 $BP:PQ:QD=\tfrac14:\tfrac3{20}:\tfrac35=5:3:12$，和為 $20$。
-ans: $20$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=6$，$BC=3$。$E$ 在 $B$、$C$ 之間，$F$ 在 $E$、$C$ 之間，使 $BE=EF=FC$。$AE$、$AF$ 分別與 $BD$ 交於 $P$、$Q$。$BP:PQ:QD=r:s:t$，其中 $r,s,t$ 的最大公因數為 $1$。求 $r+s+t$。
+sol: <p>$BE=1$，$BF=2$，$AD=3$，而且 $BC\parallel AD$，可以用兩次「8 字形」相似。</p>
+<p>$\triangle BPE\sim\triangle DPA$，所以 $BP:PD=BE:DA=1:3$，$BP=\dfrac14BD$。</p>
+<p>$\triangle BQF\sim\triangle DQA$，所以 $BQ:QD=BF:DA=2:3$，$BQ=\dfrac25BD$，$QD=\dfrac35BD$。</p>
+<p>中間一段 $PQ=BQ-BP=\left(\dfrac25-\dfrac14\right)BD=\dfrac3{20}BD$。因此
+$$BP:PQ:QD=\dfrac5{20}:\dfrac3{20}:\dfrac{12}{20}=5:3:12,$$
+$r+s+t=5+3+12=20$。</p>
+ans: $20$
 
 === 33.2.9
-zh: $\triangle ABC$ 中 $AB=13$，$BC=14$，$AC=15$。$P$ 在 $AC$ 上，$PC=10$。在直線 $BP$ 上恰有兩點 $D,E$，使 $ABCD$ 與 $ABCE$ 皆為梯形。求 $DE$。
-sol: 取 $B=(0,0)$、$C=(14,0)$、$A=(5,12)$、$P=(8,8)$，$BP$ 為直線 $y=x$。$CD\parallel AB$ 時 $D=(24,24)$；$AD\parallel BC$ 時 $D=(12,12)$。兩點距離為 $12\sqrt2$。
-ans: $12\sqrt2$（與原書相同）
+zh: $\triangle ABC$ 中 $AB=13$，$BC=14$，$AC=15$。$P$ 在 $AC$ 上，$PC=10$。在直線 $BP$ 上恰有兩點 $D,E$，使四邊形 $ABCD$ 與 $ABCE$ 都是梯形。求 $DE$。
+sol: <p>$AP=15-10=5$。梯形有一組對邊平行，兩點分別對應兩種平行方式。</p>
+<ul>
+<li><b>$AD\parallel BC$：</b>$\triangle APD\sim\triangle CPB$，$\dfrac{PD}{PB}=\dfrac{AP}{CP}=\dfrac5{10}=\dfrac12$，所以 $PD=\dfrac12BP$。</li>
+<li><b>$CE\parallel AB$：</b>$\triangle CPE\sim\triangle APB$，$\dfrac{PE}{PB}=\dfrac{CP}{AP}=\dfrac{10}5=2$，所以 $PE=2BP$。</li>
+</ul>
+<p>$D$、$E$ 都在 $BP$ 延長線上、$P$ 的外側，所以 $DE=2BP-\dfrac12BP=\dfrac32BP$。</p>
+<p><b>求 $BP$。</b>作 $AH\perp BC$ 於 $H$，設 $BH=x$：$13^2-x^2=15^2-(14-x)^2$，解得 $x=5$，$AH=12$，$HC=9$。再作 $PK\perp BC$ 於 $K$。$PK\parallel AH$，且 $CP:CA=10:15=2:3$，所以
+$$PK=\dfrac23\cdot12=8,\qquad CK=\dfrac23\cdot9=6,\qquad BK=14-6=8.$$
+$BP=\sqrt{8^2+8^2}=8\sqrt2$，因此 $DE=\dfrac32\cdot8\sqrt2=12\sqrt2$。</p>
+ans: $12\sqrt2$
 
 === 33.2.10
-zh: 與 33.2.7 相同的題目：$\triangle ABC$ 中 $AB=50$，$AC=10$，面積 $120$，求四邊形 $FDBG$ 的面積。
-sol: 同 33.2.7。
-ans: $75$（與原書相同）
+zh: $\triangle ABC$ 中 $AB=50$，$AC=10$，面積為 $120$。$D$ 為 $AB$ 中點，$E$ 為 $AC$ 中點，$\angle BAC$ 的角平分線與 $DE$、$BC$ 分別交於 $F$、$G$。求四邊形 $FDBG$ 的面積。
+sol: <p>換一個看法：先求四邊形 $DBCE$，再看角平分線怎麼切它。</p>
+<p>$D,E$ 是中點，所以 $DE\parallel BC$ 且 $\triangle ADE\sim\triangle ABC$，邊長比 $1:2$，$[ADE]=\dfrac14\cdot120=30$，$[DBCE]=120-30=90$。</p>
+<p>由角平分線定理，在 $\triangle ABC$ 中 $BG:GC=50:10=5:1$，在 $\triangle ADE$ 中 $DF:FE=25:5=5:1$。</p>
+<p>梯形 $FDBG$ 與梯形 $ECGF$ 的高相同，兩底都是 $5:1$，所以面積比也是 $5:1$：
+$$[FDBG]=\dfrac56\cdot90=75.$$</p>
+ans: $75$
 
 === 33.2.11
-zh: $\triangle ABC$ 為不等邊三角形，$P$ 在 $BC$ 上使 $AP$ 平分 $\angle BAC$。過 $B$ 且垂直 $AP$ 的直線，與過 $A$ 且平行 $BC$ 的直線交於 $D$。若 $BP=2$，$PC=3$，求 $AD$。（（A）$8$（B）$9$（C）$10$（D）$11$（E）$12$）
-sol: 由 $BP:PC=AB:AC=2:3$，設 $AB=c$，則 $AC=\tfrac32c$。角平分線使過 $B$ 的垂線與 $AC$ 的交點 $X$ 滿足 $AX=AB=c$，故 $XC=\tfrac c2$。由 $\triangle XBC\sim\triangle XDA$（$AD\parallel BC$），$\dfrac{AD}{BC}=\dfrac{XA}{XC}=2$，$AD=2\cdot5=10$。
-ans: (C) $10$（與原書相同）
+zh: $\triangle ABC$ 為不等邊三角形，$P$ 在 $BC$ 上使 $AP$ 平分 $\angle BAC$。過 $B$ 且垂直 $AP$ 的直線，與過 $A$ 且平行 $BC$ 的直線交於 $D$。若 $BP=2$，$PC=3$，求 $AD$。<br>（A）$8$　（B）$9$　（C）$10$　（D）$11$　（E）$12$
+sol: <p>由角平分線定理 $AB:AC=BP:PC=2:3$。設 $AB=2k$，$AC=3k$。</p>
+<p><b>垂直於角平分線的直線會切出等腰三角形。</b>設直線 $BD$ 與 $AC$ 交於 $X$，與 $AP$ 交於 $Y$。$\triangle ABY$ 與 $\triangle AXY$ 有共同邊 $AY$，$\angle BAY=\angle XAY$，且 $Y$ 處都是直角，所以全等，$AX=AB=2k$，$XC=3k-2k=k$。</p>
+<p><b>用平行。</b>$AD\parallel BC$，所以 $\triangle AXD\sim\triangle CXB$：
+$$\dfrac{AD}{CB}=\dfrac{AX}{CX}=\dfrac{2k}k=2.$$
+$BC=2+3=5$，所以 $AD=2\cdot5=10$。</p>
+ans: （C）$10$
 
 === 33.2.12
-zh: 圖中有一個長方形（$4\times8$）與一個邊長 $5$ 的正方形，正方形的三個頂點分別落在長方形的三條不同邊上。求兩者重疊區域的面積。
-sol: 本題依賴圖形，文字無法唯一重建，本人未能獨立核對。
-ans: $155$（依原書；未獨立核對，原書答案的寫法可能需對照圖形）
+zh: 圖中有一個邊長 $4$ 與 $8$ 的長方形和一個邊長 $5$ 的正方形，正方形的三個頂點分別落在長方形的上邊、下邊與右邊上。求同時在正方形與長方形內部的區域（陰影部分）的面積。
+sol: <p>設正方形在上邊、下邊、右邊的頂點依序為 $U$、$V$、$W$，$UV=VW=5$，$\angle UVW=90^\circ$。</p>
+<p><b>第一步：找 $W$ 的高度。</b>從 $U$ 向下邊作垂線，垂足 $H$，$UH=4$，由畢氏定理 $HV=\sqrt{5^2-4^2}=3$。設長方形右下角為 $K$。$\angle UVH+\angle WVK=90^\circ$，所以 $\angle UVH=\angle VWK$，又 $UV=VW$，因此直角三角形 $UHV$ 與 $VKW$ 全等，$KW=HV=3$，$VK=UH=4$。右邊總長 $4$，所以 $W$ 到右上角 $L$ 的距離是 $4-3=1$。</p>
+<p><b>第二步：找超出去的部分。</b>正方形在 $W$ 的另一邊往左上方走，與長方形上邊交於 $T$。超出長方形的是正方形的一塊直角三角形，頂點是 $U$、$T$ 與正方形的第四個頂點 $Z$，其中 $\angle Z=90^\circ$，$UZ=5$。</p>
+<p>$\angle VWT=90^\circ$，所以 $\angle TWL=90^\circ-\angle VWK=\angle WVK$，得 $\triangle WLT\sim\triangle VKW$：
+$$\dfrac{WT}{WL}=\dfrac{VW}{VK}=\dfrac54\quad\Rightarrow\quad WT=\dfrac54.$$
+因此 $TZ=5-\dfrac54=\dfrac{15}4$。</p>
+<p><b>第三步：相減。</b>
+$$\begin{aligned} \text{重疊面積}&=5^2-\dfrac12\cdot5\cdot\dfrac{15}4\\ &=25-\dfrac{75}8=\dfrac{125}8=15\dfrac58 \end{aligned}$$</p>
+ans: $\dfrac{125}8=15\dfrac58$
 
 === 33.2.13
-zh: $ABCD$ 為菱形，$\angle ADC=46^\circ$。$E$ 為 $CD$ 中點，$F$ 為 $BE$ 上一點使 $AF\perp BE$。求 $\angle BFC$。
-sol: 取 $D=(0,0)$、$C=(1,0)$、$A=(\cos46^\circ,\sin46^\circ)$，$B=A+C$，$E=(\tfrac12,0)$。計算 $F$ 為 $A$ 到 $BE$ 的垂足，再求 $\angle BFC$，約為 $113^\circ$。
-ans: $113$（與原書相同）
+zh: $ABCD$ 為菱形，$\angle ADC=46^\circ$。$E$ 為 $CD$ 中點，$F$ 為 $BE$ 上一點使 $AF\perp BE$。求 $\angle BFC$ 的度數。
+sol: <p><b>作輔助線。</b>看到中點 $E$ 和平行線，把 $BE$ 與 $AD$ 延長，交於 $G$。$BC\parallel DG$，所以 $\angle CBE=\angle DGE$；又 $\angle BEC=\angle GED$、$CE=DE$，因此 $\triangle BCE\cong\triangle GDE$，$DG=BC=AD$，$D$ 是 $AG$ 的中點。</p>
+<p><b>找圓。</b>$\angle AFG=90^\circ$，直角三角形斜邊中點到三頂點等距離，所以 $DF=DA=DG$。菱形又給 $DC=DA$。因此 $A,C,F,G$ 都在以 $D$ 為圓心的圓上。</p>
+<p><b>看 $F$ 的位置。</b>$E$ 是半徑 $DC$ 的中點，在圓內；菱形的銳角 $46^\circ$ 使 $DB$ 是較長的對角線，$DB\gt DA$，$B$ 在圓外。所以線段 $BE$ 與圓恰交於一點，就是 $F$，$F$ 在 $B$、$E$ 之間，射線 $FE$ 通過 $G$。$F$ 在射線 $DA$ 與 $DC$ 之間的弧 $AC$ 上，不在 $\angle GDC$ 內。</p>
+<p><b>算角。</b>圓心角 $\angle GDC=180^\circ-46^\circ=134^\circ$，對同一條弧的圓周角
+$$\angle GFC=\dfrac12\cdot134^\circ=67^\circ.$$
+$B,F,G$ 共線，所以 $\angle BFC=180^\circ-67^\circ=113^\circ$。</p>
+ans: $113^\circ$
 
 === 33.2.14
-zh: 矩形 $ABCD$ 中 $AB=6$，$BC=3$。$M$ 在 $AB$ 上使 $\angle AMD=\angle CMD$。求 $\angle AMD$。
-sol: 取 $A=(0,0)$、$B=(6,0)$、$C=(6,3)$、$D=(0,3)$，$M=(m,0)$。由角度條件 $\tan\theta=\dfrac3m$ 並解得 $m=6-3\sqrt3$，故 $\tan\theta=2+\sqrt3$，$\theta=75^\circ$。
-ans: $75$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=6$，$BC=3$。$M$ 在 $AB$ 上使 $\angle AMD=\angle CMD$。求 $\angle AMD$ 的度數。
+sol: <p>$AB\parallel DC$，內錯角相等，$\angle AMD=\angle MDC$。題目又給 $\angle AMD=\angle CMD$，所以 $\angle MDC=\angle CMD$，$\triangle CMD$ 是等腰三角形，$CM=CD=6$。</p>
+<p>在直角三角形 $MBC$ 中，$\angle B=90^\circ$，斜邊 $CM=6$，一股 $BC=3$ 剛好是斜邊的一半，所以這是 $30^\circ$–$60^\circ$–$90^\circ$ 三角形，$BC$ 所對的 $\angle CMB=30^\circ$。</p>
+<p>$A,M,B$ 共線，
+$$\angle AMD+\angle CMD+\angle CMB=180^\circ\quad\Rightarrow\quad 2\angle AMD=150^\circ,$$
+$\angle AMD=75^\circ$。</p>
+ans: $75^\circ$
 
 === 33.2.15
-zh: 一個角畫在等距平行線上（如圖）。陰影區域 $C$ 與 $B$ 的面積比為 $\dfrac{11}5$。求陰影 $D$ 與 $A$ 的面積比。
-sol: 本題依賴圖形，文字無法唯一重建。依原書答案為 $408$。（本條未能獨立核對。）
-ans: $408$（依原書；未獨立核對）
+zh: 一個角畫在一組等距的平行線上，角的頂點落在第一條帶子（相鄰兩平行線之間的區域）內，不在線上。角的內部被平行線切成許多塊，從頂點那一塊開始依序編號，第 $1,3,5,7$ 塊塗上陰影，依序記為 $A,B,C,D$（$A$ 是含頂點的三角形，其餘是梯形）。已知陰影 $C$ 與陰影 $B$ 的面積比為 $\dfrac{11}5$，求陰影 $D$ 與陰影 $A$ 的面積比。
+sol: <p>設相鄰平行線的距離為 $1$，頂點到它右邊第一條平行線的距離為 $x$。那麼頂點到之後各條平行線的距離依序為 $x+1,x+2,x+3,\dots$</p>
+<p><b>用相似三角形表示面積。</b>從頂點到每一條平行線所圍的三角形都互相相似，面積和「頂點到該線距離」的平方成正比。取適當的面積單位，頂點到距離 $h$ 的那條線所圍的面積就是 $h^2$。每一塊梯形是兩個三角形相減：
+$$\begin{aligned} A&=x^2\\ B&=(x+2)^2-(x+1)^2=2x+3\\ C&=(x+4)^2-(x+3)^2=2x+7\\ D&=(x+6)^2-(x+5)^2=2x+11 \end{aligned}$$</p>
+<p><b>代入已知。</b>
+$$\begin{aligned} \dfrac{2x+7}{2x+3}&=\dfrac{11}5\\ 10x+35&=22x+33\\ x&=\dfrac16 \end{aligned}$$</p>
+<p><b>求 $D$ 與 $A$ 的比。</b>
+$$\dfrac DA=\dfrac{2\cdot\frac16+11}{\left(\frac16\right)^2}=\dfrac{34}3\cdot36=408.$$</p>
+ans: $408$
 
 === 33.2.16
-zh: $P$ 為 $\triangle ABC$ 內部一點，由各頂點經過 $P$ 作到對邊的線段，圖中標示 $a,b,c,d$。若 $a+b+c=43$，$d=3$，求 $abc$。
-sol: 本題依賴圖形，文字無法唯一重建。依原書答案為 $441$。（本條未能獨立核對。）
-ans: $441$（依原書；未獨立核對）
+zh: $P$ 為 $\triangle ABC$ 內部一點，從各頂點經過 $P$ 作線段到對邊。如圖，$PA=a$，$PB=b$，$PC=c$，而 $P$ 沿這三條線段到對邊 $BC$、$CA$、$AB$ 的長度都是 $d$。若 $a+b+c=43$，$d=3$，求 $abc$。
+sol: <p><b>關鍵：把長度比換成面積比。</b>設 $AP$ 延長交 $BC$ 於 $X$，則 $PX=d$，$AX=a+d$。$\triangle PBC$ 與 $\triangle ABC$ 有共同底邊 $BC$，高的比等於 $PX:AX$（從 $P$、$A$ 向 $BC$ 作垂線，得到兩個相似的直角三角形），所以
+$$\dfrac{[PBC]}{[ABC]}=\dfrac d{a+d}.$$
+對頂點 $B$、$C$ 做一樣的事，得到 $\dfrac{[PCA]}{[ABC]}=\dfrac d{b+d}$、$\dfrac{[PAB]}{[ABC]}=\dfrac d{c+d}$。</p>
+<p>三個小三角形剛好拼成 $\triangle ABC$，比值加起來是 $1$。代入 $d=3$：
+$$\dfrac3{a+3}+\dfrac3{b+3}+\dfrac3{c+3}=1.$$</p>
+<p><b>化簡。</b>兩邊乘上 $(a+3)(b+3)(c+3)$，並記 $S=a+b+c$、$T=ab+bc+ca$。</p>
+<p>左邊是
+$$3\left[(b+3)(c+3)+(a+3)(c+3)+(a+3)(b+3)\right]=3(T+6S+27)=3T+18S+81,$$
+右邊是 $abc+3T+9S+27$。兩邊的 $3T$ 抵消：
+$$\begin{aligned} abc&=18S+81-9S-27\\ &=9S+54\\ &=9\cdot43+54=441 \end{aligned}$$</p>
+ans: $441$
 
 === 33.2.17
-zh: $\triangle ABC$ 中 $AB=13$，$BC=14$，$CA=15$。相異點 $D,E,F$ 分別在 $BC$、$CA$、$DE$ 上，使 $AD\perp BC$，$DE\perp AC$，$AF\perp BF$。$DF=\dfrac mn$，求 $m+n$。
-sol: 取 $B=(0,0)$、$C=(14,0)$、$A=(5,12)$，則 $D=(5,0)$，$E=\left(\dfrac{269}{25},\dfrac{108}{25}\right)$。$F$ 在以 $AB$ 為直徑的圓上且在 $DE$ 上，解得 $DF=\dfrac{16}5$，$m+n=21$。
-ans: $21$（與原書相同）
+zh: $\triangle ABC$ 中 $AB=13$，$BC=14$，$CA=15$。相異點 $D,E,F$ 分別在線段 $BC$、$CA$、$DE$ 上，使 $AD\perp BC$，$DE\perp AC$，$AF\perp BF$。$DF=\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。
+sol: <p><b>先求基本長度。</b>設 $BD=x$，則 $13^2-x^2=15^2-(14-x)^2$，解得 $x=5$，所以 $BD=5$，$DC=9$，$AD=12$。在直角三角形 $ADC$ 中，$DE$ 是斜邊 $AC$ 上的高：
+$$DE=\dfrac{AD\cdot DC}{AC}=\dfrac{12\cdot9}{15}=\dfrac{36}5,\qquad AE=\dfrac{AD^2}{AC}=\dfrac{144}{15}=\dfrac{48}5.$$</p>
+<p><b>找圓。</b>$\angle ADB=\angle AFB=90^\circ$，所以 $D$、$F$ 都在以 $AB$ 為直徑的圓上，$A,B,D,F$ 是圓內接四邊形，$\angle ABD+\angle AFD=180^\circ$。又 $D,F,E$ 共線，$\angle AFE+\angle AFD=180^\circ$，因此 $\angle AFE=\angle ABD$。</p>
+<p><b>用相似求 $FE$。</b>$\triangle AFE$ 與 $\triangle ABD$ 還各有一個直角（$\angle AEF=\angle ADB=90^\circ$），所以相似：
+$$\dfrac{FE}{AE}=\dfrac{BD}{AD}=\dfrac5{12}\quad\Rightarrow\quad FE=\dfrac5{12}\cdot\dfrac{48}5=4.$$</p>
+<p>$DF=DE-FE=\dfrac{36}5-4=\dfrac{16}5$，$m+n=16+5=21$。</p>
+ans: $21$
 
 === 33.2.18
-zh: 邊長 $x$ 的正方形內接於 $3,4,5$ 直角三角形，且一頂點與直角頂點重合；邊長 $y$ 的正方形內接於另一個 $3,4,5$ 直角三角形，且一邊落在斜邊上。求 $\dfrac xy$。
-sol: 第一種情形 $x=\dfrac{3\cdot4}{3+4}=\dfrac{12}7$；第二種情形 $y=\dfrac{5\cdot\frac{12}5}{5+\frac{12}5}=\dfrac{60}{37}$。$\dfrac xy=\dfrac{37}{35}$。
-ans: $\dfrac{37}{35}$（與原書相同）
+zh: 邊長 $x$ 的正方形內接於三邊長 $3,4,5$ 的直角三角形，且正方形的一個頂點與直角頂點重合；邊長 $y$ 的正方形內接於另一個三邊長 $3,4,5$ 的直角三角形，且正方形的一邊落在斜邊上。求 $\dfrac xy$。
+sol: <p><b>求 $x$。</b>第一個圖中，正方形上方剩下的小三角形 $CDE$ 與整個三角形 $CAB$ 相似，其中 $AC=3$，$AB=4$，$DE=x$，$CD=3-x$：
+$$\begin{aligned} \dfrac{3-x}x&=\dfrac34\\ 12-4x&=3x\\ x&=\dfrac{12}7 \end{aligned}$$</p>
+<p><b>求 $y$。</b>第二個圖中，斜邊 $B'C'$ 被正方形分成三段：$B'R$、$RS$、$SC'$，中間 $RS=y$。</p>
+<ul>
+<li>$\triangle QRB'$ 在 $R$ 為直角，且和原三角形共用 $\angle B'$，所以相似，$\dfrac{B'R}{RQ}=\dfrac{A'B'}{A'C'}=\dfrac43$，$B'R=\dfrac43y$。</li>
+<li>$\triangle TSC'$ 在 $S$ 為直角，且和原三角形共用 $\angle C'$，所以相似，$\dfrac{SC'}{ST}=\dfrac{A'C'}{A'B'}=\dfrac34$，$SC'=\dfrac34y$。</li>
+</ul>
+<p>三段加起來是 $5$：
+$$\begin{aligned} \dfrac43y+y+\dfrac34y&=5\\ \dfrac{37}{12}y&=5\\ y&=\dfrac{60}{37} \end{aligned}$$</p>
+<p>$\dfrac xy=\dfrac{12}7\cdot\dfrac{37}{60}=\dfrac{37}{35}$。</p>
+ans: $\dfrac{37}{35}$
 
 === 33.2.19
-zh: 梯形 $ABCD$ 中 $AB=92$，$BC=50$，$CD=19$，$AD=70$，且 $AB\parallel CD$。圓心 $P$ 在 $AB$ 上的圓與 $BC$、$AD$ 都相切。$AP=\dfrac mn$，求 $m+n$。
-sol: $P$ 到 $AD$ 與 $BC$ 的距離相等：$\dfrac{AP}{70}=\dfrac{92-AP}{50}$，解得 $AP=\dfrac{161}{3}$，故 $m+n=164$。
-ans: $164$（與原書相同）
+zh: 梯形 $ABCD$ 中 $AB=92$，$BC=50$，$CD=19$，$AD=70$，且 $AB\parallel CD$。圓心 $P$ 在 $AB$ 上的圓與 $BC$、$AD$ 都相切。$AP=\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。
+sol: <p><b>補成三角形。</b>$AB\gt CD$，把 $AD$、$BC$ 延長，交於 $X$。</p>
+<p>圓與 $AD$、$BC$ 都相切，圓心 $P$ 到這兩條直線的距離相等，且 $P$ 在 $\angle AXB$ 內，所以 $XP$ 平分 $\angle AXB$。由角平分線定理
+$$\dfrac{AP}{PB}=\dfrac{XA}{XB}.$$</p>
+<p><b>換成已知的邊。</b>$DC\parallel AB$，所以 $\dfrac{AD}{XA}=\dfrac{BC}{XB}$，也就是 $\dfrac{XA}{XB}=\dfrac{AD}{BC}=\dfrac{70}{50}=\dfrac75$。</p>
+<p>因此 $AP:PB=7:5$，而 $AP+PB=92$：
+$$AP=\dfrac7{12}\cdot92=\dfrac{161}3.$$
+$161=7\cdot23$ 與 $3$ 互質，$m+n=161+3=164$。（$CD=19$ 用不到，只保證圖形存在。）</p>
+ans: $164$
 
 === 33.2.20
-zh: 梯形 $ABCD$ 中，腰 $BC$ 垂直於底 $AB$ 與 $CD$，對角線 $AC\perp BD$。已知 $AB=\sqrt{11}$，$AD=\sqrt{1001}$，求 $BC^2$。
-sol: 取 $B=(0,0)$、$A=(\sqrt{11},0)$、$C=(0,h)$、$D=(d,h)$。由 $AC\perp BD$ 得 $d=\dfrac{h^2}{\sqrt{11}}$。由 $AD^2=1001$ 得 $h^2=110$。
-ans: $110$（與原書相同）
+zh: 梯形 $ABCD$ 中，腰 $BC$ 垂直於兩底 $AB$ 與 $CD$，對角線 $AC\perp BD$。已知 $AB=\sqrt{11}$，$AD=\sqrt{1001}$，求 $BC^2$。
+sol: <p>設 $BC=x$，$CD=y$。</p>
+<p><b>用對角線垂直找相似。</b>$\angle ABC=90^\circ$，所以 $\angle BAC=90^\circ-\angle ACB$；$AC\perp BD$，在 $BD$ 與 $AC$ 交點和 $B,C$ 構成的直角三角形中，$\angle DBC=90^\circ-\angle ACB$。因此 $\angle BAC=\angle CBD$，再加上 $\angle ABC=\angle BCD=90^\circ$，得 $\triangle ABC\sim\triangle BCD$：
+$$\dfrac{AB}{BC}=\dfrac{BC}{CD}\quad\Rightarrow\quad x^2=\sqrt{11}\,y.$$</p>
+<p><b>用畢氏定理。</b>從 $A$ 向 $CD$ 作垂線，垂足 $H$，則 $AH=x$，$HD=y-\sqrt{11}$（取絕對值也可以，平方後相同）：
+$$x^2+(y-\sqrt{11})^2=1001.$$</p>
+<p><b>聯立。</b>因為 $x^2=\sqrt{11}\,y$，令 $y=k\sqrt{11}$，則 $x^2=11k$：
+$$\begin{aligned} 11k+11(k-1)^2&=1001\\ k+(k-1)^2&=91\\ k^2-k-90&=0\\ (k-10)(k+9)&=0 \end{aligned}$$
+$k\gt0$，所以 $k=10$，$BC^2=x^2=110$。</p>
+ans: $110$
 
 === 33.2.21
-zh: 與 33.2.17 相同的題目（$AB=13$，$BC=14$，$CA=15$，求 $DF=\dfrac mn$ 的 $m+n$），選項為 （A）$18$（B）$21$（C）$24$（D）$27$（E）$30$。
-sol: 同 33.2.17，$m+n=21$。
-ans: (B) $21$（與原書相同）
+zh: $\triangle ABC$ 中 $AB=13$，$BC=14$，$CA=15$。相異點 $D,E,F$ 分別在線段 $BC$、$CA$、$DE$ 上，使 $AD\perp BC$，$DE\perp AC$，$AF\perp BF$。線段 $DF$ 的長可寫成 $\dfrac mn$，$m,n$ 為互質正整數。求 $m+n$。<br>（A）$18$　（B）$21$　（C）$24$　（D）$27$　（E）$30$
+sol: <p>由三邊 $13,14,15$ 可算出 $BD=5$、$DC=9$、$AD=12$（檢查：$5^2+12^2=13^2$，$9^2+12^2=15^2$）。以下只在 $DE$ 上用畢氏定理列方程式。</p>
+<p>$DE$ 是直角三角形 $ADC$ 斜邊上的高，$DE=\dfrac{12\cdot9}{15}=\dfrac{36}5$，$AE=\dfrac{12^2}{15}=\dfrac{48}5$，$EC=\dfrac{9^2}{15}=\dfrac{27}5$。</p>
+<p>設 $DF=t$。</p>
+<ul>
+<li>$\triangle AEF$ 在 $E$ 為直角：$AF^2=\left(\dfrac{48}5\right)^2+\left(\dfrac{36}5-t\right)^2=144-\dfrac{72}5t+t^2$。</li>
+<li>求 $BF$：從 $B$ 作直線 $DE$ 的垂線，垂足 $K$（在 $ED$ 往 $D$ 外延長處）。$BK\parallel AC$，$\triangle DBK\sim\triangle DCE$，比為 $5:9$，所以 $BK=\dfrac59\cdot\dfrac{27}5=3$，$DK=\dfrac59\cdot\dfrac{36}5=4$。於是 $BF^2=3^2+(4+t)^2=25+8t+t^2$。</li>
+</ul>
+<p>$AF\perp BF$，所以 $AF^2+BF^2=AB^2=169$：
+$$\begin{aligned} 144-\dfrac{72}5t+t^2+25+8t+t^2&=169\\ 2t^2-\dfrac{32}5t&=0\\ t\left(t-\dfrac{16}5\right)&=0 \end{aligned}$$
+$t=0$ 代表 $F$ 與 $D$ 重合，不合題意，所以 $DF=\dfrac{16}5$，$m+n=21$。</p>
+ans: （B）$21$
 
 === 33.2.22
-zh: 菱形 $PQRS$ 內接於矩形 $ABCD$，$P,Q,R,S$ 分別為 $AB,BC,CD,DA$ 上的內點。已知 $PB=15$，$BQ=20$，$PR=30$，$QS=40$。矩形周長 $=\dfrac mn$（既約），求 $m+n$。
-sol: 取 $B=(0,0)$、$P=(0,15)$、$Q=(20,0)$，菱形中心 $O=(x,y)$ 滿足 $OP=15$、$OQ=20$、$OP\perp OQ$，解得 $O=\left(\dfrac{72}5,\dfrac{96}5\right)$。由 $R=2O-P$、$S=2O-Q$ 得矩形寬 $28.8$、高 $38.4$，周長 $=2(28.8+38.4)=\dfrac{672}5$，$m+n=677$。
-ans: $677$（與原書相同）
+zh: 菱形 $PQRS$ 內接於矩形 $ABCD$，$P,Q,R,S$ 分別為 $AB,BC,CD,DA$ 上的內點。已知 $PB=15$，$BQ=20$，$PR=30$，$QS=40$。矩形 $ABCD$ 的周長為 $\dfrac mn$（最簡分數），求 $m+n$。
+sol: <p>設菱形兩對角線交於 $O$。菱形的對角線互相垂直平分，所以 $PO=15$，$QO=20$，$\angle POQ=90^\circ$。</p>
+<p><b>$O$ 也是矩形的中心。</b>$O$ 是 $PR$ 的中點，$P$ 在 $AB$ 上、$R$ 在 $CD$ 上，所以 $O$ 到 $AB$、$CD$ 等距離；$O$ 又是 $QS$ 的中點，所以到 $BC$、$DA$ 也等距離。因此
+$$AB=2\cdot(O\text{ 到 }BC\text{ 的距離}),\qquad BC=2\cdot(O\text{ 到 }AB\text{ 的距離}).$$</p>
+<p><b>求 $BO$。</b>$PB=PO=15$，$QB=QO=20$，所以 $B$、$O$ 對直線 $PQ$ 對稱，$BO\perp PQ$ 且 $PQ$ 平分 $BO$。$PQ=\sqrt{15^2+20^2}=25$，直角三角形 $PBQ$ 斜邊上的高是 $\dfrac{15\cdot20}{25}=12$，所以 $BO=24$。</p>
+<p><b>求兩個距離。</b>設 $O$ 到 $AB$ 的垂足為 $H$。$BO\perp PQ$，所以 $\angle OBH=90^\circ-\angle BPQ=\angle PQB$，直角三角形 $BHO$ 與 $QBP$ 相似，後者三邊為 $20,15,25$：
+$$\begin{aligned} BH&=24\cdot\dfrac{20}{25}=\dfrac{96}5\\ OH&=24\cdot\dfrac{15}{25}=\dfrac{72}5 \end{aligned}$$
+$BH$ 就是 $O$ 到 $BC$ 的距離。</p>
+<p>所以 $AB=\dfrac{192}5$，$BC=\dfrac{144}5$，周長為
+$$2\left(\dfrac{192}5+\dfrac{144}5\right)=\dfrac{672}5.$$
+$m+n=672+5=677$。</p>
+ans: $677$
 
 === 33.2.23
 zh: 直角三角形 $ACE$ 中 $AC=12$，$CE=16$，$EA=20$。$B,D,F$ 分別在 $AC,CE,EA$ 上，使 $AB=3$，$CD=4$，$EF=5$。求 $\triangle DBF$ 與 $\triangle ACE$ 的面積比。
-sol: 取 $C=(0,0)$、$A=(12,0)$、$E=(0,16)$，則 $B=(9,0)$、$D=(0,4)$、$F=(3,12)$。$[DBF]=\dfrac12|72+12|=42$，$[ACE]=96$，比為 $\dfrac7{16}$。
-ans: $\dfrac7{16}$（與原書相同）
+sol: <p>直接求 $\triangle DBF$ 不方便，改求三個角落的三角形再扣掉。</p>
+<p><b>工具：</b>兩個三角形若共用一個角，面積比等於夾這個角的兩邊乘積之比（先只改變一邊，高不變、面積和底成正比；再改變另一邊，也是如此）。</p>
+<p>注意 $AB,CD,EF$ 都是所在邊的 $\dfrac14$，所以每個角落都是「$\dfrac14$ 乘 $\dfrac34$」：
+$$\begin{aligned} \dfrac{[ABF]}{[ACE]}&=\dfrac{AB}{AC}\cdot\dfrac{AF}{AE}=\dfrac3{12}\cdot\dfrac{15}{20}=\dfrac3{16}\\ \dfrac{[CDB]}{[ACE]}&=\dfrac{CD}{CE}\cdot\dfrac{CB}{CA}=\dfrac4{16}\cdot\dfrac9{12}=\dfrac3{16}\\ \dfrac{[EFD]}{[ACE]}&=\dfrac{EF}{EA}\cdot\dfrac{ED}{EC}=\dfrac5{20}\cdot\dfrac{12}{16}=\dfrac3{16} \end{aligned}$$</p>
+<p>剩下的 $\triangle DBF$ 佔 $1-3\cdot\dfrac3{16}=\dfrac7{16}$。</p>
+ans: $\dfrac7{16}$
 
 === 33.2.24
 zh: 矩形 $ABCD$ 中 $AB=3$，$BC=4$。$E$ 為從 $B$ 到對角線 $AC$ 的垂足。求 $\triangle AED$ 的面積。
-sol: 取 $A=(0,0)$、$B=(3,0)$、$C=(3,4)$、$D=(0,4)$，$E=\left(\dfrac{27}{25},\dfrac{36}{25}\right)$。$[AED]=\dfrac12\cdot4\cdot\dfrac{27}{25}=\dfrac{54}{25}$。
-ans: $\dfrac{54}{25}$（與原書相同）
+sol: <p>$AC=\sqrt{3^2+4^2}=5$。在直角三角形 $ABC$ 中，$BE$ 是斜邊上的高，所以 $AE\cdot AC=AB^2$，
+$$AE=\dfrac{3^2}5=\dfrac95.$$</p>
+<p>$\triangle AED$ 與 $\triangle ACD$ 的底 $AE$、$AC$ 在同一條直線上，$D$ 到這條直線的高相同，面積比等於底的比：
+$$[AED]=\dfrac{AE}{AC}\cdot[ACD]=\dfrac{9/5}5\cdot\left(\dfrac12\cdot3\cdot4\right)=\dfrac9{25}\cdot6=\dfrac{54}{25}.$$</p>
+ans: $\dfrac{54}{25}$
 
 === 33.2.25
-zh: 矩形 $ABCD$ 中 $AB=1$，$BC=2$，$E,F,G$ 分別為 $BC,CD,AD$ 中點，$H$ 為 $GE$ 中點。求陰影區域面積。
-sol: 本題依賴圖形（陰影區域未以文字標示）。依原書答案為 $\dfrac16$。（本條未能獨立核對。）
-ans: $\dfrac16$（依原書；未獨立核對）
+zh: 矩形 $ABCD$ 中 $AB=1$，$BC=2$，$E,F,G$ 分別為 $BC,CD,AD$ 的中點，$H$ 為 $GE$ 的中點。如圖，陰影區域是由線段 $AF$、$BF$、$DH$、$CH$ 圍成的四邊形（$H$、$F$ 為其中兩個頂點）。求陰影區域的面積。
+sol: <p>設 $AF$ 與 $DH$ 交於 $X$，$BF$ 與 $CH$ 交於 $Y$，陰影是四邊形 $HXFY$，圖形對直線 $HF$ 左右對稱。</p>
+<p>$H$、$F$ 分別是 $GE$、$DC$ 的中點，所以 $HF\parallel AD$，$HF=GD=1$，且 $HF$ 與 $AD$ 相距 $\dfrac12$。</p>
+<p><b>用相似求 $X$ 到 $HF$ 的距離。</b>$AD\parallel HF$，$\triangle XAD\sim\triangle XFH$，邊長比 $AD:FH=2:1$，所以 $X$ 到 $AD$ 與到 $HF$ 的距離比也是 $2:1$。兩距離的和是 $\dfrac12$，因此 $X$ 到 $HF$ 的距離為 $\dfrac13\cdot\dfrac12=\dfrac16$。</p>
+<p>$[HXF]=\dfrac12\cdot1\cdot\dfrac16=\dfrac1{12}$。由對稱，$[HYF]$ 也是 $\dfrac1{12}$，陰影面積為 $\dfrac1{12}+\dfrac1{12}=\dfrac16$。</p>
+ans: $\dfrac16$
 
 === 33.2.26
-zh: 與 33.2.14 相同：矩形 $ABCD$ 中 $AB=6$，$BC=3$，$M$ 在 $AB$ 上使 $\angle AMD=\angle CMD$，求 $\angle AMD$。
-sol: 同 33.2.14，$\angle AMD=75^\circ$。
-ans: $75$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=6$，$BC=3$。在邊 $AB$ 上取一點 $M$，使 $\angle AMD=\angle CMD$。求 $\angle AMD$ 的度數。
+sol: <p>設 $\angle AMD=\angle CMD=\theta$。$MD$ 是 $\angle AMC$ 的角平分線，所以 $D$ 到 $MA$、$MC$ 兩邊的距離相等。</p>
+<p>$D$ 到直線 $AB$ 的距離是 $DA=3$，所以 $D$ 到 $MC$ 的距離 $DK$ 也是 $3$（$K$ 為垂足）。</p>
+<p>在直角三角形 $DKC$ 中，斜邊 $DC=6$，股 $DK=3$ 是斜邊的一半，所以 $\angle DCK=30^\circ$，也就是 $\angle DCM=30^\circ$。</p>
+<p>$AB\parallel DC$，同側內角互補：$\angle AMC+\angle DCM=180^\circ$，即 $2\theta+30^\circ=180^\circ$，$\theta=75^\circ$。</p>
+ans: $75^\circ$
 
 === 33.2.27
-zh: 矩形 $ABCD$ 中 $AB=8$，$BC=6$。$M$ 為對角線 $AC$ 中點，$E$ 在 $AB$ 上使 $ME\perp AC$。求 $\triangle AME$ 的面積。
-sol: 取 $A=(0,0)$、$B=(8,0)$、$C=(8,6)$，$M=(4,3)$。過 $M$ 垂直 $AC$ 的直線與 $AB$ 交於 $E=(\tfrac{25}4,0)$。$[AME]=\dfrac12\cdot\dfrac{25}4\cdot3=\dfrac{75}8$。
-ans: $\dfrac{75}8$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=8$，$BC=6$。$M$ 為對角線 $AC$ 的中點，$E$ 在 $AB$ 上使 $ME\perp AC$。求 $\triangle AME$ 的面積。
+sol: <p>$AC=\sqrt{8^2+6^2}=10$，所以 $AM=5$。</p>
+<p>$\triangle AME$ 與 $\triangle ABC$ 共用 $\angle A$，且 $\angle AME=\angle ABC=90^\circ$，所以相似，$A,M,E$ 分別對應 $A,B,C$：
+$$\dfrac{ME}{AM}=\dfrac{BC}{AB}=\dfrac68=\dfrac34\quad\Rightarrow\quad ME=\dfrac34\cdot5=\dfrac{15}4.$$</p>
+<p>$[AME]=\dfrac12\cdot AM\cdot ME=\dfrac12\cdot5\cdot\dfrac{15}4=\dfrac{75}8$。</p>
+ans: $\dfrac{75}8$
 
 === 33.2.28
-zh: 矩形 $ABCD$ 中 $AB=4$，$BC=3$。過 $B$ 作 $EF\perp DB$，且 $A,C$ 分別在 $DE,DF$ 上。求 $EF$。
-sol: 取 $A=(0,0)$、$B=(4,0)$、$C=(4,3)$、$D=(0,3)$。$E=\left(0,-\dfrac{16}3\right)$，$F=\left(\dfrac{25}4,3\right)$，$EF=\dfrac{125}{12}$。
-ans: $\dfrac{125}{12}$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=4$，$BC=3$。過 $B$ 作線段 $EF\perp DB$，使 $A$、$C$ 分別在 $DE$、$DF$ 上。求 $EF$。
+sol: <p>$DB=\sqrt{4^2+3^2}=5$。因為 $\angle EDF=\angle ADC=90^\circ$，$DB$ 是直角三角形 $DEF$ 斜邊上的高，分別求 $EB$ 與 $BF$。</p>
+<p><b>求 $EB$。</b>$\triangle DBE$ 與 $\triangle DAB$ 共用 $\angle D$ 處的角 $\angle ADB$，且 $\angle DBE=\angle DAB=90^\circ$，所以相似：
+$$\dfrac{EB}{DB}=\dfrac{BA}{DA}=\dfrac43\quad\Rightarrow\quad EB=\dfrac43\cdot5=\dfrac{20}3.$$</p>
+<p><b>求 $BF$。</b>$\triangle DBF$ 與 $\triangle DCB$ 共用 $\angle BDC$，且 $\angle DBF=\angle DCB=90^\circ$，所以相似：
+$$\dfrac{BF}{DB}=\dfrac{CB}{DC}=\dfrac34\quad\Rightarrow\quad BF=\dfrac34\cdot5=\dfrac{15}4.$$</p>
+<p>$EF=\dfrac{20}3+\dfrac{15}4=\dfrac{80+45}{12}=\dfrac{125}{12}$。</p>
+ans: $\dfrac{125}{12}$
 
 === 33.2.29
 zh: 矩形 $ABCD$ 中 $AB=5$，$BC=3$。$F,G$ 在 $CD$ 上，$DF=1$，$GC=2$。直線 $AF$ 與 $BG$ 交於 $E$。求 $\triangle AEB$ 的面積。
-sol: 取 $A=(0,0)$、$B=(5,0)$、$D=(0,3)$、$C=(5,3)$，則 $F=(1,3)$、$G=(3,3)$，解得 $E=\left(\dfrac53,5\right)$。$[AEB]=\dfrac12\cdot5\cdot5=\dfrac{25}2$。
-ans: $\dfrac{25}{2}$（與原書相同）
+sol: <p>$FG=5-1-2=2$。$FG\parallel AB$，所以 $\triangle EFG\sim\triangle EAB$，邊長比 $FG:AB=2:5$，高的比也是 $2:5$。</p>
+<p>設 $E$ 到 $AB$ 的距離為 $h$。$CD$ 與 $AB$ 相距 $3$，所以 $E$ 到 $FG$ 的距離為 $h-3$：
+$$\begin{aligned} \dfrac{h-3}h&=\dfrac25\\ 5h-15&=2h\\ h&=5 \end{aligned}$$</p>
+<p>$[AEB]=\dfrac12\cdot5\cdot5=\dfrac{25}2$。</p>
+ans: $\dfrac{25}{2}$
 
 === 33.2.30
-zh: 矩形 $ABCD$ 中 $AB=8$，$BC=9$。$H$ 在 $BC$ 上使 $BH=6$，$E$ 在 $AD$ 上使 $DE=4$，直線 $EC$ 與 $AH$ 交於 $G$，$F$ 在直線 $AD$ 上使 $GF\perp AF$。求 $GF$。
-sol: 取 $A=(0,0)$、$B=(8,0)$、$C=(8,9)$、$D=(0,9)$，則 $H=(8,6)$、$E=(0,5)$。解得 $G=(20,15)$，$F=(0,15)$，$GF=20$。
-ans: $20$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=8$，$BC=9$。$H$ 在 $BC$ 上使 $BH=6$，$E$ 在 $AD$ 上使 $DE=4$，直線 $EC$ 與直線 $AH$ 交於 $G$，$F$ 在直線 $AD$ 上使 $GF\perp AF$。求 $GF$。
+sol: <p>$HC=9-6=3$，$EA=9-4=5$。$HC$ 與 $AE$ 分別在平行線 $BC$、$AD$ 上，所以 $\triangle GHC\sim\triangle GAE$，邊長比 $HC:AE=3:5$。</p>
+<p>設 $GF=h$，它就是 $G$ 到 $AD$ 的距離。$BC$ 與 $AD$ 相距 $AB=8$，而 $HC\lt AE$，所以 $G$ 在 $BC$ 的那一側，$G$ 到 $BC$ 的距離是 $h-8$。相似三角形高的比也是 $3:5$：
+$$\begin{aligned} \dfrac{h-8}h&=\dfrac35\\ 5h-40&=3h\\ h&=20 \end{aligned}$$</p>
+<p>所以 $GF=20$。</p>
+ans: $20$
 
 === 33.2.31
-zh: 正方形 $ABCD$ 邊長為 $1$，$E,F$ 分別在 $BC,CD$ 上，使 $\triangle AEF$ 為正三角形。另一個以 $B$ 為頂點、邊平行於 $ABCD$ 的小正方形，其一頂點在 $AE$ 上。小正方形邊長可寫為 $\dfrac{a-\sqrt b}{c}$，求 $a+b+c$。
-sol: 由 $AE=AF$ 與 $EF=AE$ 得 $t=2-\sqrt3$（$E=(1,t)$）。小正方形為 $[1-s,1]\times[0,s]$，其左上頂點 $(1-s,s)$ 在直線 $AE$ 上，$s=\dfrac{2-\sqrt3}{3-\sqrt3}=\dfrac{3-\sqrt3}{6}$。$a+b+c=3+3+6=12$。
-ans: $12$（與原書相同）
+zh: 正方形 $ABCD$ 邊長為 $1$，$E,F$ 分別在 $BC,CD$ 上，使 $\triangle AEF$ 為正三角形。另一個以 $B$ 為頂點的小正方形，各邊平行於 $ABCD$ 的邊，且有一頂點在 $AE$ 上。小正方形的邊長可寫為 $\dfrac{a-\sqrt b}{c}$，其中 $a,b,c$ 為正整數，$b$ 不被任何質數的平方整除。求 $a+b+c$。
+sol: <p><b>第一步：求 $BE$。</b>直角三角形 $ABE$ 與 $ADF$ 中，$AB=AD$、斜邊 $AE=AF$，所以全等，$BE=DF$。設 $BE=t$，則 $CE=CF=1-t$。由 $AE^2=EF^2$：
+$$\begin{aligned} 1+t^2&=2(1-t)^2\\ t^2-4t+1&=0\\ t&=2\pm\sqrt3 \end{aligned}$$
+$t\lt1$，所以 $BE=2-\sqrt3$。</p>
+<p><b>第二步：求小正方形邊長。</b>設邊長為 $s$，小正方形在 $AB$ 上的頂點為 $A'$，在 $AE$ 上的頂點為 $D'$。$A'D'\parallel BE$，所以 $\triangle AA'D'\sim\triangle ABE$：
+$$\begin{aligned} \dfrac{AA'}{A'D'}&=\dfrac{AB}{BE}\\ \dfrac{1-s}s&=\dfrac1t\\ s&=\dfrac t{1+t}=\dfrac{2-\sqrt3}{3-\sqrt3} \end{aligned}$$</p>
+<p>有理化：
+$$s=\dfrac{(2-\sqrt3)(3+\sqrt3)}{(3-\sqrt3)(3+\sqrt3)}=\dfrac{6+2\sqrt3-3\sqrt3-3}6=\dfrac{3-\sqrt3}6.$$</p>
+<p>$a+b+c=3+3+6=12$。</p>
+ans: $12$
 
 === 33.2.32
 zh: $\triangle ABC$ 中 $M$ 為 $AC$ 中點，$CN$ 為 $\angle ACB$ 的角平分線，$N$ 在 $AB$ 上。$X$ 為中線 $BM$ 與角平分線 $CN$ 的交點。又 $\triangle BXN$ 為正三角形，且 $AC=2$。求 $BX^2$。
-sol: 本題需解含角度與長度的方程組，計算較繁，本人未能在此獨立核對。依原書答案為 $\dfrac{10-6\sqrt2}{7}$。（本條未能獨立核對。）
-ans: $\dfrac{10-6\sqrt2}{7}$（依原書；未獨立核對）
+sol: <p>設 $BX=BN=x$，$BC=a$。$AM=MC=1$。先用角平分線定理把 $AB$、$BM$ 都用 $x,a$ 表示。</p>
+<ul>
+<li>在 $\triangle BCM$ 中，$CX$ 平分 $\angle BCM$，$\dfrac{BX}{XM}=\dfrac{BC}{CM}=a$，所以 $XM=\dfrac xa$，$BM=x+\dfrac xa=\dfrac{x(a+1)}a$。</li>
+<li>在 $\triangle ABC$ 中，$CN$ 平分 $\angle ACB$，$\dfrac{BN}{NA}=\dfrac{BC}{CA}=\dfrac a2$，所以 $NA=\dfrac{2x}a$，$AB=x+\dfrac{2x}a=\dfrac{x(a+2)}a$。</li>
+</ul>
+<p>令 $u=\dfrac xa$，則 $BM=u(a+1)$，$AB=u(a+2)$。</p>
+<p><b>第一式：中線。</b>從 $B$ 向 $AC$ 作垂線，設垂足到 $M$ 的距離為 $p$、垂線長為 $q$，則 $BA^2$、$BC^2$ 是 $(1\pm p)^2+q^2$ 兩個數，相加得 $2+2(p^2+q^2)$，也就是 $AB^2+BC^2=2BM^2+2$。代入：
+$$\begin{aligned} u^2(a+2)^2+a^2&=2u^2(a+1)^2+2\\ a^2-2&=u^2\left[2(a+1)^2-(a+2)^2\right]\\ a^2-2&=u^2(a^2-2) \end{aligned}$$
+所以 $a^2=2$ 或 $u=1$。</p>
+<p>若 $u=1$，則 $x=a$，即 $BX=BC$。但 $\angle BXN=60^\circ$，$N,X,C$ 共線，所以 $\angle BXC=120^\circ$，$BC$ 是 $\triangle BXC$ 中鈍角的對邊，必須比 $BX$ 長，矛盾。因此 $a=\sqrt2$。</p>
+<p><b>第二式：$60^\circ$ 角。</b>$\angle ABM=\angle NBX=60^\circ$。在 $\triangle ABM$ 中從 $M$ 作 $AB$ 的垂線，垂足 $K$，$BK=\dfrac12BM$，$MK=\dfrac{\sqrt3}2BM$，所以
+$$\begin{aligned} AM^2&=\left(AB-\dfrac12BM\right)^2+\dfrac34BM^2=AB^2-AB\cdot BM+BM^2\\ 1&=u^2\left[(a+2)^2-(a+2)(a+1)+(a+1)^2\right]\\ 1&=u^2(a^2+3a+3) \end{aligned}$$</p>
+<p>代入 $a=\sqrt2$，$u^2=\dfrac1{5+3\sqrt2}$。因為 $x=ua$，
+$$\begin{aligned} BX^2&=a^2u^2=\dfrac2{5+3\sqrt2}\\ &=\dfrac{2(5-3\sqrt2)}{25-18}=\dfrac{10-6\sqrt2}7 \end{aligned}$$</p>
+ans: $\dfrac{10-6\sqrt2}{7}$

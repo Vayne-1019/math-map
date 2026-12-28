@@ -1,122 +1,232 @@
 === intro
 <p>三角學讓幾何問題變成計算：只要知道三角形的兩邊與夾角，就能算出面積與第三邊；正弦定理連結邊與對角的比值，並給出外接圓半徑；餘弦定理則處理任意角。解題時，先在圖形中選出最少的已知量，再決定用哪一個定理，通常比硬算坐標更快。</p>
 <ul>
-<li><b>面積</b>：$\dfrac12ab\sin C$。</li>
-<li><b>正弦定理</b>：$\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$。</li>
-<li><b>餘弦定理</b>：$c^2=a^2+b^2-2ab\cos C$。</li>
-<li><b>已知角的比例</b>：三角形的邊長比等於對角正弦的比。</li>
+<li><b>面積</b>：$\dfrac12ab\sin C$，其中 $C$ 是 $a,b$ 兩邊的夾角。</li>
+<li><b>正弦定理</b>：$\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$，其中 $R$ 是外接圓半徑。</li>
+<li><b>餘弦定理</b>：$c^2=a^2+b^2-2ab\cos C$。$C=90^\circ$ 時就是畢氏定理。</li>
+<li><b>邊長比</b>：由正弦定理，$a:b:c=\sin A:\sin B:\sin C$。</li>
+<li><b>互補的兩個角</b>：$\sin(180^\circ-\theta)=\sin\theta$，$\cos(180^\circ-\theta)=-\cos\theta$。例如 $\sin120^\circ=\dfrac{\sqrt3}2$，$\cos120^\circ=-\dfrac12$。</li>
 </ul>
 
 === 44.1.1 | 用三角求面積
 zh: 三角形兩邊分別為 $a,b$，其夾角為 $C$，則面積為 $\dfrac12ab\sin C$。
+sol: 以 $a$ 為底，從另一端作高，高是 $b\sin C$，所以面積是 $\dfrac12\cdot a\cdot b\sin C$。$C$ 是鈍角時，垂足落在底邊的延長線上，高是 $b\sin(180^\circ-C)$，仍等於 $b\sin C$。
 
 === 44.2.1 | 正弦定理
-zh: 三角形三邊 $a,b,c$ 依序對應角 $A,B,C$，則 $\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$，其中 $R$ 為外接圓半徑。
+zh: 三角形三邊 $a,b,c$ 的對角依序為 $A,B,C$，則 $\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$，其中 $R$ 為外接圓半徑。
+sol: 設 $a=BC$。若 $A$ 是直角，$BC$ 就是外接圓的直徑，$a=2R=2R\sin90^\circ$。若 $A$ 不是直角，作直徑 $BD$，則 $\angle BCD=90^\circ$，而 $\angle BDC$ 與 $\angle A$ 對同一條弦，兩角相等或互補，正弦值相同，所以 $a=2R\sin A$。另外兩邊用一樣的作法。
 
 === 44.3.1 | 餘弦定理
-zh: 三角形兩邊 $a,b$ 的夾角為 $C$，則 $c^2=a^2+b^2-2ab\cos C$。
+zh: 三角形兩邊 $a,b$ 的夾角為 $C$，對邊為 $c$，則 $c^2=a^2+b^2-2ab\cos C$。
+sol: 把 $C$ 放在原點，$a$ 放在 $x$ 軸上，則兩個端點是 $(a,0)$ 與 $(b\cos C,b\sin C)$，距離平方為 $(a-b\cos C)^2+b^2\sin^2C=a^2-2ab\cos C+b^2(\cos^2C+\sin^2C)=a^2+b^2-2ab\cos C$。
 
 === 44.1
 zh: 在 $\triangle PQR$ 中 $PR=15$，$QR=20$，$PQ=25$。$A,B$ 在 $PQ$ 上，$C,D$ 在 $QR$ 上，$E,F$ 在 $PR$ 上，使 $PA=QB=QC=RD=RE=PF=5$。求六邊形 $ABCDEF$ 的面積。
-sol: $\angle R=90^\circ$（$15^2+20^2=25^2$），$[PQR]=150$。三個被切去的角三角形：在 $P$ 處 $\tfrac12\cdot5\cdot5\cdot\sin P=\tfrac12\cdot25\cdot\tfrac45=10$；在 $Q$ 處 $\tfrac12\cdot25\cdot\tfrac35=\tfrac{15}2$；在 $R$ 處 $\tfrac12\cdot25=\tfrac{25}2$。合計 $30$，六邊形面積為 $150-30=120$。
-ans: $120$（與原書相同）
+sol: <p>六邊形是大三角形切掉三個角剩下的部分，所以算出大三角形，再減去三個小三角形。</p>
+<p><b>大三角形。</b>$15^2+20^2=625=25^2$，所以 $\angle R=90^\circ$，面積是 $\dfrac12\cdot15\cdot20=150$。</p>
+<p><b>三個角。</b>每個小三角形都有兩邊是 $5$，夾角分別是 $\angle P,\angle Q,\angle R$。在直角三角形 $PQR$ 中，$\sin P=\dfrac{QR}{PQ}=\dfrac45$，$\sin Q=\dfrac{PR}{PQ}=\dfrac35$，$\sin R=1$。三塊面積的和是</p>
+$$\begin{aligned} \dfrac12\cdot5\cdot5\cdot\left(\dfrac45+\dfrac35+1\right)&=\dfrac{25}2\cdot\dfrac{12}5\\ &=30 \end{aligned}$$
+<p>所以六邊形面積為 $150-30=120$。</p>
+ans: $120$
 
 === 44.2
-zh: 直角三角形 $ABC$ 在 $B$ 為直角。三角形內有一點 $P$，使 $PA=10$，$PB=6$，且 $\angle APB=\angle BPC=\angle CPA$。求 $PC$。
-sol: 三個角都是 $120^\circ$。令 $PC=x$，由餘弦定理 $AB^2=100+36+60=196$，$AB=14$，$BC^2=36+x^2+6x$，$AC^2=100+x^2+10x$。由 $AB^2+BC^2=AC^2$ 得 $232+6x=100+10x$，$x=33$。
-ans: $33$（與原書相同）
+zh: 直角三角形 $ABC$ 中 $\angle B=90^\circ$。三角形內有一點 $P$，使 $PA=10$，$PB=6$，且 $\angle APB=\angle BPC=\angle CPA$。求 $PC$。
+sol: <p>$P$ 周圍的三個角相等，合起來是 $360^\circ$，所以都是 $120^\circ$。設 $PC=x$。因為 $\cos120^\circ=-\dfrac12$，餘弦定理中的 $-2ab\cos120^\circ$ 就是 $+ab$。分別在 $\triangle APB$、$\triangle BPC$、$\triangle CPA$ 使用：</p>
+$$\begin{aligned} AB^2&=10^2+6^2+10\cdot6=196\\ BC^2&=6^2+x^2+6x\\ AC^2&=10^2+x^2+10x \end{aligned}$$
+<p>$\angle B=90^\circ$，所以 $AB^2+BC^2=AC^2$。$x^2$ 會消掉：</p>
+$$\begin{aligned} 196+36+x^2+6x&=100+x^2+10x\\ 132&=4x\\ x&=33 \end{aligned}$$
+<p>所以 $PC=33$。</p>
+ans: $33$
 
 === 44.3
-zh: 與 38.4.23 相同：三圓 $\omega_1,\omega_2,\omega_3$ 半徑皆為 $4$，兩兩外切。$P_1,P_2,P_3$ 分別在三圓上，使 $P_1P_2=P_2P_3=P_3P_1$，且 $P_iP_{i+1}$ 與 $\omega_i$ 相切（$P_4=P_1$）。$\triangle P_1P_2P_3$ 面積可寫為 $\sqrt a+\sqrt b$，求 $a+b$。
-sol: 同 38.4.23，答案 $552$。（本人未能在此獨立重算。）
-ans: $552$（依原書 38.4.23 之答案；未獨立核對）
+zh: 三圓 $\omega_1,\omega_2,\omega_3$ 的半徑都是 $4$，兩兩外切。點 $P_1,P_2,P_3$ 分別在 $\omega_1,\omega_2,\omega_3$ 上，使 $P_1P_2=P_2P_3=P_3P_1$，且對 $i=1,2,3$，直線 $P_iP_{i+1}$ 與 $\omega_i$ 相切（$P_4=P_1$），位置如圖。$\triangle P_1P_2P_3$ 的面積可寫為 $\sqrt a+\sqrt b$，其中 $a,b$ 是正整數。求 $a+b$。
+sol: <p>設圓心依序是 $O_1,O_2,O_3$，正三角形 $P_1P_2P_3$ 的邊長是 $s$。只要用 $s$ 表示兩個圓心的位置，再利用「外切的兩圓，圓心距離是 $4+4=8$」，就能求出 $s$。</p>
+<p><b>取坐標。</b>把 $P_3$ 放在原點，$P_1$ 放在 $(s,0)$，讓 $P_2$ 在 $x$ 軸下方。</p>
+<ul>
+<li>直線 $P_3P_1$ 在 $P_3$ 與 $\omega_3$ 相切，所以半徑 $O_3P_3$ 垂直 $P_3P_1$。由圖，$O_3$ 和 $P_2$ 在 $P_3P_1$ 的同一側，所以 $O_3=(0,-4)$。</li>
+<li>直線 $P_1P_2$ 在 $P_1$ 與 $\omega_1$ 相切，所以 $\angle O_1P_1P_2=90^\circ$。又 $\angle P_3P_1P_2=60^\circ$，由圖，射線 $P_1P_3$ 在這個直角的內部，所以 $\angle O_1P_1P_3=90^\circ-60^\circ=30^\circ$，且 $O_1$ 在 $x$ 軸上方。$O_1P_1=4$，所以從 $P_1$ 往左走 $4\cos30^\circ=2\sqrt3$、往上走 $4\sin30^\circ=2$，得 $O_1=(s-2\sqrt3,\,2)$。</li>
+</ul>
+<p><b>列式。</b>由 $O_1O_3=8$：</p>
+$$\begin{aligned} (s-2\sqrt3)^2+6^2&=8^2\\ (s-2\sqrt3)^2&=28\\ s&=2\sqrt3+2\sqrt7 \end{aligned}$$
+<p>（取負號會得到 $s\lt0$，不合。）</p>
+<p><b>面積。</b></p>
+$$\begin{aligned} \dfrac{\sqrt3}4s^2&=\dfrac{\sqrt3}4\left(12+28+8\sqrt{21}\right)\\ &=10\sqrt3+2\sqrt{63}\\ &=\sqrt{300}+\sqrt{252} \end{aligned}$$
+<p>所以 $a+b=300+252=552$。</p>
+ans: $552$
 
 === 44.4.1
-zh: 與 32.3.1 相同：正三角形 $ABC$ 延長各邊，使 $BB'=3AB$ 等，求 $\triangle A'B'C'$ 與 $\triangle ABC$ 的面積比。
-sol: 同 32.3.1，比為 $37:1$。
-ans: $37:1$（與原書相同）
+zh: 正三角形 $ABC$ 中，把 $AB$ 向 $B$ 之外延長至 $B'$，使 $BB'=3\cdot AB$；把 $BC$ 向 $C$ 之外延長至 $C'$，使 $CC'=3\cdot BC$；把 $CA$ 向 $A$ 之外延長至 $A'$，使 $AA'=3\cdot CA$。求 $\triangle A'B'C'$ 與 $\triangle ABC$ 的面積比。
+sol: <p>設 $\triangle ABC$ 的邊長為 $1$。大三角形由中間的 $\triangle ABC$ 和外圍的三個三角形 $\triangle AA'B'$、$\triangle BB'C'$、$\triangle CC'A'$ 拼成。</p>
+<p>看 $\triangle AA'B'$：$AA'=3$，$AB'=AB+BB'=1+3=4$，夾角 $\angle A'AB'=180^\circ-60^\circ=120^\circ$。因為 $\sin120^\circ=\sin60^\circ$，它和 $\triangle ABC$（兩邊 $1,1$、夾角 $60^\circ$）的面積比就是兩邊乘積的比：</p>
+$$\dfrac{\frac12\cdot3\cdot4\cdot\sin120^\circ}{\frac12\cdot1\cdot1\cdot\sin60^\circ}=12.$$
+<p>三邊的延長方式完全一樣，所以另外兩個三角形的兩邊也是 $3$ 與 $4$、夾角 $120^\circ$，面積也各是 $12$ 倍。因此面積比是 $(1+3\cdot12):1=37:1$。</p>
+ans: $37:1$
 
 === 44.4.2
-zh: 與 36.6 相同：正八邊形面積為 $n$，四邊形 $ACEG$ 面積為 $m$，求 $\dfrac mn$。
-sol: 同 36.6，$\dfrac{\sqrt2}2$。
-ans: $\dfrac{\sqrt2}{2}$（與原書相同）
+zh: 正八邊形 $ABCDEFGH$ 的面積為 $n$，四邊形 $ACEG$ 的面積為 $m$。求 $\dfrac mn$。
+sol: <p>設中心為 $O$，$O$ 到各頂點的距離都是 $R$。從 $O$ 連到頂點，把兩個圖形都切成兩腰為 $R$ 的等腰三角形。</p>
+<p>八邊形切成 $8$ 個，頂角是 $360^\circ\div8=45^\circ$。$ACEG$ 每隔一個頂點取一點，切成 $4$ 個，頂角是 $90^\circ$。用面積公式 $\dfrac12ab\sin C$：</p>
+$$\begin{aligned} n&=8\cdot\dfrac12R^2\sin45^\circ=2\sqrt2\,R^2\\ m&=4\cdot\dfrac12R^2\sin90^\circ=2R^2 \end{aligned}$$
+<p>所以 $\dfrac mn=\dfrac2{2\sqrt2}=\dfrac{\sqrt2}2$。</p>
+ans: $\dfrac{\sqrt2}2$
 
 === 44.4.3
-zh: 一個面積為 $\sqrt5+1$ 的正五邊形被剪下，把五個頂點都摺到中心，形成較小的正五邊形。求新正五邊形面積。
-sol: 摺痕為離中心 $\dfrac R2$ 的直線（$R$ 為原正五邊形外接圓半徑），新五邊形的內切圓半徑為 $\dfrac R2$。原內切圓半徑為 $R\cos36^\circ$。面積比為 $\left(\dfrac{1}{2\cos36^\circ}\right)^2=\dfrac{3-\sqrt5}{2}$。故新面積為 $(\sqrt5+1)\cdot\dfrac{3-\sqrt5}2=\sqrt5-1$。
-ans: $\sqrt5-1$（與原書相同）
+zh: 一張面積為 $\sqrt5+1$ 的正五邊形紙片，把五個頂點都摺到中心，形成一個較小的正五邊形。求新正五邊形的面積。
+sol: <p><b>摺痕在哪裡。</b>設中心為 $O$，$O$ 到原頂點的距離為 $R$。把頂點 $A_0$ 摺到 $O$，摺痕是 $OA_0$ 的垂直平分線，所以摺痕到 $O$ 的距離是 $\dfrac R2$。五條摺痕圍成新的正五邊形，因此新五邊形的中心到邊的距離是 $\dfrac R2$。</p>
+<p><b>和原來比較。</b>原五邊形中，$O$ 與一邊兩端的夾角是 $72^\circ$，一半是 $36^\circ$，所以中心到邊的距離是 $R\cos36^\circ$。兩個正五邊形相似，面積比是對應長度比的平方：</p>
+$$\left(\dfrac{R/2}{R\cos36^\circ}\right)^2=\left(\dfrac1{2\cos36^\circ}\right)^2.$$
+<p><b>求 $\cos36^\circ$。</b>取頂角 $36^\circ$、兩腰為 $1$ 的等腰三角形，底邊長設為 $t$，底角是 $72^\circ$。作一個底角的平分線，把它切成兩個等腰三角形：一個的角是 $36^\circ,72^\circ,72^\circ$，兩腰是 $t$，底是 $1-t$；另一個的角是 $36^\circ,36^\circ,108^\circ$，兩腰是 $t$，底是 $1$。</p>
+<p>前一個和原三角形相似，所以 $\dfrac{1-t}t=\dfrac t1$，即 $t^2+t-1=0$，$t=\dfrac{\sqrt5-1}2$。後一個從頂點作高，得 $\cos36^\circ=\dfrac{1/2}t$，所以 $\dfrac1{2\cos36^\circ}=t$。</p>
+<p><b>面積。</b>面積比就是 $t^2=1-t=\dfrac{3-\sqrt5}2$，新面積為</p>
+$$\begin{aligned} (\sqrt5+1)\cdot\dfrac{3-\sqrt5}2&=\dfrac{3\sqrt5-5+3-\sqrt5}2\\ &=\sqrt5-1 \end{aligned}$$
+ans: $\sqrt5-1$
 
 === 44.4.4
-zh: $\triangle ABC$ 中 $a=b=\sqrt3$，$c>3$。令 $x$ 為最大的數，使 $c$ 所對角的度數恆大於 $x$。求 $x$。
-sol: 設 $C$ 為 $c$ 所對角，由餘弦定理 $\cos C=\dfrac{6-c^2}{6}$，$c$ 增加則 $C$ 增加。在 $c\to3^+$ 時 $\cos C\to-\tfrac12$，$C\to120^\circ$，故 $x=120$。
-ans: $120$（與原書相同）
+zh: $\triangle ABC$ 中 $a=\sqrt3$，$b=\sqrt3$，$c>3$。設 $x$ 是最大的數，使得 $c$ 邊所對的角的度數一定大於 $x$。求 $x$。
+sol: <p>兩腰固定時，底邊 $c$ 越長，頂角 $C$ 張得越開。所以先看邊界 $c=3$ 時的角度。</p>
+<p>由餘弦定理，</p>
+$$\cos C=\dfrac{a^2+b^2-c^2}{2ab}=\dfrac{6-c^2}6.$$
+<p>$c=3$ 時 $\cos C=-\dfrac12$，$C=120^\circ$。$c>3$ 時 $\cos C\lt-\dfrac12$，所以 $C>120^\circ$。</p>
+<p>當 $c$ 只比 $3$ 大一點點時，$C$ 也只比 $120^\circ$ 大一點點，要多接近都可以，所以 $x$ 不能再大。因此 $x=120$。</p>
+ans: $120$
 
 === 44.4.5
 zh: $\triangle ABC$ 中 $3\sin A+4\cos B=6$，$4\sin B+3\cos A=1$。求 $\angle C$ 的度數。
-sol: 將兩式平方相加：$9+16+24(\sin A\cos B+\cos A\sin B)=37$，故 $\sin(A+B)=\tfrac12$，$A+B=30^\circ$ 或 $150^\circ$。依原題的條件取 $A+B=150^\circ$，故 $\angle C=30^\circ$。
-ans: $30$（與原書相同）
+sol: <p>兩式平方後會出現 $\sin^2A+\cos^2A=1$ 和 $\sin^2B+\cos^2B=1$，所以把兩式平方相加：</p>
+$$\begin{aligned} 9(\sin^2A+\cos^2A)+16(\sin^2B+\cos^2B)+24(\sin A\cos B+\cos A\sin B)&=36+1\\ 25+24\sin(A+B)&=37\\ \sin(A+B)&=\dfrac12 \end{aligned}$$
+<p>而 $A+B=180^\circ-C$，所以 $\sin C=\dfrac12$，$C=30^\circ$ 或 $150^\circ$。</p>
+<p><b>排除 $150^\circ$。</b>若 $C=150^\circ$，則 $A\lt30^\circ$，$3\sin A\lt\dfrac32$，又 $4\cos B\lt4$，所以 $3\sin A+4\cos B\lt5.5$，不可能等於 $6$。</p>
+<p>所以 $\angle C=30^\circ$。</p>
+ans: $30^\circ$
 
 === 44.4.6
-zh: 與 32.3.4 相同：矩形 $ABCD$，$AB=20$，$BC=10$，$E$ 在 $CD$ 上使 $\angle CBE=15^\circ$，求 $AE$。
-sol: 同 32.3.4，$AE=20$。
-ans: $20$（與原書相同）
+zh: 矩形 $ABCD$ 中 $AB=20$，$BC=10$。$E$ 在 $CD$ 上，使 $\angle CBE=15^\circ$。求 $AE$。
+sol: <p>$\angle ABE=90^\circ-15^\circ=75^\circ$，而 $75^\circ$ 正好是頂角 $30^\circ$ 的等腰三角形的底角。所以猜測 $\triangle ABE$ 是等腰三角形，$AE=AB=20$。下面證明它。</p>
+<p>在 $CD$ 上取一點 $E'$，使 $AE'=20$。直角三角形 $ADE'$ 中 $AD=10$，是斜邊 $AE'$ 的一半，所以 $\angle AE'D=30^\circ$。這時 $DE'=\sqrt{20^2-10^2}=10\sqrt3\lt20$，所以 $E'$ 確實在邊 $CD$ 上。</p>
+<p>因為 $AB\parallel CD$，內錯角 $\angle E'AB=\angle AE'D=30^\circ$。又 $AE'=AB$，所以 $\angle ABE'=\dfrac{180^\circ-30^\circ}2=75^\circ$，$\angle CBE'=90^\circ-75^\circ=15^\circ$。</p>
+<p>$CD$ 上使 $\angle CBE=15^\circ$ 的點只有一個，所以 $E'$ 就是 $E$，$AE=20$。</p>
+ans: $20$
 
 === 44.4.7
-zh: 等邊六邊形 $ABCDEF$ 中，三個不相鄰的內角各為 $30^\circ$。圍成面積為 $6\sqrt3$，求六邊形周長。
-sol: 本人未能在此獨立核對（需依題意決定另外三個內角與邊長關係）。依原書答案為 $12\sqrt3$。
-ans: $12\sqrt3$（依原書；未獨立核對）
+zh: 如圖，六邊形 $ABCDEF$ 的六邊等長，三個不相鄰的內角 $\angle A,\angle C,\angle E$ 都是 $30^\circ$。六邊形的面積是 $6\sqrt3$，求它的周長。
+sol: <p>連接 $BD,DF,FB$，把六邊形切成三個尖角三角形 $\triangle ABF$、$\triangle CDB$、$\triangle EFD$，和中間的 $\triangle BDF$。設六邊形的邊長為 $s$。</p>
+<p><b>三個尖角。</b>每個都是兩邊 $s,s$、夾角 $30^\circ$，所以三個全等，面積各是 $\dfrac12s^2\sin30^\circ=\dfrac{s^2}4$，合計 $\dfrac34s^2$。</p>
+<p><b>中間。</b>三個全等三角形的底邊相等，所以 $BD=DF=FB$，$\triangle BDF$ 是正三角形。由餘弦定理，</p>
+$$FB^2=s^2+s^2-2s^2\cos30^\circ=(2-\sqrt3)s^2,$$
+<p>所以它的面積是 $\dfrac{\sqrt3}4(2-\sqrt3)s^2=\dfrac{2\sqrt3-3}4s^2$。</p>
+<p><b>相加。</b></p>
+$$\begin{aligned} \dfrac34s^2+\dfrac{2\sqrt3-3}4s^2&=6\sqrt3\\ \dfrac{\sqrt3}2s^2&=6\sqrt3\\ s^2&=12 \end{aligned}$$
+<p>$s=2\sqrt3$，周長是 $6s=12\sqrt3$。</p>
+ans: $12\sqrt3$
 
 === 44.4.8
-zh: 正六邊形 $ABCDEF$ 中，$G,H,I,J,K,L$ 分別為 $AB,BC,CD,DE,EF,AF$ 的中點。線段 $AH,BI,CJ,DK,EL,FG$ 圍成一個較小的正六邊形。其面積與 $ABCDEF$ 面積之比為 $\dfrac mn$（互質），求 $m+n$。
-sol: 本人未能在此獨立核對。依原書答案為 $11$。
-ans: $11$（依原書；未獨立核對）
+zh: 正六邊形 $ABCDEF$ 中，$G,H,I,J,K,L$ 分別為 $AB,BC,CD,DE,EF,AF$ 的中點。線段 $AH,BI,CJ,DK,EL,FG$ 圍成一個較小的正六邊形。它的面積與 $ABCDEF$ 的面積之比為 $\dfrac mn$，其中 $m,n$ 是互質的正整數。求 $m+n$。
+sol: <p>兩個正六邊形相似，所以只要求出邊長比再平方。設大六邊形邊長為 $2$，則 $BH=CI=1$。圖中 $M$ 是 $AH$ 與 $BI$ 的交點，$N$ 是 $BI$ 與 $CJ$ 的交點，$MN$ 就是小六邊形的一邊，而且在線段 $BI$ 上。</p>
+<p><b>$BI$ 的長。</b>$\triangle ABH$ 與 $\triangle BCI$ 都有兩邊 $2,1$、夾角 $120^\circ$，所以全等，$BI=AH$。由餘弦定理，$AH^2=4+1+2\cdot1=7$，$BI=AH=\sqrt7$。</p>
+<p><b>$BM$ 與 $MH$。</b>由全等得 $\angle HBM=\angle CBI=\angle BAH$，又 $\angle BHM$ 與 $\angle AHB$ 是同一個角，所以 $\triangle BMH\sim\triangle ABH$。小三角形的 $BH=1$ 對應大三角形的 $AH=\sqrt7$，因此每邊都縮為 $\dfrac1{\sqrt7}$：</p>
+$$BM=\dfrac{AB}{\sqrt7}=\dfrac2{\sqrt7},\qquad MH=\dfrac{BH}{\sqrt7}=\dfrac1{\sqrt7}.$$
+<p><b>$NI$。</b>把整個圖繞中心轉 $60^\circ$，讓 $A\to B\to C$，則 $AH\to BI$、$BI\to CJ$，所以 $M\to N$、$H\to I$，$NI=MH=\dfrac1{\sqrt7}$。</p>
+<p><b>$MN$。</b></p>
+$$MN=BI-BM-NI=\sqrt7-\dfrac3{\sqrt7}=\dfrac4{\sqrt7}.$$
+<p>面積比為 $\left(\dfrac{MN}2\right)^2=\left(\dfrac2{\sqrt7}\right)^2=\dfrac47$，所以 $m+n=11$。</p>
+ans: $11$
 
 === 44.4.9
-zh: 圓心 $O$、半徑 $1$ 的圓上有一點 $A$。線段 $AB$ 在 $A$ 與圓相切，$\angle AOB=\theta$。點 $C$ 在 $OA$ 上，且 $BC$ 平分 $\angle ABO$。求 $OC$。
-sol: 在 $\triangle OAB$ 中，$OA=1$，$AB=\tan\theta$，$BO=\sec\theta$。角平分線定理得 $\dfrac{OC}{CA}=\dfrac{BO}{BA}=\dfrac{1}{\sin\theta}$，故 $OC=\dfrac{1}{1+\sin\theta}$。
-ans: $\dfrac{1}{1+\sin\theta}$（與原書相同）
+zh: 點 $A$ 在以 $O$ 為圓心、半徑為 $1$ 的圓上。線段 $AB$ 在 $A$ 點與圓相切，$\angle AOB=\theta$。點 $C$ 在 $OA$ 上，且 $BC$ 平分 $\angle ABO$。求 $OC$（用 $\theta$ 表示）。
+sol: <p>切線垂直於過切點的半徑，所以 $\triangle OAB$ 中 $\angle A=90^\circ$，$\sin\theta=\dfrac{AB}{OB}$。</p>
+<p>$BC$ 是 $\angle ABO$ 的平分線，由角平分線定理，</p>
+$$\dfrac{CA}{OC}=\dfrac{AB}{OB}=\sin\theta,\qquad\text{所以}\quad CA=OC\cdot\sin\theta.$$
+<p>而 $OC+CA=OA=1$，代入得 $OC(1+\sin\theta)=1$，$OC=\dfrac1{1+\sin\theta}$。</p>
+ans: $\dfrac1{1+\sin\theta}$
 
 === 44.4.10
-zh: 六邊形 $ABCDEF$ 被分成五個菱形 $P,Q,R,S,T$。菱形 $P,Q,R,S$ 全等，每個面積為 $\sqrt{2006}$。令 $K$ 為菱形 $T$ 的面積，已知 $K$ 為正整數，求 $K$ 可能值的個數。
-sol: 本人未能在此獨立核對。依原書答案為 $89$。
-ans: $89$（依原書；未獨立核對）
+zh: 如圖，六邊形 $ABCDEF$ 被分成五個菱形 $P,Q,R,S,T$。菱形 $P,Q,R,S$ 全等，面積都是 $\sqrt{2006}$。設 $K$ 為菱形 $T$ 的面積。已知 $K$ 是正整數，求 $K$ 有多少個可能的值。
+sol: <p>$T$ 的每一邊都是和旁邊菱形共用的，所以五個菱形的邊長相同，設為 $s$。邊長為 $s$、一個內角為 $\alpha$ 的菱形，面積是 $s^2\sin\alpha$，因此只要找出角度的關係。</p>
+<p><b>角度。</b>看 $T$ 最上方的頂點，它在六邊形的上邊，$P,T,Q$ 三個角在這裡合成 $180^\circ$。$P$ 和 $Q$ 全等，內角只有 $\alpha$ 和 $180^\circ-\alpha$ 兩種（設 $\alpha\le90^\circ$）。若其中一個角是 $180^\circ-\alpha$，$P,Q$ 兩角的和至少是 $180^\circ$，$T$ 就沒有角度可用，所以兩個都是 $\alpha$，而且 $\alpha\lt90^\circ$。$T$ 的角是 $180^\circ-2\alpha$。</p>
+<p><b>面積。</b>已知 $s^2\sin\alpha=\sqrt{2006}$，所以</p>
+$$\begin{aligned} K&=s^2\sin(180^\circ-2\alpha)=s^2\sin2\alpha\\ &=2s^2\sin\alpha\cos\alpha\\ &=2\sqrt{2006}\cos\alpha \end{aligned}$$
+<p><b>範圍。</b>$\alpha$ 可以是 $0^\circ$ 到 $90^\circ$ 之間的任意角，再選 $s$ 使面積等於 $\sqrt{2006}$，所以 $\cos\alpha$ 可以取 $0$ 到 $1$ 之間（不含兩端）的每一個值，$K$ 可以取 $0$ 到 $2\sqrt{2006}=\sqrt{8024}$ 之間的每一個值。因為 $89^2=7921\lt8024\lt8100=90^2$，$K$ 可以是 $1,2,\dots,89$，共 $89$ 個。</p>
+ans: $89$
 
 === 44.4.11
-zh: 愛麗絲與鮑伯相距 $10$ 英里。某天愛麗絲從家往正北看見一架飛機，同時鮑伯從家往正西看見同一架飛機。飛機的仰角在愛麗絲處為 $30^\circ$、在鮑伯處為 $60^\circ$。最接近飛機高度（英里）的是哪一個？（（A）$3.5$（B）$4$（C）$4.5$（D）$5$（E）$5.5$）
-sol: 取愛麗絲在原點、鮑伯在 $(a,b)$，飛機水平位置 $(0,b)$（北方）且在鮑伯正西。由 $a^2+b^2=100$ 與 $\dfrac{b}{\sqrt3}=a\sqrt3$（同一高度 $h$）得 $b=3a$，$a=\sqrt{10}$，$h=\sqrt{30}\approx5.48$。最接近 (E) $5.5$。
-ans: (E) $5.5$（與原書相同）
+zh: 愛麗絲和鮑伯的家相距 $10$ 英里。某天愛麗絲從家往正北方看，看見一架飛機；同時鮑伯從家往正西方看，看見同一架飛機。飛機的仰角在愛麗絲處是 $30^\circ$，在鮑伯處是 $60^\circ$。下列何者最接近飛機的高度（英里）？(A) $3.5$ (B) $4$ (C) $4.5$ (D) $5$ (E) $5.5$
+sol: <p>設飛機正下方的地面點是 $D$，高度是 $h$，愛麗絲在 $A$，鮑伯在 $B$。</p>
+<p><b>地面。</b>$D$ 在 $A$ 的正北方，也在 $B$ 的正西方。南北向與東西向互相垂直，所以 $\angle ADB=90^\circ$，$AD^2+BD^2=10^2$。</p>
+<p><b>仰角。</b>飛機、$D$、觀察者構成直角三角形，高度除以水平距離是仰角的正切：</p>
+$$AD=\dfrac h{\tan30^\circ}=\sqrt3\,h,\qquad BD=\dfrac h{\tan60^\circ}=\dfrac h{\sqrt3}.$$
+<p>代入：</p>
+$$\begin{aligned} 3h^2+\dfrac{h^2}3&=100\\ \dfrac{10}3h^2&=100\\ h^2&=30 \end{aligned}$$
+<p>$5.5^2=30.25$，所以 $h=\sqrt{30}\approx5.48$，最接近 $5.5$，選 (E)。</p>
+ans: $5.5$（選 (E)）
 
 === 44.4.12
-zh: $\triangle ABC$ 中 $\tan\angle CAB=\dfrac{22}{7}$，從 $A$ 作的高把 $BC$ 分成長 $3$ 與 $17$ 的兩段。求 $\triangle ABC$ 面積。
-sol: 設高 $h$，則 $\tan A=\dfrac{20h}{h^2-51}=\dfrac{22}7$，解得 $h=11$。面積 $=\tfrac12\cdot20\cdot11=110$。
-ans: $110$（與原書相同）
+zh: $\triangle ABC$ 中 $\tan\angle CAB=\dfrac{22}7$，從 $A$ 作的高把 $BC$ 分成長度為 $3$ 與 $17$ 的兩段。求 $\triangle ABC$ 的面積。
+sol: <p>設垂足為 $D$，高 $AD=h$。$D$ 在 $B,C$ 之間，所以高把 $\angle CAB$ 分成兩個角 $\alpha,\beta$，而 $\tan\alpha=\dfrac3h$，$\tan\beta=\dfrac{17}h$。</p>
+<p>由正切的和角公式，</p>
+$$\begin{aligned} \tan(\alpha+\beta)&=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}\\ &=\dfrac{\frac{20}h}{1-\frac{51}{h^2}}=\dfrac{20h}{h^2-51} \end{aligned}$$
+<p>令它等於 $\dfrac{22}7$：</p>
+$$\begin{aligned} 140h&=22h^2-1122\\ 11h^2-70h-561&=0\\ (h-11)(11h+51)&=0 \end{aligned}$$
+<p>$h>0$，所以 $h=11$。底邊 $BC=3+17=20$，面積為 $\dfrac12\cdot20\cdot11=110$。</p>
+ans: $110$
 
 === 44.4.13
-zh: 與 34.6.28 相同：凸四邊形 $KLMN$ 中 $MN\perp KM$，$KL\perp LN$，$MN=65$，$KL=28$。過 $L$ 垂直 $KN$ 的直線與 $KM$ 交於 $O$，$KO=8$。求 $MO$。
-sol: 同 34.6.28，答案 $90$。
-ans: $90$（與原書相同）
+zh: 凸四邊形 $KLMN$ 中，邊 $MN$ 垂直於對角線 $KM$，邊 $KL$ 垂直於對角線 $LN$，$MN=65$，$KL=28$。過 $L$ 且垂直於邊 $KN$ 的直線與對角線 $KM$ 交於 $O$，$KO=8$。求 $MO$。
+sol: <p>設過 $L$ 的垂線與 $KN$ 交於 $F$。圖中有許多直角三角形共用頂點 $K$，用相似把 $KL$、$KO$、$KM$ 連起來。</p>
+<p><b>第一組。</b>$\angle KLN=90^\circ$，$LF\perp KN$。$\triangle KFL$ 與 $\triangle KLN$ 共用 $\angle K$（即 $\angle LKN$），又各有一個直角，所以相似：</p>
+$$\dfrac{KF}{KL}=\dfrac{KL}{KN},\qquad\text{即}\quad KF\cdot KN=KL^2=28^2=784.$$
+<p><b>第二組。</b>$\triangle KFO$ 與 $\triangle KMN$ 共用 $\angle MKN$，又 $\angle KFO=\angle KMN=90^\circ$，所以相似：</p>
+$$\dfrac{KF}{KM}=\dfrac{KO}{KN},\qquad\text{即}\quad KF\cdot KN=KO\cdot KM=8\cdot KM.$$
+<p>兩式右邊相等：$8\cdot KM=784$，$KM=98$。所以 $MO=KM-KO=98-8=90$。（$MN=65$ 沒有用到。）</p>
+ans: $90$
 
 === 44.4.14
-zh: 與 44.1 相同：$\triangle PQR$ 中 $PR=15$，$QR=20$，$PQ=25$，切去邊長 $5$ 的角三角形後求六邊形面積。
-sol: 同 44.1，面積 $120$。
-ans: $120$（與原書相同）
+zh: 在 $\triangle PQR$ 中 $PR=15$，$QR=20$，$PQ=25$。$A,B$ 在 $PQ$ 上，$C,D$ 在 $QR$ 上，$E,F$ 在 $PR$ 上，使 $PA=QB=QC=RD=RE=PF=5$。求六邊形 $ABCDEF$ 的面積。
+sol: <p>利用「共用一個角的兩個三角形，面積比等於夾這個角的兩邊乘積之比」。原因是面積都是 $\dfrac12\times$ 兩邊乘積 $\times$ 同一個正弦值。</p>
+<p>$15^2+20^2=25^2$，所以 $\angle R=90^\circ$，$\triangle PQR$ 的面積是 $\dfrac12\cdot15\cdot20=150$。切掉的三個角分別是：</p>
+$$\begin{aligned} \triangle PAF&=150\cdot\dfrac{5\cdot5}{25\cdot15}=10\\ \triangle QBC&=150\cdot\dfrac{5\cdot5}{25\cdot20}=7.5\\ \triangle RDE&=150\cdot\dfrac{5\cdot5}{20\cdot15}=12.5 \end{aligned}$$
+<p>合計 $30$，所以六邊形的面積是 $150-30=120$。</p>
+ans: $120$
 
 === 44.4.15
-zh: $\triangle PAT$ 中 $\angle P=36^\circ$，$\angle A=56^\circ$，$PA=10$。$U,G$ 分別在 $TP,TA$ 上，使 $PU=AG=1$。$M,N$ 分別為 $PA,UG$ 的中點。求直線 $MN$ 與 $PA$ 所夾銳角的度數。
-sol: 本人未能在此獨立核對。依原書答案為 $80$。
-ans: $80$（依原書；未獨立核對）
+zh: $\triangle PAT$ 中 $\angle P=36^\circ$，$\angle A=56^\circ$，$PA=10$。$U,G$ 分別在邊 $TP,TA$ 上，使 $PU=AG=1$。$M,N$ 分別為 $PA,UG$ 的中點。求直線 $MN$ 與 $PA$ 所夾銳角的度數。
+sol: <p>$PU$ 和 $AG$ 長度相同但離得很遠，所以把它們平移到同一點 $M$，再看方向。</p>
+<p><b>作圖。</b>從 $M$ 作 $MU'$ 與 $PU$ 平行、同方向且等長；作 $MG'$ 與 $AG$ 平行、同方向且等長。則 $MU'=MG'=1$，$MU'$ 與射線 $MA$ 夾 $36^\circ$，$MG'$ 與射線 $MP$ 夾 $56^\circ$。</p>
+<p><b>$N$ 也是 $U'G'$ 的中點。</b>$PUU'M$ 是平行四邊形，所以從 $U$ 到 $U'$ 的移動和從 $P$ 到 $M$ 相同，都是向右 $5$。$AGG'M$ 也是平行四邊形，所以從 $G$ 到 $G'$ 的移動和從 $A$ 到 $M$ 相同，都是向左 $5$。兩個端點移動的量剛好相反，中點不動，所以 $U'G'$ 的中點就是 $UG$ 的中點 $N$。</p>
+<p><b>算角度。</b>$\triangle MU'G'$ 是等腰三角形，$MN$ 是底邊上的中線，所以平分頂角。頂角是 $\angle U'MG'=180^\circ-36^\circ-56^\circ=88^\circ$，因此</p>
+$$\angle NMA=36^\circ+\dfrac{88^\circ}2=80^\circ.$$
+<p>所求銳角是 $80^\circ$。（答案和 $PA=10$ 無關。）</p>
+ans: $80^\circ$
 
 === 44.4.16
-zh: $\triangle ABC$ 三邊為整數，$\cos A=\dfrac{11}{16}$，$\cos B=\dfrac78$，$\cos C=-\dfrac14$。求周長的最小可能值。
-sol: 由正弦定理，三邊比為 $\sin A:\sin B:\sin C=3\sqrt{15}:2\sqrt{15}:4\sqrt{15}=3:2:4$。取三邊 $3,2,4$，驗證 $\cos A=\dfrac{11}{16}$、$\cos C=-\dfrac14$ 成立。周長 $9$。
-ans: $9$（與原書相同）
+zh: $\triangle ABC$ 的三邊長都是整數，$\cos A=\dfrac{11}{16}$，$\cos B=\dfrac78$，$\cos C=-\dfrac14$。求周長的最小可能值。
+sol: <p>由正弦定理，三邊的比等於對角正弦的比。三角形的內角正弦都是正的，用 $\sin^2\theta=1-\cos^2\theta$ 計算：</p>
+$$\begin{aligned} \sin A&=\dfrac{\sqrt{256-121}}{16}=\dfrac{\sqrt{135}}{16}=\dfrac{3\sqrt{15}}{16}\\ \sin B&=\dfrac{\sqrt{64-49}}8=\dfrac{\sqrt{15}}8=\dfrac{2\sqrt{15}}{16}\\ \sin C&=\dfrac{\sqrt{16-1}}4=\dfrac{\sqrt{15}}4=\dfrac{4\sqrt{15}}{16} \end{aligned}$$
+<p>所以 $a:b:c=3:2:4$。邊長是整數，而 $3,2,4$ 沒有大於 $1$ 的公因數，所以最小的三邊就是 $3,2,4$，周長 $9$。</p>
+<p>檢查：$\cos C=\dfrac{9+4-16}{2\cdot3\cdot2}=-\dfrac14$，$\cos A=\dfrac{4+16-9}{2\cdot2\cdot4}=\dfrac{11}{16}$，$\cos B=\dfrac{9+16-4}{2\cdot3\cdot4}=\dfrac78$，都正確。</p>
+ans: $9$
 
 === 44.4.17
-zh: 直線 $l$：$3x-5y+40=0$ 繞點 $(20,20)$ 逆時針旋轉 $45^\circ$ 得直線 $k$。求 $k$ 的 $x$ 截距。
-sol: 點 $(20,20)$ 在 $l$ 上（代入成立）。$l$ 斜率 $\tfrac35$，旋轉後斜率 $\dfrac{\tfrac35+1}{1-\tfrac35}=4$。$k$：$y-20=4(x-20)$，令 $y=0$ 得 $x=15$。
-ans: $15$（與原書相同）
+zh: 坐標平面上的直線 $l$ 方程式為 $3x-5y+40=0$。把 $l$ 繞點 $(20,20)$ 逆時針旋轉 $45^\circ$ 得到直線 $k$。求 $k$ 與 $x$ 軸交點的 $x$ 坐標。
+sol: <p>$3\cdot20-5\cdot20+40=0$，所以 $(20,20)$ 在 $l$ 上，旋轉後仍在 $k$ 上。只要再求 $k$ 的斜率。</p>
+<p>$l$ 的斜率是 $\dfrac35$，方向可以用「右 $5$、上 $3$」表示。把這個方向逆時針轉 $90^\circ$，變成「左 $3$、上 $5$」。以這兩段為鄰邊可以畫出一個正方形，它的對角線方向正好在兩者中間，也就是轉了 $45^\circ$。對角線是兩段相加：右 $5-3=2$、上 $3+5=8$，所以 $k$ 的斜率是 $\dfrac82=4$。</p>
+<p>從 $(20,20)$ 沿 $k$ 往下 $20$ 到達 $x$ 軸，要往左 $\dfrac{20}4=5$，所以交點的 $x$ 坐標是 $20-5=15$。</p>
+ans: $15$
 
 === 44.4.18
-zh: $\triangle ABC$ 中 $AB=30$，$BC=32$，$AC=34$。$X$ 在 $BC$ 內部，$I_1,I_2$ 分別為 $\triangle ABX$、$\triangle ACX$ 的內心。求 $X$ 沿 $BC$ 變動時，$\triangle AI_1I_2$ 面積的最小值。
-sol: 本人未能在此獨立核對完整推導。依原書答案為 $126$。
-ans: $126$（依原書；未獨立核對）
+zh: $\triangle ABC$ 中 $AB=30$，$BC=32$，$AC=34$。點 $X$ 在 $BC$ 的內部，$I_1,I_2$ 分別為 $\triangle ABX$、$\triangle ACX$ 的內心。求 $X$ 沿 $BC$ 變動時，$\triangle AI_1I_2$ 面積的最小值。
+sol: <p>設 $\triangle ABC$ 的三個內角為 $A,B,C$，並設 $\angle AXB=\theta$，則 $\angle AXC=180^\circ-\theta$。想法是用 $\theta$ 表示 $AI_1$ 和 $AI_2$。</p>
+<p><b>夾角固定。</b>$AI_1$、$AI_2$ 分別平分 $\angle BAX$、$\angle XAC$，所以 $\angle I_1AI_2=\dfrac A2$，和 $X$ 的位置無關。</p>
+<p><b>求 $AI_1$。</b>$\triangle ABI_1$ 中，$\angle ABI_1=\dfrac B2$，$\angle BAI_1=\dfrac12\angle BAX$，所以</p>
+$$\angle AI_1B=180^\circ-\dfrac{\angle BAX+B}2=180^\circ-\dfrac{180^\circ-\theta}2=90^\circ+\dfrac\theta2.$$
+<p>由正弦定理，並利用 $\sin\left(90^\circ+\dfrac\theta2\right)=\cos\dfrac\theta2$：</p>
+$$AI_1=\dfrac{AB\sin\frac B2}{\cos\frac\theta2}.$$
+<p><b>求 $AI_2$。</b>在 $\triangle ACX$ 中做一樣的計算，把 $B$ 換成 $C$、$\theta$ 換成 $180^\circ-\theta$。分母變成 $\cos\left(90^\circ-\dfrac\theta2\right)=\sin\dfrac\theta2$：</p>
+$$AI_2=\dfrac{AC\sin\frac C2}{\sin\frac\theta2}.$$
+<p><b>面積。</b>用 $2\sin\dfrac\theta2\cos\dfrac\theta2=\sin\theta$：</p>
+$$\begin{aligned} \triangle AI_1I_2&=\dfrac12\cdot AI_1\cdot AI_2\cdot\sin\dfrac A2\\ &=\dfrac{AB\cdot AC\cdot\sin\frac A2\sin\frac B2\sin\frac C2}{2\sin\frac\theta2\cos\frac\theta2}\\ &=\dfrac{30\cdot34\cdot\sin\frac A2\sin\frac B2\sin\frac C2}{\sin\theta} \end{aligned}$$
+<p>分子固定，所以 $\sin\theta$ 最大時面積最小，也就是 $\theta=90^\circ$，$AX\perp BC$。最長邊的平方 $34^2=1156$ 小於 $30^2+32^2=1924$，三角形是銳角三角形，垂足確實在 $BC$ 內部，所以取得到。</p>
+<p><b>計算分子。</b>由餘弦定理與 $\sin^2\dfrac A2=\dfrac{1-\cos A}2$，</p>
+$$\begin{aligned} \sin^2\dfrac A2&=\dfrac12\left(1-\dfrac{30^2+34^2-32^2}{2\cdot30\cdot34}\right)=\dfrac{32^2-(34-30)^2}{4\cdot30\cdot34}=\dfrac{1008}{4080}=\dfrac{21}{85}\\ \sin^2\dfrac B2&=\dfrac{34^2-(32-30)^2}{4\cdot30\cdot32}=\dfrac{1152}{3840}=\dfrac3{10}\\ \sin^2\dfrac C2&=\dfrac{30^2-(34-32)^2}{4\cdot32\cdot34}=\dfrac{896}{4352}=\dfrac7{34} \end{aligned}$$
+<p>三者相乘是 $\dfrac{21\cdot3\cdot7}{85\cdot10\cdot34}=\dfrac{441}{28900}=\left(\dfrac{21}{170}\right)^2$，所以 $\sin\dfrac A2\sin\dfrac B2\sin\dfrac C2=\dfrac{21}{170}$。最小面積為</p>
+$$30\cdot34\cdot\dfrac{21}{170}=6\cdot21=126.$$
+ans: $126$

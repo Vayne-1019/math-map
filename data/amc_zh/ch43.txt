@@ -1,156 +1,356 @@
 === intro
 <p>代數三角的重點是把三角式化成 $\sin$、$\cos$ 的代數式，再用恆等式化簡。對稱式可以用 $s=\sin$、$c=\cos$ 的和與積表示；遇到角度和差時，套用和角公式或積化和差。</p>
 <ul>
-<li><b>畢氏恆等式。</b>$\sin^2+\cos^2=1$ 是化簡的起點。</li>
+<li><b>畢氏恆等式。</b>$\sin^2\theta+\cos^2\theta=1$ 是化簡的起點。</li>
 <li><b>和角、倍角、半角公式。</b>把角度拆開或合併。</li>
 <li><b>和差化積與積化和差。</b>處理兩個三角函數之和或積。</li>
 <li><b>檢查定義域與區間。</b>求解時留意題目限制的區間與解的個數。</li>
 </ul>
 
 === 43.1.1 | 正弦、餘弦、正切
-zh: $\sin a=\dfrac{\text{對邊}}{\text{斜邊}}$，$\cos a=\dfrac{\text{鄰邊}}{\text{斜邊}}$，$\tan a=\dfrac{\text{對邊}}{\text{鄰邊}}=\dfrac{\sin a}{\cos a}$。
-sol: 這是直角三角形中的定義。
+zh: 在直角三角形中，對銳角 $a$：$\sin a=\dfrac{\text{對邊}}{\text{斜邊}}$，$\cos a=\dfrac{\text{鄰邊}}{\text{斜邊}}$，$\tan a=\dfrac{\text{對邊}}{\text{鄰邊}}=\dfrac{\sin a}{\cos a}$。
+sol: 圖中 Opposite 是角 $a$ 的對邊、Adjacent 是鄰邊、Hypotenuse 是斜邊。把 $\sin a$ 除以 $\cos a$，斜邊約掉，就得到 $\tan a$。例如三邊為 $3,4,5$ 時，長 $3$ 的邊所對的角滿足 $\sin a=\dfrac35$、$\cos a=\dfrac45$、$\tan a=\dfrac34$。
 
 === 43.1.2 | 記憶口訣
 zh: SOH（sin = 對/斜）、CAH（cos = 鄰/斜）、TOA（tan = 對/鄰）。
-sol: 這是記憶方法。
+sol: 三個字母依序是函數名稱、分子、分母的英文字首：S、C、T 是 sin、cos、tan，O 是對邊（Opposite），A 是鄰邊（Adjacent），H 是斜邊（Hypotenuse）。
 
 === 43.2.1 | 倒數函數
-zh: $\csc a=\dfrac1{\sin a}$，$\sec a=\dfrac1{\cos a}$，$\cot a=\dfrac1{\tan a}=\dfrac{\cos a}{\sin a}$。
-sol: 這是定義。
+zh: $\csc a=\dfrac{\text{斜邊}}{\text{對邊}}=\dfrac1{\sin a}$，$\sec a=\dfrac{\text{斜邊}}{\text{鄰邊}}=\dfrac1{\cos a}$，$\cot a=\dfrac{\text{鄰邊}}{\text{對邊}}=\dfrac1{\tan a}=\dfrac{\cos a}{\sin a}$（分母都不為 $0$）。
+sol: 這三個函數就是把 $\sin a$、$\cos a$、$\tan a$ 的分子與分母對調。
 
 === 43.4.1 | 對稱與補角關係
-zh: $\sin(-a)=-\sin a$，$\sin a=\sin(180^\circ-a)$，$\cos(-a)=\cos a$，$\cos a=-\cos(180^\circ-a)$，$\tan(-a)=-\tan a$，$\tan a=-\tan(180^\circ-a)$。
-sol: 由單位圓上的對稱性直接可見。
+zh: $\sin(-a)=-\sin a$，$\sin a=\sin(180^\circ-a)$，$\cos(-a)=\cos a$，$\cos a=-\cos(180^\circ-a)$，$\tan(-a)=-\tan a$，$\tan a=-\tan(180^\circ-a)$（正切有意義時）。
+sol: 單位圓上角 $a$ 對應的點是 $(\cos a,\sin a)$。角 $-a$ 的點是它對 $x$ 軸的對稱點，橫坐標不變、縱坐標變號；角 $180^\circ-a$ 的點是它對 $y$ 軸的對稱點，縱坐標不變、橫坐標變號。正切是縱坐標除以橫坐標，兩種情形都變號。
 
 === 43.5.1 | 畢氏恆等式
-zh: $\sin^2a+\cos^2a=1$，$\tan^2a+1=\sec^2a$，$\cot^2a+1=\csc^2a$。
-sol: 由 $\sin^2+\cos^2=1$ 兩邊除以 $\cos^2$ 或 $\sin^2$ 即得。
+zh: $\sin^2a+\cos^2a=1$，$\tan^2a+1=\sec^2a$，$\cot^2a+1=\csc^2a$（各式有意義時）。
+sol: 單位圓上的點 $(\cos a,\sin a)$ 到原點的距離是 $1$，由畢氏定理得第一式。第一式兩邊除以 $\cos^2a$ 得第二式，除以 $\sin^2a$ 得第三式。
 
 === 43.6.1 | 倍角公式
 zh: $\sin2a=2\sin a\cos a$；$\cos2a=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a$；$\tan2a=\dfrac{2\tan a}{1-\tan^2a}$。
-sol: 由和角公式令 $b=a$ 得到。
+sol: 在和角公式中令 $b=a$ 就得到 $\sin2a$、$\cos2a=\cos^2a-\sin^2a$ 與 $\tan2a$。再用 $\sin^2a=1-\cos^2a$ 或 $\cos^2a=1-\sin^2a$ 代換，得到 $\cos2a$ 的另外兩種寫法。
 
 === 43.7.1 | 和角與差角公式
 zh: $\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b$；$\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b$；$\tan(a\pm b)=\dfrac{\tan a\pm\tan b}{1\mp\tan a\tan b}$。
-sol: 這是標準公式，可由單位圓上的旋轉推出。
+sol: <p>先證 $\cos(a-b)$：單位圓上兩點 $(\cos a,\sin a)$ 與 $(\cos b,\sin b)$ 的距離平方，展開是 $2-2(\cos a\cos b+\sin a\sin b)$。把圖形旋轉，讓第二點轉到 $(1,0)$，第一點就轉到角 $a-b$，距離平方是 $2-2\cos(a-b)$。旋轉不改變距離，兩者相等，得 $\cos(a-b)=\cos a\cos b+\sin a\sin b$。</p>
+<p>把 $b$ 換成 $-b$ 得 $\cos(a+b)$；再用 $\sin\theta=\cos(90^\circ-\theta)$ 得到 $\sin$ 的公式。$\tan$ 的公式是把 $\sin$ 除以 $\cos$，分子分母同除以 $\cos a\cos b$。</p>
 
 === 43.8.1 | 半角公式
-zh: $\sin\dfrac a2=\pm\sqrt{\dfrac{1-\cos a}2}$，$\cos\dfrac a2=\pm\sqrt{\dfrac{1+\cos a}2}$（正負號由象限決定）。
-sol: 由倍角公式 $\cos a=1-2\sin^2\dfrac a2$ 推出。
+zh: $\sin\dfrac a2=\pm\sqrt{\dfrac{1-\cos a}2}$，$\cos\dfrac a2=\pm\sqrt{\dfrac{1+\cos a}2}$（正負號由 $\dfrac a2$ 所在的象限決定）。
+sol: 由倍角公式 $\cos a=1-2\sin^2\dfrac a2$ 與 $\cos a=2\cos^2\dfrac a2-1$，分別解出 $\sin^2\dfrac a2$ 與 $\cos^2\dfrac a2$ 再開方。
 
 === 43.9.1 | 和差化積
 zh: $\sin a+\sin b=2\sin\dfrac{a+b}2\cos\dfrac{a-b}2$；$\sin a-\sin b=2\cos\dfrac{a+b}2\sin\dfrac{a-b}2$；$\cos a+\cos b=2\cos\dfrac{a+b}2\cos\dfrac{a-b}2$；$\cos a-\cos b=-2\sin\dfrac{a+b}2\sin\dfrac{a-b}2$。
-sol: 由和角公式相加減推出。
+sol: 令 $u=\dfrac{a+b}2$、$v=\dfrac{a-b}2$，則 $a=u+v$、$b=u-v$。把 $\sin(u+v)$ 與 $\sin(u-v)$ 展開後相加、相減，得前兩式；把 $\cos(u+v)$ 與 $\cos(u-v)$ 展開後相加、相減，得後兩式。
 
 === 43.10.1 | 積化和差
 zh: $\sin a\sin b=\dfrac12[\cos(a-b)-\cos(a+b)]$；$\cos a\cos b=\dfrac12[\cos(a-b)+\cos(a+b)]$；$\sin a\cos b=\dfrac12[\sin(a+b)+\sin(a-b)]$。
-sol: 由和角公式相加減推出。
+sol: 把 $\cos(a-b)=\cos a\cos b+\sin a\sin b$ 與 $\cos(a+b)=\cos a\cos b-\sin a\sin b$ 相減、相加，再除以 $2$，得前兩式。把 $\sin(a+b)$ 與 $\sin(a-b)$ 的展開式相加再除以 $2$，得第三式。
 
 === 43.1 | 例題 43.1
 zh: 設 $\sin a+\sin b=\sqrt{\dfrac53}$，$\cos a+\cos b=1$。求 $\cos(a-b)$。
-sol: 兩式平方相加得 $2+2\cos(a-b)=\dfrac53+1=\dfrac83$，故 $\cos(a-b)=\dfrac13$。
+sol: <p>目標 $\cos(a-b)=\cos a\cos b+\sin a\sin b$ 含有「同函數相乘」的項，把已知兩式平方就會出現它們：</p>
+$$\begin{aligned}
+\sin^2a+2\sin a\sin b+\sin^2b&=\dfrac53\\
+\cos^2a+2\cos a\cos b+\cos^2b&=1
+\end{aligned}$$
+<p>兩式相加，用 $\sin^2+\cos^2=1$ 兩次：</p>
+$$\begin{aligned}
+2+2(\cos a\cos b+\sin a\sin b)&=\dfrac83\\
+2+2\cos(a-b)&=\dfrac83\\
+\cos(a-b)&=\dfrac13
+\end{aligned}$$
 ans: $\dfrac13$
 
 === 43.2 | 例題 43.2
-zh: 設實數 $x$ 滿足 $\sin^{10}x+\cos^{10}x=\dfrac{11}{36}$。則 $\sin^{12}x+\cos^{12}x=\dfrac mn$，$m,n$ 互質，求 $m+n$。
-sol: 令 $p=\sin^2x\cos^2x$。由 $\sin^{10}+\cos^{10}=1-5p+5p^2=\dfrac{11}{36}$，取 $p=\dfrac16$（另一根 $\dfrac56>\dfrac14$ 不合）。再算 $\sin^{12}+\cos^{12}=(1-3p)^2-2p^3=\dfrac14-\dfrac1{108}=\dfrac{13}{54}$，$m+n=67$。
+zh: 設實數 $x$ 滿足 $\sin^{10}x+\cos^{10}x=\dfrac{11}{36}$。則 $\sin^{12}x+\cos^{12}x=\dfrac mn$，$m,n$ 為互質的正整數，求 $m+n$。
+sol: <p>令 $u=\sin^2x$、$v=\cos^2x$，則 $u+v=1$。已知 $u^5+v^5=\dfrac{11}{36}$，要求 $u^6+v^6$。設 $p=uv$，從低次開始把各次和用 $p$ 表示：</p>
+$$\begin{aligned}
+u^2+v^2&=(u+v)^2-2uv=1-2p\\
+u^3+v^3&=(u+v)^3-3uv(u+v)=1-3p\\
+u^5+v^5&=(u^2+v^2)(u^3+v^3)-u^2v^2(u+v)\\
+&=(1-2p)(1-3p)-p^2=1-5p+5p^2
+\end{aligned}$$
+<p>由 $1-5p+5p^2=\dfrac{11}{36}$ 得 $p^2-p+\dfrac5{36}=0$，即 $\left(p-\dfrac16\right)\left(p-\dfrac56\right)=0$。又 $p=uv\le\left(\dfrac{u+v}2\right)^2=\dfrac14$，所以 $p=\dfrac16$。</p>
+$$\begin{aligned}
+u^6+v^6&=(u^3+v^3)^2-2u^3v^3\\
+&=(1-3p)^2-2p^3\\
+&=\dfrac14-\dfrac1{108}=\dfrac{26}{108}=\dfrac{13}{54}
+\end{aligned}$$
+<p>所以 $m+n=13+54=67$。</p>
 ans: 67
 
 === 43.3 | 例題 43.3
-zh: 對每個整數 $n>1$，令 $F(n)$ 為方程 $\sin x=\sin(nx)$ 在區間 $[0,\pi]$ 上的解數。求 $\sum_{n=2}^{2007}F(n)$。
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 對每個整數 $n\gt1$，令 $F(n)$ 為方程 $\sin x=\sin(nx)$ 在區間 $[0,\pi]$ 上的解數。求 $\displaystyle\sum_{n=2}^{2007}F(n)$。
+sol: <p><b>解方程。</b>兩個角的正弦相等，表示兩角相差 $2\pi$ 的整數倍，或兩角之和是 $\pi$ 加上 $2\pi$ 的整數倍：</p>
+<ul>
+<li>第一類：$nx=x+2k\pi$，即 $x=\dfrac{2k\pi}{n-1}$。</li>
+<li>第二類：$nx=\pi-x+2k\pi$，即 $x=\dfrac{(2k+1)\pi}{n+1}$。</li>
+</ul>
+<p><b>數每一類。</b>要求 $0\le x\le\pi$。第一類是 $0\le2k\le n-1$，即數 $0$ 到 $n-1$ 的偶數；第二類是 $1\le2k+1\le n+1$，即數 $1$ 到 $n+1$ 的奇數。</p>
+<ul>
+<li>$n$ 是偶數：第一類有 $\dfrac n2$ 個，第二類有 $\dfrac n2+1$ 個。</li>
+<li>$n$ 是奇數：第一類有 $\dfrac{n+1}2$ 個，第二類有 $\dfrac{n+1}2$ 個。</li>
+</ul>
+<p>兩種情形合計都是 $n+1$ 個。</p>
+<p><b>扣掉重複的。</b>若 $x$ 同時屬於兩類，則 $(n-1)x$ 是 $\pi$ 的偶數倍，$(n+1)x$ 是 $\pi$ 的奇數倍，相減得 $2x$ 是 $\pi$ 的奇數倍，在 $[0,\pi]$ 內只有 $x=\dfrac\pi2$。此時 $(n-1)\cdot\dfrac\pi2$ 是 $2\pi$ 的倍數，也就是 $n-1$ 是 $4$ 的倍數；這時 $(n+1)\cdot\dfrac\pi2=(n-1)\cdot\dfrac\pi2+\pi$ 也確實是 $\pi$ 的奇數倍。所以 $n$ 除以 $4$ 餘 $1$ 時重複 $1$ 個，$F(n)=n$；其他時候 $F(n)=n+1$。</p>
+<p>例如 $n=2$ 時解為 $0,\dfrac\pi3,\pi$，共 $3$ 個。</p>
+<p><b>求和。</b>$2$ 到 $2007$ 中除以 $4$ 餘 $1$ 的數是 $5,9,\dots,2005$，共 $\dfrac{2005-5}4+1=501$ 個。</p>
+$$\begin{aligned}
+\sum_{n=2}^{2007}F(n)&=(3+4+\cdots+2008)-501\\
+&=\dfrac{2006\times2011}2-501\\
+&=2017033-501=2016532
+\end{aligned}$$
 ans: 2016532
 
 === 43.11.1 | 週期函數
-zh: 週期函數是每隔固定區間重複相同 $y$ 值模式的函數；一個完整的重複稱為一個週期。
-sol: 這是定義。
+zh: 若有正數 $T$，使函數 $f(x+T)=f(x)$ 對定義域中所有 $x$ 都成立，$f$ 就稱為週期函數，$T$ 是它的一個週期；通常說的「週期」是指最小的正週期。$\sin x$ 與 $\cos x$ 的最小週期是 $2\pi$，$\tan x$ 的最小週期是 $\pi$。
+sol: 圖形上每隔 $T$ 就重複一次相同的形狀，一段完整的形狀的水平長度就是週期。單位圓上角度增加 $2\pi$ 剛好轉一圈回到原點位，所以 $\sin$、$\cos$ 的週期是 $2\pi$。角度只增加 $\pi$ 時，$\sin$ 與 $\cos$ 都變號，相除後不變，所以 $\tan$ 的週期是 $\pi$。
 
 === 43.12.4 | 化簡長式子的提醒
 zh: 冗長的三角式可用裂項、恆等式或複數代換化簡。
-sol: 這是方法提醒。
+sol: 例如 $\cos x+\cos2x+\cdots+\cos nx$，各項乘上 $2\sin\dfrac x2$ 後用積化和差，每項變成 $\sin\dfrac{(2k+1)x}2-\sin\dfrac{(2k-1)x}2$，相加時中間各項互相抵消。
 
 === 43.13.1 | 練習題 43.13.1
 zh: 方程 $\sin\left(\dfrac\pi2\cos x\right)=\cos\left(\dfrac\pi2\sin x\right)$ 在閉區間 $[0,\pi]$ 上有幾個解？
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+sol: <p><b>先化成同一個函數。</b>因為 $\cos\theta=\sin\left(\dfrac\pi2-\theta\right)$，方程變成</p>
+$$\begin{aligned}
+\sin\left(\dfrac\pi2\cos x\right)&=\sin\left(\dfrac\pi2-\dfrac\pi2\sin x\right)
+\end{aligned}$$
+<p><b>比較裡面的角。</b>當 $0\le x\le\pi$ 時，$-1\le\cos x\le1$，左邊的角在 $-\dfrac\pi2$ 到 $\dfrac\pi2$ 之間；$0\le\sin x\le1$，右邊的角在 $0$ 到 $\dfrac\pi2$ 之間。正弦在 $-\dfrac\pi2$ 到 $\dfrac\pi2$ 上一路遞增，值相等時角一定相等，所以</p>
+$$\begin{aligned}
+\dfrac\pi2\cos x&=\dfrac\pi2-\dfrac\pi2\sin x\\
+\sin x+\cos x&=1
+\end{aligned}$$
+<p><b>解 $\sin x+\cos x=1$。</b>兩邊平方得 $1+2\sin x\cos x=1$，所以 $\sin x=0$ 或 $\cos x=0$，在 $[0,\pi]$ 內是 $x=0,\dfrac\pi2,\pi$。平方可能多出假的解，代回檢查：$x=0$ 與 $x=\dfrac\pi2$ 時和為 $1$，$x=\pi$ 時和為 $-1$，不合。</p>
+<p>所以共有 $2$ 個解。</p>
 ans: 2
 
 === 43.13.2 | 練習題 43.13.2
-zh: 多項式 $P(x)=x^3+ax^2+bx+c$ 的根為 $\cos^2\dfrac\pi7,\cos^2\dfrac{4\pi}7,\cos^2\dfrac{6\pi}7$（弧度制），求 $abc$。
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 多項式 $P(x)=x^3+ax^2+bx+c$ 的三個根為 $\cos\dfrac{2\pi}7$、$\cos\dfrac{4\pi}7$、$\cos\dfrac{6\pi}7$（弧度制），求 $abc$。
+sol: <p><b>找三個角的共同性質。</b>設 $\theta$ 是 $\dfrac{2\pi}7,\dfrac{4\pi}7,\dfrac{6\pi}7$ 之一，則 $7\theta$ 是 $2\pi$ 的倍數。所以 $4\theta$ 與 $-3\theta$ 相差 $2\pi$ 的倍數，$\cos4\theta=\cos3\theta$。</p>
+<p><b>化成 $x=\cos\theta$ 的方程。</b>由倍角公式，</p>
+$$\begin{aligned}
+\cos4\theta&=2\cos^22\theta-1=2(2x^2-1)^2-1=8x^4-8x^2+1\\
+\cos3\theta&=\cos2\theta\cos\theta-\sin2\theta\sin\theta\\
+&=(2x^2-1)x-2x(1-x^2)=4x^3-3x
+\end{aligned}$$
+<p>兩式相等：</p>
+$$\begin{aligned}
+8x^4-4x^3-8x^2+3x+1&=0\\
+(x-1)(8x^3+4x^2-4x-1)&=0
+\end{aligned}$$
+<p>餘弦在 $0$ 到 $\pi$ 上一路遞減，所以三個角的餘弦互不相同，也都不是 $1$，正好就是 $8x^3+4x^2-4x-1=0$ 的三個根。除以 $8$，使最高次係數為 $1$：</p>
+$$\begin{aligned}
+P(x)&=x^3+\dfrac12x^2-\dfrac12x-\dfrac18
+\end{aligned}$$
+<p>所以 $abc=\dfrac12\cdot\left(-\dfrac12\right)\cdot\left(-\dfrac18\right)=\dfrac1{32}$。</p>
 ans: $\dfrac1{32}$
 
 === 43.13.3 | 練習題 43.13.3
-zh: 三角形三邊長成等差數列，最短邊為 $6$，其中一內角為 $120^\circ$。求三角形面積。
-sol: 設三邊 $6,6+d,6+2d$，$120^\circ$ 對最長邊：$(6+2d)^2=36+(6+d)^2+6(6+d)$，得 $d=4$。三邊為 $6,10,14$，面積 $\dfrac12\cdot6\cdot10\cdot\sin120^\circ=15\sqrt3$。
+zh: 三角形的三邊長成等差數列，最短邊為 $6$，其中一個內角為 $120^\circ$。求三角形面積。
+sol: <p>設三邊為 $6$、$6+d$、$6+2d$。$120^\circ$ 是最大的內角，所對的邊最長，所以 $d\gt0$，且 $120^\circ$ 夾在 $6$ 與 $6+d$ 兩邊之間。由餘弦定理（$\cos120^\circ=-\dfrac12$）：</p>
+$$\begin{aligned}
+(6+2d)^2&=6^2+(6+d)^2+6(6+d)\\
+36+24d+4d^2&=108+18d+d^2\\
+d^2+2d-24&=0\\
+(d-4)(d+6)&=0
+\end{aligned}$$
+<p>所以 $d=4$，三邊為 $6,10,14$。面積用兩邊及夾角計算：</p>
+$$\begin{aligned}
+\dfrac12\cdot6\cdot10\cdot\sin120^\circ&=30\cdot\dfrac{\sqrt3}2=15\sqrt3
+\end{aligned}$$
 ans: $15\sqrt3$
 
 === 43.13.4 | 練習題 43.13.4
-zh: 青蛙 Cyrus 每次跳 $2$ 英尺，方向隨機。求兩次跳後落在離出發點 $1$ 英尺內（原書敘述之星形位置）的機率。
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
-ans: $\dfrac{2}{\pi}\arcsin\dfrac14$
+zh: 青蛙 Cyrus 坐在平地上。牠先跳一次，落在 $2$ 英尺外；再隨機選一個方向，又跳 $2$ 英尺。求第二次跳完後，牠與出發點的距離不超過 $1$ 英尺的機率。
+sol: <p>設出發點為 $O$，第一次落在 $P$，第二次落在 $Q$，則 $OP=PQ=2$。第二次方向隨機，所以 $Q$ 均勻落在以 $P$ 為圓心、半徑 $2$ 的圓上。</p>
+<p>設 $\angle OPQ=\varphi$。圓對直線 $OP$ 對稱，所以只看上半圓即可，$\varphi$ 在 $0$ 到 $\pi$ 之間均勻分布。</p>
+<p>三角形 $OPQ$ 是等腰三角形，從 $P$ 作 $OQ$ 的垂線，把頂角與底邊都平分，得 $\dfrac{OQ}2=2\sin\dfrac\varphi2$，即 $OQ=4\sin\dfrac\varphi2$。條件 $OQ\le1$ 變成</p>
+$$\begin{aligned}
+\sin\dfrac\varphi2&\le\dfrac14\\
+\varphi&\le2\arcsin\dfrac14
+\end{aligned}$$
+<p>其中 $\arcsin\dfrac14$ 是正弦值為 $\dfrac14$ 的銳角。機率是這段角度占 $\pi$ 的比例，即 $\dfrac{2\arcsin\frac14}\pi$，大約 $0.161$。</p>
+ans: $\dfrac2\pi\arcsin\dfrac14$
 
 === 43.13.5 | 練習題 43.13.5
-zh: Usain 在 $100$ 公尺乘 $30$ 公尺的矩形場地上來回走，從 A 點出發，終點在線段 BC 上。（後續條件見原書。）
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 長方形場地 $ABCD$ 中，$AB=100$ 公尺，$BC=30$ 公尺。Usain 從 $A$ 點出發，在 $AB$ 與 $DC$ 兩條長邊之間走折線，最後走到線段 $BC$ 上：先走到 $DC$ 上的點 $P$，再折回 $AB$ 上的點 $Q$，再折向 $DC$ 上的點 $R$，依此類推。每一段與長邊的夾角都相同，即 $\angle PAB=\angle QPC=\angle RQB=\cdots=\theta$。折線的段數不限。要使他走的總長為 $120$ 公尺，$\theta$ 應是多少？
+sol: <p><b>關鍵是看每一段在 $AB$ 方向前進多少。</b>設某一段長 $d$，它與長邊的夾角是 $\theta$，所以沿 $AB$ 方向前進 $d\cos\theta$。往上走或往下走，前進的方向都一樣是朝 $BC$ 那一側。</p>
+<p>從 $A$ 走到 $BC$ 邊，沿 $AB$ 方向一共要前進 $100$ 公尺。把各段加起來，因為每段的 $\cos\theta$ 都相同：</p>
+$$\begin{aligned}
+(\text{總長})\times\cos\theta&=100\\
+120\cos\theta&=100\\
+\cos\theta&=\dfrac56
+\end{aligned}$$
+<p>所以 $\theta=\arccos\dfrac56$（約 $33.6^\circ$）。計算過程沒有用到段數與場地的寬 $30$ 公尺，所以折幾次都是同一個答案。</p>
 ans: $\arccos\dfrac56$
 
 === 43.13.6 | 練習題 43.13.6
-zh: 在區間 $0<\theta\le2\pi$ 中，有幾個 $\theta$ 滿足 $1-3\sin\theta+5\cos3\theta=0$？
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 在區間 $0\lt\theta\le2\pi$ 中，有幾個 $\theta$ 滿足 $1-3\sin\theta+5\cos3\theta=0$？
+sol: <p>方程就是 $5\cos3\theta=3\sin\theta-1$。右邊介於 $-4$ 與 $2$ 之間，左邊在 $5$ 與 $-5$ 之間來回擺動，擺得比右邊的範圍還大，所以左邊每擺動一次，就會穿過右邊一次。</p>
+<p><b>每一段至少一個解。</b>設 $h(\theta)=1-3\sin\theta+5\cos3\theta$。在 $\theta=0,\dfrac\pi3,\dfrac{2\pi}3,\pi,\dfrac{4\pi}3,\dfrac{5\pi}3,2\pi$ 時，$5\cos3\theta$ 依序是 $5,-5,5,-5,5,-5,5$。而 $1-3\sin\theta$ 介於 $-2$ 與 $4$ 之間，所以 $h$ 在這七點依序為正、負、正、負、正、負、正。這七點把區間分成六段，每段兩端異號，$h$ 又是連續的，所以每段內部至少有一個解。</p>
+<p><b>每一段至多一個解。</b>$h$ 的導函數是 $h'(\theta)=-3\cos\theta-15\sin3\theta$。在解的位置，$5\cos3\theta=3\sin\theta-1$ 介於 $-4$ 與 $2$ 之間，所以 $|\cos3\theta|\le\dfrac45$，$|\sin3\theta|\ge\dfrac35$，$|15\sin3\theta|\ge9$，大於 $|3\cos\theta|$ 的最大可能值 $3$。因此 $h'$ 的正負號由 $-\sin3\theta$ 決定，而 $\sin3\theta$ 在每一段內部不變號。</p>
+<p>所以同一段內，曲線每次穿過 $0$ 的方向都相同（都往上或都往下）。如果穿過兩次，連續兩次的方向必須相反，矛盾，因此每段至多一個解。</p>
+<p>六段各恰有一個解，而分段點本身都不是解，共 $6$ 個。</p>
 ans: 6
 
 === 43.13.7 | 練習題 43.13.7
-zh: 三角形 $ABC$ 內接於圓 $\omega$。過 $B,C$ 的切線交於 $P$，直線 $AP$ 交 $\omega$ 於 $D$。若 $AB=5$，$BC=9$，$AC=10$，求 $AD$。
-sol: 採原書答案，未獨立驗算。（註：原書答案為 113，尚未獨立驗算。）
-ans: 113
+zh: 三角形 $ABC$ 內接於圓 $\omega$。過 $B,C$ 的切線交於 $P$，線段 $AP$ 交 $\omega$ 於 $D$（$D\ne A$）。若 $AB=5$，$BC=9$，$AC=10$，求 $AD$。
+sol: <p><b>第一步：用切線找相似三角形。</b>$PB$ 是切線，由弦切角定理，$\angle PBD=\angle PAB$。又 $\angle BPD=\angle APB$ 是同一個角，所以三角形 $PBD$ 與三角形 $PAB$ 相似，得 $\dfrac{BD}{AB}=\dfrac{PB}{PA}$。</p>
+<p>另一側把 $B$ 換成 $C$，三角形 $PCD$ 與三角形 $PAC$ 相似，得 $\dfrac{CD}{AC}=\dfrac{PC}{PA}$。</p>
+<p>從同一點作的兩條切線等長，$PB=PC$，所以兩個比值相等，設為 $k$：</p>
+$$\begin{aligned}
+BD&=k\cdot AB=5k\\
+CD&=k\cdot AC=10k
+\end{aligned}$$
+<p><b>第二步：用餘弦定理求 $k$。</b>在三角形 $ABC$ 中</p>
+$$\begin{aligned}
+\cos A&=\dfrac{5^2+10^2-9^2}{2\cdot5\cdot10}=\dfrac{44}{100}=\dfrac{11}{25}
+\end{aligned}$$
+<p>$A,B,D,C$ 依序在圓上，圓內接四邊形對角互補，所以 $\cos\angle BDC=-\dfrac{11}{25}$。在三角形 $BDC$ 中</p>
+$$\begin{aligned}
+81&=(5k)^2+(10k)^2+2\cdot5k\cdot10k\cdot\dfrac{11}{25}\\
+&=125k^2+44k^2=169k^2
+\end{aligned}$$
+<p>所以 $k=\dfrac9{13}$。</p>
+<p><b>第三步：用托勒密定理求 $AD$。</b>圓內接四邊形 $ABDC$ 的對角線是 $AD$ 與 $BC$，對角線的乘積等於兩組對邊乘積之和：</p>
+$$\begin{aligned}
+AD\cdot BC&=AB\cdot CD+BD\cdot AC\\
+9\,AD&=5\cdot10k+5k\cdot10=100k\\
+AD&=\dfrac{100}9\cdot\dfrac9{13}=\dfrac{100}{13}
+\end{aligned}$$
+ans: $\dfrac{100}{13}$
 
 === 43.13.8 | 練習題 43.13.8
-zh: $\sin x$ 與 $\cos x$ 的最小週期皆為 $2\pi$。求 $\cos(\sin x)$ 的最小週期。
-sol: $\cos(\sin(x+\pi))=\cos(-\sin x)=\cos(\sin x)$，故週期為 $\pi$；又 $\cos(\sin x)$ 在 $(0,\pi)$ 不為常數且非更小的週期，故最小週期為 $\pi$。
+zh: $\sin x$ 與 $\cos x$ 的最小正週期皆為 $2\pi$。求 $\cos(\sin x)$ 的最小正週期。
+sol: <p><b>$\pi$ 是週期。</b>$\sin(x+\pi)=-\sin x$，而餘弦不受正負號影響，所以</p>
+$$\begin{aligned}
+\cos(\sin(x+\pi))&=\cos(-\sin x)=\cos(\sin x)
+\end{aligned}$$
+<p><b>沒有更小的週期。</b>設 $T\gt0$ 是週期，代 $x=0$ 得 $\cos(\sin T)=\cos(\sin0)=1$。$\sin T$ 介於 $-1$ 與 $1$ 之間，這個範圍內餘弦值為 $1$ 的角只有 $0$，所以 $\sin T=0$，$T$ 是 $\pi$ 的正整數倍，至少是 $\pi$。</p>
+<p>所以最小正週期是 $\pi$。</p>
 ans: $\pi$
 
 === 43.13.9 | 練習題 43.13.9
-zh: 數列 $a_1=1$，$a_2=\dfrac1{\sqrt3}$，且 $a_{n+2}=\dfrac{a_n+a_{n+1}}{1-a_na_{n+1}}$。求 $|a_{2009}|$。
-sol: 令 $a_n=\tan\theta_n$，則 $\theta_{n+2}\equiv\theta_n+\theta_{n+1}\pmod\pi$，由 $\theta_1=\dfrac\pi4$、$\theta_2=\dfrac\pi6$ 逐項算到 $\theta_5\equiv0$，之後的 $a_n$ 出現 $0$，故 $|a_{2009}|=0$（採原書答案）。
+zh: 數列的前兩項為 $a_1=1$，$a_2=\dfrac1{\sqrt3}$，且對 $n\ge1$，$a_{n+2}=\dfrac{a_n+a_{n+1}}{1-a_na_{n+1}}$。求 $|a_{2009}|$。
+sol: <p><b>認出公式。</b>遞迴式和 $\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$ 長得一樣，而且 $a_1=\tan\dfrac\pi4$、$a_2=\tan\dfrac\pi6$。所以設 $a_n=\tan\dfrac{t_n\pi}{12}$，其中 $t_1=3$、$t_2=2$，則 $t_{n+2}=t_n+t_{n+1}$。</p>
+<p><b>找循環。</b>正切的週期是 $\pi$，所以 $t_n$ 只要看除以 $12$ 的餘數。從 $3,2$ 開始，每一項是前兩項之和（滿 $12$ 就減 $12$）：</p>
+<table>
+<tr><th>第 1～8 項</th><td>$3$</td><td>$2$</td><td>$5$</td><td>$7$</td><td>$0$</td><td>$7$</td><td>$7$</td><td>$2$</td></tr>
+<tr><th>第 9～16 項</th><td>$9$</td><td>$11$</td><td>$8$</td><td>$7$</td><td>$3$</td><td>$10$</td><td>$1$</td><td>$11$</td></tr>
+<tr><th>第 17～24 項</th><td>$0$</td><td>$11$</td><td>$11$</td><td>$10$</td><td>$9$</td><td>$7$</td><td>$4$</td><td>$11$</td></tr>
+<tr><th>第 25、26 項</th><td>$3$</td><td>$2$</td></tr>
+</table>
+<p>第 $25$、$26$ 項又回到 $3,2$，所以每 $24$ 項循環一次。表中沒有出現 $6$（$\tan\dfrac\pi2$ 沒有定義），所以數列每一項都有意義。</p>
+<p>$2009=24\times83+17$，因此 $a_{2009}$ 與第 $17$ 項相同，$t=0$，$a_{2009}=\tan0=0$，$|a_{2009}|=0$。</p>
 ans: $0$
 
 === 43.13.10 | 練習題 43.13.10
-zh: 物體沿直線從 $A$ 走 $8$ 公分到 $B$，在 $B$ 轉角 $\alpha$（在 $(0,\pi)$ 中均勻隨機），再直行 $5$ 公分到 $C$。求 $AC<7$ 的機率。
-sol: 設 $B$ 處內角為 $\theta=\pi-\alpha$，$AC^2=89-80\cos\theta$。$AC<7\iff\cos\theta>\dfrac12\iff\theta<\dfrac\pi3$，機率為 $\dfrac13$。
+zh: 物體沿直線從 $A$ 走 $8$ 公分到 $B$，在 $B$ 轉一個角度 $\alpha$（弧度，在 $(0,\pi)$ 中均勻隨機選取），再沿直線走 $5$ 公分到 $C$。求 $AC\lt7$ 的機率。
+sol: <p>轉了 $\alpha$ 之後，新方向與原來方向的夾角是 $\alpha$，所以三角形 $ABC$ 在 $B$ 的內角是 $\theta=\pi-\alpha$。$\alpha$ 在 $0$ 到 $\pi$ 均勻分布，$\theta$ 也在 $0$ 到 $\pi$ 均勻分布。</p>
+<p>由餘弦定理</p>
+$$\begin{aligned}
+AC^2&=8^2+5^2-2\cdot8\cdot5\cos\theta=89-80\cos\theta
+\end{aligned}$$
+<p>$AC\lt7$ 就是 $89-80\cos\theta\lt49$，即 $\cos\theta\gt\dfrac12$。餘弦在 $0$ 到 $\pi$ 上遞減，所以 $0\lt\theta\lt\dfrac\pi3$。機率為 $\dfrac\pi3\div\pi=\dfrac13$。</p>
 ans: $\dfrac13$
 
 === 43.13.11 | 練習題 43.13.11
-zh: 曲線 $y=\sin\dfrac1x$ 在區間 $(0.0001,0.001)$ 內的 $x$ 截距個數最接近下列哪個數？(A) $2900$ (B) $3000$ (C) $3100$ (D) $3200$ (E) $3300$
-sol: 零點為 $x=\dfrac1{k\pi}$，需 $1000<k\pi<10000$，$k$ 從 $319$ 到 $3183$，共 $2865$ 個，最接近 $2900$，選 (A)。
+zh: 曲線 $y=\sin\dfrac1x$ 在區間 $(0.0001,0.001)$ 內與 $x$ 軸的交點個數最接近下列哪個數？(A) $2900$ (B) $3000$ (C) $3100$ (D) $3200$ (E) $3300$
+sol: <p>$\sin\dfrac1x=0$ 表示 $\dfrac1x$ 是 $\pi$ 的整數倍，即 $\dfrac1x=k\pi$。當 $0.0001\lt x\lt0.001$ 時，$1000\lt\dfrac1x\lt10000$，所以要數滿足 $1000\lt k\pi\lt10000$ 的整數 $k$：</p>
+$$\begin{aligned}
+\dfrac{1000}\pi=318.3\cdots\lt k\lt\dfrac{10000}\pi=3183.0\cdots
+\end{aligned}$$
+<p>$k$ 從 $319$ 到 $3183$，共 $3183-319+1=2865$ 個。每個 $k$ 對應一個交點，最接近的是 $2900$，選 (A)。</p>
 ans: 2900（選 (A)）
 
 === 43.13.12 | 練習題 43.13.12
-zh: 若 $\sum_{n=0}^\infty\cos^{2n}\theta=5$，求 $\cos2\theta$。
-sol: 幾何級數和 $\dfrac1{1-\cos^2\theta}=5$，得 $\cos^2\theta=\dfrac45$，故 $\cos2\theta=2\cdot\dfrac45-1=\dfrac35$。
+zh: 若 $\displaystyle\sum_{n=0}^\infty\cos^{2n}\theta=5$，求 $\cos2\theta$。
+sol: <p>把級數寫開是 $1+\cos^2\theta+\cos^4\theta+\cdots$，首項為 $1$、公比為 $\cos^2\theta$ 的無窮等比級數。總和是有限的 $5$，所以公比小於 $1$，可用公式：</p>
+$$\begin{aligned}
+\dfrac1{1-\cos^2\theta}&=5\\
+\cos^2\theta&=\dfrac45
+\end{aligned}$$
+<p>由倍角公式，$\cos2\theta=2\cos^2\theta-1=\dfrac85-1=\dfrac35$。</p>
 ans: $\dfrac35$
 
 === 43.13.13 | 練習題 43.13.13
-zh: 方程 $\tan2x=\cos\dfrac x2$ 在區間 $[0,2\pi]$ 上有幾個解？(A) 1 (B) 2 (C) 3 (D) 4 (E) 5
-sol: 採原書答案，未獨立驗算。（註：原書答案為 5，尚未獨立驗算，請之後再檢查。）
+zh: 方程 $\tan2x=\cos\dfrac x2$ 在區間 $[0,2\pi]$ 上有幾個解？(A) $1$ (B) $2$ (C) $3$ (D) $4$ (E) $5$
+sol: <p>比較兩個圖形。</p>
+<p><b>右邊：</b>$x$ 從 $0$ 到 $2\pi$ 時，$\dfrac x2$ 從 $0$ 到 $\pi$，所以 $\cos\dfrac x2$ 從 $1$ 一路遞減到 $-1$。</p>
+<p><b>左邊：</b>$\tan2x$ 在 $2x$ 為 $\dfrac\pi2$ 的奇數倍時沒有定義，即 $x=\dfrac\pi4,\dfrac{3\pi}4,\dfrac{5\pi}4,\dfrac{7\pi}4$。這四點把區間分成五段，每一段上 $\tan2x$ 都是遞增的。</p>
+<p>同一段上，左邊遞增、右邊遞減，最多相交一次。再看是否真的相交：</p>
+<ul>
+<li>$0\le x\lt\dfrac\pi4$：$\tan2x$ 從 $0$ 增到無限大。$x=0$ 時左邊 $0$ 小於右邊 $1$，靠近右端時左邊大於右邊，所以相交一次。</li>
+<li>中間三段：$\tan2x$ 從負無限大增到正無限大，而右邊在 $-1$ 與 $1$ 之間，所以各相交一次。</li>
+<li>$\dfrac{7\pi}4\lt x\le2\pi$：$\tan2x$ 從負無限大增到 $0$。靠近左端時左邊小於右邊；$x=2\pi$ 時左邊 $0$ 大於右邊 $-1$，所以相交一次。</li>
+</ul>
+<p>共 $5$ 個解，選 (E)。</p>
 ans: 5（選 (E)）
 
 === 43.13.14 | 練習題 43.13.14
-zh: 求閉區間 $[0,\pi]$ 中最大的子集，使對所有 $x\in[0,\pi]$ 都有 $\sin(x+y)\le\sin x+\sin y$。
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 在閉區間 $[0,\pi]$ 中，找出所有的 $y$，使不等式 $\sin(x+y)\le\sin x+\sin y$ 對每一個 $0\le x\le\pi$ 都成立。
+sol: <p>把左邊用和角公式展開，移到右邊相減：</p>
+$$\begin{aligned}
+&\sin x+\sin y-\sin(x+y)\\
+&=\sin x+\sin y-\sin x\cos y-\cos x\sin y\\
+&=\sin x(1-\cos y)+\sin y(1-\cos x)
+\end{aligned}$$
+<p>當 $x$ 與 $y$ 都在 $0$ 到 $\pi$ 之間時，$\sin x\ge0$、$\sin y\ge0$；又餘弦不超過 $1$，所以 $1-\cos y\ge0$、$1-\cos x\ge0$。兩個乘積都不是負數，和也不是負數，不等式成立。</p>
+<p>這對 $[0,\pi]$ 中的每一個 $y$ 都成立，所以答案是整個區間 $0\le y\le\pi$。</p>
 ans: $0\le y\le\pi$
 
 === 43.13.15 | 練習題 43.13.15
-zh: 令 $A_k=k(k-1)/2\cdot\cos\dfrac{k(k-1)\pi}2$，求 $|A_{19}+A_{20}+\cdots+A_{98}|$。
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 令 $A_k=\dfrac{k(k-1)}2\cos\dfrac{k(k-1)\pi}2$，求 $|A_{19}+A_{20}+\cdots+A_{98}|$。
+sol: <p><b>先化簡 $A_k$。</b>設 $T_k=\dfrac{k(k-1)}2$，它是整數（$k$ 與 $k-1$ 必有一個偶數），而 $A_k=T_k\cos(T_k\pi)$。$T_k$ 是偶數時餘弦為 $1$，是奇數時為 $-1$，所以 $A_k=T_k$ 或 $-T_k$。</p>
+<p><b>找正負號的規律。</b>$T_1,T_2,\dots$ 是 $0,1,3,6,10,15,21,28,\dots$，奇偶依序是偶、奇、奇、偶，每四個循環一次（$k$ 增加 $4$ 時，$T_k$ 增加 $4k+6$，是偶數）。所以 $k$ 除以 $4$ 餘 $0$ 或 $1$ 時取正號，餘 $2$ 或 $3$ 時取負號。</p>
+<p><b>四個一組。</b>$19$ 除以 $4$ 餘 $3$，所以從 $k=19$ 起，符號是負、正、正、負。注意 $T_{k+1}-T_k=k$，因此</p>
+$$\begin{aligned}
+A_{19}+A_{20}+A_{21}+A_{22}&=(T_{20}-T_{19})-(T_{22}-T_{21})\\
+&=19-21=-2
+\end{aligned}$$
+<p>其他每一組 $k,k+1,k+2,k+3$（$k$ 除以 $4$ 餘 $3$）也是 $k-(k+2)=-2$。</p>
+<p>$19$ 到 $98$ 共 $80$ 項，恰好 $20$ 組，總和為 $-40$，絕對值是 $40$。</p>
 ans: 40
 
 === 43.13.16 | 練習題 43.13.16
-zh: 已知 $(1+\sin t)(1+\cos t)=\dfrac54$，且 $(1-\sin t)(1-\cos t)=\dfrac mn-\sqrt k$，求 $k+m+n$。
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 已知 $(1+\sin t)(1+\cos t)=\dfrac54$，且 $(1-\sin t)(1-\cos t)=\dfrac mn-\sqrt k$，其中 $k,m,n$ 為正整數，$m,n$ 互質。求 $k+m+n$。
+sol: <p>兩式展開後只含「和」與「積」，所以設 $s=\sin t+\cos t$、$p=\sin t\cos t$。由 $s^2=\sin^2t+\cos^2t+2p=1+2p$，得 $p=\dfrac{s^2-1}2$。</p>
+<p><b>用第一個條件求 $s$。</b></p>
+$$\begin{aligned}
+1+s+p&=\dfrac54\\
+1+s+\dfrac{s^2-1}2&=\dfrac54\\
+2s^2+4s-3&=0\\
+s&=-1\pm\dfrac{\sqrt{10}}2
+\end{aligned}$$
+<p>$\sin t$ 與 $\cos t$ 都不小於 $-1$，所以 $s\ge-2$，而 $-1-\dfrac{\sqrt{10}}2\approx-2.58$ 不合。因此 $s=-1+\dfrac{\sqrt{10}}2$（約 $0.58$）。</p>
+<p><b>求第二個式子。</b>$(1-\sin t)(1-\cos t)=1-s+p$，它比第一式 $1+s+p$ 少 $2s$：</p>
+$$\begin{aligned}
+1-s+p&=\dfrac54-2s\\
+&=\dfrac54+2-\sqrt{10}=\dfrac{13}4-\sqrt{10}
+\end{aligned}$$
+<p>所以 $m=13$、$n=4$、$k=10$，$k+m+n=27$。</p>
 ans: 27
 
 === 43.13.17 | 練習題 43.13.17
-zh: 實數 $a$ 使方程 $a(\sin x+\sin2x)=\sin3x$ 在 $(0,\pi)$ 內有超過一個解。所有這樣的 $a$ 的集合可寫成 $(p,q)\cup(q,r)$ 的形式，求 $p+q+r$（原書敘述）。
-sol: 採原書答案，未獨立驗算。（註：尚未獨立驗算，請之後再檢查。）
+zh: 設實數 $a$ 使方程 $a(\sin x+\sin2x)=\sin3x$ 在區間 $(0,\pi)$ 內有超過一個解。所有這樣的 $a$ 組成的集合可寫成 $(p,q)\cup(q,r)$，其中 $p,q,r$ 為實數且 $p\lt q\lt r$。求 $p+q+r$。
+sol: <p><b>化成 $c=\cos x$ 的方程。</b>$\sin2x=2\sin x\cos x$，而</p>
+$$\begin{aligned}
+\sin3x&=\sin2x\cos x+\cos2x\sin x\\
+&=\sin x\,(2c^2+2c^2-1)=\sin x\,(4c^2-1)
+\end{aligned}$$
+<p>在 $(0,\pi)$ 內 $\sin x\ne0$，可以約掉：</p>
+$$\begin{aligned}
+a(1+2c)&=4c^2-1=(2c+1)(2c-1)\\
+(2c+1)(2c-1-a)&=0
+\end{aligned}$$
+<p>所以 $c=-\dfrac12$ 或 $c=\dfrac{a+1}2$。</p>
+<p><b>換回 $x$ 的個數。</b>$x$ 在 $(0,\pi)$ 內時，$\cos x$ 從 $1$ 遞減到 $-1$，每個 $-1\lt c\lt1$ 恰好對應一個 $x$。$c=-\dfrac12$ 永遠給出一個解 $x=\dfrac{2\pi}3$，要有超過一個解，$c=\dfrac{a+1}2$ 必須給出另一個不同的解：</p>
+<ul>
+<li>$-1\lt\dfrac{a+1}2\lt1$，即 $-3\lt a\lt1$；</li>
+<li>$\dfrac{a+1}2\ne-\dfrac12$，即 $a\ne-2$。</li>
+</ul>
+<p>所以 $a$ 的集合是 $(-3,-2)\cup(-2,1)$，$p+q+r=-3-2+1=-4$。</p>
 ans: $-4$
