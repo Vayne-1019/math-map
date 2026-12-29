@@ -21,7 +21,7 @@ header{padding-block:22px 14px}
 h1,h2{font-family:"LXGW WenKai TC","DFKai-SB","BiauKai",serif;line-height:1.15;margin:0}
 h1{font-size:clamp(30px,4.4vw,46px)}
 header p{margin:8px 0 0;max-width:46em}
-b{font-weight:700}.n{white-space:nowrap}
+b{font-weight:700}.n,li b{white-space:nowrap}.eq{display:grid;grid-template-columns:max-content max-content;column-gap:.3em;white-space:nowrap;margin:2px 0}
 nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding-bottom:16px}
 nav div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 nav span{grid-column:1/-1;font-size:14px;color:var(--soft)}
@@ -59,7 +59,7 @@ text{font-family:"STIX Two Text",Cambria,Georgia,"Noto Sans TC",serif;paint-orde
 @media(max-width:679px){
 header{padding-block:16px 10px}header p{font-size:15px;line-height:1.6}
 nav{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:12px}nav button{padding:4px 2px;font-size:15px}
-main{grid-template-columns:minmax(0,1fr)}
+main{grid-template-columns:minmax(0,1fr)}li button{grid-template-columns:2.7em minmax(0,1fr);gap:4px;padding-inline:2px}
 .fig{padding:6px 16px 10px;border-bottom:1px solid var(--rule);z-index:2}
 .how{padding:18px 16px 24px;border-left:0;min-height:0}
 }
@@ -102,9 +102,9 @@ const M=[
  st:[
  ['在 AC 上取 E，使 AE = AB，連 BE。<small>∠ADB = 111° 是 △ABD 的最大角，所以 AD &lt; AB；又 AB = DC &lt; AC，所以 E 在 D、C 之間。</small>',[['seg','BE'],['pt','E'],['br','AE',0,'AE = AB']]],
  ['△ABE 中 AB = AE，頂角 42°，所以 <span class="n">∠AEB = (180° − 42°) ÷ 2 = 69°</span>。',[['fill','ABE'],['ang','EAB','69°']]],
- ['∠BDE = 69° = ∠BED，所以 <b>BD = BE</b>。',[['fill','BDE'],D69,['ang','EAB','69°'],['tick','BD',1],['tick','BE',1]]],
+ ['<span class="n">∠BDE = 69° = ∠BED</span>，所以 <b>BD = BE</b>。',[['fill','BDE'],D69,['ang','EAB','69°'],['tick','BD',1],['tick','BE',1]]],
  ['AE = AB = DC，兩邊同減 DE，得 <b>AD = EC</b>。',[['br','AE',0,'AE = AB'],['br','DC',1,'DC = AB'],['tick','AD',3],['tick','EC',3]]],
- ['∠ADB = 180° − 69° = 111°，∠CEB = 180° − 69° = 111°，所以 <b>∠ADB = ∠CEB</b>。',[['ang','DAB','111°'],['ang','ECB','111°']]],
+ ['<span class="n">∠ADB = 180° − 69° = 111°</span>，<span class="n">∠CEB = 180° − 69° = 111°</span>，所以 <b>∠ADB = ∠CEB</b>。',[['ang','DAB','111°'],['ang','ECB','111°']]],
  ['由 SAS，△ABD ≅ △CBE，所以 <b>∠C = ∠A = 42°</b>。',[['fill','ABD'],['fill','CBE'],['ang','CAB','42°']]]]},
 {id:'same',g:0,name:'同一法',rows:1,noBC:1,C:'C′',
  idea:'先造出符合答案的點 C′，再證明 C′ 就是 C。',
@@ -112,8 +112,8 @@ const M=[
  st:[
  ['在射線 AD 上取一點 C′，使 BC′ = BA。',[['seg','BC'],['tick','BC',2]]],
  ['△BAC′ 是等腰三角形，所以 <b>∠C′ = ∠A = 42°</b>。',[['fill','ABC'],['ang','CAB','42°']]],
- ['∠ABC′ = 180° − 42° − 42° = 96°，所以 <span class="n">∠DBC′ = 96° − 27° = 69°</span>。',[['ang','BDC','69°']]],
- ['∠BDC′ = 69° = ∠DBC′，所以 <b>DC′ = BC′ = AB</b>。',[['fill','DBC'],D69,['ang','BDC','69°'],['tick','DC',2],['tick','BC',2]]],
+ ['<span class="n">∠ABC′ = 180° − 42° − 42° = 96°</span>，所以 <span class="n">∠DBC′ = 96° − 27° = 69°</span>。',[['ang','BDC','69°']]],
+ ['<span class="n">∠BDC′ = 69° = ∠DBC′</span>，所以 <b>DC′ = BC′ = AB</b>。',[['fill','DBC'],D69,['ang','BDC','69°'],['tick','DC',2],['tick','BC',2]]],
  ['題目給 DC = AB，所以 DC′ = DC。C 和 C′ 都在 D 的同一側，因此是<b>同一點</b>。',[['br','DC',0,'DC = AB = DC′'],['name','C','C = C′']]],
  ['所以 <b>∠C = 42°</b>。',[['ang','CAB','42°']]]]},
 {id:'para',g:0,name:'平行四邊形',rows:0,
@@ -123,7 +123,7 @@ const M=[
  ['作平行四邊形 ABFD，連 FC。',[['fill','ABFD'],['seg','BF'],['seg','DF'],['seg','FC'],['pt','F']]],
  ['DF = AB = DC，且 DF ∥ AB，所以 <span class="n">∠FDC = ∠A = 42°</span>。',[['tick','DF',2],['tick','DC',2],['ang','DCF','42°']]],
  ['△DFC 是等腰三角形，所以 <span class="n">∠DCF = (180° − 42°) ÷ 2 = 69°</span>。',[['fill','DFC'],['ang','CDF','69°',62,124.5]]],
- ['BF ∥ DC，且 ∠BDC = 69° = ∠DCF，所以 BDCF 是<b>等腰梯形</b>。',[['fill','BDCF'],['ang','DCB','69°',62,55.5],['ang','CDF','69°',62,124.5]]],
+ ['BF ∥ DC，且 <span class="n">∠BDC = 69° = ∠DCF</span>，所以 BDCF 是<b>等腰梯形</b>。',[['fill','BDCF'],['ang','DCB','69°',62,55.5],['ang','CDF','69°',62,124.5]]],
  ['等腰梯形的對角線相等，所以 <b>BC = DF = AB</b>。',[['hl','BC'],['hl','DF'],['tick','BC',2],['tick','DF',2]]],
  ['△ABC 是等腰三角形，<b>∠C = ∠A = 42°</b>。',[['fill','ABC'],['ang','CAB','42°']]]]},
 {id:'height',g:1,name:'作高',rows:3,
@@ -132,27 +132,27 @@ const M=[
  st:[
  ['作 BH ⊥ AC 於 H。',[['seg','BH'],['right','H'],['pt','H']]],
  ['在直角 △ABH 中，<span class="n">AH = cos 42°</span>，<span class="n">BH = sin 42°</span>。',[['fill','ABH'],['br','AH',0,'cos 42°'],['len','BH','sin 42°']]],
- ['∠DBH = 90° − 69° = 21°，所以 DH = sin 42° · tan 21° <span class="n">= 2 sin² 21°</span> <span class="n">= 1 − cos 42°</span>。',[['fill','DBH'],['ang','BDH','21°'],['br','DH',1,'1 − cos 42°',1]]],
- ['HC = DC − DH = 1 − (1 − cos 42°) <span class="n">= cos 42°</span>，所以 <b>HC = AH</b>。',[['br','DC',2,'DC = 1'],['br','DH',1,'1 − cos 42°',1],['br','HC',0,'cos 42°'],['br','AH',0,'cos 42°']]],
+ ['<span class="n">∠DBH = 90° − 69° = 21°</span>，所以<span class="eq"><span>DH</span><span>= sin 42° · tan 21°</span><span></span><span>= 2 sin² 21°</span><span></span><span>= 1 − cos 42°</span></span>',[['fill','DBH'],['ang','BDH','21°'],['br','DH',1,'1 − cos 42°',1]]],
+ ['<span class="eq"><span>HC</span><span>= DC − DH</span><span></span><span>= 1 − (1 − cos 42°)</span><span></span><span>= cos 42°</span></span>所以 <b>HC = AH</b>。',[['br','DC',2,'DC = 1'],['br','DH',1,'1 − cos 42°',1],['br','HC',0,'cos 42°'],['br','AH',0,'cos 42°']]],
  ['BH 垂直平分 AC，所以 BA = BC，<b>∠C = ∠A = 42°</b>。',[['hl','BH'],['tick','BC',2],['tick','AB',2],['ang','CAB','42°']]]]},
 {id:'cosine',g:1,name:'餘弦定理',rows:0,
  idea:'設 AB = DC = 1。△BDC 會知道兩邊和夾角，可以直接求第三邊 BC。',
  base:[D69,['len','AB','1'],['len','DC','1']],
  st:[
- ['看 △ABD，用正弦定理：BD = sin 42° ÷ sin 111° = sin 42° ÷ sin 69°。<small>sin 111° = sin 69°</small>',[['fill','ABD'],['ang','DAB','111°']]],
- ['sin 42° = 2 sin 21° cos 21°，而 cos 21° = sin 69°，所以 <b>BD = 2 sin 21°</b>。',[['hl','BD'],['len','BD','2 sin 21°']]],
- ['看 △BDC，用餘弦定理：BC² = 1 + 4 sin² 21° − 4 sin 21° · cos 69°。',[['fill','DBC'],D69,['len','DC','1'],['len','BD','2 sin 21°']]],
- ['cos 69° = sin 21°，後兩項剛好抵消，所以 <b>BC = 1 = AB</b>。',[['hl','BC'],['len','BC','1'],['len','AB','1']]],
+ ['看 △ABD，用正弦定理：<span class="eq"><span>BD</span><span>= sin 42° ÷ sin 111°</span><span></span><span>= sin 42° ÷ sin 69°</span></span><small>sin 111° = sin 69°</small>',[['fill','ABD'],['ang','DAB','111°']]],
+ ['<span class="n">sin 42° = 2 sin 21° cos 21°</span>，而 <span class="n">cos 21° = sin 69°</span>，所以 <b>BD = 2 sin 21°</b>。',[['hl','BD'],['len','BD','2 sin 21°']]],
+ ['看 △BDC，用餘弦定理：<span class="eq"><span>BC²</span><span>= 1 + 4 sin² 21° − 4 sin 21° · cos 69°</span></span>',[['fill','DBC'],D69,['len','DC','1'],['len','BD','2 sin 21°']]],
+ ['<span class="n">cos 69° = sin 21°</span>，後兩項剛好抵消，所以 <b>BC = 1 = AB</b>。',[['hl','BC'],['len','BC','1'],['len','AB','1']]],
  ['△ABC 是等腰三角形，<b>∠C = ∠A = 42°</b>。',[['fill','ABC'],['ang','CAB','42°']]]]},
 {id:'sine',g:1,name:'正弦定理',rows:0,
  idea:'設 AB = DC = 1，直接設未知數列方程式，再把它解出來，不用猜 42°。',
  base:[D69,['len','AB','1'],['len','DC','1']],
  st:[
  ['設 ∠C = <i>x</i>，則 <span class="n">∠DBC = 180° − 69° − <i>x</i> = 111° − <i>x</i></span>。',[['ang','CAB','x'],['ang','BDC','111° − x',50]]],
- ['△ABD 中 BD = sin 42° ÷ sin 69°；△BDC 中 BD = sin <i>x</i> ÷ sin(111° − <i>x</i>)。所以 <span class="n">sin 69° · sin <i>x</i></span> <span class="n">= sin 42° · sin(111° − <i>x</i>)</span>。',[['fill','ABD'],['fill','DBC'],['hl','BD'],['ang','DAB','111°']]],
- ['sin 42° = 2 sin 21° cos 21° = 2 sin 21° sin 69°。兩邊約掉 sin 69°，得 <span class="n">sin <i>x</i> = 2 sin 21° · sin(111° − <i>x</i>)</span>。',[['ang','CAB','x'],['ang','BDC','111° − x',50]]],
- ['右邊積化和差：cos(<i>x</i> − 90°) − cos(132° − <i>x</i>) <span class="n">= sin <i>x</i> − cos(132° − <i>x</i>)</span>。消去 sin <i>x</i>，得 <span class="n">cos(132° − <i>x</i>) = 0</span>。',[['ang','CAB','x']]],
- ['因為 0° &lt; <i>x</i> &lt; 111°，所以 132° − <i>x</i> = 90°，<b><i>x</i> = 42°</b>。',[['ang','CAB','42°']]]]}
+ ['△ABD 中 <span class="n">BD = sin 42° ÷ sin 69°</span>；△BDC 中 <span class="n">BD = sin <i>x</i> ÷ sin(111° − <i>x</i>)</span>。所以 <span class="n">sin 69° · sin <i>x</i> = sin 42° · sin(111° − <i>x</i>)</span>。',[['fill','ABD'],['fill','DBC'],['hl','BD'],['ang','DAB','111°']]],
+ ['<span class="eq"><span>sin 42°</span><span>= 2 sin 21° cos 21°</span><span></span><span>= 2 sin 21° sin 69°</span></span>兩邊約掉 sin 69°，得 <span class="n">sin <i>x</i> = 2 sin 21° · sin(111° − <i>x</i>)</span>。',[['ang','CAB','x'],['ang','BDC','111° − x',50]]],
+ ['右邊積化和差：<span class="eq"><span>右邊</span><span>= cos(<i>x</i> − 90°) − cos(132° − <i>x</i>)</span><span></span><span>= sin <i>x</i> − cos(132° − <i>x</i>)</span></span>消去 sin <i>x</i>，得 <span class="n">cos(132° − <i>x</i>) = 0</span>。',[['ang','CAB','x']]],
+ ['因為 0° &lt; <i>x</i> &lt; 111°，所以 <span class="n">132° − <i>x</i> = 90°</span>，<b><i>x</i> = 42°</b>。',[['ang','CAB','42°']]]]}
 ];
 let m=0,i=0;
 const tag=j=>M[m].id=='cosine'?j+1:j||(M[m].id=='sine'?'假設':'輔助線');

@@ -98,6 +98,46 @@ mjx-container.mwide { display: block; max-width: 100%; overflow-x: auto; overflo
   .gate { display: grid; grid-row: span 8; grid-template-rows: subgrid; gap: 0; align-content: start; }
   .gate ul { display: contents; }
   .gate p { padding: 6px 0 14px; } }
+/* 首頁：深色開場（左標題、右可拖動的九點圓）→ 三個入口 → 數字 → 近期考試 */
+.opening { --ink: #0d1830; --hl: #8fb0ff; --hot: #ffc46b; margin-top: -24px; padding: 56px 0 48px; background: var(--ink); color: #f2f5fb;
+  box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); display: grid; gap: 28px; align-items: center; }
+.opening h1 { font-size: clamp(2.3rem, 5.6vw, 4rem); line-height: 1.25; letter-spacing: .02em; }
+.opening .sub { text-wrap: balance; margin: 16px 0 28px; color: #b9c5dc; font-size: 1.08rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta a { padding: 11px 22px; border-radius: 8px; border: 1px solid #54678f; color: #f2f5fb; font-weight: 700; }
+.cta a.main { background: var(--hl); border-color: var(--hl); color: var(--ink); }
+.cta a:hover { text-decoration: none; border-color: #fff; }
+.opening a:focus-visible { outline-color: #fff; }
+.nine { margin: 0; min-width: 0; }
+.nine svg { display: block; width: 100%; max-width: 480px; margin: 0 auto; overflow: visible; }
+.nine figcaption { text-wrap: balance; text-align: center; color: #b9c5dc; font-size: .9rem; margin-top: 8px; }
+.nine line, .nine circle.c { fill: none; stroke-width: 1.6; stroke-dasharray: 1; animation: draw 1s ease-out both; }
+.nine .side { stroke: #f2f5fb; stroke-width: 2.2; } .nine .alt { stroke: #6f86b5; animation-delay: .7s; }
+.nine circle.c { stroke: var(--hl); stroke-width: 2.6; animation-duration: 1.6s; animation-delay: 1.5s; }
+.nine .pt { fill: var(--hl); animation: pop .4s 1.4s both; }
+.nine .hd { cursor: grab; touch-action: none; } .nine .hd .dot { fill: var(--hot); } .nine .ring { fill: none; stroke: var(--hot); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: ring 1.8s 3.2s 3 ease-out; } .nine svg.used .ring { display: none; } .nine .hd .hit { fill: transparent; }
+.nine .hd:active { cursor: grabbing; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nine * { animation: none !important; } }
+@media (min-width: 880px) { .opening { grid-template-columns: 1.1fr .9fr; padding: 72px 0 64px; } }
+.home .gate { border-top-width: 1px; }
+.home .gate .art { display: block; width: 100%; height: 104px; color: var(--dc); margin-bottom: 14px; }
+.home .gate .art * { fill: none; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.home .gate .art .thin { stroke-width: 1; opacity: .5; } .home .gate .art .fill { fill: currentColor; stroke: none; }
+.home .gate h2 { font-size: 1.6rem; } .home .gate h2 a { color: var(--fg); }
+@media (min-width: 880px) { .home.doors:has(.gate) { grid-template-rows: repeat(9, auto); } .home .gate { grid-row: span 9; } }
+.nums { list-style: none; margin: 0; padding: 28px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; border-block: 1px solid var(--line); }
+.nums b { display: block; font-family: var(--font-head); font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: 1.2; color: var(--accent); font-variant-numeric: tabular-nums; }
+.nums span { color: var(--muted); font-size: .95rem; }
+@media (min-width: 880px) { .nums { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.soon-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.soon { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.soon li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0 14px; align-items: center; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.soon .day { font-family: var(--font-head); font-weight: 700; font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.soon b, .soon span { display: block; } .soon span { color: var(--muted); font-size: .9rem; }
+@media (min-width: 880px) { .soon { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .stats { display: flex; gap: 8px 24px; flex-wrap: wrap; color: var(--muted); font-size: .92rem; }
 .stats b { color: var(--fg); font-variant-numeric: tabular-nums; }
 
@@ -984,18 +1024,66 @@ const tpl = id => { const t = document.getElementById(id); return t ? t.innerHTM
 
 function viewHome() {
   return `
-  <div><h1>數學教學網頁</h1>
-  <p class="lead">競賽、國際學校、國內學校的數學，從這裡進。</p></div>
+  <section class="opening"><div><h1>把每一步，<br>都想明白</h1>
+    <p class="sub">競賽、國際學校、國內學校的數學，都從這裡進。</p>
+    <div class="cta"><a class="main" href="school/index.html#intl">看學校進度</a><a href="#map">學競賽數學</a></div></div>
+    <figure class="nine"><svg id="nine" viewBox="0 0 400 320" role="img" aria-label="三角形與它的九點圓，三個頂點可以拖動"></svg><figcaption>拖拖看橘色的點：九個藍點永遠在同一個圓上。</figcaption></figure></section>
   ${resumeBox()}
-  <div class="doors">
-    <section class="gate" style="--dc:var(--dA)"><h2><a href="#map">競賽數學</a></h2><p>代數、數論、組合、幾何，從 AMC 8 到 IMO。</p>
+  <div class="doors home">
+    <section class="gate" style="--dc:var(--dA)"><svg class="art" viewBox="0 0 200 108" aria-hidden="true"><path class="thin" d="M100 8 152 45 132 98H68L48 45ZM100 8 132 98 48 45H152L68 98Z"/><path d="M100 8 152 45 132 98H68L48 45Z"/><circle class="fill" cx="100" cy="8" r="5"/><circle class="fill" cx="152" cy="45" r="5"/><circle class="fill" cx="132" cy="98" r="5"/><circle class="fill" cx="68" cy="98" r="5"/><circle class="fill" cx="48" cy="45" r="5"/></svg><h2><a href="#map">競賽數學</a></h2><p>代數、數論、組合、幾何，從 AMC 8 到 IMO。</p>
       <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="own/angle-c.html">一題多解：求角 C 的六種作法</a></li><li class="ln3"><a href="school/index.html#contest">AMC 8</a><a href="#amc">AMC 10</a><a href="#amc12">AMC 12</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
-    <section class="gate" style="--dc:var(--dG)"><h2><a href="school/index.html#intl">國際學校</a></h2><p>學校現在上到哪裡，每章重點與模擬考。</p>
+    <section class="gate" style="--dc:var(--dG)"><svg class="art" viewBox="0 0 200 108" aria-hidden="true"><path class="thin" d="M20 84H180M100 4V102M60 80V88M80 80V88M120 80V88M140 80V88"/><path d="M52 6Q100 162 148 6"/><circle class="fill" cx="100" cy="84" r="5"/></svg><h2><a href="school/index.html#intl">國際學校</a></h2><p>學校現在上到哪裡，每章重點與模擬考。</p>
       <ul><li><a href="school/index.html#intl">全年進度總覽</a></li><li><a href="school/study.html">學習站：重點與模擬考</a></li><li><a href="school/index.html#G10">康橋 G10 到 G12</a></li><li><a href="school/index.html#AP">AP 微積分 AB／BC</a></li><li><a href="school/index.html#us">美國學制</a></li></ul></section>
-    <section class="gate" style="--dc:var(--dC)"><h2><a href="school/index.html#tw">國內學校</a></h2><p>國中六冊章節、段考範圍、各校進度。</p>
+    <section class="gate" style="--dc:var(--dC)"><svg class="art" viewBox="0 0 200 108" aria-hidden="true"><path class="thin" d="M80 68H116V104H80ZM80 68H53V41H80ZM80 41 116 68 143 32 107 5Z"/><path d="M80 41V68H116Z"/></svg><h2><a href="school/index.html#tw">國內學校</a></h2><p>國中六冊章節、段考範圍、各校進度。</p>
       <ul><li><a href="school/index.html#tw">國中六冊章節</a></li><li><a href="school/index.html#fuhsing">復興段考範圍</a></li><li><a href="school/index.html#schools">各校進度比較</a></li><li><a href="https://stardust-math.onrender.com/" target="_blank" rel="noopener">不給答案之書：錯題本（需帳號）</a></li></ul></section>
   </div>
+  <ul class="nums">${HOME_NUMS.map(([n, t]) => `<li><b>${n.toLocaleString()}</b><span>${t}</span></li>`).join('')}</ul>
+  <section id="soon" hidden></section>
 `;
+}
+/* 內容增減時更新：教程 50＋47 講；AMC 課程例題與練習；IMO 404＋APMO 190；學習站 G7 31＋G8 20＋G9 21 章 */
+const HOME_NUMS = [[72, '章 G7 到 G9 重點'], [97, '講競賽教程'], [1083, '題 AMC 例題與練習'], [594, '題 IMO、APMO']];
+function initHome() {
+  /* 九點圓：三邊中點、三個垂足、頂點到垂心的中點 */
+  const svg = document.getElementById('nine'), P = [[110, 24], [36, 276], [364, 276]], mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const foot = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], t = ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y); return [a[0] + t * x, a[1] + t * y]; };
+  const el = (n, c, r) => `<${n} class="${c}"${r ? ` r="${r}"` : ''}${n === 'line' || c === 'c' ? ' pathLength="1"' : ''}/>`;
+  svg.innerHTML = el('line', 'alt').repeat(3) + el('line', 'side').repeat(3) + el('circle', 'c') + el('circle', 'pt', 4.5).repeat(9)
+    + `<g class="hd">${el('circle', 'ring', 8)}${el('circle', 'hit', 24)}${el('circle', 'dot', 8)}</g>`.repeat(3);
+  const q = c => [...svg.querySelectorAll(c)], alt = q('.alt'), side = q('.side'), pt = q('.pt'), hd = q('.hd'), circ = svg.querySelector('.c');
+  const line = (e, a, b) => { e.setAttribute('x1', a[0]); e.setAttribute('y1', a[1]); e.setAttribute('x2', b[0]); e.setAttribute('y2', b[1]); };
+  const at = (e, a) => { e.setAttribute('cx', a[0]); e.setAttribute('cy', a[1]); };
+  const area2 = ([a, b, c]) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const draw = () => {
+    const [A, B, C] = P, d = 2 * area2(P), sq = p => p[0] * p[0] + p[1] * p[1];
+    const O = [(sq(A) * (B[1] - C[1]) + sq(B) * (C[1] - A[1]) + sq(C) * (A[1] - B[1])) / d, (sq(A) * (C[0] - B[0]) + sq(B) * (A[0] - C[0]) + sq(C) * (B[0] - A[0])) / d];
+    const H = [A[0] + B[0] + C[0] - 2 * O[0], A[1] + B[1] + C[1] - 2 * O[1]], N = mid(O, H);
+    at(circ, N); circ.setAttribute('r', Math.hypot(A[0] - O[0], A[1] - O[1]) / 2);
+    P.forEach((p, i) => { const a = P[(i + 1) % 3], b = P[(i + 2) % 3], f = foot(p, a, b);
+      line(side[i], a, b); line(alt[i], p, f); at(pt[i], mid(a, b)); at(pt[i + 3], f); at(pt[i + 6], mid(p, H)); hd[i].querySelectorAll('circle').forEach(e => at(e, p)); });
+  };
+  draw();
+  hd.forEach((h, i) => {
+    h.onpointerdown = e => { h.setPointerCapture(e.pointerId); svg.classList.add('used'); e.preventDefault(); };
+    h.onpointermove = e => { if (!h.hasPointerCapture(e.pointerId)) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()), old = P[i], s0 = Math.sign(area2(P));
+      P[i] = [Math.min(392, Math.max(8, p.x)), Math.min(312, Math.max(8, p.y))];
+      const [a, b] = [P[(i + 1) % 3], P[(i + 2) % 3]], S = area2(P);  // 三點快共線時不動，避免圓變得無限大
+      if (Math.sign(S) !== s0 || Math.abs(S) < 20000 || Math.min(Math.hypot(a[0] - P[i][0], a[1] - P[i][1]), Math.hypot(b[0] - P[i][0], b[1] - P[i][1])) < 70) P[i] = old;
+      draw(); };
+  });
+  /* 近期考試：和考試日曆預設圖層相同（AMC 系列、國內），只列確定日期的考試，不列報名與研習營。自己載入，不用 need()，免得整頁重畫、動畫重跑 */
+  const src = 'school/hub/contests.js', show = () => {
+    const box = document.getElementById('soon'); if (!box || !window.CONTESTS) return;
+    const n = new Date(), iso = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    const L = CONTESTS.items.filter(i => i.layer === 'amc' || i.layer === 'tw').flatMap(i => i.dates.filter(x => x.sure && !x.reg && x.d >= iso && !/營/.test(x.what)).map(x => ({ i, x }))).sort((a, b) => a.x.d < b.x.d ? -1 : 1).slice(0, 3);
+    if (!L.length) return;
+    box.innerHTML = `<div class="soon-h"><h2>近期考試</h2><a href="school/index.html#calendar">全部日期 →</a></div><ul class="soon">${L.map(({ i, x }) => {
+      const days = Math.round((new Date(x.d) - new Date(iso)) / 864e5);
+      return `<li><span class="day">${+x.d.slice(5, 7)}/${+x.d.slice(8)}</span><div><b>${esc(i.short.replace(/（.*）/, ''))}</b><span>${esc(i.who || i.grades)}・${esc(x.what.replace(/（.*）/, ''))}・${days ? `還有 ${days} 天` : '今天'}</span></div></li>`; }).join('')}</ul>`;
+    box.hidden = false; };
+  if (window.CONTESTS) show();
+  else { const t = document.createElement('script'); t.src = DATA_V[src] ? `${src}?v=${DATA_V[src]}` : src; t.onload = show; document.head.appendChild(t); }
 }
 
 function viewMap() {
@@ -1738,6 +1826,7 @@ function route(keep) {
   else if (/^bank-(IMO|APMO)-\d{4}$/.test(h)) { const [, k, y] = h.split('-'); html = viewBankYear(k, +y); key = 'exams'; }
   else html = viewNotFound();
   app.innerHTML = html;
+  if (document.getElementById('nine')) initHome();
   if (BOOK_SITE && /^book-(cz|gz|ys|tk)/.test(h)) key = h.slice(5, 7);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === key));
   document.querySelector('#site a')?.classList.toggle('on', !['home', '', 'basic'].includes(key));
