@@ -193,6 +193,84 @@ q(G)&\le3n.
 所以距離恰好是 $1$ 的點對至多有 $3n$ 對。
 <br><b>用 $n=7$ 的圖檢查：</b>度數和是 $6+3\times6=24$，邊數是 $24\div2=12$，和圖上數到的一樣。
 
+=== 習題 2 補充 | 單位距離：沒有最小距離的限制
+src: 作者補充
+zh: 設平面上有 $n$ 個給定的點。求證：其中距離為 $1$ 的點對個數不超過
+$$\frac n4+\frac{\sqrt2}2n^{\frac32}.$$
+hint: 距離為 $1$ 的兩點連邊，用兩種方法數「從同一個頂點連出的兩條邊」。平面上和兩個定點距離都是 $1$ 的點，至多有幾個？
+sol: 和習題 2 的差別是：這裡<b>沒有</b>「任兩點距離至少是 $1$」，一個點的鄰點可以有很多個，所以不能再用「度不超過 $6$」。要換一樣東西來數。
+<br><b>第 1 步：畫成圖。</b>距離恰好是 $1$ 的兩點連一條邊。設共有 $e$ 條邊，各頂點的度是 $d_1,d_2,\dots,d_n$。由定理 1，
+$$d_1+d_2+\cdots+d_n=2e.$$
+<b>第 2 步：決定要數什麼。</b>從同一個頂點連出的兩條邊，叫做一個「角」。先看 $4$ 個點的例子：
+<figure class="bkfig"><svg data-static="1" data-keep="1" viewBox="14 2 252 146" width="260" role="img" aria-label="四點五條邊，橘色是一個角">
+<line x1="60.0" y1="116.6" x2="110.0" y2="30.0" stroke="#c2562b" stroke-width="3.2"/>
+<line x1="60.0" y1="116.6" x2="160.0" y2="116.6" stroke="currentColor" stroke-width="1.7"/>
+<line x1="110.0" y1="30.0" x2="210.0" y2="30.0" stroke="currentColor" stroke-width="1.7"/>
+<line x1="110.0" y1="30.0" x2="160.0" y2="116.6" stroke="#c2562b" stroke-width="3.2"/>
+<line x1="210.0" y1="30.0" x2="160.0" y2="116.6" stroke="currentColor" stroke-width="1.7"/>
+<circle cx="60.0" cy="116.6" r="4.5" fill="currentColor"/>
+<circle cx="110.0" cy="30.0" r="4.5" fill="currentColor"/>
+<circle cx="160.0" cy="116.6" r="4.5" fill="currentColor"/>
+<circle cx="210.0" cy="30.0" r="4.5" fill="currentColor"/>
+<text x="54.0" y="138.6" font-size="13" fill="currentColor" text-anchor="middle">A（度 2）</text>
+<text x="104.0" y="19.0" font-size="13" fill="currentColor" text-anchor="middle">B（度 3）</text>
+<text x="168.0" y="138.6" font-size="13" fill="currentColor" text-anchor="middle">D（度 3）</text>
+<text x="216.0" y="19.0" font-size="13" fill="currentColor" text-anchor="middle">C（度 2）</text>
+</svg><figcaption>橘色的兩條邊是一個「角」：頂點是 B，兩個端點是 A、D</figcaption></figure>
+度是 $3$ 的頂點，從 $3$ 條邊選 $2$ 條，有 $\mathrm C^3_2=3$ 個角；度是 $2$ 的頂點有 $\mathrm C^2_2=1$ 個角。這張圖共有 $3+3+1+1=8$ 個角。
+<br><b>第 3 步：按「頂點」數角。</b>設角的總數是 $T$。度是 $d_i$ 的頂點有 $\mathrm C^{d_i}_2=\dfrac{d_i(d_i-1)}2$ 個角。全部加起來再乘以 $2$：
+$$\begin{aligned}
+2T&=(d_1^2-d_1)+\cdots+(d_n^2-d_n)\\
+&=(d_1^2+\cdots+d_n^2)-2e.
+\end{aligned}$$
+把平方和 $d_1^2+\cdots+d_n^2$ 記作 $S$，就是 $2T=S-2e$。
+<br><b>第 4 步：按「兩個端點」數角。</b>固定兩點 $a,b$，看有幾個角以它們為端點。這種角的頂點 $x$ 要滿足 $xa=1$、$xb=1$，所以 $x$ 同時在以 $a$ 為圓心、以 $b$ 為圓心的兩個單位圓上。
+<figure class="bkfig"><svg data-static="1" data-keep="1" viewBox="45 22 250 156" width="270" role="img" aria-label="以 a、b 為圓心的兩個單位圓交於 x、y">
+<circle cx="125" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="215" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="125.0" y1="100.0" x2="170.0" y2="46.4" stroke="#c2562b" stroke-width="2.6"/>
+<line x1="215.0" y1="100.0" x2="170.0" y2="46.4" stroke="#c2562b" stroke-width="2.6"/>
+<line x1="125.0" y1="100.0" x2="170.0" y2="153.6" stroke="#2f6fd6" stroke-width="2.6"/>
+<line x1="215.0" y1="100.0" x2="170.0" y2="153.6" stroke="#2f6fd6" stroke-width="2.6"/>
+<circle cx="125.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="215.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="170.0" cy="46.4" r="4.5" fill="currentColor"/>
+<circle cx="170.0" cy="153.6" r="4.5" fill="currentColor"/>
+<text x="112.0" y="105.0" font-size="15" fill="currentColor" text-anchor="middle" font-style="italic">a</text>
+<text x="228.0" y="105.0" font-size="15" fill="currentColor" text-anchor="middle" font-style="italic">b</text>
+<text x="170.0" y="35.4" font-size="15" fill="currentColor" text-anchor="middle" font-style="italic">x</text>
+<text x="170.0" y="173.6" font-size="15" fill="currentColor" text-anchor="middle" font-style="italic">y</text>
+</svg><figcaption>兩個圓的半徑都是 1。和 a、b 距離都是 1 的點，只可能是交點 x、y</figcaption></figure>
+兩個圓心不同的圓至多有 $2$ 個交點，所以每一對 $a,b$ 至多有 $2$ 個角。$n$ 個點有 $\mathrm C^n_2$ 對，因此
+$$T\le2\,\mathrm C^n_2=n(n-1).$$
+檢查上面 $4$ 個點的例子：$8\le4\times3=12$，沒有問題。
+<br><b>第 5 步：兩種數法合起來。</b>
+$$S-2e=2T\le2n(n-1).$$
+<b>第 6 步：把平方和 $S$ 換成 $e$。</b>由柯西不等式，
+$$\begin{aligned}
+nS&\ge(d_1+\cdots+d_n)^2\\
+&=(2e)^2=4e^2,\\
+S&\ge\frac{4e^2}n.
+\end{aligned}$$
+⟦兩個數時為什麼成立｜$2(d_1^2+d_2^2)-(d_1+d_2)^2=(d_1-d_2)^2\ge0$。$n$ 個數時，兩邊的差是所有 $(d_i-d_j)^2$（$i<j$）的和，也不會是負的。⟧代入第 5 步：
+$$\frac{4e^2}n-2e\le2n(n-1).$$
+<b>第 7 步：解出 $e$。</b>兩邊乘以 $n$，再配方：
+$$\begin{aligned}
+4e^2-2ne&\le2n^3-2n^2,\\
+\left(2e-\frac n2\right)^2&=4e^2-2ne+\frac{n^2}4\\
+&\le2n^3-2n^2+\frac{n^2}4\\
+&=2n^3-\frac{7n^2}4\\
+&<2n^3.
+\end{aligned}$$
+兩邊開根號：
+$$\begin{aligned}
+2e-\frac n2&<\sqrt2\,n^{\frac32}\\
+e&<\frac n4+\frac{\sqrt2}2n^{\frac32}.
+\end{aligned}$$
+所以距離為 $1$ 的點對不超過 $\dfrac n4+\dfrac{\sqrt2}2n^{\frac32}$ 對。
+<br><b>用 $n=4$ 檢查：</b>右邊是 $1+\dfrac{\sqrt2}2\times8\approx6.7$，圖上有 $5$ 對，符合。
+<br><b>這題的關鍵：</b>邊不好直接數，就改數「角」。角可以按頂點數，也可以按兩個端點數，而「兩圓至多兩個交點」控制了第二種數法。
+
 === 習題 3
 src: 匈牙利數學競賽
 zh: 有三所中學，每所有學生 $n$ 個。每個學生都認識其他兩所中學的 $n+1$ 個學生。證明：從每所中學可以選出一個學生，使選出來的 3 個學生相互認識。
