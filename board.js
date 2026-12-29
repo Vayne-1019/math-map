@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const CSSV = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const pal = () => ({ fg: CSSV('--fg') || '#172033', muted: CSSV('--muted') || '#5a6478', accent: CSSV('--accent') || '#2a55b8', warm: '#c2562b', line: CSSV('--line') || '#d9dee7' });
+  const pal = () => ({ fg: CSSV('--fg') || '#172033', muted: CSSV('--muted') || '#5a6478', accent: CSSV('--accent') || '#2a55b8', warm: CSSV('--dG') || '#c2562b', line: CSSV('--line') || '#d9dee7' });
 
   const GROUPS = [
     { g: '移動', tools: [['move', '移動', '拖動點；拖空白處可移動畫面，Ctrl＋滾輪或雙指縮放。']] },
@@ -504,7 +504,10 @@
       hist.push(made);
     }
 
-    return { board: b, destroy() { try { if (ro) ro.disconnect(); JXG.JSXGraph.freeBoard(b); } catch (_) {} host.innerHTML = ''; host.classList.remove('gb'); } };
+    /* 切換深淺色：畫好的東西由 theme.js 換色，這裡更新之後要用的顏色 */
+    const onTheme = () => { const was = c.fg, wa = c.accent; Object.assign(c, pal()); color = color === was ? c.fg : color === wa ? c.accent : color; COLORS[0][1] = c.fg; COLORS[1][1] = c.accent; options(); drawSel(); };
+    addEventListener('themechange', onTheme);
+    return { board: b, destroy() { removeEventListener('themechange', onTheme); try { if (ro) ro.disconnect(); JXG.JSXGraph.freeBoard(b); } catch (_) {} host.innerHTML = ''; host.classList.remove('gb'); } };
   }
 
   /* ---------- SVG 附圖解析 ---------- */

@@ -12,8 +12,9 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsxgraph@1.8.0/distrib/jsxgraphcore.js"></script>
+<script src="theme.js?v=0617f0176b"></script>
 <script src="curric.js?v=2f44b9567a"></script>
-<script src="board.js?v=d746879d73"></script>
+<script src="board.js?v=a89858b302"></script>
 <style>
 /* Layout: a narrow reading column under a sticky bar; the map is a stack of four domain blocks. */
 :root {
@@ -28,12 +29,12 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #11151c; --surface: #19202a; --fg: #e5e9f0; --muted: #9aa4b5; --line: #2b3441;
   --accent: #86a6ff; --accent-weak: #222d45;
-  --dA: #8aa6ff; --dN: #c49af0; --dC: #5fd0b0; --dG: #f0956c;
+  --dA: #8aa6ff; --dN: #c49af0; --dC: #5fd0b0; --dG: #f0956c; --dM: #a3abba;
   --tC: #8fbfa0; --tB: #79aef0; --tA: #e8b25a; --tS: #f07a90; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #11151c; --surface: #19202a; --fg: #e5e9f0; --muted: #9aa4b5; --line: #2b3441;
   --accent: #86a6ff; --accent-weak: #222d45;
-  --dA: #8aa6ff; --dN: #c49af0; --dC: #5fd0b0; --dG: #f0956c;
+  --dA: #8aa6ff; --dN: #c49af0; --dC: #5fd0b0; --dG: #f0956c; --dM: #a3abba;
   --tC: #8fbfa0; --tB: #79aef0; --tA: #e8b25a; --tS: #f07a90; color-scheme: dark }
 
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.75; }
@@ -158,13 +159,13 @@ details.cls > summary .n { margin-left: auto; color: var(--muted); font-size: .8
 .units a.empty { color: var(--fg); opacity: .62; }
 .units a.has { font-weight: 700; }
 .tag.k-in { border-color: var(--accent); color: var(--accent); }
-.tag.k-cj, .tag.k-cs { border-color: #c2562b; color: #c2562b; }
+.tag.k-cj, .tag.k-cs { border-color: var(--dG); color: var(--dG); }
 .tag.diff { font-family: var(--font-mono, monospace); font-weight: 700; }
 .mfbar { display: flex; flex-wrap: wrap; gap: 6px; }
 .mfbar button { font: inherit; font-size: .85rem; padding: 3px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
 .mfbar button.on { border-color: var(--accent); background: var(--accent-weak); }
 .mf-in .units li:not(.k-in), .mf-cj .units li:not(.k-cj), .mf-cs .units li:not(.k-cs), .mf-amc .units li:not(.k-amc) { display: none; }
-.tag.amc { border-color: #7a4fb5; color: #7a4fb5; font-weight: 700; }
+.tag.amc { border-color: var(--dN); color: var(--dN); font-weight: 700; }
 .tag { font-size: .72rem; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 0 5px; line-height: 1.6; }
 .cnt { font-size: .74rem; background: var(--accent-weak); color: var(--accent); border-radius: 10px; padding: 0 7px; }
 
@@ -266,6 +267,9 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .venn .vside { flex: 1 1 240px; min-width: 0; }
 .venn .vbase { fill: var(--accent); fill-opacity: var(--vo, 0); transition: fill-opacity .25s; }
 .venn .neg .vbase { fill: #c2562b; }
+/* 書本附圖的磚紅色在深色底上不夠亮，跟著主題換（淺色時是同一個顏色）；AMC 附圖是白底黑線的圖檔，深色時反轉明暗、保留色相 */
+svg [stroke="#c2562b"] { stroke: var(--dG); } svg [fill="#c2562b"] { fill: var(--dG); }
+:root[data-theme="dark"] .figs img { filter: invert(.9) hue-rotate(180deg); border-color: #d4cbbe; }
 .venn .vhl { fill: #f2b134; fill-opacity: 0; transition: fill-opacity .15s; }
 .venn .hl .vhl { fill-opacity: .45; }
 .venn .picked .vhl { fill: var(--fg); fill-opacity: .12; }
@@ -291,8 +295,8 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .gb-tools { padding: 6px; border-radius: 8px; background: var(--bg); min-height: 38px; }
 .examinfo { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 7px 14px; margin: 0; } .examinfo dt { color: var(--muted); } .examinfo dd { margin: 0; } .examinfo strong { color: var(--fg); font-weight: 700; }
 .gb-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .gb-opt[hidden] { display: none; } .gb-opt .sep { width: 8px; }
-.gb-opt .sw { width: 30px; height: 30px; padding: 0; border-radius: 50%; background: var(--sw); } .gb-opt .sw.on { outline: 2px solid var(--accent); outline-offset: 2px; }
-.gb-opt button.on, .gb-foot button[aria-pressed="true"] { background: var(--accent-weak); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.gb-opt .sw { width: 30px; height: 30px; padding: 0; border-radius: 50%; background: var(--sw); }
+.gb-opt button.on, .gb-foot button[aria-pressed="true"] { background: var(--accent-weak); border-color: var(--accent); color: var(--accent); font-weight: 700; } .gb-opt button.sw.on { background: var(--sw); outline: 2px solid var(--accent); outline-offset: 2px; }
 .gb-fx { font: inherit; width: min(300px, 60vw); padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); }
 .gb-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; } .gb-box.ink { cursor: crosshair; } .gb-box:focus { outline: none; } .gb-box:focus-visible { outline: 2px solid var(--accent); }
 .gb-status { font-size: .86rem; color: var(--muted); min-height: 1.5em; }
@@ -332,7 +336,7 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .rmarks { display: inline-flex; gap: 4px; flex-shrink: 0; }
 .rm { font: inherit; font-size: .85rem; line-height: 1; min-width: 30px; height: 28px; padding: 0 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
 .rm[aria-pressed="true"] { border-color: currentColor; background: var(--accent-weak); }
-.rm-done[aria-pressed="true"] { color: #2f8a4c; }
+.rm-done[aria-pressed="true"] { color: var(--dC); }
 .rm-star[aria-pressed="true"] { color: #c98a00; }
 .rm-mark[aria-pressed="true"] { color: var(--accent); }
 .rmarks.big .rm { height: 32px; padding: 0 12px; }

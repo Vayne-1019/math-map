@@ -56,6 +56,7 @@
 | `school/study/src/<G7\|G8\|G9>/*.txt` | 學習站來源，一章一檔、一單元一檔，格式見 `docs/學習站編寫規範.md`；`school/study/*.js` 是建置產物 |
 | `school/hub/usa.js` | 美國當地學制：學區校曆、各年級常見數學課、資料來源 |
 | `school/hub/contests.js` | 考試日曆，以及 AMC 8／10／12 頁的考試日期、計分、報名（`amc` 欄位）；每年公布新日期時只改這裡。`layer` 圖層（amc／intl／tw）、`diff` 難度、`how` 台灣怎麼報名、`est` 往年時間、`uni` 申請大學看哪些競賽（要附官方出處） |
+| `theme.js` | 全站共用的深淺色切換按鈕，每頁 `<head>` 都要載入。新頁面的顏色用變數寫，深色、淺色都要看過；發布到 Claude 頁面時也要附上 |
 | `school/nav.js`、`school/site.css` | `school/` 兩頁共用的選單與樣式。選單和 `math-map.html` 相同，改一邊要同步改另一邊 |
 | `school/materials/` | AMC 8 講義，改寫自歷屆題目；使用者確認前只留本機，不要 commit |
 | `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |

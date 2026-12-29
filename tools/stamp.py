@@ -17,8 +17,8 @@ import re
 import sys
 
 PAGE = "math-map.html"
-STATIC = ["curric.js", "board.js"]
-SCHOOL = ["school/index.html", "school/study.html", "school/calculus.html"]
+STATIC = ["theme.js", "curric.js", "board.js"]
+SCHOOL = ["school/index.html", "school/study.html", "school/calculus.html", "own/angle-c.html"]
 LAZY = sorted(glob.glob("books/*.js")) + ["bank/zh.js", "amc/course.js", "school/hub/contests.js"]
 
 
@@ -41,8 +41,9 @@ def main():
     open(PAGE, "w", encoding="utf-8", newline="").write(s)
     for page in SCHOOL:
         h = open(page, encoding="utf-8", newline="").read()
-        h = re.sub(r'<script src="((?:hub/|study/)?\w+\.js)(?:\?v=[0-9a-f]*)?"></script>',
-                   lambda m: '<script src="%s?v=%s"></script>' % (m[1], short_hash("school/" + m[1])), h)
+        h = re.sub(r'<script src="((?:\.\./|hub/|study/)?\w+\.js)(?:\?v=[0-9a-f]*)?"></script>',
+                   lambda m: '<script src="%s?v=%s"></script>' % (m[1], short_hash(os.path.join(os.path.dirname(page), m[1]))), h)
+        h = re.sub(r'href="site\.css(?:\?v=[0-9a-f]*)?"', 'href="site.css?v=%s"' % short_hash("school/site.css"), h)
         open(page, "w", encoding="utf-8", newline="").write(h)
     print(f"{PAGE}  版本號已更新（{len(lazy)} 個延遲載入檔、{len(STATIC)} 個固定載入檔）")
 
