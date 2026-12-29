@@ -68,21 +68,215 @@ zh: 一個大三角形，三個角是 $A$（紅）、$B$（藍）、$C$（綠）
 <br>・$AB$ 邊上的點只能塗紅或藍；$BC$ 邊上的點只能塗藍或綠；$CA$ 邊上的點只能塗綠或紅；
 <br>・大三角形內部的點隨便塗。
 <br>證明：一定有一個小三角形，三個頂點紅、藍、綠三色都有。
-<figure class="bkfig"><svg viewBox="0 -12 340 272" width="320" role="img" aria-label="切成九個小三角形的大三角形，頂點塗三色">
-<polygon points="120,89.1 210,89.1 165,11.2" fill="#e8c547" fill-opacity="0.45" stroke="none"/><g stroke="currentColor" stroke-width="1.3"><line x1="30" y1="245.0" x2="75" y2="167.1"/><line x1="30" y1="245.0" x2="120" y2="245.0"/><line x1="75" y1="167.1" x2="120" y2="89.1"/><line x1="75" y1="167.1" x2="120" y2="245.0"/><line x1="75" y1="167.1" x2="165" y2="167.1"/><line x1="120" y1="89.1" x2="165" y2="11.2"/><line x1="120" y1="89.1" x2="165" y2="167.1"/><line x1="165" y1="11.2" x2="210" y2="89.1"/><line x1="120" y1="245.0" x2="165" y2="167.1"/><line x1="120" y1="245.0" x2="210" y2="245.0"/><line x1="165" y1="167.1" x2="210" y2="245.0"/><line x1="210" y1="89.1" x2="255" y2="167.1"/><line x1="255" y1="167.1" x2="300" y2="245.0"/></g><g stroke="currentColor" stroke-width="4"><line x1="120" y1="89.1" x2="210" y2="89.1"/><line x1="165" y1="167.1" x2="210" y2="89.1"/><line x1="165" y1="167.1" x2="255" y2="167.1"/><line x1="210" y1="245.0" x2="255" y2="167.1"/><line x1="210" y1="245.0" x2="300" y2="245.0"/></g><circle cx="30" cy="245.0" r="7" fill="#d6453d" stroke="currentColor" stroke-width="1"/><circle cx="120" cy="245.0" r="7" fill="#d6453d" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="245.0" r="7" fill="#d6453d" stroke="currentColor" stroke-width="1"/><circle cx="300" cy="245.0" r="7" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><circle cx="75" cy="167.1" r="7" fill="#d6453d" stroke="currentColor" stroke-width="1"/><circle cx="120" cy="89.1" r="7" fill="#d6453d" stroke="currentColor" stroke-width="1"/><circle cx="165" cy="11.2" r="7" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><circle cx="165" cy="167.1" r="7" fill="#d6453d" stroke="currentColor" stroke-width="1"/><circle cx="255" cy="167.1" r="7" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><circle cx="210" cy="89.1" r="7" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><g font-size="12" fill="currentColor"><text x="39" y="239.0">紅</text><text x="129" y="239.0">紅</text><text x="219" y="239.0">紅</text><text x="309" y="239.0">藍</text><text x="84" y="161.1">紅</text><text x="129" y="83.1">紅</text><text x="174" y="5.2">綠</text><text x="174" y="161.1">紅</text><text x="264" y="161.1">藍</text><text x="219" y="83.1">藍</text></g>
-<g fill="currentColor" font-size="14" font-style="italic"><text x="10" y="258">A</text><text x="312" y="258">B</text><text x="150" y="8">C</text></g>
-</svg><figcaption>粗線是「門」（一端紅、一端藍的邊）。從大三角形外面進門，一路穿門，最後走進三色的小三角形（黃色）</figcaption></figure>
-sol: <b>先看最小的情形：一條線段。</b>線段一端紅、一端藍，中間的點塗紅或藍。一端紅一端藍的小段有幾段？從紅的一端走到藍的一端，顏色每換一次就經過一段「紅藍段」。從紅開始、在藍結束，顏色換了奇數次，所以<b>紅藍段有奇數段</b>（至少一段）。
-<br><b>回到三角形。</b>把一端紅、一端藍的邊叫做「門」。造一個圖：
-<br>・每個小三角形是一個頂點，大三角形的外面也是一個頂點；
-<br>・兩個區域之間隔著一扇門，就在它們之間連一條邊。
-<br><b>數每個頂點的度（有幾扇門）：</b>
-<br>・三色小三角形（紅藍綠）：恰有一條紅藍邊，度 $1$。
-<br>・紅紅藍或紅藍藍的小三角形：有兩條紅藍邊，度 $2$。
-<br>・其他小三角形（沒有同時出現紅和藍）：度 $0$。
-<br>・外面：門只會出現在 $AB$ 邊上（$BC$ 上只有藍綠、$CA$ 上只有綠紅），$AB$ 就是上面那條線段，所以外面的度是奇數。
-<br><b>用推論 1：</b>奇頂點有偶數個。外面是一個奇頂點，所以小三角形裡的奇頂點有奇數個；小三角形的度只可能是 $0,1,2$，奇的只有度 $1$ 的三色小三角形。所以三色小三角形有奇數個，<b>至少有一個</b>。
-<br>上圖中 $AB$ 上有 1 扇門。從外面走進去，每個小三角形進一扇門、再從另一扇門出去，最後一定走到只有一扇門的房間，也就是三色小三角形。
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 340 268" width="320" role="img" aria-label="切成九個小三角形的大三角形，頂點塗三色">
+<polygon points="125.0,94.1 215.0,94.1 170.0,16.2" fill="#e8c547" fill-opacity="0.45" stroke="none"/>
+<line x1="35.0" y1="250.0" x2="125.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="35.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="215.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="305.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="305.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="80.0" y1="172.1" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="80.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="260.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="94.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="35.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="35.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="125.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="125.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="215.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="215.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="305.0" cy="250.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="305.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="80.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="80.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="170.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="170.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="260.0" cy="172.1" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="260.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="125.0" cy="94.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="125.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="215.0" cy="94.1" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="215.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="170.0" cy="16.2" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="170.0" y="20.2" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<text x="14.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">A</text>
+<text x="326.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">B</text>
+<text x="150.0" y="21.2" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">C</text>
+</svg><figcaption>一種塗法。黃色的小三角形，三個頂點三色都有</figcaption></figure>
+sol: <b>想法：把小三角形當成房間，把「一端紅、一端藍」的邊當成門。</b>從大三角形外面走進去，一路穿門，最後會停在三色的房間裡。
+<br><b>第 1 步：每種房間有幾扇門？</b>看三個頂點的顏色，只有三種情形：
+<figure class="bkfig"><svg data-static="1" viewBox="0 12 340 138" width="340" role="img" aria-label="三種房間各有幾扇門">
+<polygon points="26,90 94,90 60,31" fill="#e8c547" fill-opacity="0.45"/>
+<line x1="26.0" y1="90.0" x2="94.0" y2="90.0" stroke="currentColor" stroke-width="5"/>
+<line x1="94.0" y1="90.0" x2="60.0" y2="31.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="26.0" y1="90.0" x2="60.0" y2="31.0" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="26.0" cy="90.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="26.0" y="94.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="94.0" cy="90.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="94.0" y="94.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="60.0" cy="31.0" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="60.0" y="35.0" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<text x="60.0" y="123.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="700">1 扇門</text>
+<text x="60.0" y="142.0" font-size="12" fill="currentColor" text-anchor="middle">走進去就停</text>
+<line x1="136.0" y1="90.0" x2="204.0" y2="90.0" stroke="currentColor" stroke-width="5"/>
+<line x1="204.0" y1="90.0" x2="170.0" y2="31.0" stroke="currentColor" stroke-width="5"/>
+<line x1="136.0" y1="90.0" x2="170.0" y2="31.0" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="136.0" cy="90.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="136.0" y="94.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="204.0" cy="90.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="204.0" y="94.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="170.0" cy="31.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="170.0" y="35.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<text x="170.0" y="123.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="700">2 扇門</text>
+<text x="170.0" y="142.0" font-size="12" fill="currentColor" text-anchor="middle">一進一出</text>
+<line x1="246.0" y1="90.0" x2="314.0" y2="90.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="314.0" y1="90.0" x2="280.0" y2="31.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="246.0" y1="90.0" x2="280.0" y2="31.0" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="246.0" cy="90.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="246.0" y="94.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="314.0" cy="90.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="314.0" y="94.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="280.0" cy="31.0" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="280.0" y="35.0" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<text x="280.0" y="123.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="700">0 扇門</text>
+<text x="280.0" y="142.0" font-size="12" fill="currentColor" text-anchor="middle">進不去</text>
+</svg><figcaption>粗線是門。只有三色的房間（黃色）恰好 1 扇門</figcaption></figure>
+・紅、藍、綠都有：只有紅藍那條邊是門，<b>1 扇</b>。
+<br>・只有紅和藍（紅紅藍或紅藍藍）：<b>2 扇</b>。
+<br>・紅和藍沒有同時出現：<b>0 扇</b>。
+<br>所以<b>「恰好 1 扇門的房間」就是「三色的房間」</b>。把題目那張圖的門畫粗、標上每間的門數：
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 340 268" width="320" role="img" aria-label="每個小三角形標上門數">
+<polygon points="125.0,94.1 215.0,94.1 170.0,16.2" fill="#e8c547" fill-opacity="0.45" stroke="none"/>
+<line x1="35.0" y1="250.0" x2="125.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="35.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="215.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="305.0" y2="250.0" stroke="currentColor" stroke-width="4.5"/>
+<line x1="305.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="80.0" y1="172.1" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="80.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="260.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="125.0" y1="94.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="215.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="35.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="35.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="125.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="125.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="215.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="215.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="305.0" cy="250.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="305.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="80.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="80.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="170.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="170.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="260.0" cy="172.1" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="260.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="125.0" cy="94.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="125.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="215.0" cy="94.1" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="215.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="170.0" cy="16.2" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="170.0" y="20.2" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<text x="80.0" y="229.0" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">0</text>
+<text x="170.0" y="229.0" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">0</text>
+<text x="260.0" y="229.0" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">2</text>
+<text x="125.0" y="151.1" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">0</text>
+<text x="215.0" y="151.1" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">2</text>
+<text x="170.0" y="73.1" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">1</text>
+<text x="125.0" y="203.0" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">0</text>
+<text x="215.0" y="203.0" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">2</text>
+<text x="170.0" y="125.1" font-size="16" fill="currentColor" text-anchor="middle" font-weight="700">2</text>
+<text x="14.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">A</text>
+<text x="326.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">B</text>
+<text x="150.0" y="21.2" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">C</text>
+</svg><figcaption>數字是這個房間有幾扇門。只有黃色那間是 1</figcaption></figure>
+<b>第 2 步：從外面進去，有幾扇門？</b>$BC$ 邊上只有藍和綠，$CA$ 邊上只有綠和紅，都沒有門。對外的門全在 $AB$ 邊上。
+<br>沿著 $AB$ 從紅的 $A$ 走到藍的 $B$，每換一次顏色就經過一扇門。換 1 次變藍，換 2 次變回紅，換 3 次又變藍……最後要停在藍色，所以換了奇數次，<b>對外的門有奇數扇</b>。例如：
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 340 70" width="340" role="img" aria-label="從紅走到藍的線段，有三扇門">
+<line x1="30.0" y1="30.0" x2="86.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="86.0" y1="30.0" x2="142.0" y2="30.0" stroke="currentColor" stroke-width="5"/>
+<line x1="142.0" y1="30.0" x2="198.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/>
+<line x1="198.0" y1="30.0" x2="254.0" y2="30.0" stroke="currentColor" stroke-width="5"/>
+<line x1="254.0" y1="30.0" x2="310.0" y2="30.0" stroke="currentColor" stroke-width="5"/>
+<circle cx="30.0" cy="30.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="30.0" y="34.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="86.0" cy="30.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="86.0" y="34.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="142.0" cy="30.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="142.0" y="34.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="198.0" cy="30.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="198.0" y="34.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="254.0" cy="30.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="254.0" y="34.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="310.0" cy="30.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="310.0" y="34.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<text x="114.0" y="58.0" font-size="12" fill="currentColor" text-anchor="middle">第 1 扇</text>
+<text x="226.0" y="58.0" font-size="12" fill="currentColor" text-anchor="middle">第 2 扇</text>
+<text x="282.0" y="58.0" font-size="12" fill="currentColor" text-anchor="middle">第 3 扇</text>
+</svg><figcaption>粗線是門。紅→藍→紅→藍，換色 3 次，就有 3 扇門</figcaption></figure>
+<b>第 3 步：走進去。</b>規則是同一扇門只走一次。進到 2 扇門的房間，就從另一扇門出去；進到 1 扇門的房間，沒有別的門，就停下來。
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 340 290" width="320" role="img" aria-label="從外面進門一路走到三色小三角形">
+<polygon points="125.0,94.1 215.0,94.1 170.0,16.2" fill="#e8c547" fill-opacity="0.45" stroke="none"/>
+<line x1="35.0" y1="250.0" x2="125.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="35.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="215.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="305.0" y2="250.0" stroke="currentColor" stroke-width="4.5"/>
+<line x1="305.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="80.0" y1="172.1" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="80.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="260.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="125.0" y1="94.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="215.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="260.0,278.0 260.0,250.0 260.0,224.0 237.5,211.0 215.0,198.0 215.0,172.1 215.0,146.1 192.5,133.1 170.0,120.1 170.0,94.1 170.0,76.1" fill="none" stroke="#c2562b" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="170.0,65.1 176.0,76.1 164.0,76.1" fill="#c2562b"/>
+<circle cx="35.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="35.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="125.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="125.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="215.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="215.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="305.0" cy="250.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="305.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="80.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="80.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="170.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="170.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="260.0" cy="172.1" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="260.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="125.0" cy="94.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="125.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="215.0" cy="94.1" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="215.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="170.0" cy="16.2" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="170.0" y="20.2" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<text x="14.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">A</text>
+<text x="326.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">B</text>
+<text x="150.0" y="21.2" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">C</text>
+</svg><figcaption>從底邊唯一的門進去，一路穿門，停在黃色房間</figcaption></figure>
+<b>第 4 步：會不會又走回外面？</b>有可能，但走回外面的路線從一扇對外的門進、從另一扇出，一次用掉 <b>2 扇</b>。對外的門是奇數扇，兩扇兩扇用掉，一定剩下至少一扇。從剩下的那扇進去就出不來，只能停在 1 扇門的房間，也就是三色的小三角形。
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 340 290" width="320" role="img" aria-label="底邊有三扇門時的走法">
+<polygon points="215.0,250.0 305.0,250.0 260.0,172.1" fill="#e8c547" fill-opacity="0.45" stroke="none"/>
+<line x1="35.0" y1="250.0" x2="125.0" y2="250.0" stroke="currentColor" stroke-width="4.5"/>
+<line x1="125.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="35.0" y1="250.0" x2="80.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="215.0" y2="250.0" stroke="currentColor" stroke-width="4.5"/>
+<line x1="215.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="250.0" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="4.5"/>
+<line x1="215.0" y1="250.0" x2="305.0" y2="250.0" stroke="currentColor" stroke-width="4.5"/>
+<line x1="305.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="250.0" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="80.0" y1="172.1" x2="170.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="80.0" y1="172.1" x2="125.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="260.0" y2="172.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="260.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="170.0" y1="172.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="94.1" x2="215.0" y2="94.1" stroke="currentColor" stroke-width="1.2"/>
+<line x1="215.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<line x1="125.0" y1="94.1" x2="170.0" y2="16.2" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="80.0,278.0 80.0,250.0 80.0,224.0 102.5,211.0 125.0,198.0 147.5,211.0 170.0,224.0 170.0,250.0 170.0,270.0" fill="none" stroke="#c2562b" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="170.0,281.0 164.0,270.0 176.0,270.0" fill="#c2562b"/>
+<polyline points="260.0,278.0 260.0,250.0 260.0,232.0" fill="none" stroke="#c2562b" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="260.0,221.0 266.0,232.0 254.0,232.0" fill="#c2562b"/>
+<circle cx="35.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="35.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="125.0" cy="250.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="125.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="215.0" cy="250.0" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="215.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="305.0" cy="250.0" r="10" fill="#2f6fd6" stroke="currentColor" stroke-width="1"/><text x="305.0" y="254.0" font-size="11" fill="#fff" text-anchor="middle">藍</text>
+<circle cx="80.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="80.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="170.0" cy="172.1" r="10" fill="#d6453d" stroke="currentColor" stroke-width="1"/><text x="170.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">紅</text>
+<circle cx="260.0" cy="172.1" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="260.0" y="176.1" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<circle cx="125.0" cy="94.1" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="125.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<circle cx="215.0" cy="94.1" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="215.0" y="98.1" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<circle cx="170.0" cy="16.2" r="10" fill="#2e9e5b" stroke="currentColor" stroke-width="1"/><text x="170.0" y="20.2" font-size="11" fill="#fff" text-anchor="middle">綠</text>
+<text x="14.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">A</text>
+<text x="326.0" y="255.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">B</text>
+<text x="150.0" y="21.2" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">C</text>
+</svg><figcaption>底邊有 3 扇門：左邊那條從一扇進、另一扇出；剩下的一扇走進黃色房間</figcaption></figure>
+<b>用推論 1 寫成證明。</b>每個小三角形是一個頂點，大三角形的外面也是一個頂點；兩區之間隔著一扇門，就連一條邊。這樣，頂點的度就是門數。
+<br>・外面的度是奇數（第 2 步）。
+<br>・奇頂點有偶數個，扣掉外面，小三角形裡的奇頂點有奇數個。
+<br>・小三角形的度只可能是 $0,1,2$，奇頂點就是度 $1$ 的三色小三角形（第 1 步）。
+<br>所以三色小三角形有奇數個，<b>至少有一個</b>。
 <br><span class="note">這個結論叫做 Sperner 引理（1928），可以用來證明布勞威爾不動點定理。</span>
 
 === 例 5 | 登山者問題

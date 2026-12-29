@@ -1504,7 +1504,7 @@ function viewAmcChapter(no) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "ed9fc984db", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "0c89f516be", "school/hub/contests.js": "afb50d8424"};
+const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "d05b601a1b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "0c89f516be", "school/hub/contests.js": "afb50d8424"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
@@ -1663,7 +1663,7 @@ let gbPage = [], study = null;
 function addStudyButtons(root) {
   if (!window.GeoBoard || !window.JXG) return;
   root.querySelectorAll('figure.bkfig').forEach(fig => {
-    const svg = fig.querySelector('svg'); if (!svg || fig.querySelector('.tostudy') || !(fig.dataset.geo || GeoBoard.importable(svg))) return;
+    const svg = fig.querySelector('svg'); if (!svg || svg.hasAttribute('data-static') || fig.querySelector('.tostudy') || !(fig.dataset.geo || GeoBoard.importable(svg))) return;
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tostudy'; btn.textContent = '在畫板研究 ▸';
     btn.addEventListener('click', () => openStudy(fig));
     fig.appendChild(btn);
