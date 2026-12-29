@@ -307,6 +307,8 @@ draw seg A C
 draw line E F
 draw seg B M dash
 draw seg D N dash
+label M sw
+label N ne
 </pre><figcaption>作 $BM\parallel DN\parallel l$（虛線）</figcaption></figure>
 <p>$\dfrac{AB}{AE}=\dfrac{AM}{AG}$，$\dfrac{AD}{AF}=\dfrac{AN}{AG}$。又 $\triangle ABM\cong\triangle CDN$，$AM=CN$。所以和 $=\dfrac{AM+AN}{AG}=\dfrac{CN+AN}{AG}=\dfrac{AC}{AG}$。</p>
 === 習題 4

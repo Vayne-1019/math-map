@@ -69,6 +69,9 @@ draw circle k2
 draw seg A B
 draw seg C D
 draw seg E F
+label P se
+label D ne
+label E nw
 </pre><figcaption>$P$ 在公共弦 $AB$ 上</figcaption></figure>
 <p><b>證</b>　先由定理 1 導出線段關係。$CD$ 與 $AB$ 是 $\odot O_1$ 中交於 $P$ 的兩條弦，所以 $PA\cdot PB=PC\cdot PD$。① 同理在 $\odot O_2$ 中 $PA\cdot PB=PE\cdot PF$。② 所以 $PC\cdot PD=PE\cdot PF$，由定理 1′ 知 $C$、$E$、$D$、$F$ 四點共圓。</p>
 <p>先由圓冪定理推出線段的比例關係，再用它的逆定理（1′、2′）得出結論，是常用的手法，本講許多例子都是這樣做的。</p>

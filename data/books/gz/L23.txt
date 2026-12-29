@@ -29,7 +29,8 @@ draw arrow yo ye
 text o sw O
 text z ne z = x + iy
 text z' se z̄ = x − iy
-text z nw |z|
+zm = mid(o, z)
+text zm nw |z|
 text o ne θ
 text x n 實軸
 text ye e 虛軸

@@ -77,8 +77,8 @@ $$y=|2x+1|+|x-1|=\begin{cases}-(2x+1)-(x-1)=-3x,&x\le-\tfrac12,\\2x+1-(x-1)=x+2,
 <g fill="currentColor" font-size="13">
 <text x="310" y="246" font-style="italic">x</text><text x="158" y="28" font-style="italic">y</text><text x="156" y="244">O</text>
 <text x="100" y="246">−½</text><text x="218" y="246">1</text>
-<text x="158" y="184">3/2</text><text x="158" y="142">3</text>
-<text x="40" y="80">y=−3x</text><text x="168" y="176">y=x+2</text><text x="250" y="80">y=3x</text>
+<text x="124" y="180">3/2</text><text x="158" y="142">3</text>
+<text x="40" y="80">y=−3x</text><text x="162" y="196">y=x+2</text><text x="234" y="80">y=3x</text>
 </g></svg><figcaption>折點在 $x=-\frac12$ 與 $x=1$；最低點 $(-\frac12,\frac32)$</figcaption></figure>
 <b>說明</b>　形如 $y=|a_1x+b_1|\pm|a_2x+b_2|\pm\cdots\pm|a_nx+b_n|$ 的函數，圖形總是一條折線，轉折點的橫坐標就是使各個絕對值裡的一次式為零的數。
 

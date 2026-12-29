@@ -127,7 +127,7 @@ ans: $12$
 
 === 習題 5
 zh: 圖中每一支箭頭表示一段有方向的路線，$E$ 到 $I$ 的路線上有兩個「立交橋」，表示 $EI$ 與路線 $GF$、$MF$ 都不相交。試計算順著箭頭的方向，從 $A$ 到 $I$ 有多少條不同的路。
-sol: <figure class="bkfig"><svg viewBox="0 0 330 190" width="320" role="img" aria-label="有向路線圖">
+sol: <figure class="bkfig"><svg viewBox="0 0 340 190" width="320" role="img" aria-label="有向路線圖">
   <defs><marker id="ar49b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
   <g fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar49b)">
     <line x1="20" y1="95" x2="97" y2="27"/><line x1="20" y1="95" x2="97" y2="163"/><line x1="20" y1="95" x2="77" y2="88"/>

@@ -1504,7 +1504,7 @@ function viewAmcChapter(no) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "7b386d3256", "books/digest.js": "a114841089", "books/gz.js": "0995a8b231", "books/tk.js": "40aaba0ad0", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "0c89f516be", "school/hub/contests.js": "afb50d8424"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "fc0df72c99", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "0c89f516be", "school/hub/contests.js": "afb50d8424"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
@@ -1618,7 +1618,7 @@ function bookBlock(b) {
   const lab = [b.kind, b.label].filter(Boolean).join(' ');
   if (b.kind === 'text') return `<section class="panel prose bk-text">${b.html}</section>`;
   if (THM_KINDS.includes(b.kind))
-    return `<div class="item thm"><div class="ih"><b>${esc(lab)}${b.title ? '：' + esc(b.title) : ''}</b></div><div class="body">${b.zh || ''}</div>${b.sol ? waysHtml(b.sol, '證明') : ''}</div>`;
+    return `<div class="item thm"><div class="ih"><b>${esc(lab)}${b.title ? '：' + esc(b.title) : ''}</b></div><div class="body">${b.zh || ''}</div>${b.sol ? waysHtml(b.sol, b.kind === '定義' ? '說明' : '證明') : ''}</div>`;
   const isEx = b.kind === '例', labKey = `${b.kind} ${b.label}`;
   const head = `<div class="item" data-lab="${esc(labKey)}"><div class="ih"><b>${esc(lab)}</b>${b.title ? `<span>${esc(b.title)}</span>` : ''}${b.src ? `<span class="srcchip">${esc(b.src)}</span>` : ''}</div>
     <div class="body">${b.zh || ''}</div>`;

@@ -234,6 +234,36 @@ def evaluate(ops):
     return P, OBJ
 
 
+def separate_labels(items, dots):
+    """標籤互相疊住時，把自動擺放的那個換到附近沒有東西的方向（寫了 label 或 text 的不動）。"""
+    def box(it, d=None, r=None):
+        d, r = d or it[1], r or it[2]
+        x, y = it[0][0] + d[0] * r, it[0][1] + d[1] * r
+        return x - it[4] / 2, y - 6, x + it[4] / 2, y + 6
+
+    def over(a, b):
+        return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
+
+    def clash(i, bx):
+        return sum(over(bx, box(o)) for j, o in enumerate(items) if j != i)
+
+    for _ in range(3):
+        for i, it in enumerate(items):
+            if not it[3] or clash(i, box(it)) < 6:
+                continue
+            best = None
+            for r in (13, 17):
+                for k in range(16):
+                    d = (math.cos(k * math.pi / 8), math.sin(k * math.pi / 8))
+                    bx = box(it, d, r)
+                    hit = sum(over(bx, (q[0] - 3, q[1] - 3, q[0] + 3, q[1] + 3)) for q in dots)
+                    turn = 1 - (d[0] * it[1][0] + d[1] * it[1][1])
+                    cost = clash(i, bx) * 10 + hit * 3 + turn * 6 + (r - 13)
+                    if best is None or cost < best[0]:
+                        best = (cost, d, r)
+            it[1], it[2] = best[1], best[2]
+
+
 def render(ops, P, OBJ):
     hidden = {a for op in ops if op["op"] == "hide" for a in op["args"]}
     dots = {a for op in ops if op["op"] == "dot" for a in op["args"]}
@@ -299,7 +329,8 @@ def render(ops, P, OBJ):
     for n in named:
         ext(P[n])
     cx = sum(P[n][0] for n in named) / max(len(named), 1); cy = sum(P[n][1] for n in named) / max(len(named), 1)
-    labels, dotsvg = [], []
+    # 每個標籤：[錨點, 方向, 距離, 能不能自動挪, 文字寬, 額外屬性, 內容, 外框半徑]
+    items, dotsvg = [], []
     for n in named:
         p = P[n]
         if n in ldir:
@@ -307,23 +338,27 @@ def render(ops, P, OBJ):
         else:
             v = sub(p, (cx, cy)); L = math.hypot(*v)
             d = (0, -1) if L < 1 else mul(v, 1 / L)
-        lx, ly = p[0] + d[0] * 13, p[1] + d[1] * 13 + 5
         base = n.rstrip("'′")
         prime = "′" * (len(n) - len(base))
         sub_m = re.match(r"^([A-Z])(\d+)$", base)
         txt = f'{sub_m.group(1)}<tspan font-size="10" dy="3">{sub_m.group(2)}</tspan>' if sub_m else html.escape(base)
-        labels.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle">{txt}{prime}</text>')
-        ext((lx, ly - 5), 9)
+        wid = 10 + (5 if sub_m else 9 * (len(base) - 1)) + 4 * len(prime)
+        items.append([p, d, 13, n not in ldir, wid, "", txt + prime, 9])
         dotsvg.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="2.2"/>')
     for op in ops:
         if op["op"] != "text":
             continue
         n, dname, txt = op["args"]; p = P[n]; d = (0, 0) if dname == "c" else DIRS[dname]
-        lx, ly = p[0] + d[0] * 13, p[1] + d[1] * 13 + 5
         cjk = re.search("[　-鿿]", txt)
         st = ' font-style="normal" font-size="13"' if cjk else ""
-        labels.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle"{st}>{html.escape(txt)}</text>')
-        ext((lx, ly - 5), 4 + 4 * len(txt))
+        wid = sum(13 if ord(c) > 0x2E80 else 7 for c in txt)
+        items.append([p, d, 13, False, wid, st, html.escape(txt), 4 + 4 * len(txt)])
+    separate_labels(items, [P[n] for n in named])
+    labels = []
+    for p, d, r, _, _, st, txt, rad in items:
+        lx, ly = p[0] + d[0] * r, p[1] + d[1] * r + 5
+        labels.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle"{st}>{txt}</text>')
+        ext((lx, ly - 5), rad)
     for n in dots:
         if n in P and n not in named:
             dotsvg.append(f'<circle cx="{P[n][0]:.1f}" cy="{P[n][1]:.1f}" r="2.2"/>')

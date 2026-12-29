@@ -39,6 +39,8 @@ text r3 c ③
 text r4 c ④
 text r5 c ⑤
 text r6 c ⑥
+label B nw
+label C ne
 </pre><figcaption>三條邊所在直線把三角形外部分成六個區域</figcaption></figure>
 sol: <p>如果 $P$ 在 $\triangle ABC$ 外，它必在圖中六個區域之一（或它們的交界上）。若 $P$ 在區域 ①，則 $A$ 在 $\triangle PBC$ 中，$AB+AC\le PB+PC\lt PA+PB+PC$⟦為什麼｜$A$ 在 $\triangle PBC$ 內部（或邊上）時，折線 $BAC$ 被包在 $BPC$ 裡，長度不超過 $PB+PC$。⟧，即 $A$ 到三頂點的距離和小於 $P$ 的，$P$ 不是最小點。若 $P$ 在區域 ②，設 $PB$ 交 $AC$ 於 $P'$，則</p>
 $$P'A+P'B+P'C=P'B+AC\lt PB+AC\lt PA+PB+PC,$$
