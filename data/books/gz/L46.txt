@@ -92,7 +92,106 @@ sol: 圖論形式：簡單圖 $G$ 中 (1) 任意兩個相鄰頂點沒有公共�
 === 習題 2
 zh: 平面上有 $n$ 個點，其中任意兩個的距離至少是 $1$。證明：這 $n$ 個點中至多有 $3n$ 對點的距離恰好是 $1$。
 hint: 距離為 $1$ 的兩點相鄰，證明每個頂點的度不超過 $6$。
-sol: 把 $n$ 個點看成圖 $G$ 的頂點，距離為 $1$ 的兩點相鄰。與 $x$ 相鄰的頂點都落在以 $x$ 為圓心、半徑 $1$ 的圓周 $C$ 上；而這些點兩兩距離至少 $1$，所以圓周 $C$ 上至多有 $6$ 個這樣的點，⟦為什麼至多 6 個｜圓周上兩點距離 $\ge1$（半徑）表示它們對圓心的張角 $\ge60^\circ$，$360^\circ$ 至多容納 $6$ 個這樣的張角。⟧即 $d(x)\le6$。由定理 1，$2q(G)\le6n$，$q(G)\le3n$，即距離恰好為 $1$ 的點對至多 $3n$ 對。
+sol: <b>第 1 步：畫成圖，把問題換成「數邊」。</b>每個點是一個頂點，距離恰好是 $1$ 的兩點就連一條邊。這個圖叫做 $G$。
+<br>「距離恰好是 $1$ 的點對有幾對」就是「$G$ 有幾條邊」。邊數記作 $q(G)$，要證的是 $q(G)\le3n$。
+<br><b>先看小的例子。</b>
+<br>・$n=2$：至多 $1$ 對，$1\le6$。
+<br>・$n=3$：邊長 $1$ 的正三角形有 $3$ 對，$3\le9$。
+<br>・$n=7$：邊長 $1$ 的正六邊形加上中心，有 $12$ 對，$12\le21$。
+<figure class="bkfig"><svg data-static="1" data-keep="1" viewBox="24 10 252 230" width="260" role="img" aria-label="正六邊形的六個頂點加中心">
+<circle cx="150" cy="125" r="88" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+<line x1="238.0" y1="125.0" x2="150.0" y2="125.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="194.0" y1="48.8" x2="150.0" y2="125.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="194.0" y1="48.8" x2="238.0" y2="125.0" stroke="currentColor" stroke-width="1.7"/>
+<line x1="106.0" y1="48.8" x2="150.0" y2="125.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="106.0" y1="48.8" x2="194.0" y2="48.8" stroke="currentColor" stroke-width="1.7"/>
+<line x1="62.0" y1="125.0" x2="150.0" y2="125.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="62.0" y1="125.0" x2="106.0" y2="48.8" stroke="currentColor" stroke-width="1.7"/>
+<line x1="106.0" y1="201.2" x2="150.0" y2="125.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="106.0" y1="201.2" x2="62.0" y2="125.0" stroke="currentColor" stroke-width="1.7"/>
+<line x1="194.0" y1="201.2" x2="150.0" y2="125.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="194.0" y1="201.2" x2="238.0" y2="125.0" stroke="currentColor" stroke-width="1.7"/>
+<line x1="194.0" y1="201.2" x2="106.0" y2="201.2" stroke="currentColor" stroke-width="1.7"/>
+<circle cx="150.0" cy="125.0" r="5.5" fill="#c2562b"/>
+<circle cx="238.0" cy="125.0" r="4.5" fill="currentColor"/>
+<circle cx="194.0" cy="48.8" r="4.5" fill="currentColor"/>
+<circle cx="106.0" cy="48.8" r="4.5" fill="currentColor"/>
+<circle cx="62.0" cy="125.0" r="4.5" fill="currentColor"/>
+<circle cx="106.0" cy="201.2" r="4.5" fill="currentColor"/>
+<circle cx="194.0" cy="201.2" r="4.5" fill="currentColor"/>
+<text x="256.0" y="130.0" font-size="15" fill="currentColor" text-anchor="middle" font-weight="700">3</text>
+<text x="203.0" y="38.2" font-size="15" fill="currentColor" text-anchor="middle" font-weight="700">3</text>
+<text x="97.0" y="38.2" font-size="15" fill="currentColor" text-anchor="middle" font-weight="700">3</text>
+<text x="44.0" y="130.0" font-size="15" fill="currentColor" text-anchor="middle" font-weight="700">3</text>
+<text x="97.0" y="221.8" font-size="15" fill="currentColor" text-anchor="middle" font-weight="700">3</text>
+<text x="203.0" y="221.8" font-size="15" fill="currentColor" text-anchor="middle" font-weight="700">3</text>
+<text x="150.0" y="111.0" font-size="15" fill="currentColor" text-anchor="middle" font-weight="700">6</text>
+</svg><figcaption>數字是度。中心的 6 個鄰點剛好把圓周分成 6 個 60°</figcaption></figure>
+直接數全部的邊不容易控制。但從圖上看得出來，<b>一個點周圍的鄰點有限</b>。所以改成一個點一個點看。
+<br><b>第 2 步：一個點的鄰點都在同一個圓上。</b>任取一個頂點 $x$。和 $x$ 相鄰的點，到 $x$ 的距離都是 $1$，所以都在以 $x$ 為圓心、半徑 $1$ 的圓周上。
+<br><b>第 3 步：任兩個鄰點對 $x$ 的張角至少 $60^\circ$。</b>設 $a,b$ 都和 $x$ 相鄰。在 $\triangle xab$ 中，
+$$xa=1,\quad xb=1,\quad ab\ge1.$$
+<figure class="bkfig"><svg data-static="1" data-keep="1" viewBox="0 14 356 160" width="356" role="img" aria-label="兩個鄰點對 x 的張角小於、等於、大於 60 度">
+<path d="M9.4,65.6 A66,66 0 0 1 110.6,65.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+<line x1="60.0" y1="108.0" x2="37.4" y2="46.0" stroke="currentColor" stroke-width="1.7"/>
+<line x1="60.0" y1="108.0" x2="82.6" y2="46.0" stroke="currentColor" stroke-width="1.7"/>
+<line x1="37.4" y1="46.0" x2="82.6" y2="46.0" stroke="#c2562b" stroke-width="2.6"/>
+<path d="M53.2,89.2 A20,20 0 0 1 66.8,89.2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="60.0" cy="108.0" r="4.5" fill="currentColor"/>
+<circle cx="37.4" cy="46.0" r="4.5" fill="currentColor"/>
+<circle cx="82.6" cy="46.0" r="4.5" fill="currentColor"/>
+<text x="29.4" y="38.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">a</text>
+<text x="90.6" y="38.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">b</text>
+<text x="60.0" y="126.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">x</text>
+<text x="39.7" y="83.0" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+<text x="80.3" y="83.0" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+<text x="60.0" y="148.0" font-size="12.5" fill="currentColor" text-anchor="middle" font-weight="700">張角小於 60°</text>
+<text x="60.0" y="166.0" font-size="12.5" fill="currentColor" text-anchor="middle">ab 小於 1，不合</text>
+<path d="M127.4,65.6 A66,66 0 0 1 228.6,65.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+<line x1="178.0" y1="108.0" x2="145.0" y2="50.8" stroke="currentColor" stroke-width="1.7"/>
+<line x1="178.0" y1="108.0" x2="211.0" y2="50.8" stroke="currentColor" stroke-width="1.7"/>
+<line x1="145.0" y1="50.8" x2="211.0" y2="50.8" stroke="#c2562b" stroke-width="2.6"/>
+<path d="M168.0,90.7 A20,20 0 0 1 188.0,90.7" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="178.0" cy="108.0" r="4.5" fill="currentColor"/>
+<circle cx="145.0" cy="50.8" r="4.5" fill="currentColor"/>
+<circle cx="211.0" cy="50.8" r="4.5" fill="currentColor"/>
+<text x="137.0" y="42.8" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">a</text>
+<text x="219.0" y="42.8" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">b</text>
+<text x="178.0" y="126.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">x</text>
+<text x="152.5" y="85.4" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+<text x="203.5" y="85.4" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+<text x="178.0" y="148.0" font-size="12.5" fill="currentColor" text-anchor="middle" font-weight="700">張角等於 60°</text>
+<text x="178.0" y="166.0" font-size="12.5" fill="currentColor" text-anchor="middle">ab = 1，可以</text>
+<path d="M245.4,65.6 A66,66 0 0 1 346.6,65.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+<line x1="296.0" y1="108.0" x2="251.4" y2="59.3" stroke="currentColor" stroke-width="1.7"/>
+<line x1="296.0" y1="108.0" x2="340.6" y2="59.3" stroke="currentColor" stroke-width="1.7"/>
+<line x1="251.4" y1="59.3" x2="340.6" y2="59.3" stroke="#c2562b" stroke-width="2.6"/>
+<path d="M282.5,93.3 A20,20 0 0 1 309.5,93.3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="296.0" cy="108.0" r="4.5" fill="currentColor"/>
+<circle cx="251.4" cy="59.3" r="4.5" fill="currentColor"/>
+<circle cx="340.6" cy="59.3" r="4.5" fill="currentColor"/>
+<text x="243.4" y="51.3" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">a</text>
+<text x="348.6" y="51.3" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">b</text>
+<text x="296.0" y="126.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">x</text>
+<text x="264.7" y="89.7" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+<text x="327.3" y="89.7" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+<text x="296.0" y="148.0" font-size="12.5" fill="currentColor" text-anchor="middle" font-weight="700">張角大於 60°</text>
+<text x="296.0" y="166.0" font-size="12.5" fill="currentColor" text-anchor="middle">ab 大於 1，可以</text>
+</svg><figcaption>xa、xb 都是 1。張角小於 60° 時，a、b 就靠得太近了</figcaption></figure>
+$ab$ 是最長的邊（或和另兩邊一樣長），大邊對大角，所以它對的 $\angle axb$ 是最大的角（或一樣大）。三個角的和是 $180^\circ$，最大的角至少是平均值：
+$$\angle axb\ge\frac{180^\circ}3=60^\circ.$$
+（$a,x,b$ 在一直線上時，張角是 $180^\circ$，當然也至少 $60^\circ$。）
+<br><b>第 4 步：所以鄰點至多 $6$ 個。</b>假設 $x$ 有 $7$ 個鄰點。繞著圓周走一圈，相鄰兩點之間有 $7$ 個張角，加起來是 $360^\circ$。但每個至少 $60^\circ$，總和至少
+$$7\times60^\circ=420^\circ>360^\circ,$$
+矛盾。鄰點更多時，總和更大，也不行。所以每個頂點的度 $d(x)\le6$。
+<br><b>第 5 步：把所有的度加起來。</b>一條邊有兩個端點，在度數和裡被算了兩次，所以度數和是 $2q(G)$（定理 1）。$n$ 個頂點的度都不超過 $6$：
+$$\begin{aligned}
+2q(G)&=d(x_1)+\cdots+d(x_n)\\
+&\le6n,\\
+q(G)&\le3n.
+\end{aligned}$$
+所以距離恰好是 $1$ 的點對至多有 $3n$ 對。
+<br><b>用 $n=7$ 的圖檢查：</b>度數和是 $6+3\times6=24$，邊數是 $24\div2=12$，和圖上數到的一樣。
 
 === 習題 3
 src: 匈牙利數學競賽

@@ -34,7 +34,7 @@ def lift_figure(b):
         return b
     for k in ("sol", "hint"):
         m = FIG.search(b.get(k, "") or "")
-        if m:
+        if m and "data-keep" not in m.group(0):  # data-keep：分步圖留在詳解裡
             rest = (b[k][:m.start()] + b[k][m.end():])
             b[k] = re.sub(r"<p>\s*</p>", "", rest).strip()
             b["zh"] = (b.get("zh", "") + "\n" + m.group(0)).strip()

@@ -71,9 +71,58 @@ ans: 24 人。
 
 === 例 9 | 握手次數
 zh: 國際數學奧林匹克的評議會有 17 個國家參加，每國有領隊和副領隊各一人與會。會前有些與會者握了手，但領隊不和自己的副手握手。會後，$A$ 國領隊問每個與會者握手的次數，各人的回答都不相同。問 $A$ 國的副領隊與多少人握了手？
-sol: 每人至多握 32 次手（不和自己、自己的搭檔握）。除 $A$ 國領隊外的 33 個人，握手次數各不相同，所以恰好是 $0,1,2,\dots,32$。設握手 $k$ 次的人為 $t_k$。
-<p>先看 $t_{32}$：他和其他國家的代表都握過手，只有 $t_0$ 沒和他握手，所以 $t_{32}$ 和 $t_0$ 是同一國的代表。</p>
-<p>去掉 $t_{32}$ 和 $t_0$ 後，其餘每人的握手次數都恰好少 1（每人都和 $t_{32}$ 握過、都沒和 $t_0$ 握過），仍互不相同（$A$ 國領隊除外）。用同樣的推理，$t_{31}$ 和 $t_1$ 同屬一國；同理 $t_{30}$ 和 $t_2$、$t_{29}$ 和 $t_3$、……、$t_{17}$ 和 $t_{15}$ 都同屬一國。剩下沒配對的 $t_{16}$ 只能是 $A$ 國領隊的搭檔，所以 $A$ 國的副領隊握了 16 次手。</p>
+sol: <b>先看小的情形：3 國，6 個人。</b>每人不和自己、也不和搭檔握手，所以至多握 4 次。$A$ 國領隊問了其他 5 個人，答案都不同，只能是 $0,1,2,3,4$。
+<figure class="bkfig"><svg data-static="1" data-keep="1" viewBox="0 0 340 250" width="320" role="img" aria-label="三國六人的握手圖">
+<line x1="115" y1="40" x2="215" y2="40" stroke="currentColor" stroke-opacity="0.13" stroke-width="42" stroke-linecap="round"/>
+<line x1="50" y1="125" x2="95" y2="205" stroke="currentColor" stroke-opacity="0.13" stroke-width="42" stroke-linecap="round"/>
+<line x1="280" y1="125" x2="235" y2="205" stroke="currentColor" stroke-opacity="0.13" stroke-width="42" stroke-linecap="round"/>
+<line x1="50" y1="125" x2="280" y2="125" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50" y1="125" x2="235" y2="205" stroke="currentColor" stroke-width="1.6"/>
+<line x1="115" y1="40" x2="280" y2="125" stroke="#c2562b" stroke-width="2.6"/>
+<line x1="115" y1="40" x2="95" y2="205" stroke="#c2562b" stroke-width="2.6"/>
+<line x1="115" y1="40" x2="235" y2="205" stroke="#c2562b" stroke-width="2.6"/>
+<line x1="115" y1="40" x2="50" y2="125" stroke="#c2562b" stroke-width="2.6"/>
+<circle cx="115" cy="40" r="5" fill="#c2562b"/>
+<circle cx="215" cy="40" r="5" fill="currentColor"/>
+<circle cx="50" cy="125" r="5" fill="currentColor"/>
+<circle cx="95" cy="205" r="5" fill="currentColor"/>
+<circle cx="280" cy="125" r="5" fill="currentColor"/>
+<circle cx="235" cy="205" r="5" fill="currentColor"/>
+<text x="115" y="14" font-size="13" fill="currentColor" text-anchor="middle">4 次</text>
+<text x="215" y="14" font-size="13" fill="currentColor" text-anchor="middle">0 次</text>
+<text x="16" y="111" font-size="13" fill="currentColor" text-anchor="middle">3 次</text>
+<text x="81" y="239" font-size="13" fill="currentColor" text-anchor="middle">1 次</text>
+<text x="304" y="99" font-size="13" fill="currentColor" text-anchor="middle">A 國領隊</text>
+<text x="249" y="239" font-size="13" fill="currentColor" text-anchor="middle">2 次</text>
+</svg><figcaption>灰底是同一國的兩人，連線是握過手。橘色是握 4 次的人：他和別國 4 個人都握過</figcaption></figure>
+<b>第 1 步：握 4 次的人，搭檔一定是握 0 次的人。</b>
+<br>・握 4 次的人，和別國的 4 個人<b>全都握過</b>。
+<br>・所以別國的每個人都<b>至少握了 1 次</b>，不會是 0 次。
+<br>・但是有一個人握了 0 次。他不在別國，也不是握 4 次的人自己，<b>只能是握 4 次那個人的搭檔</b>。
+<br>搭檔本來可以和別人握手。可是他一握，全場就沒有人是 0 次了，和「答案有 0」矛盾。
+<br><b>第 2 步：拿掉這一國，再做一次。</b>剩下的每個人都和「4 次」握過、沒和「0 次」握過，所以次數都恰好少 1：
+<figure class="bkfig"><svg data-static="1" data-keep="1" viewBox="0 80 340 170" width="320" role="img" aria-label="拿掉一國後的握手圖">
+<line x1="50" y1="125" x2="95" y2="205" stroke="currentColor" stroke-opacity="0.13" stroke-width="42" stroke-linecap="round"/>
+<line x1="280" y1="125" x2="235" y2="205" stroke="currentColor" stroke-opacity="0.13" stroke-width="42" stroke-linecap="round"/>
+<line x1="50" y1="125" x2="280" y2="125" stroke="#c2562b" stroke-width="2.6"/>
+<line x1="50" y1="125" x2="235" y2="205" stroke="#c2562b" stroke-width="2.6"/>
+<circle cx="50" cy="125" r="5" fill="#c2562b"/>
+<circle cx="95" cy="205" r="5" fill="currentColor"/>
+<circle cx="280" cy="125" r="5" fill="currentColor"/>
+<circle cx="235" cy="205" r="5" fill="currentColor"/>
+<text x="16" y="111" font-size="13" fill="currentColor" text-anchor="middle">2 次</text>
+<text x="81" y="239" font-size="13" fill="currentColor" text-anchor="middle">0 次</text>
+<text x="304" y="99" font-size="13" fill="currentColor" text-anchor="middle">A 國領隊</text>
+<text x="249" y="239" font-size="13" fill="currentColor" text-anchor="middle">1 次</text>
+</svg><figcaption>拿掉那一國之後，剩下的人各少 1 次：3、1、2 變成 2、0、1</figcaption></figure>
+剩下 2 國，$A$ 國領隊以外 3 個人的次數是 $0,1,2$，又是一樣的問題。照第 1 步，現在的 2 次和 0 次是搭檔，也就是<b>原來的 3 次和 1 次</b>。
+<br><b>第 3 步：剩下的就是 $A$ 國副領隊。</b>4 配 0、3 配 1，只剩 2 次的人，所以他是 $A$ 國副領隊，握了 2 次。
+<br><b>回到原題：17 國，34 個人。</b>每人至多握 $34-2=32$ 次。$A$ 國領隊以外的 33 個人次數都不同，恰好是 $0,1,2,\dots,32$。設握手 $k$ 次的人是 $t_k$。
+<br>・$t_{32}$ 和別國的 32 個人全都握過，所以別國沒有人是 0 次。因此 $t_0$ 是 $t_{32}$ 的搭檔。
+<br>・拿掉這一國，其餘每人的次數恰好少 1，33 個答案剩下 31 個，變成 $0,1,\dots,30$。原來的 $t_{31}$ 和 $t_1$ 現在是最多和 0 次，所以是搭檔。
+<br>・每次拿掉一國，都是同樣的情形。搭檔依序是
+$$(t_{32},t_0),\ (t_{31},t_1),\ (t_{30},t_2),\ \dots,\ (t_{17},t_{15}).$$
+這裡一共 16 國，每一對的次數加起來都是 32。只剩 $t_{16}$ 沒有配對，他就是 $A$ 國副領隊，握了 16 次。
 ans: 16 人。
 
 === 例 10 | 騎士與無賴
