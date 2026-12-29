@@ -280,22 +280,197 @@ sol: <b>想法：把小三角形當成房間，把「一端紅、一端藍」的
 <br><span class="note">這個結論叫做 Sperner 引理（1928），可以用來證明布勞威爾不動點定理。</span>
 
 === 例 5 | 登山者問題
-zh: 兩個人分別站在一座山兩側的山腳 $A$、$Z$，高度相同；山頂是 $M$。山路一路上上下下。兩人能不能同時出發，沿山路走（可以往回走），<b>每一刻都保持相同的高度</b>，最後在 $M$ 會合？假設山上沒有比 $A$、$Z$ 更低的點，也沒有比 $M$ 更高的點。
-<figure class="bkfig"><svg viewBox="0 0 340 200" width="320" role="img" aria-label="山的剖面">
-<g stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"><line x1="10" y1="100" x2="330" y2="100"/><line x1="10" y1="140" x2="330" y2="140"/><line x1="10" y1="120" x2="330" y2="120"/><line x1="10" y1="70" x2="330" y2="70"/></g>
-<polyline points="20,180 70,100 110,140 170,30 220,120 260,70 320,180" fill="none" stroke="currentColor" stroke-width="2.2"/>
-<g fill="currentColor" font-size="14" font-style="italic"><text x="10" y="196">A</text><text x="64" y="94">B</text><text x="104" y="158">C</text><text x="164" y="24">M</text><text x="214" y="138">D</text><text x="254" y="64">E</text><text x="318" y="196">Z</text></g>
-</svg><figcaption>本站自畫的山。虛線是各個山峰、山谷的高度</figcaption></figure>
-sol: <b>答案：任何這樣的山都做得到。</b>
-<br><b>建一個圖（山脈圖）。</b>頂點是一對位置 $(P_L,P_R)$：$P_L$ 在山頂左側、$P_R$ 在右側，兩點等高，而且至少有一點是山峰或山谷。兩人能從一對位置同時往同方向（一起上或一起下）走到另一對位置，中間不經過其他山峰、山谷，就連一條邊。
-<br><b>數各頂點的度。</b>
-<br>・起點 $(A,Z)$：兩人只能一起往上爬，直到其中一人碰到第一個山峰（上圖是左邊的 $B$）。度 $1$。終點 $(M,M)$ 也一樣：兩人只能一起從最後一個山峰往上爬到 $M$，度 $1$。
-<br>・一邊是山峰、另一邊在山坡上（不是峰也不是谷）：在山峰的人可以往左下或右下，在山坡上的人跟著往下，<b>2 種</b>走法，度 $2$。一邊是山谷、另一邊在山坡上，也是 2 種走法（在山谷的人往左上或右上，另一人跟著往上），度 $2$。
-<br>・兩邊都是山峰（或都是山谷）：兩人各有兩個方向可以往下（或往上），共 <b>4 種</b>走法，度 $4$。
-<br>・一邊是山峰、另一邊是山谷：一個只能往下、一個只能往上，走不動，度 $0$。
-<br>所以<b>只有起點和終點是奇頂點</b>。
-<br><b>用推論 1。</b>假設從 $(A,Z)$ 走不到 $(M,M)$，兩者就在不同的連通分支裡。那麼起點所在的連通分支只有一個奇頂點 $(A,Z)$，違反推論 1。所以一定走得到，沿著那條路徑走，兩人就能始終同高地在山頂會合。
-<br><span class="note">這題看起來和圖論無關，卻被握手定理一句話解決。「頂點的度是 2 或 4」這兩點原書留作習題，本站把理由寫在上面。</span>
+zh: 甲、乙兩人分別站在一座山兩側的山腳 $A$、$Z$，高度相同；山頂是 $M$。山路一路上上下下。兩人能不能同時出發，沿山路走（可以往回走），<b>每一刻都保持相同的高度</b>，最後在 $M$ 會合？假設山上沒有比 $A$、$Z$ 更低的點，也沒有比 $M$ 更高的點。
+<figure class="bkfig"><svg viewBox="0 0 340 246" width="340" role="img" aria-label="山的剖面，兩人從 A、Z 出發要在 M 會合">
+<line x1="8.0" y1="220.0" x2="332.0" y2="220.0" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+<polyline points="20.0,220.0 70.0,116.0 110.0,168.0 170.0,25.0 220.0,142.0 260.0,77.0 320.0,220.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="20.0" cy="220.0" r="3.5" fill="currentColor"/>
+<circle cx="70.0" cy="116.0" r="3.5" fill="currentColor"/>
+<circle cx="110.0" cy="168.0" r="3.5" fill="currentColor"/>
+<circle cx="170.0" cy="25.0" r="3.5" fill="currentColor"/>
+<circle cx="220.0" cy="142.0" r="3.5" fill="currentColor"/>
+<circle cx="260.0" cy="77.0" r="3.5" fill="currentColor"/>
+<circle cx="320.0" cy="220.0" r="3.5" fill="currentColor"/>
+<text x="16.0" y="238.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">A</text>
+<text x="70.0" y="107.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">B</text>
+<text x="110.0" y="186.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">C</text>
+<text x="170.0" y="16.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">M</text>
+<text x="220.0" y="160.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">D</text>
+<text x="260.0" y="68.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">E</text>
+<text x="324.0" y="238.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">Z</text>
+</svg><figcaption>甲從 A、乙從 Z 出發，要在山頂 M 會合</figcaption></figure>
+sol: <b>答案：任何這樣的山都做得到。</b>先用上面這座山走一次，再說明為什麼每座山都行。
+<br><b>第 1 步：什麼時候要做決定？</b>走在山坡上，只能繼續走或回頭。只有<b>其中一人走到山峰或山谷</b>時，才要選往哪邊走。所以只要記下這些時刻兩人的位置。先標出和每個峰、谷等高的點：
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 340 246" width="340" role="img" aria-label="標出和每個峰、谷等高的點">
+<line x1="8.0" y1="116.0" x2="332.0" y2="116.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+<line x1="8.0" y1="168.0" x2="332.0" y2="168.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+<line x1="8.0" y1="142.0" x2="332.0" y2="142.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+<line x1="8.0" y1="77.0" x2="332.0" y2="77.0" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+<polyline points="20.0,220.0 70.0,116.0 110.0,168.0 170.0,25.0 220.0,142.0 260.0,77.0 320.0,220.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="20.0" cy="220.0" r="3.5" fill="currentColor"/>
+<circle cx="70.0" cy="116.0" r="3.5" fill="currentColor"/>
+<circle cx="110.0" cy="168.0" r="3.5" fill="currentColor"/>
+<circle cx="170.0" cy="25.0" r="3.5" fill="currentColor"/>
+<circle cx="220.0" cy="142.0" r="3.5" fill="currentColor"/>
+<circle cx="260.0" cy="77.0" r="3.5" fill="currentColor"/>
+<circle cx="320.0" cy="220.0" r="3.5" fill="currentColor"/>
+<text x="16.0" y="238.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">A</text>
+<text x="70.0" y="107.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">B</text>
+<text x="110.0" y="186.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">C</text>
+<text x="170.0" y="16.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">M</text>
+<text x="220.0" y="160.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">D</text>
+<text x="260.0" y="68.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">E</text>
+<text x="324.0" y="238.0" font-size="14" fill="currentColor" text-anchor="middle" font-style="italic">Z</text>
+<circle cx="276.4" cy="116.0" r="4" fill="#c2562b"/>
+<text x="282.4" y="112.0" font-size="13" fill="currentColor" text-anchor="start" font-style="italic">B<tspan dy="3" font-size="10.14" font-style="normal">1</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="236.0" cy="116.0" r="4" fill="#c2562b"/>
+<text x="242.0" y="112.0" font-size="13" fill="currentColor" text-anchor="start" font-style="italic">B<tspan dy="3" font-size="10.14" font-style="normal">2</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="208.9" cy="116.0" r="4" fill="#c2562b"/>
+<text x="202.9" y="112.0" font-size="13" fill="currentColor" text-anchor="end" font-style="italic">B<tspan dy="3" font-size="10.14" font-style="normal">3</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="298.2" cy="168.0" r="4" fill="#c2562b"/>
+<text x="304.2" y="164.0" font-size="13" fill="currentColor" text-anchor="start" font-style="italic">C<tspan dy="3" font-size="10.14" font-style="normal">1</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="57.5" cy="142.0" r="4" fill="#c2562b"/>
+<text x="51.5" y="138.0" font-size="13" fill="currentColor" text-anchor="end" font-style="italic">D<tspan dy="3" font-size="10.14" font-style="normal">1</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="90.0" cy="142.0" r="4" fill="#c2562b"/>
+<text x="84.0" y="155.0" font-size="13" fill="currentColor" text-anchor="end" font-style="italic">D<tspan dy="3" font-size="10.14" font-style="normal">2</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="120.9" cy="142.0" r="4" fill="#c2562b"/>
+<text x="126.9" y="138.0" font-size="13" fill="currentColor" text-anchor="start" font-style="italic">D<tspan dy="3" font-size="10.14" font-style="normal">3</tspan><tspan dy="-3">​</tspan></text>
+<circle cx="148.2" cy="77.0" r="4" fill="#c2562b"/>
+<text x="142.2" y="73.0" font-size="13" fill="currentColor" text-anchor="end" font-style="italic">E<tspan dy="3" font-size="10.14" font-style="normal">1</tspan><tspan dy="-3">​</tspan></text>
+</svg><figcaption>橘點和對面的峰或谷等高。例如右邊的三個 B 點都和 B 一樣高，從山腳往上編號</figcaption></figure>
+把兩人的位置寫成一對，左邊是甲、右邊是乙。例如 $(B,B_1)$ 是甲在山峰 $B$、乙在右邊山坡上和 $B$ 等高的 $B_1$。
+<br><b>第 2 步：實際走一次。</b>從 $(A,Z)$ 出發，到 $(M,M)$ 會合。
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 344 414" width="344" role="img" aria-label="兩人每一步怎麼走">
+<text x="85.0" y="14.0" font-size="11.5" fill="currentColor" text-anchor="middle" font-weight="700">起點：甲在 A、乙在 Z</text>
+<polyline points="10.0,112.0 35.0,68.0 55.0,90.0 85.0,29.5 110.0,79.0 130.0,51.5 160.0,112.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="10.0" y1="112.0" x2="160.0" y2="112.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<circle cx="10.0" cy="112.0" r="4.5" fill="#c2562b"/>
+<circle cx="160.0" cy="112.0" r="4.5" fill="#2f6fd6"/>
+<text x="85.0" y="127.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(A, Z)</text>
+<text x="257.0" y="14.0" font-size="11.5" fill="currentColor" text-anchor="middle" font-weight="700">① 一起往上，甲到 B</text>
+<polyline points="182.0,112.0 207.0,68.0 227.0,90.0 257.0,29.5 282.0,79.0 302.0,51.5 332.0,112.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="182.0,112.0 203.7,73.9" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="207.0,68.0 207.6,76.1 199.8,71.6" fill="#c2562b"/>
+<polyline points="332.0,112.0 313.2,74.0" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="310.2,68.0 317.2,72.0 309.1,76.0" fill="#2f6fd6"/>
+<line x1="207.0" y1="68.0" x2="310.2" y2="68.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<circle cx="207.0" cy="68.0" r="4.5" fill="#c2562b"/>
+<circle cx="310.2" cy="68.0" r="4.5" fill="#2f6fd6"/>
+<text x="257.0" y="127.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(B, B<tspan dy="3" font-size="9.36" font-style="normal">1</tspan><tspan dy="-3">​</tspan>)</text>
+<text x="85.0" y="154.0" font-size="11.5" fill="currentColor" text-anchor="middle" font-weight="700">② 一起往下，甲到 C</text>
+<polyline points="10.0,252.0 35.0,208.0 55.0,230.0 85.0,169.5 110.0,219.0 130.0,191.5 160.0,252.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="35.0,208.0 50.5,225.0" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="55.0,230.0 47.1,228.0 53.8,222.0" fill="#c2562b"/>
+<polyline points="138.2,208.0 146.1,224.0" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="149.1,230.0 142.1,226.0 150.1,222.0" fill="#2f6fd6"/>
+<line x1="55.0" y1="230.0" x2="149.1" y2="230.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<circle cx="55.0" cy="230.0" r="4.5" fill="#c2562b"/>
+<circle cx="149.1" cy="230.0" r="4.5" fill="#2f6fd6"/>
+<text x="85.0" y="267.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(C, C<tspan dy="3" font-size="9.36" font-style="normal">1</tspan><tspan dy="-3">​</tspan>)</text>
+<text x="257.0" y="154.0" font-size="11.5" fill="currentColor" text-anchor="middle" font-weight="700">③ 一起往上，乙到 E</text>
+<polyline points="182.0,252.0 207.0,208.0 227.0,230.0 257.0,169.5 282.0,219.0 302.0,191.5 332.0,252.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="227.0,230.0 243.1,197.5" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="246.1,191.5 247.1,199.5 239.1,195.5" fill="#c2562b"/>
+<polyline points="321.1,230.0 305.0,197.5" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="302.0,191.5 309.0,195.5 301.0,199.5" fill="#2f6fd6"/>
+<line x1="246.1" y1="191.5" x2="302.0" y2="191.5" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<circle cx="246.1" cy="191.5" r="4.5" fill="#c2562b"/>
+<circle cx="302.0" cy="191.5" r="4.5" fill="#2f6fd6"/>
+<text x="257.0" y="267.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(E<tspan dy="3" font-size="9.36" font-style="normal">1</tspan><tspan dy="-3">​</tspan>, E)</text>
+<text x="85.0" y="294.0" font-size="11.5" fill="currentColor" text-anchor="middle" font-weight="700">④ 一起往下，乙到 D</text>
+<polyline points="10.0,392.0 35.0,348.0 55.0,370.0 85.0,309.5 110.0,359.0 130.0,331.5 160.0,392.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="74.1,331.5 63.5,353.0" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="60.5,359.0 59.4,351.0 67.5,355.0" fill="#c2562b"/>
+<polyline points="130.0,331.5 114.0,353.5" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="110.0,359.0 110.3,350.9 117.6,356.2" fill="#2f6fd6"/>
+<line x1="60.5" y1="359.0" x2="110.0" y2="359.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<circle cx="60.5" cy="359.0" r="4.5" fill="#c2562b"/>
+<circle cx="110.0" cy="359.0" r="4.5" fill="#2f6fd6"/>
+<text x="85.0" y="407.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(D<tspan dy="3" font-size="9.36" font-style="normal">3</tspan><tspan dy="-3">​</tspan>, D)</text>
+<text x="257.0" y="294.0" font-size="11.5" fill="currentColor" text-anchor="middle" font-weight="700">⑤ 一起往上，在 M 會合</text>
+<polyline points="182.0,392.0 207.0,348.0 227.0,370.0 257.0,309.5 282.0,359.0 302.0,331.5 332.0,392.0" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="232.5,359.0 254.0,315.5" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="257.0,309.5 258.0,317.5 250.0,313.5" fill="#c2562b"/>
+<polyline points="282.0,359.0 260.0,315.5" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="257.0,309.5 264.1,313.5 256.0,317.6" fill="#2f6fd6"/>
+<circle cx="257.0" cy="309.5" r="4.5" fill="#c2562b"/>
+<text x="257.0" y="407.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(M, M)</text>
+</svg><figcaption>橘色是甲，藍色是乙。每一格兩人都同時上或同時下，停下來時一樣高</figcaption></figure>
+第 ② 步乙要往回走，第 ④ 步甲要往回走。這樣才能一直和對方一樣高。
+<br><b>第 3 步：畫成圖（山脈圖）。</b>每一對位置是一個頂點：兩點等高，而且至少有一點是山峰或山谷；起點 $(A,Z)$、終點 $(M,M)$ 也是頂點。兩人能一起往上或一起往下，從一對直接走到另一對，中間不經過別的頂點，就連一條邊。這座山共有 10 個頂點：
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 344 246" width="344" role="img" aria-label="這座山的山脈圖">
+<line x1="28.0" y1="216.0" x2="68.0" y2="122.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="68.0" y1="122.0" x2="108.0" y2="176.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="108.0" y1="176.0" x2="148.0" y2="82.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="148.0" y1="82.0" x2="188.0" y2="150.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="188.0" y1="150.0" x2="228.0" y2="36.0" stroke="#c2562b" stroke-width="2.4"/>
+<line x1="275.0" y1="190.0" x2="256.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="256.0" y1="150.0" x2="275.0" y2="110.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="275.0" y1="110.0" x2="294.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="294.0" y1="150.0" x2="275.0" y2="190.0" stroke="currentColor" stroke-width="2.4"/>
+<circle cx="28.0" cy="216.0" r="8" fill="#c2562b"/>
+<circle cx="68.0" cy="122.0" r="5" fill="currentColor"/>
+<circle cx="108.0" cy="176.0" r="5" fill="currentColor"/>
+<circle cx="148.0" cy="82.0" r="5" fill="currentColor"/>
+<circle cx="188.0" cy="150.0" r="5" fill="currentColor"/>
+<circle cx="228.0" cy="36.0" r="8" fill="#c2562b"/>
+<circle cx="275.0" cy="190.0" r="5" fill="currentColor"/>
+<circle cx="256.0" cy="150.0" r="5" fill="currentColor"/>
+<circle cx="275.0" cy="110.0" r="5" fill="currentColor"/>
+<circle cx="294.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="34.0" y="238.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic" font-weight="700">(A, Z)</text>
+<text x="68.0" y="111.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(B, B<tspan dy="3" font-size="9.36" font-style="normal">1</tspan><tspan dy="-3">​</tspan>)</text>
+<text x="108.0" y="196.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(C, C<tspan dy="3" font-size="9.36" font-style="normal">1</tspan><tspan dy="-3">​</tspan>)</text>
+<text x="148.0" y="71.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(E<tspan dy="3" font-size="9.36" font-style="normal">1</tspan><tspan dy="-3">​</tspan>, E)</text>
+<text x="192.0" y="170.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(D<tspan dy="3" font-size="9.36" font-style="normal">3</tspan><tspan dy="-3">​</tspan>, D)</text>
+<text x="228.0" y="22.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic" font-weight="700">(M, M)</text>
+<text x="275.0" y="210.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(D<tspan dy="3" font-size="9.36" font-style="normal">1</tspan><tspan dy="-3">​</tspan>, D)</text>
+<text x="227.0" y="154.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(B, B<tspan dy="3" font-size="9.36" font-style="normal">2</tspan><tspan dy="-3">​</tspan>)</text>
+<text x="275.0" y="99.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(D<tspan dy="3" font-size="9.36" font-style="normal">2</tspan><tspan dy="-3">​</tspan>, D)</text>
+<text x="323.0" y="154.0" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">(B, B<tspan dy="3" font-size="9.36" font-style="normal">3</tspan><tspan dy="-3">​</tspan>)</text>
+<text x="66.0" y="238.0" font-size="12" fill="currentColor" text-anchor="start">起點，度 1</text>
+<text x="196.0" y="18.0" font-size="12" fill="currentColor" text-anchor="end">終點，度 1</text>
+<text x="275.0" y="226.0" font-size="11.5" fill="currentColor" text-anchor="middle">另一塊，走不到</text>
+</svg><figcaption>兩個大橘點的度是 1，其他頂點的度都是 2。橘線就是上面五步的走法</figcaption></figure>
+題目要的就是：<b>在這個圖裡，從 $(A,Z)$ 走得到 $(M,M)$。</b>
+<br><b>第 4 步：換成任何一座山，每個頂點的度是多少？</b>度就是從那裡出發有幾種走法。
+<br>・起點 $(A,Z)$：兩人都在山腳，只能一起往上，度 $1$。
+<br>・終點 $(M,M)$：兩人都在山頂，甲只能往左下、乙只能往右下，度 $1$。
+<br>・其他頂點有下面幾種情形：
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 344 220" width="344" role="img" aria-label="四種情形各有幾種走法">
+<line x1="44.0" y1="44.0" x2="126.0" y2="44.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<polyline points="18,75 44,44 70,75" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="44.0,44.0 30.3,60.3" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="26.0,65.5 26.9,57.4 33.8,63.2" fill="#c2562b"/>
+<polyline points="44.0,44.0 57.7,60.3" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="62.0,65.5 54.2,63.2 61.1,57.4" fill="#c2562b"/>
+<circle cx="44.0" cy="44.0" r="4.5" fill="#c2562b"/>
+<line x1="104.0" y1="18.0" x2="148.0" y2="70.0" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="126.0,44.0 138.6,58.9" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="143.0,64.0 135.2,61.8 142.1,55.9" fill="#2f6fd6"/>
+<circle cx="126.0" cy="44.0" r="4.5" fill="#2f6fd6"/>
+<text x="85.0" y="92.0" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">一峰一坡：2 × 1 = 2 種</text>
+<line x1="216.0" y1="44.0" x2="298.0" y2="44.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<polyline points="190,13 216,44 242,13" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="216.0,44.0 202.3,27.7" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="198.0,22.5 205.8,24.8 198.9,30.6" fill="#c2562b"/>
+<polyline points="216.0,44.0 229.7,27.7" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="234.0,22.5 233.1,30.6 226.2,24.8" fill="#c2562b"/>
+<circle cx="216.0" cy="44.0" r="4.5" fill="#c2562b"/>
+<line x1="276.0" y1="18.0" x2="320.0" y2="70.0" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="298.0,44.0 285.4,29.1" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="281.0,24.0 288.8,26.2 281.9,32.1" fill="#2f6fd6"/>
+<circle cx="298.0" cy="44.0" r="4.5" fill="#2f6fd6"/>
+<text x="257.0" y="92.0" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">一谷一坡：2 × 1 = 2 種</text>
+<line x1="44.0" y1="162.0" x2="126.0" y2="162.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<polyline points="18,193 44,162 70,193" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="44.0,162.0 30.3,178.3" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="26.0,183.5 26.9,175.4 33.8,181.2" fill="#c2562b"/>
+<polyline points="44.0,162.0 57.7,178.3" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="62.0,183.5 54.2,181.2 61.1,175.4" fill="#c2562b"/>
+<circle cx="44.0" cy="162.0" r="4.5" fill="#c2562b"/>
+<polyline points="100,193 126,162 152,193" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="126.0,162.0 112.3,178.3" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="108.0,183.5 108.9,175.4 115.8,181.2" fill="#2f6fd6"/>
+<polyline points="126.0,162.0 139.7,178.3" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="144.0,183.5 136.2,181.2 143.1,175.4" fill="#2f6fd6"/>
+<circle cx="126.0" cy="162.0" r="4.5" fill="#2f6fd6"/>
+<text x="85.0" y="210.0" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">兩邊都是峰：2 × 2 = 4 種</text>
+<line x1="216.0" y1="162.0" x2="298.0" y2="162.0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+<polyline points="190,193 216,162 242,193" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="216.0,162.0 202.3,178.3" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="198.0,183.5 198.9,175.4 205.8,181.2" fill="#c2562b"/>
+<polyline points="216.0,162.0 229.7,178.3" fill="none" stroke="#c2562b" stroke-width="3"/><polygon points="234.0,183.5 226.2,181.2 233.1,175.4" fill="#c2562b"/>
+<circle cx="216.0" cy="162.0" r="4.5" fill="#c2562b"/>
+<polyline points="272,131 298,162 324,131" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<polyline points="298.0,162.0 284.3,145.7" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="280.0,140.5 287.8,142.8 280.9,148.6" fill="#2f6fd6"/>
+<polyline points="298.0,162.0 311.7,145.7" fill="none" stroke="#2f6fd6" stroke-width="3"/><polygon points="316.0,140.5 315.1,148.6 308.2,142.8" fill="#2f6fd6"/>
+<circle cx="298.0" cy="162.0" r="4.5" fill="#2f6fd6"/>
+<text x="257.0" y="210.0" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">一峰一谷：0 種</text>
+</svg><figcaption>箭頭是每個人能走的方向。兩人要一起上或一起下，所以把兩邊的方向數相乘</figcaption></figure>
+一峰一谷時，一個只能往下、另一個只能往上，沒辦法一起走，度是 $0$。兩邊都是谷和兩邊都是峰一樣，度是 $4$。
+<br>所以其他頂點的度只會是 $0,2,4$，都是偶數。<b>只有起點和終點是奇頂點。</b>
+<br><b>第 5 步：用推論 1。</b>假設從 $(A,Z)$ 走不到 $(M,M)$，兩者就在不同的連通分支裡。這樣起點那一塊只有 $(A,Z)$ 一個奇頂點。但推論 1 說，每一塊的奇頂點都有偶數個，矛盾。所以一定走得到。沿著那條路徑走，兩人就能一路同高，在山頂會合。
+<br><span class="note">如果有別的山峰和 $M$ 一樣高，甲在那座峰、乙在 $M$ 時，甲有 2 個方向、乙有 1 個方向，度是 2，結論不變；有山谷和山腳一樣高時也一樣。度是 2 或 4 的理由原書留作習題，這裡補上。</span>
 
 === text
 <p>許多圖的性質和「某些邊的條數是偶數」有關。例如第 2 章的一筆畫問題，就和「所有頂點的度都是偶數」有關。下面看另一個例子。</p>
