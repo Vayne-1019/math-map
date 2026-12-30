@@ -267,9 +267,9 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .venn .vside { flex: 1 1 240px; min-width: 0; }
 .venn .vbase { fill: var(--accent); fill-opacity: var(--vo, 0); transition: fill-opacity .25s; }
 .venn .neg .vbase { fill: #c2562b; }
-/* 書本附圖的磚紅色在深色底上不夠亮，跟著主題換（淺色時是同一個顏色）；AMC 附圖是白底黑線的圖檔，深色時反轉明暗、保留色相 */
+/* 書本附圖的磚紅色在深色底上不夠亮，跟著主題換（淺色時是同一個顏色）；AMC 附圖是白底黑線的圖檔，題目會提到「黑色區域」，所以深色時保留白底、不反色，只稍微調暗 */
 svg [stroke="#c2562b"] { stroke: var(--dG); } svg [fill="#c2562b"] { fill: var(--dG); }
-:root[data-theme="dark"] .figs img { filter: invert(.9) hue-rotate(180deg); border-color: #d4cbbe; }
+:root[data-theme="dark"] .figs img { filter: brightness(.9); }
 .venn .vhl { fill: #f2b134; fill-opacity: 0; transition: fill-opacity .15s; }
 .venn .hl .vhl { fill-opacity: .45; }
 .venn .picked .vhl { fill: var(--fg); fill-opacity: .12; }
@@ -1504,7 +1504,7 @@ function viewAmcChapter(no) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "0c89f516be", "school/hub/contests.js": "afb50d8424"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "school/hub/contests.js": "afb50d8424"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
