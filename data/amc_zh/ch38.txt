@@ -219,7 +219,8 @@ ans: $\dfrac{12-5\sqrt3}{36}$
 
 === 38.4.7
 zh: $\triangle ABC$ 中 $AC=3$，$BC=4$，$AB=5$。$D$ 在 $AB$ 上，$CD$ 平分直角 $\angle C$。$\triangle ADC$ 與 $\triangle BCD$ 的內切圓半徑分別為 $r_a,r_b$，求 $\dfrac{r_a}{r_b}$。
-sol: <p><b>工具。</b>三角形面積 $=\dfrac12\times$ 周長 $\times$ 內切圓半徑，所以 $r=\dfrac{2\times\text{面積}}{\text{周長}}$。要先求兩個三角形的面積與三邊長。</p>
+sol: <div class="figs"><img src="amc/fig/38.4.7.png" alt="詳解附圖" loading="lazy"></div>
+<p><b>工具。</b>三角形面積 $=\dfrac12\times$ 周長 $\times$ 內切圓半徑，所以 $r=\dfrac{2\times\text{面積}}{\text{周長}}$。要先求兩個三角形的面積與三邊長。</p>
 <p><b>求長度。</b>$D$ 在角平分線上，到 $AC$、$BC$ 的距離相等，設為 $d$。由面積
 $$\begin{aligned}
 \dfrac12\cdot3d+\dfrac12\cdot4d&=\dfrac12\cdot3\cdot4\\
@@ -242,7 +243,8 @@ ans: $\dfrac{3(10-\sqrt2)}{28}$
 
 === 38.4.8
 zh: 圓心為 $O$ 的圓面積為 $156\pi$。$\triangle ABC$ 為正三角形，$BC$ 為圓的弦，$OA=4\sqrt3$，且 $O$ 在 $\triangle ABC$ 外。求 $\triangle ABC$ 的邊長。
-sol: <p><b>設未知數。</b>圓半徑的平方是 $156$。設邊長為 $s$，$X$ 為 $BC$ 中點。$OB=OC$ 且 $AB=AC$，所以 $O$ 與 $A$ 都在 $BC$ 的中垂線上，$O,A,X$ 共線，$AX=\dfrac{\sqrt3}2s$，$BX=\dfrac s2$。</p>
+sol: <div class="figs"><img src="amc/fig/38.4.8.png" alt="詳解附圖" loading="lazy"></div>
+<p><b>設未知數。</b>圓半徑的平方是 $156$。設邊長為 $s$，$X$ 為 $BC$ 中點。$OB=OC$ 且 $AB=AC$，所以 $O$ 與 $A$ 都在 $BC$ 的中垂線上，$O,A,X$ 共線，$AX=\dfrac{\sqrt3}2s$，$BX=\dfrac s2$。</p>
 <p><b>判斷三點的順序。</b></p>
 <ul>
 <li>若 $A$ 在 $O$ 與 $X$ 之間（如圖），$OX=4\sqrt3+\dfrac{\sqrt3}2s$。</li>
@@ -276,7 +278,8 @@ ans: $\dfrac{2\pi}{3}$
 
 === 38.4.10
 zh: 兩個圓都在正六邊形 $ABCDEF$ 的外部。第一個圓與 $AB$ 相切，第二個圓與 $DE$ 相切，兩圓都與直線 $BC$、$FA$ 相切。求第二個圓與第一個圓的面積比。
-sol: <p><b>先找三條切線圍成的圖形。</b>設正六邊形邊長為 $1$，延長 $CB$ 與 $FA$ 交於 $G$。正六邊形外角為 $60^\circ$，所以 $\angle GAB=\angle GBA=60^\circ$，$\triangle GAB$ 是邊長 $1$ 的正三角形，$\angle G=60^\circ$。</p>
+sol: <div class="figs"><img src="amc/fig/38.4.10.png" alt="詳解附圖" loading="lazy" style="filter:none"></div>
+<p><b>先找三條切線圍成的圖形。</b>設正六邊形邊長為 $1$，延長 $CB$ 與 $FA$ 交於 $G$。正六邊形外角為 $60^\circ$，所以 $\angle GAB=\angle GBA=60^\circ$，$\triangle GAB$ 是邊長 $1$ 的正三角形，$\angle G=60^\circ$。</p>
 <p><b>第一個圓。</b>它在六邊形外，與 $AB$ 及直線 $GB$、$GA$ 相切，就是 $\triangle GAB$ 的內切圓。正三角形的高是 $\dfrac{\sqrt3}2$，內切圓半徑是高的 $\dfrac13$：
 $$r_1=\dfrac{\sqrt3}6$$</p>
 <p><b>第二個圓。</b>它與直線 $GB$、$GA$ 相切，圓心 $P$ 在 $\angle G$ 的平分線上。從 $P$ 向 $GB$ 作垂線，得到一個角為 $30^\circ$ 的直角三角形，所以 $GP=2r_2$。</p>
@@ -291,7 +294,8 @@ ans: $81$
 
 === 38.4.11
 zh: 邊長 $1$ 的正方形與半徑 $\dfrac{\sqrt3}3$ 的圓有相同的中心。求在圓內但在正方形外的面積。
-sol: <p><b>先確認形狀。</b>中心 $O$ 到正方形各邊的距離是 $\dfrac12$，到頂點的距離是 $\dfrac{\sqrt2}2$，而 $\dfrac12\lt\dfrac{\sqrt3}3\lt\dfrac{\sqrt2}2$。所以圓超出每一邊，但碰不到頂點，要求的是四個全等的弓形。</p>
+sol: <div class="figs"><img src="amc/fig/38.4.11.png" alt="詳解附圖" loading="lazy"></div>
+<p><b>先確認形狀。</b>中心 $O$ 到正方形各邊的距離是 $\dfrac12$，到頂點的距離是 $\dfrac{\sqrt2}2$，而 $\dfrac12\lt\dfrac{\sqrt3}3\lt\dfrac{\sqrt2}2$。所以圓超出每一邊，但碰不到頂點，要求的是四個全等的弓形。</p>
 <p><b>一個弓形。</b>設圓與上邊交於 $A,B$，$X$ 為 $AB$ 中點，則 $OX=\dfrac12$，
 $$AX=\sqrt{\dfrac13-\dfrac14}=\dfrac1{2\sqrt3}=\dfrac{\sqrt3}6$$
 所以 $AB=\dfrac{\sqrt3}3=OA=OB$，$\triangle OAB$ 是正三角形，$\angle AOB=60^\circ$。弓形面積為
@@ -303,7 +307,8 @@ ans: $\dfrac{2\pi}{9}-\dfrac{\sqrt3}{3}$
 
 === 38.4.12
 zh: 正三角形的邊長為 $6$。考慮所有在三角形外、且與三角形上某一點的距離不超過 $3$ 的點，求這些點組成的區域面積。
-sol: <p><b>這個區域長什麼樣子。</b></p>
+sol: <div class="figs"><img src="amc/fig/38.4.12.png" alt="詳解附圖" loading="lazy"></div>
+<p><b>這個區域長什麼樣子。</b></p>
 <ul>
 <li>最近點落在某條邊上的外部點：在邊的外側形成 $6\times3$ 的長方形，共三個，面積 $3\cdot18=54$。</li>
 <li>最近點是某個頂點的外部點：在頂點外側形成半徑 $3$ 的扇形。頂點四周的 $360^\circ$ 扣掉三角形的 $60^\circ$ 與兩個長方形的 $90^\circ$，扇形的圓心角為 $360^\circ-60^\circ-90^\circ-90^\circ=120^\circ$。</li>
@@ -420,7 +425,8 @@ ans: $8\sqrt2-4-\pi$
 
 === 38.4.21
 zh: 單位正方形繞它的中心旋轉 $45^\circ$。求正方形內部所掃過的區域面積。
-sol: <p><b>把掃過的區域從中心 $O$ 切成兩類。</b></p>
+sol: <div class="figs"><img src="amc/fig/38.4.21.png" alt="詳解附圖" loading="lazy" style="filter:none"></div>
+<p><b>把掃過的區域從中心 $O$ 切成兩類。</b></p>
 <p><b>第一類：頂點掃出的扇形。</b>$O$ 到頂點的距離為 $\dfrac{\sqrt2}2$。每個頂點繞 $O$ 轉 $45^\circ$，$O$ 到頂點的線段掃出一個 $45^\circ$ 的扇形（圖中深色）。四個合起來是半圓的大小：
 $$4\cdot\dfrac{45}{360}\cdot\pi\cdot\dfrac12=\dfrac\pi4$$</p>
 <p><b>第二類：扇形之間的四個空隙。</b>每個空隙也是 $45^\circ$，旋轉過程中沒有任何頂點進到空隙裡。從 $O$ 往空隙中某個方向看，正方形在這個方向能伸多遠，由這個方向與最近頂點的夾角決定，夾角越小就伸得越遠。頂點始終在空隙外，所以夾角最小的時刻，不是剛開始就是剛結束。因此空隙裡掃過的範圍，就是起始正方形與結束正方形的聯集。</p>

@@ -50,7 +50,8 @@ zh: 若多邊形的邊不自相交、沒有洞，且頂點都是格點（坐標�
 
 === 39.1
 zh: 設 $A=(0,0)$、$B=(1,2)$、$C=(3,3)$、$D=(4,0)$。一條過 $A$ 的直線把四邊形 $ABCD$ 切成面積相等的兩塊，並與 $CD$ 交於點 $\left(\dfrac pq,\dfrac rs\right)$，兩個分數都是最簡分數。求 $p+q+r+s$。
-sol: <p><b>先求總面積。</b>用鞋帶公式，頂點依序為 $A,B,C,D$：
+sol: <div class="figs"><img src="amc/fig/39.1.png" alt="詳解附圖" loading="lazy"></div>
+<p><b>先求總面積。</b>用鞋帶公式，頂點依序為 $A,B,C,D$：
 $$\begin{aligned}
 [ABCD]&=\dfrac12\left|(0\cdot2+1\cdot3+3\cdot0+4\cdot0)-(0\cdot1+2\cdot3+3\cdot4+0\cdot0)\right|\\
 &=\dfrac12|3-18|\\

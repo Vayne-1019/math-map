@@ -9,7 +9,7 @@
 
 === 43.1.1 | 正弦、餘弦、正切
 zh: 在直角三角形中，對銳角 $a$：$\sin a=\dfrac{\text{對邊}}{\text{斜邊}}$，$\cos a=\dfrac{\text{鄰邊}}{\text{斜邊}}$，$\tan a=\dfrac{\text{對邊}}{\text{鄰邊}}=\dfrac{\sin a}{\cos a}$。
-sol: 圖中 Opposite 是角 $a$ 的對邊、Adjacent 是鄰邊、Hypotenuse 是斜邊。把 $\sin a$ 除以 $\cos a$，斜邊約掉，就得到 $\tan a$。例如三邊為 $3,4,5$ 時，長 $3$ 的邊所對的角滿足 $\sin a=\dfrac35$、$\cos a=\dfrac45$、$\tan a=\dfrac34$。
+sol: 把 $\sin a$ 除以 $\cos a$，斜邊約掉，就得到 $\tan a$。例如三邊為 $3,4,5$ 時，長 $3$ 的邊所對的角滿足 $\sin a=\dfrac35$、$\cos a=\dfrac45$、$\tan a=\dfrac34$。
 
 === 43.1.2 | 記憶口訣
 zh: SOH（sin = 對/斜）、CAH（cos = 鄰/斜）、TOA（tan = 對/鄰）。
