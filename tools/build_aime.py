@@ -1,12 +1,14 @@
-"""把 aime/src/ 組成 AIME 專題頁 aime/index.html。
+"""把 aime/src/ 組成網站裡的 AIME 專題（#aime，資料檔 aime/course.js）。
 
   aime/src/<單元>.html   觀念與證明；[[12]] 表示第 12 題接在這裡
   aime/src/problems.py   題目、提示、分步詳解
   aime/src/figs.py       附圖（座標由題目條件算出並檢查）
 
-版面沿用 AIME 上課講義（上方分頁、藍底觀念框、白底題目卡、黑色「看解答」按鈕），不要另做一套。
+網站上由 math-map.html 的 viewAime／viewAimeUnit 顯示，版面和 AMC 10／12 相同；aime/index.html 只負責把舊網址轉過去。
+CSS、card()、page() 給本機的上課講義用（沿用 AIME 上課講義的版面），不要另做一套。
 用法：python -I tools/build_aime.py，再 python -I tools/stamp.py
 """
+import json
 import os
 import re
 import sys
@@ -118,15 +120,72 @@ def page(title, top, intro, tabs, panes):
 '''
 
 
+DOMAIN = {"bijection": "C", "trig": "A", "centers": "G", "circle": "G", "algebra": "A", "numbers": "N"}
+ORDER = ["algebra", "trig", "numbers", "bijection", "centers", "circle"]  # 和全站相同：代數、數論、組合、幾何
+REDIRECT = """<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>AIME</title>
+<script>location.replace('../math-map.html#aime'+(location.hash?'-'+location.hash.slice(1):''))</script></head>
+<body><a href="../math-map.html#aime">AIME</a></body></html>
+"""
+
+
+def top_items(ul):
+    """取出最外層的 <li>（觀念裡面可能還有小清單）。"""
+    out, depth, start = [], 0, 0
+    for m in re.finditer(r"<(/?)li>", ul):
+        if not m[1]:
+            if depth == 0:
+                start = m.end()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0:
+                out.append(ul[start:m.start()].strip())
+    assert depth == 0, "li 沒有成對"
+    return out
+
+
+def concept(li):
+    """一則觀念 → {title, body}；證明收進「證明」。"""
+    title = ""
+    m = re.match(r"<b>((?:(?!</b>).)*)</b>：", li)
+    if m:
+        title, li = m[1], li[m.end():]
+    n = li.count('<div class="pf">')
+    li = li.replace('<div class="clr"></div>', "")
+    li, k = re.subn(r'<div class="pf">((?:(?!<div|</div>).)*)</div>',
+                    lambda x: "<details><summary>證明</summary><div>" + x[1].replace("<b>證明</b>　", "", 1) + "</div></details>", li, flags=re.S)
+    assert n == k, ("證明區塊裡有別的 div", li[:80])
+    return {"title": title, "body": li}
+
+
+def course():
+    names, out, seen = {k: (s, n) for k, s, n in UNITS}, [], []
+    for key in ORDER:
+        s = open(os.path.join(SRC, key + ".html"), encoding="utf-8").read()
+        parts = []
+        for bit in re.split(r"(\[\[\d+\]\])", s):
+            m = re.fullmatch(r"\[\[(\d+)\]\]", bit)
+            if not m:
+                parts += [concept(x) for x in top_items(bit)]
+                continue
+            p = problems.PR[int(m[1])]
+            seen.append(p["no"])
+            parts.append({"no": p["no"], "src": p["src"], "topic": p["topic"], "tools": problems.TOOLS[p["no"]],
+                          "q": p["q"] + (p["fig"] if p["figq"] else ""), "ask": p["ask"], "ans": f'{p["ans"]:03d}',
+                          "sol": ("" if p["figq"] else p["fig"]) + p["sol"] + p["more"]})
+        out.append({"key": key, "domain": DOMAIN[key], "short": names[key][0], "name": re.sub("^(組合|數論)：", "", names[key][1]), "parts": parts})
+    assert sorted(seen) == sorted(problems.PR), ("題目沒有剛好各出現一次", seen)
+    return out
+
+
 def main():
-    tabs, panes = units(lambda n: card(problems.PR[n]))
-    intro = ('<header class="top"><a href="../math-map.html#home">數學教學網頁</a><a href="../math-map.html#map">競賽數學</a>'
-             '<a href="../math-map.html#amc">AMC 10</a><a href="../math-map.html#amc12">AMC 12</a></header>\n'
-             '<div class="wrap"><h1>AIME 專題：觀念與分步詳解</h1><p class="lead">18 題，選自 2016–2025 年 AIME</p>\n')
-    out = page("AIME 專題：觀念與分步詳解", '<script src="../theme.js"></script>\n', intro, tabs, panes)
+    c = course()
+    with open(os.path.join(ROOT, "aime", "course.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("window.AIME_COURSE=" + json.dumps(c, ensure_ascii=False, separators=(",", ":")) + ";\n")
     with open(os.path.join(ROOT, "aime", "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(out)
-    print(f"aime/index.html  {len(problems.PR)} 題、{len(UNITS)} 個單元")
+        f.write(REDIRECT)
+    print(f"aime/course.js  {len(problems.PR)} 題、{sum('body' in p for u in c for p in u['parts'])} 則觀念、{len(c)} 個單元")
 
 
 if __name__ == "__main__":
