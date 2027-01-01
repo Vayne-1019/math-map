@@ -1,0 +1,9 @@
+<ul><li>次方的餘數會循環，例如 $2^n\bmod7$ 是 $2,4,1,2,4,1,\dots$。<div class="pf"><b>證明</b>　餘數只有 $m$ 種，次方有無限多個，一定會出現重複的餘數；而下一項只由前一項決定，所以從重複處開始循環。$a$ 與 $m$ 互質時，$a^i\equiv a^j$ 可以約掉 $a^i$，得 $a^{j-i}\equiv1$，所以一定會回到 1。<div class="clr"></div></div></li>
+<li><b>最小週期</b>：$a$ 與 $n$ 互質，$d$ 是使 $a^d\equiv1\pmod n$ 的最小正整數，則 $a^k\equiv1\iff d\mid k$。<div class="pf"><b>證明</b>　$k=dq+r$，$0\le r\lt d$，則 $a^k=(a^d)^qa^r\equiv a^r$。若 $a^k\equiv1$，則 $a^r\equiv1$，但 $d$ 是最小的正整數，所以 $r=0$。反過來，$k=dq$ 時 $a^k=(a^d)^q\equiv1$。<div class="clr"></div></div></li>
+<li><b>費馬小定理</b>：$p$ 是質數且 $p\nmid a$，則 $a^{p-1}\equiv1\pmod p$。<div class="pf"><b>證明</b>　$a,2a,\dots,(p-1)a$ 除以 $p$ 的餘數都不是 0，而且兩兩不同（若 $ia\equiv ja$，則 $p\mid i-j$），所以只是 $1,2,\dots,p-1$ 換了順序。全部相乘：$a^{p-1}(p-1)!\equiv(p-1)!$，$(p-1)!$ 與 $p$ 互質，約掉即得。<div class="clr"></div></div></li>
+<li>模質數 $p$ 時，費馬小定理給 $a^{p-1}\equiv1$，所以 $d\mid p-1$。</li>
+<li><b>$-1$ 的用法</b>：$p$ 是奇質數，$a^8\equiv-1\pmod p$，則 $d=16$。<div class="pf"><b>證明</b>　$a^{16}\equiv(-1)^2=1$，所以 $d\mid16$；$a^8\equiv-1\not\equiv1$，所以 $d\nmid8$。16 的因數中不整除 8 的只有 16。<div class="clr"></div></div></li>
+<li><b>模 $p^2$</b>：$(1+pt)^m\equiv1+ptm\pmod{p^2}$。<div class="pf"><b>證明</b>　二項式展開：$1+m(pt)+\mathrm C^m_2(pt)^2+\cdots$，第三項起都是 $p^2$ 的倍數。<div class="clr"></div></div></li>
+<li>模數是兩個互質數的乘積時，分開各算一個週期，再取最小公倍數。</li></ul>
+[[17]]
+[[18]]

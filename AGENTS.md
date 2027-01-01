@@ -36,6 +36,7 @@
 - 領域 C 一律叫「組合」，不叫「計數」。
 - 詳解不要壓縮：分「第 1 步、第 2 步」寫，每步先說要做什麼、為什麼，能先做一個有數字的小例子就先做。
 - 「顯然／易知／同理」一律寫成 `⟦顯然｜拆解⟧`，網頁上顯示 ▼ 可展開。
+- 同一系列的講義、詳解一律沿用上一份的版面（AIME 用 `tools/build_aime.py` 的樣式），不要另做一套風格。
 - 書本編譯的完整規範在 `docs/書本編譯規範.md`，動 `data/books/`、`data/units/` 前必讀。
 
 ## 公開頁面的文字（使用者指定）
@@ -61,6 +62,7 @@
 | `school/nav.js`、`school/site.css` | `school/` 兩頁共用的選單與樣式。選單和 `math-map.html` 相同，改一邊要同步改另一邊 |
 | `school/materials/` | AMC 8 講義，改寫自歷屆題目；使用者確認前只留本機，不要 commit |
 | `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |
+| `aime/src/` | AIME 專題來源：`<單元>.html` 觀念與證明、`problems.py` 題目與分步詳解、`figs.py` 附圖；`aime/index.html` 是建置產物 |
 | `data/books/<cz\|gz>/L<NN>.txt` | 書本入口：初中／高中教程逐講重寫 |
 | `data/books/jd/L<NN>.txt` | 教大講義專欄（`#book-jd`）：講義與平時考的題目，詳解重寫。老師的 PDF 在 `教大講義/`，只留本機 |
 | `data/units/<單元>/<book>-L<NN>.txt` | 單元入口：消化後的重點圖卡 |
@@ -81,6 +83,7 @@ Python 一律加 `-I`。改了來源檔就重建對應產物，並和來源一�
 | `data/books/`、`data/units/` | `python -I tools/build_books.py`，再 `python -I tools/check_books.py` |
 | 附圖 | `python -I tools/check_figs.py <舊版 commit> [檔案 ...]` 比對前後差異 |
 | `data/amc_zh/` | `python -I tools/build_amc_course.py` |
+| `aime/src/` | `python -I tools/build_aime.py`，再 `python -I tools/stamp.py` |
 | `data/bank_zh/` | `python -I tools/build_bank_zh.py` |
 | `data/curriculum.txt` | `python -I tools/build_curriculum.py` |
 | `school/study/src/` | `python -I tools/build_study.py`（單檔檢查加 `--check <檔案>`），再 `python -I tools/stamp.py` |
