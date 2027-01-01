@@ -8,33 +8,110 @@ trapezoid | 梯形
 rhombus | 菱形
 composite figure | 複合圖形
 @les 15.1 | Develop and Use Formulas for Areas of Quadrilaterals | 四邊形面積公式
-- 把平行四邊形左邊切下一個直角三角形，移到右邊，就變成長方形。所以面積 $A=bh$。
-- 兩個一樣的梯形可以拼成一個底是 $b_1+b_2$ 的平行四邊形，所以一個梯形 $A=\dfrac12(b_1+b_2)h$。
-- 高一定要和底**垂直**。斜邊的長不是高。
-%fig win -1 10 -1 6 noaxes equal ; poly 0 0 8 0 6 4 2 4 ; seg 2 4 2 0 dash ; right 2 0 0 ; txt 4 -0.6 "8" ; txt 4 4.6 "4" ; txt 2.6 2 "4"
-? 上圖梯形上底 $4$ cm、下底 $8$ cm、高 $4$ cm。求面積。
-= $A=\dfrac12(4+8)\times4$
-= $=\dfrac12\times12\times4=24$
-= 面積 $24$ cm$^2$
-~ R(1,2)*(4+8)*4 == 24
+- **平行四邊形**：把左邊的直角三角形剪下來，移到右邊的虛線位置，就變成長方形。底和高都沒變，所以 $A=bh$。
+%fig win -1 12 -1 5 noaxes equal ; poly 0 0 9 0 11 4 2 4 ; seg 2 0 2 4 dash ; right 2 0 0 ; seg 9 0 11 0 dash ; seg 11 0 11 4 dash ; txt 4.5 -0.8 "b" ; txt 2.5 2 "h"
+- **菱形**也是平行四邊形，一樣用 $A=bh$。
+- **梯形**：第二個一樣的梯形轉半圈接上去，拼成底是 $b_1+b_2$ 的平行四邊形。一個梯形是它的一半，所以 $A=\dfrac12(b_1+b_2)h$。
+%fig win -1 19 -1.4 6.4 noaxes equal ; poly 0 0 10 0 8 5 2 5 ; poly 10 0 8 5 18 5 16 0 dash ; txt 5 -1.1 "b₂" ; txt 5 5.6 "b₁" ; txt 13 -1.1 "b₁" ; txt 13 5.6 "b₂" ; seg 2 0 2 5 dash ; txt 2.7 2.3 "h"
+- 高一定和底**垂直**。題目同時給高和斜邊時，只有垂直的那一條能用。
+? 平行四邊形的底 $9$ cm、高 $4$ cm、斜邊 $4.5$ cm。求面積。
+= 斜邊沒有和底垂直，用不到
+= $A=bh=9\times4=36$
+= 面積 $36$ cm$^2$
+~ 9*4 == 36
+? 梯形的兩個底是 $6$ m 和 $10$ m，高 $5$ m。求面積。
+= 先寫公式：$A=\dfrac12(b_1+b_2)h$
+= 代入：$A=\dfrac12\times(6+10)\times5=\dfrac12\times16\times5=40$
+= 面積 $40$ m$^2$
+~ R(1,2)*(6+10)*5 == 40
+? 平行四邊形的面積 $54$ cm$^2$，底 $9$ cm。高是多少？
+= 代入公式：$9h=54$
+= $h=54\div9=6$，高 $6$ cm
+~ solve(Eq(9*h,54),h) == [6]
+& Determine the area of each figure. Show work.
+(a) a parallelogram with a base of $7.5$ m and a height of $4$ m
+(b) a trapezoid with bases of $8$ cm and $14$ cm and a height of $6$ cm
+(c) a rhombus with a side of $5$ in. and a height of $4$ in.
+! (a) $7.5\times4=30$ m$^2$
+! (b) $\dfrac12\times(8+14)\times6=\dfrac12\times22\times6=66$ cm$^2$
+! (c) $5\times4=20$ in$^2$
+~ R(75,10)*4 == 30 and R(1,2)*(8+14)*6 == 66 and 5*4 == 20
+& A parallelogram has sides of $12$ cm and $7$ cm. The height to the $12$ cm side is $6$ cm. Determine its area. Which length is not needed? Explain.
+! $12\times6=72$ cm$^2$. The $7$ cm side is not needed because it is not perpendicular to the base.
+~ 12*6 == 72
+& A trapezoid has an area of $45$ m$^2$. Its bases are $7$ m and $11$ m. Determine its height. Show work.
+! $\dfrac12\times(7+11)\times h=45$, $9h=45$, $h=5$ m
+~ solve(Eq(R(1,2)*(7+11)*h,45),h) == [5]
 @les 15.2 | Develop and Use the Formula for Area of Triangles | 三角形面積公式
-- 兩個一樣的三角形可以拼成一個平行四邊形，所以三角形 $A=\dfrac12 bh$。
-- 任何一邊都可以當底，但高要是**對那一邊**畫的垂線。
-- 鈍角三角形的高可能落在圖形外面，公式一樣成立。
-%fig win -1 11 -1 6 noaxes equal ; poly 0 0 10 0 7 5 ; seg 7 5 7 0 dash ; right 7 0 0 ; txt 5 -0.6 "10" ; txt 7.6 2 "5"
-? 上圖三角形底 $10$ cm、高 $5$ cm。求面積。
-= $A=\dfrac12\times10\times5=25$
-= 面積 $25$ cm$^2$
-~ R(1,2)*10*5 == 25
+- 兩個一樣的三角形可以拼成一個平行四邊形，底和高都相同。所以一個三角形是一半：$A=\dfrac12bh$。
+- 三條邊都可以當底，但高要畫到**那一條邊**上。
+%fig win -1 14 -1 8 noaxes equal ; poly 0 0 12 0 4 7 ; seg 4 0 4 7 dash ; right 4 0 0 ; txt 6 -0.8 "12" ; txt 4.7 2.8 "7"
+- 鈍角三角形的高會在圖形**外面**，底還是原來那一條邊，公式一樣成立。
+%fig win -1 11 -1 6 noaxes equal ; poly 0 0 6 0 9 5 ; seg 6 0 9 0 dash ; seg 9 0 9 5 dash ; right 9 0 90 ; txt 3 -0.8 "b" ; txt 9.6 2.5 "h"
+- 已知面積要反推高：把數字代進公式，再解方程式。$\dfrac12$ 不能漏。
+? 第一張圖的三角形底 $12$ cm、高 $7$ cm。求面積。
+= $A=\dfrac12\times12\times7=42$
+= 面積 $42$ cm$^2$
+~ R(1,2)*12*7 == 42
+? 三角形告示牌面積 $48$ in$^2$，底 $12$ in.。高是多少？
+= 代入公式：$\dfrac12\times12\times h=48$，也就是 $6h=48$
+= $h=8$，高 $8$ in.
+= 檢查：$\dfrac12\times12\times8=48$，對
+= 直接算 $48\div12=4$ 會錯，因為漏了 $\dfrac12$
+~ solve(Eq(R(1,2)*12*h,48),h) == [8]
+& Determine the area of each triangle.
+(a) base $9$ m, height $4$ m
+(b) base $6.4$ cm, height $5$ cm
+! (a) $\dfrac12\times9\times4=18$ m$^2$
+! (b) $\dfrac12\times6.4\times5=16$ cm$^2$
+~ R(1,2)*9*4 == 18 and R(1,2)*R(64,10)*5 == 16
+& A triangle has an area of $35$ ft$^2$ and a base of $7$ ft. Determine its height. Show work.
+! $\dfrac12\times7\times h=35$, $3.5h=35$, $h=10$ ft
+~ solve(Eq(R(1,2)*7*h,35),h) == [10]
+& The vertices of a triangle are $(-2,1)$, $(4,1)$ and $(1,6)$. Determine its area. Show work.
+! The base is $|4-(-2)|=6$ and the height is $6-1=5$. The area is $\dfrac12\times6\times5=15$ square units.
+~ R(1,2)*6*5 == 15
+& A right triangle has sides of $6$ cm, $8$ cm and $10$ cm.
+(a) Determine its area.
+(b) Determine the height to the $10$ cm side. Show work.
+! (a) The $6$ cm and $8$ cm sides are perpendicular. $\dfrac12\times6\times8=24$ cm$^2$
+! (b) $\dfrac12\times10\times h=24$, $5h=24$, $h=4.8$ cm
+~ R(1,2)*6*8 == 24 and solve(Eq(5*h,24),h) == [R(48,10)]
 @les 15.3 | Find Area of Composite Figures | 複合圖形面積
-- **分割**：切成認得的圖形再相加。**補齊**：補成大圖形再扣掉多出來的部分。
-- 先在圖上標出每一塊需要的底和高，缺的長度用總長相減。
-%fig win -1 9 -1 9 noaxes equal ; poly 0 0 8 0 8 5 4 8 0 5 ; seg 0 5 8 5 dash ; txt 4 -0.6 "8" ; txt 8.6 2.5 "5" ; seg 4 5 4 8 dash ; txt 4.6 6.2 "3"
-? 上圖房子形狀的外牆，下面是寬 $8$ m、高 $5$ m 的長方形，上面是高 $3$ m 的三角形。求面積。
-= 長方形：$8\times5=40$
-= 三角形：$\dfrac12\times8\times3=12$
-= 面積 $52$ m$^2$
-~ 8*5 + R(1,2)*8*3 == 52
+- 兩種做法：**切開再相加**，或**補滿再扣掉**。
+- 先在圖上補齊沒寫的長度，再算每一塊。
+- 有洞的圖形用扣的比較快。
+%fig win -1 12 -1 11 noaxes equal ; poly 0 0 10 0 10 6 5 10 0 6 ; seg 0 6 10 6 dash ; seg 5 6 5 10 dash ; txt 5 -0.8 "10" ; txt 10.7 3 "6" ; txt 5.6 7.4 "4"
+? 上圖的長度單位是公尺。求面積。
+= 沿虛線切成長方形和三角形
+= 長方形：$10\times6=60$
+= 三角形：$\dfrac12\times10\times4=20$
+= 面積 $60+20=80$ m$^2$
+~ 10*6+R(1,2)*10*4 == 80
+? 一張 $12$ cm 乘 $9$ cm 的卡片，中間挖掉 $4$ cm 乘 $3$ cm 的長方形。剩下的面積是多少？
+= 整張：$12\times9=108$
+= 洞：$4\times3=12$
+= 剩下 $108-12=96$ cm$^2$
+~ 12*9-4*3 == 96
+& A $14$ cm by $8$ cm rectangle has a triangle cut from one corner. The triangle has legs of $6$ cm and $4$ cm. Determine the area that is left.
+! $14\times8=112$, $\dfrac12\times6\times4=12$, $112-12=100$ cm$^2$
+~ 14*8-R(1,2)*6*4 == 100
+& An $8$ m by $5$ m rectangle has a right triangle with legs of $4$ m and $5$ m attached to one end. Determine the total area.
+! $8\times5=40$, $\dfrac12\times4\times5=10$, $40+10=50$ m$^2$
+~ 8*5+R(1,2)*4*5 == 50
+& A wall is $6$ m wide and $3$ m high. It has a window that is $2$ m by $1.5$ m. Paint costs \$4 per square meter. Determine the cost to paint the wall. Show work.
+! $6\times3-2\times1.5=18-3=15$ m$^2$. $15\times4=60$, so \$60.
+~ (6*3-2*R(3,2))*4 == 60
+@sum
+- 平行四邊形、梯形、三角形的面積公式？ => $A=bh$；$A=\dfrac12(b_1+b_2)h$；$A=\dfrac12bh$
+- 「高」要符合什麼條件？ => 和底**垂直**。
+- 已知三角形的面積和底，怎麼求高？ => 代入 $\dfrac12bh=A$，再解方程式。不能漏掉 $\dfrac12$。
+- 複合圖形的兩種做法？ => 切開再相加，或補滿再扣掉。
+@ask
+- 為什麼三角形面積要乘 $\dfrac12$？ => 兩個一樣的三角形可以拼成同底同高的平行四邊形，所以一個三角形是 $bh$ 的一半。
+- 平行四邊形的四條邊長都不變，把它推得更斜，面積會變嗎？ => 會。底一樣，但是越斜高就越小，$A=bh$ 也跟著變小。所以不能用斜邊的長算面積。
+- 三角形的底不動，頂點沿著平行於底的直線移動，面積會變嗎？ => 不會。底和高都沒有變。
+- 梯形的上底縮短到 $0$，公式變成什麼？ => $\dfrac12(0+b_2)h=\dfrac12b_2h$，就是三角形的公式。
 @err
 - 用斜邊當高 => 高要和底垂直
 - 三角形面積忘了除以 $2$ => $A=\dfrac12bh$
@@ -52,3 +129,72 @@ composite figure | 複合圖形
 #0 梯形上底 $4$、下底 $6$，兩條對角線把它切成四塊，靠上底的那一塊面積是 $8$。整個梯形面積是多少？
 ! 上下兩塊相似，邊長比 $2:3$，四塊面積比是 $4:6:6:9$。$8$ 是 $4$ 份，全部 $25$ 份是 $50$。
 ~ 8*R(4+6+6+9,4) == 50
+@paper Area of Triangles and Quadrilaterals
+#15 Find each area. **Show work.**
+(a) A parallelogram has a base of $6.5$ cm, a height of $4$ cm and a slanted side of $5$ cm.
+%line 1
+(b) A trapezoid has bases of $9$ m and $15$ m and a height of $8$ m.
+%line 2
+(c) A rhombus has a side of $7$ in. and a height of $6$ in.
+%line 1
+! (a) $6.5\times4=26$ cm$^2$
+! (b) $\dfrac12\times(9+15)\times8=\dfrac12\times24\times8=96$ m$^2$
+! (c) $7\times6=42$ in$^2$
+~ R(65,10)*4 == 26 and R(1,2)*(9+15)*8 == 96 and 7*6 == 42
+#15 Triangles.
+(a) A triangle has a base of $13$ m and a height of $8$ m. **Determine** its area.
+%line 1
+(b) A triangle has an area of $63$ in$^2$ and a base of $14$ in. **Determine** its height. **Show work.**
+%line 2
+(c) A triangle has a base of $8$ cm and a height of $3$ cm. Ben says its area is $24$ cm$^2$. **Explain** the error and **determine** the correct area.
+%line 2
+! (a) $\dfrac12\times13\times8=52$ m$^2$
+! (b) $\dfrac12\times14\times h=63$, $7h=63$, $h=9$ in.
+! (c) Ben did not multiply by $\dfrac12$. The area is $\dfrac12\times8\times3=12$ cm$^2$.
+~ R(1,2)*13*8 == 52 and solve(Eq(7*h,63),h) == [9] and R(1,2)*8*3 == 12
+#20 The front wall of a barn is a rectangle $16$ ft wide and $10$ ft high with a triangle on top. The triangle is $6$ ft high. The wall has a door that is $4$ ft wide and $5$ ft high.
+%fig win -1 20 -2 17 noaxes equal ; poly 0 0 16 0 16 10 8 16 0 10 ; seg 0 10 16 10 dash ; poly 6 0 10 0 10 5 6 5 ; seg 8 10 8 16 dash ; txt 8 -1.4 "16 ft" ; txt 17.8 5 "10 ft" ; txt 9.7 11.5 "6 ft" ; txt 8 2.2 "door"
+(a) **Determine** the area of the rectangle.
+%line 1
+(b) **Determine** the area of the triangle. **Show work.**
+%line 1
+(c) The wall will be painted, but not the door. **Determine** the area to be painted. **Show work.**
+%line 2
+(d) One can of paint covers $100$ ft$^2$. **Determine** the number of cans needed. **Explain.**
+%line 2
+! (a) $16\times10=160$ ft$^2$
+! (b) $\dfrac12\times16\times6=48$ ft$^2$
+! (c) $160+48=208$, door $4\times5=20$, $208-20=188$ ft$^2$
+! (d) $188\div100=1.88$, so $2$ cans. $1$ can covers only $100$ ft$^2$, which is not enough.
+~ 16*10+R(1,2)*16*6-4*5 == 188 and ceiling(R(188,100)) == 2
+#20 A card is a $15$ cm by $10$ cm rectangle. A right triangle with legs of $6$ cm and $5$ cm is cut from each of two corners.
+(a) **Determine** the total area of the two triangles. **Show work.**
+%line 2
+(b) **Determine** the area of the card that is left.
+%line 1
+(c) **Determine** the percent of the card that was cut off. **Show work.**
+%line 2
+! (a) $2\times\dfrac12\times6\times5=30$ cm$^2$
+! (b) $15\times10-30=120$ cm$^2$
+! (c) $30\div150=0.20=20\%$
+~ 2*R(1,2)*6*5 == 30 and 15*10-30 == 120 and R(30,150) == R(20,100)
+#15 The vertices of a triangle are $A(-2,-1)$, $B(6,-1)$ and $C(1,5)$.
+%fig win -3 7 -2 6 ; step 1 1 ; poly -2 -1 6 -1 1 5 ; pt -2 -1 ; txt -2.4 -1.5 "A" ; pt 6 -1 "B" ; pt 1 5 "C"
+(a) **Determine** the area of triangle $ABC$. **Show work.**
+%line 2
+(b) Point $C$ moves to $(4,5)$. Does the area change? **Explain.**
+%line 2
+! (a) The base is $|6-(-2)|=8$ and the height is $|5-(-1)|=6$. The area is $\dfrac12\times8\times6=24$ square units.
+! (b) No. The base $AB$ and the height are the same, so the area is still $24$ square units.
+~ R(1,2)*8*6 == 24
+#15 Review.
+(a) A trapezoid has an area of $60$ cm$^2$ and bases of $7$ cm and $13$ cm. **Determine** its height. **Show work.**
+%line 2
+(b) Circle **all** expressions for the area of a triangle with base $b$ and height $h$:
+$$\tfrac12bh\qquad bh\div2\qquad b+h\qquad \tfrac{b}{2}\times h$$
+(c) A parallelogram has an area of $54$ cm$^2$. **Determine** the area of a triangle with the same base and height. **Explain.**
+%line 2
+! (a) $\dfrac12\times(7+13)\times h=60$, $10h=60$, $h=6$ cm
+! (b) $\tfrac12bh$, $bh\div2$ and $\tfrac{b}{2}\times h$
+! (c) $27$ cm$^2$. Two identical triangles make one parallelogram, so the triangle has half the area.
+~ solve(Eq(R(1,2)*20*h,60),h) == [6] and R(54,2) == 27

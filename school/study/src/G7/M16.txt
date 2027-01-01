@@ -7,31 +7,93 @@ volume | 體積
 rectangular prism | 長方體
 cube | 正方體
 face | 面
+open-top | 沒有蓋子的
 @les 16.1 | Explore Nets and Surface Area | 展開圖與表面積
-- **展開圖**是把立體的面剪開攤平。表面積就是展開圖的總面積。
-- 長方體有三組相對的面：$SA=2(lw+lh+wh)$。沒有蓋子的盒子要少算一面。
-%fig win -1 15 0 9 noaxes equal ; poly 2 3 7 3 7 6 2 6 ; poly 0 3 2 3 2 6 0 6 ; poly 7 3 9 3 9 6 7 6 ; poly 9 3 14 3 14 6 9 6 ; poly 2 6 7 6 7 8 2 8 ; poly 2 1 7 1 7 3 2 3 ; txt 4.5 4.5 "5 x 3" ; txt 4.5 7 "5 x 2" ; txt 8 4.5 "2 x 3"
-? 長 $5$、寬 $3$、高 $2$ 公分的長方體盒子，表面積是多少？
-= 三種面：$5\times3=15$、$5\times2=10$、$3\times2=6$
-= $SA=2(15+10+6)=62$
-= 表面積 $62$ cm$^2$
-~ 2*(5*3+5*2+3*2) == 62
+- **展開圖**是把立體的面剪開攤平。**表面積**就是展開圖上所有面的面積加起來。
+%fig win -4 16 -4 8 noaxes equal ; poly 0 0 6 0 6 4 0 4 ; poly 6 0 9 0 9 4 6 4 ; poly -3 0 0 0 0 4 -3 4 ; poly 0 4 6 4 6 7 0 7 ; poly 0 0 6 0 6 -3 0 -3 ; poly 9 0 15 0 15 4 9 4 ; txt 3 1.7 "6 x 4" ; txt 12 1.7 "6 x 4" ; txt 3 5.2 "6 x 3" ; txt 3 -1.8 "6 x 3" ; txt -1.5 1.7 "3 x 4" ; txt 7.5 1.7 "3 x 4"
+- 上圖是長 $6$、寬 $4$、高 $3$ 的長方體。一共 $6$ 個面，分成三種，每種 $2$ 個。
+- 寫成公式：$SA=2(lw+lh+wh)$。正方體六面都一樣：$SA=6s^2$。
+- **open-top** 是沒有蓋子，底面只算一個，要少一個 $lw$。
+? 求長 $6$ cm、寬 $4$ cm、高 $3$ cm 的長方體表面積。
+= 三種面各算一個：$6\times4=24$、$6\times3=18$、$4\times3=12$
+= 每種有兩個：$SA=2(24+18+12)=2\times54=108$
+= 表面積 $108$ cm$^2$
+~ 2*(6*4+6*3+4*3) == 108
+? 沒有蓋子的盒子長 $10$ in.、寬 $8$ in.、高 $5$ in.。需要多少紙板？
+= 底面只有一個：$10\times8=80$
+= 前後兩面：$2\times10\times5=100$；左右兩面：$2\times8\times5=80$
+= 一共 $80+100+80=260$ in$^2$
+~ 10*8+2*10*5+2*8*5 == 260
+& Determine the surface area of each solid. Show work.
+(a) a cube with an edge of $5$ cm
+(b) a $7$ m by $5$ m by $2$ m rectangular prism
+! (a) $6\times5\times5=150$ cm$^2$
+! (b) $2(35+14+10)=2\times59=118$ m$^2$
+~ 6*5**2 == 150 and 2*(7*5+7*2+5*2) == 118
+& An open-top box is $12$ cm long, $9$ cm wide and $4$ cm high. Determine the area of cardboard needed.
+! $12\times9+2\times12\times4+2\times9\times4=108+96+72=276$ cm$^2$
+~ 12*9+2*12*4+2*9*4 == 276
+& The surface area of a cube is $96$ cm$^2$. Determine the length of an edge. Show work.
+! One face: $96\div6=16$. $4\times4=16$, so the edge is $4$ cm.
+~ 6*4**2 == 96
 @les 16.2 | Find Volume of Rectangular Prisms | 長方體體積
-- 體積是放得下多少個單位立方體。$V=lwh=Bh$，$B$ 是底面積。
-- 分數邊長一樣可以用公式。先換成假分數，乘起來比較不容易錯。
-? 長 $2\dfrac12$、寬 $4$、高 $1\dfrac15$ 公尺的水槽，體積是多少？
-= $V=\dfrac52\times4\times\dfrac65$
-= $\dfrac52\times4=10$，$10\times\dfrac65=12$
-= 體積 $12$ m$^3$
-~ R(5,2)*4*R(6,5) == 12
+- 先數方塊：底面一層放 $3\times2=6$ 個單位立方體，疊 $4$ 層，共 $6\times4=24$ 個。
+- 所以體積 $=$ 底面積 $\times$ 高：$V=Bh=lwh$，$B$ 是底面積。
+- 邊長是分數也一樣用公式。帶分數先換成**假分數**再乘。
+- 體積的單位是**立方**單位，例如 cm$^3$。
+? 箱子長 $3\dfrac12$ ft、寬 $2$ ft、高 $1\dfrac12$ ft。求體積。
+= 換成假分數：$V=\dfrac72\times2\times\dfrac32$
+= $\dfrac72\times2=7$，$7\times\dfrac32=\dfrac{21}2=10\dfrac12$
+= 體積 $10\dfrac12$ ft$^3$
+~ R(7,2)*2*R(3,2) == R(21,2)
+& Determine the volume of each rectangular prism.
+(a) $8$ cm by $5$ cm by $4$ cm
+(b) $4\dfrac12$ m by $1\dfrac13$ m by $2$ m
+! (a) $8\times5\times4=160$ cm$^3$
+! (b) $\dfrac92\times\dfrac43\times2=12$ m$^3$
+~ 8*5*4 == 160 and R(9,2)*R(4,3)*2 == 12
+& A prism has a base area of $18.5$ cm$^2$ and a height of $6$ cm. Determine its volume.
+! $V=Bh=18.5\times6=111$ cm$^3$
+~ R(185,10)*6 == 111
+& A cube has an edge of $\dfrac12$ in. Determine the number of these cubes that fill a $1$ in. by $1$ in. by $1$ in. cube. Explain.
+! $2$ small cubes fit along each edge, so $2\times2\times2=8$ cubes are needed.
+~ 1/R(1,2)**3 == 8
 @les 16.3 | Solve Volume Problems | 體積應用問題
-- 注意單位：$1$ L $=1000$ cm$^3$。
-- 知道體積和兩個邊，第三邊用除法：$h=\dfrac{V}{lw}$。
-? 一個長 $40$ cm、寬 $25$ cm 的箱子，倒進 $12$ 公升的水，水深幾公分？
-= $12$ L $=12000$ cm$^3$
-= 底面積 $40\times25=1000$ cm$^2$
-= 水深 $12000\div1000=12$ cm
-~ 12*1000 == 40*25*12
+- 知道體積要求高，用除的：$h=\dfrac VB$。
+- 水倒進容器，水的底面就是容器的底面，所以**水深 $=$ 水的體積 $\div$ 底面積**。
+- 單位先換成一樣：$1$ L $=1000$ cm$^3$。
+- 兩塊拼起來的立體，分開算體積再相加。
+? 長方體的體積是 $1440$ cm$^3$，底是 $16$ cm 乘 $9$ cm。高是多少？
+= 底面積：$16\times9=144$
+= $h=1440\div144=10$，高 $10$ cm
+~ 1440/(16*9) == 10
+? 魚缸長 $50$ cm、寬 $30$ cm、高 $16$ cm。倒進 $18$ 公升的水，水深多少？會滿出來嗎？
+= 換單位：$18$ L $=18000$ cm$^3$
+= 底面積：$50\times30=1500$，水深 $18000\div1500=12$ cm
+= 和魚缸的高比較：$12<16$，不會滿出來
+~ 18*1000 == 50*30*12 and 12 < 16
+& $6$ liters of water are poured into a tank with a $25$ cm by $20$ cm base. Determine the depth of the water. Show work.
+! $6000\div(25\times20)=6000\div500=12$ cm
+~ 6000/(25*20) == 12
+& A pool is $10$ m long and $6$ m wide. Determine the volume of water needed to fill it to a depth of $1.5$ m.
+! $10\times6\times1.5=90$ m$^3$
+~ 10*6*R(3,2) == 90
+& A stone is placed in a tank with a $40$ cm by $20$ cm base. It is completely under water, and the water rises $3$ cm. Determine the volume of the stone. Explain.
+! $40\times20\times3=2400$ cm$^3$. The volume of the water that rises is the same as the volume of the stone.
+~ 40*20*3 == 2400
+& A step is made of two prisms. One is $8$ dm by $5$ dm by $2$ dm. The other is $4$ dm by $5$ dm by $2$ dm. Determine the total volume.
+! $80+40=120$ dm$^3$
+~ 8*5*2+4*5*2 == 120
+@sum
+- 長方體有幾個面？表面積公式是什麼？ => $6$ 個，兩兩一樣。$SA=2(lw+lh+wh)$。
+- 沒有蓋子的盒子少算哪一面？ => 上面，少一個 $lw$。
+- 體積公式的兩種寫法？ => $V=lwh$，$V=Bh$。
+- 知道體積和底面積，怎麼求高？ => $h=\dfrac VB$
+- $1$ 公升是多少 cm$^3$？ => $1000$ cm$^3$
+@ask
+- 長、寬、高都變成 $2$ 倍，表面積和體積各變成幾倍？ => 表面積 $4$ 倍，體積 $8$ 倍。用邊長 $1$ 的正方體檢查：表面積 $6$ 變 $24$，體積 $1$ 變 $8$。
+- 兩個盒子體積一樣，用的紙板一定一樣多嗎？ => 不一定。$1\times1\times8$ 的表面積是 $34$，$2\times2\times2$ 的表面積是 $24$，體積都是 $8$。
+- 包裝紙要算表面積還是體積？裝水呢？ => 包裝紙是外面那一層，算表面積。裝水是裡面的空間，算體積。
 @err
 - 表面積只算三個面 => 六個面都要算，三組各兩個
 - 體積單位寫成平方單位 => 體積是立方單位
@@ -48,3 +110,64 @@ face | 面
 ! 原來是 $54$。每拿掉一個，少掉外面 $1$ 面，多出底面 $1$ 面和 $4$ 個側面，淨增 $4$。
 ! $54+6\times4=78$
 ~ 6*9+6*4 == 78
+@paper Surface Area and Volume
+#15 A box is a rectangular prism $9$ in. long, $6$ in. wide and $4$ in. high.
+(a) **Sketch** a net of the box and label the lengths.
+%space
+(b) **Determine** the surface area. **Show work.**
+%line 2
+(c) The box has no lid. **Determine** the new surface area.
+%line 1
+! (a) The net has six rectangles: two $9\times6$, two $9\times4$ and two $6\times4$.
+! (b) $2(54+36+24)=2\times114=228$ in$^2$
+! (c) $228-54=174$ in$^2$
+~ 2*(9*6+9*4+6*4) == 228 and 228-9*6 == 174
+#15 Volume.
+(a) A storage box is $2\dfrac12$ m by $1\dfrac15$ m by $3$ m. **Determine** its volume. **Show work.**
+%line 2
+(b) A cube has a surface area of $150$ cm$^2$. **Determine** its volume. **Show work.**
+%line 2
+! (a) $\dfrac52\times\dfrac65\times3=3\times3=9$ m$^3$
+! (b) One face: $150\div6=25$, so the edge is $5$ cm. The volume is $5\times5\times5=125$ cm$^3$.
+~ R(5,2)*R(6,5)*3 == 9 and 6*5**2 == 150 and 5**3 == 125
+#20 A tank has a $45$ cm by $30$ cm base and a height of $25$ cm. $27$ liters of water are poured into it. ($1$ L $=1000$ cm$^3$)
+(a) **Determine** the depth of the water. **Show work.**
+%line 2
+(b) **Determine** the percent of the tank that is full. **Show work.**
+%line 2
+(c) **Determine** how many more liters are needed to fill the tank. **Show work.**
+%line 2
+! (a) $45\times30=1350$, $27000\div1350=20$ cm
+! (b) $20\div25=0.80=80\%$
+! (c) $1350\times(25-20)=6750$ cm$^3$, so $6.75$ L
+~ 27000/(45*30) == 20 and R(20,25) == R(80,100) and 1350*5 == 6750
+#20 A company has two box designs. Box P is $10$ cm by $8$ cm by $3$ cm. Box Q is $6$ cm by $5$ cm by $8$ cm.
+(a) **Determine** the volume of each box.
+%line 2
+(b) **Determine** the surface area of each box. **Show work.**
+%line 3
+(c) The company wants to use less cardboard. **Determine** which box it should choose. **Explain.**
+%line 2
+! (a) P: $10\times8\times3=240$ cm$^3$. Q: $6\times5\times8=240$ cm$^3$.
+! (b) P: $2(80+30+24)=268$ cm$^2$. Q: $2(30+48+40)=236$ cm$^2$.
+! (c) Box Q. Both boxes hold $240$ cm$^3$, but box Q uses $268-236=32$ cm$^2$ less cardboard.
+~ 10*8*3 == 6*5*8 == 240 and 2*(80+30+24) == 268 and 2*(30+48+40) == 236
+#15 A planter is made of two rectangular prisms. One is $8$ dm by $5$ dm by $3$ dm. The other is $4$ dm by $5$ dm by $2$ dm.
+(a) **Determine** the total volume. **Show work.**
+%line 2
+(b) Soil costs \$0.50 per cubic decimeter. **Determine** the cost to fill the planter.
+%line 1
+! (a) $120+40=160$ dm$^3$
+! (b) $160\times0.50=80$, so \$80.
+~ 8*5*3+4*5*2 == 160 and 160*R(1,2) == 80
+#15 Review.
+(a) A prism has a volume of $1{,}260$ cm$^3$. Its base is $15$ cm by $12$ cm. **Determine** its height. **Show work.**
+%line 2
+(b) Circle **all** units that can be used for area:
+$$\text{cm}\qquad \text{ft}^2\qquad \text{m}^3\qquad \text{square units}$$
+(c) Each dimension of a $2$ by $3$ by $4$ prism is doubled. Is the volume doubled? **Explain.**
+%line 2
+! (a) $15\times12=180$, $1260\div180=7$ cm
+! (b) $\text{ft}^2$ and square units
+! (c) No. The old volume is $2\times3\times4=24$. The new volume is $4\times6\times8=192$, which is $8$ times as large.
+~ 1260/(15*12) == 7 and 4*6*8 == 8*(2*3*4)

@@ -1,0 +1,320 @@
+# Review | Final Review: Modules 7–13 | 期末總回顧：Module 7–13
+> 先做 10 題診斷，看哪裡要補；再補弱的單元，最後寫一份 45 分鐘的練習卷。
+@voc
+proportional relationship | 正比關係
+constant of proportionality | 比例常數
+unit rate | 單位率
+inequality | 不等式
+independent / dependent variable | 自變數／應變數
+@les 診斷 | 10 questions, 15 minutes | 先找出要補的單元
+- 限時 $15$ 分鐘，寫算式和答案就好，不會的先跳過。
+- 對答案時，把錯的題目後面寫的「回顧幾」圈起來，先補那幾個單元。
+& Solve: $x\div(-4)=6$
+! $x=6\times(-4)=-24$。錯了補**回顧 1**。
+~ solve(Eq(x/(-4),6),x) == [-24]
+& You must be at least $12$ years old to join. Write an inequality for the age $a$.
+! $a\ge12$。at least 包含 $12$。錯了補**回顧 1**。
+~ True
+& Write an equation for the table.
+%table $x$ | $3$ | $5$ | $8$
+%table $y$ | $10$ | $12$ | $15$
+! 每一欄 $y-x=7$，所以 $y=x+7$。錯了補**回顧 2**。
+~ 10-3 == 12-5 == 15-8 == 7
+& A box has $12$ red pens and $20$ blue pens. Write the ratio of red pens to **all** pens in simplest form.
+! $12:32=3:8$。錯了補**回顧 3**。
+~ R(12,32) == R(3,8)
+& $6$ notebooks cost \$15. At the same rate, determine the cost of $10$ notebooks.
+! $15\div6=2.50$，$2.50\times10=25$，答案 \$25。錯了補**回顧 3**。
+~ R(15,6)*10 == 25
+& A car travels $90$ km per hour. Determine how many meters it travels per minute.
+! $90000\div60=1500$ m。錯了補**回顧 4**。
+~ 90000/60 == 1500
+& A line passes through $(0,0)$ and $(4,10)$. Determine $k$ and write an equation.
+! $k=\dfrac yx=\dfrac{10}4=2.5$，$y=2.5x$。錯了補**回顧 5**。
+~ R(10,4) == R(5,2)
+& $18$ is $45\%$ of what number?
+! $0.45n=18$，$n=40$。錯了補**回顧 6**。
+~ solve(Eq(R(45,100)*n,18),n) == [40]
+& An \$80 jacket is $25\%$ off. Then $5\%$ sales tax is added. Determine the total cost.
+! $80\times0.75=60$，$60\times1.05=63$，答案 \$63。錯了補**回顧 7**。
+~ 80*R(3,4)*R(105,100) == 63
+& Determine the simple interest on \$2,000 at $3\%$ per year for $18$ months.
+! $18$ 個月是 $1.5$ 年，$2000\times0.03\times1.5=90$，答案 \$90。錯了補**回顧 7**。
+~ 2000*R(3,100)*R(3,2) == 90
+@les 回顧 1 | Module 7 Equations and Inequalities | 方程式與不等式
+- 方程式：用**相反的運算**，兩邊做同一件事，最後代回去檢查。
+- 不等式：at least 是 $\ge$，at most 是 $\le$，more than 是 $>$，less than 是 $<$。
+- 畫數線：有等號畫**實心點**，沒有等號畫**空心點**。
+? 解 $-6x=42$、$x-9=-4$、$\dfrac34x=18$。
+= 乘的用除還原：$x=42\div(-6)=-7$。檢查 $-6\times(-7)=42$，對
+= 減的用加還原：$x=-4+9=5$
+= 乘分數就乘它的倒數：$x=18\times\dfrac43=24$
+~ solve(Eq(-6*x,42),x) == [-7] and solve(Eq(R(3,4)*x,18),x) == [24]
+? 電梯最多載 $900$ kg（at most）。寫出重量 $w$ 的不等式並畫在數線上。$900$ 是解嗎？
+%fig win 0 8 -1 1 noaxes equal ; seg 0 0 8 0 ; seg 1 -0.15 1 0.15 ; txt 1 -0.8 "700" ; seg 3 -0.15 3 0.15 ; txt 3 -0.8 "800" ; seg 5 -0.15 5 0.15 ; txt 5 -0.8 "900" ; seg 7 -0.15 7 0.15 ; txt 7 -0.8 "1000" ; seg 5 0 0 0 ; seg 0 0 0.35 0.25 ; seg 0 0 0.35 -0.25 ; pt 5 0
+= $w\le900$，有等號，所以 $900$ 畫實心點，往左畫
+= $900$ 是解，因為 $900\le900$ 成立
+~ 900 <= 900
+& Solve.
+(a) $x\div(-5)=8$
+(b) $2.5n=20$
+! (a) $x=8\times(-5)=-40$
+! (b) $n=20\div2.5=8$
+~ solve(Eq(x/(-5),8),x) == [-40] and solve(Eq(R(5,2)*n,20),n) == [8]
+& After spending \$18.50, Ivy has \$31.50 left. Write and solve an equation to find how much Ivy had at first.
+! $m-18.50=31.50$, $m=31.50+18.50=50$. Ivy had \$50 at first.
+~ R(315,10)+R(185,10) == 50
+& A rider must be taller than $130$ cm. Write an inequality for the height $h$ and graph it. Is $130$ a solution? Explain.
+! $h>130$
+! %fig win 0 8 -1 1 noaxes equal ; seg 0 0 8 0 ; seg 1 -0.15 1 0.15 ; txt 1 -0.8 "110" ; seg 3 -0.15 3 0.15 ; txt 3 -0.8 "120" ; seg 5 -0.15 5 0.15 ; txt 5 -0.8 "130" ; seg 7 -0.15 7 0.15 ; txt 7 -0.8 "140" ; seg 5 0 8 0 ; seg 8 0 7.65 0.25 ; seg 8 0 7.65 -0.25 ; pt 5 0 open
+! No. $130$ is not a solution because $130>130$ is false.
+~ True
+@les 回顧 2 | Module 8 Relationships Between Variables | 兩個量的關係
+- 先變的是**自變數**（independent，放 $x$ 軸），跟著變的是**應變數**（dependent，放 $y$ 軸）。
+- 看表格列式：每一欄先試 $y-x$，再試 $y\div x$，看哪一個固定。
+- 「每小時 \$4」的 $4$ 要乘，「固定 \$6」的 $6$ 只加一次。
+? 租腳踏車固定 \$6，每小時再加 \$4。寫出總價 $c$ 和小時數 $h$ 的方程式。\$34 可以租幾小時？
+= 自變數是小時數 $h$，應變數是總價 $c$
+= 先看小的：$1$ 小時 $4\times1+6=10$，$2$ 小時 $4\times2+6=14$
+= 所以 $c=4h+6$
+= 反推先扣掉固定的 \$6：$34-6=28$，$28\div4=7$ 小時
+~ solve(Eq(4*h+6,34),h) == [7]
+& Write an equation for each table.
+%table $x$ | $2$ | $4$ | $6$
+%table $y$ (table 1) | $8$ | $10$ | $12$
+%table $y$ (table 2) | $8$ | $16$ | $24$
+! Table 1: $y-x=6$ every time, so $y=x+6$.
+! Table 2: $y\div x=4$ every time, so $y=4x$.
+~ 8-2 == 10-4 == 12-6 == 6 and R(8,2) == R(16,4) == R(24,6) == 4
+& A $20$ cm candle burns $2$ cm every hour. Write an equation for its length $L$ after $t$ hours. Determine the length after $6$ hours.
+! $L=20-2t$, $L=20-12=8$ cm
+~ 20-2*6 == 8
+@les 回顧 3 | Module 9 Ratios and Rates | 比與單位率
+- 比的**順序**照題目說的寫。看清楚是比「另一種」還是比「**全部**」。
+- 只給比和總數：先加成**幾份**，再算一份是多少。
+- 比價錢、比速度：都換成**每 $1$ 單位**（unit rate）。
+? 麵粉和糖的比是 $5:2$，一共 $560$ g。各多少？
+= 一共 $5+2=7$ 份，一份 $560\div7=80$ g
+= 麵粉 $5\times80=400$ g，糖 $2\times80=160$ g
+= 檢查：$400+160=560$，對
+~ 560*R(5,7) == 400 and 560*R(2,7) == 160
+& Store A sells $6$ pens for \$9.60. Store B sells $10$ pens for \$15.50. Determine which store has the better price. Explain.
+! A: $9.60\div6=1.60$. B: $15.50\div10=1.55$. Store B has the better price because its unit price is lower.
+~ R(96,60) == R(16,10) and R(155,100) < R(160,100)
+& Jay walks $\dfrac34$ mile in $\dfrac12$ hour. Determine the speed in miles per hour.
+! $\dfrac34\div\dfrac12=\dfrac34\times2=1.5$ miles per hour
+~ R(3,4)/R(1,2) == R(3,2)
+& The ratio of boys to girls is $4:5$. There are $36$ students. Determine the number of boys and girls.
+! $36\div9=4$. There are $16$ boys and $20$ girls.
+~ 36*R(4,9) == 16 and 36*R(5,9) == 20
+@les 回顧 4 | Module 10 Ratios and Rates in Measurement | 圓形圖與單位換算
+- 圓形圖：角度 $=360^\circ\times$ 該部分的分數。
+- 換單位：乘上等於 $1$ 的分數，**要消掉的單位放在分母**。
+- 速度有兩個單位，要換兩次：距離一次，時間一次。
+? $60$ 個學生中有 $\dfrac13$ 走路上學。有幾人？圓形圖上的角度是多少？
+= 人數：$60\times\dfrac13=20$ 人
+= 角度：$360^\circ\times\dfrac13=120^\circ$
+~ 60*R(1,3) == 20 and 360*R(1,3) == 120
+? 汽車時速 $54$ km，每秒走幾公尺？
+= 距離：$54$ km $=54000$ m
+= 時間：$1$ 小時 $=60\times60=3600$ 秒
+= $54000\div3600=15$，每秒 $15$ 公尺
+~ 54000/3600 == 15
+& Convert.
+(a) $3.2$ kg to g
+(b) $5$ miles to km ($1$ mile $\approx1.6$ km)
+! (a) $3.2\times1000=3200$ g
+! (b) $5\times1.6=8$ km
+~ R(32,10)*1000 == 3200 and 5*R(16,10) == 8
+& A bus travels $30$ miles per hour. Determine its speed in km per minute. ($1$ mile $\approx1.6$ km)
+! $30\times1.6=48$ km per hour, $48\div60=0.8$ km per minute
+~ 30*R(16,10)/60 == R(8,10)
+@les 回顧 5 | Module 11 Proportional Relationships | 正比
+- **$k=\dfrac yx$**，$y$ 在上面。方程式是 $y=kx$。
+- 用表格判斷：**每一組** $\dfrac yx$ 都要列出來、化簡，而且相等。
+- 用圖形判斷要寫**兩個條件**：是直線，而且通過原點 the origin $(0,0)$。
+- $x$ 只能是整數（輛數、盒數）時，圖畫**虛線**，每個點標坐標。
+%fig win 0 4 0 56 ; step 1 14 ; xl "Number of minibuses, x" ; yl "Number of seats, y" ; fn 14*x dash ; pt 1 14 ; pt 2 28 ; pt 3 42 ; txt 1.45 10 "(1, 14)" ; txt 2.45 24 "(2, 28)" ; txt 3.45 38 "(3, 42)"
+? 上圖是小巴士輛數 $x$ 和座位數 $y$。(1) 是正比嗎？(2) 求比例常數。(3) 列式。(4) $100$ 人要幾輛車？
+= (1) 是。Yes. The points lie on a straight line that passes through the origin $(0,0)$.
+= (2) $\dfrac{14}1=\dfrac{28}2=\dfrac{42}3=14$，寫成 $k=14$
+= (3) $y=14x$
+= (4) $14x=100$，$x\approx7.14$。$7$ 輛只有 $98$ 個座位，不夠，所以要 $8$ 輛
+~ R(28,2) == R(42,3) == 14 and ceiling(R(100,14)) == 8
+& Determine whether the table represents a proportional relationship. Explain.
+%table Distance (km), $x$ | $2$ | $5$ | $8$
+%table Cost (\$), $y$ | $9$ | $18$ | $27$
+! $\dfrac92=4.5$, $\dfrac{18}5=3.6$, $\dfrac{27}8=3.375$. No. The ratios are not equal.
+~ R(9,2) != R(18,5) and R(18,5) != R(27,8)
+& $4$ kg of rice costs \$22. The cost is proportional to the mass.
+(a) Determine the constant of proportionality.
+(b) Write an equation.
+(c) Determine the cost of $7$ kg.
+! (a) $k=\dfrac{22}4=5.5$
+! (b) $y=5.5x$
+! (c) $5.5\times7=38.50$, so \$38.50
+~ R(22,4)*7 == R(385,10)
+@les 回顧 6 | Module 12 Understand and Apply Percent | 百分率的三種問法
+- 只有一個式子：**部分 $=$ 百分率 $\times$ 全部**。看題目缺哪一個。
+- 先找 **of** 後面是誰，那就是全部。
+- 求部分用乘；求百分率是部分 $\div$ 全部；求全部是部分 $\div$ 百分率。
+? 三種問法各一題：$60$ 的 $35\%$ 是多少？$27$ 是 $36$ 的百分之幾？$18$ 是多少的 $24\%$？
+= 缺部分：$60\times0.35=21$
+= 缺百分率：$27\div36=0.75=75\%$
+= 缺全部：$0.24n=18$，$n=18\div0.24=75$
+~ 60*R(35,100) == 21 and R(27,36) == R(75,100) and solve(Eq(R(24,100)*n,18),n) == [75]
+& Determine each value.
+(a) What is $45\%$ of $80$?
+(b) $14$ is what percent of $56$?
+(c) $42$ is $35\%$ of what number?
+! (a) $80\times0.45=36$
+! (b) $14\div56=0.25=25\%$
+! (c) $0.35n=42$, $n=120$
+~ 80*R(45,100) == 36 and R(14,56) == R(1,4) and solve(Eq(R(35,100)*n,42),n) == [120]
+& Order from least to greatest: $\dfrac38$, $0.36$, $37\%$.
+! $\dfrac38=37.5\%$ and $0.36=36\%$. The order is $0.36$, $37\%$, $\dfrac38$.
+~ R(36,100) < R(37,100) < R(3,8)
+@les 回顧 7 | Module 13 Proportional Reasoning with Percents | 百分率應用
+- 每一步先問：是**誰**的百分之幾？
+- 增加 $20\%$ 乘 $1.20$，減少 $20\%$ 乘 $0.80$。知道變化後的數、要找原來的，就用**除**的。
+- 收入 $=$ 底薪 $+$ 銷售額 $\times$ 佣金率。單利 $I=Prt$，$t$ 用年。
+? 喇叭進價 \$40，加價 $75\%$ 當定價，再打 $20\%$ off，最後加稅 $5\%$。一共付多少？
+= 定價：$40\times1.75=70$
+= 特價：$70\times0.80=56$
+= 含稅：$56\times1.05=58.80$，答案 \$58.80
+~ 40*R(175,100)*R(80,100)*R(105,100) == R(588,10)
+? 另一個喇叭打 $20\%$ off，再加 $5\%$ 的稅，一共 \$75.60。原價多少？
+= 把兩次變化寫成乘法：$0.80\times1.05=0.84$
+= 除回去：$0.84x=75.60$，$x=90$，原價 \$90
+= 檢查：$90\times0.80=72$，$72\times1.05=75.60$，對
+~ solve(Eq(R(84,100)*x,R(756,10)),x) == [90]
+& A price rises from \$72 to \$90. Determine the percent increase.
+! $18\div72=0.25$. It is a $25\%$ increase.
+~ R(90-72,72) == R(1,4)
+& A bag costs \$54 after a $40\%$ discount. Determine the original price.
+! $0.60x=54$, $x=90$. The original price was \$90.
+~ solve(Eq(R(60,100)*x,54),x) == [90]
+& Nina earns \$1,500 a month plus a $6\%$ commission.
+(a) The sales were \$20,000. Determine the income.
+(b) Determine the sales needed for an income of \$2,100.
+! (a) $20000\times0.06=1200$, $1500+1200=2700$, so \$2,700.
+! (b) $2100-1500=600$, $600\div0.06=10000$, so \$10,000.
+~ 1500+20000*R(6,100) == 2700 and 600/R(6,100) == 10000
+& Determine the simple interest on \$2,400 at $5\%$ per year for $1$ year $6$ months.
+! $2400\times0.05\times1.5=180$, so \$180.
+~ 2400*R(5,100)*R(3,2) == 180
+@sum
+- 題目問 write an inequality => at least 用 $\ge$，at most 用 $\le$；有等號畫實心點。
+- 題目問 better price／better buy => 都換成每 $1$ 單位。句子：… is better because its unit price is lower.
+- 題目問 proportional?（表格） => 列出全部的 $\dfrac yx$。句子：Yes, because all the ratios are equal.
+- 題目問 proportional?（圖形） => 直線，而且通過原點。句子：It is a straight line that passes through the origin.
+- 題目問 constant of proportionality => $k=\dfrac yx$。句子：The constant of proportionality is $k=$ …
+- 題目問 original price => 設 $x$，用**除**的。句子：The original price was …
+- 題目問 simple interest => $I=Prt$，月數除以 $12$。
+@ask
+- $k$ 寫成 $x\div y$ 會怎樣？怎麼用單位檢查？ => 會變成倒數。「每輛車幾個座位」是座位 $\div$ 車數，所以是 $\dfrac yx$。
+- 打 $20\%$ off 再加稅 $5\%$，為什麼不是少 $15\%$？ => 稅是打折後的 $5\%$，基準不同。$0.80\times1.05=0.84$，是少 $16\%$。
+- 直線一定是正比嗎？ => 不一定，還要通過原點。$y=4x+6$ 是直線，但 $x=0$ 時 $y=6$。
+@err
+- 看到 least 就寫 $\le$ => at least 是「至少」，用 $\ge$
+- 只算一組 $\dfrac yx$ 就說是正比 => 每一組都要列出來
+- 圖形理由只寫「是直線」 => 還要寫通過原點 the origin $(0,0)$
+- 速度只換距離，沒有換時間 => 距離和時間都要換
+- 題目寫 Explain，只回答 Yes 或 No => 句子裡要有 because 和數字
+@paper Practice Final: Modules 7–13
+#12 Solve each equation. **Show work.**
+(a) $-7x=56$
+%line 1
+(b) $x+15=6$
+%line 1
+(c) $\dfrac23x=14$
+%line 1
+! (a) $x=56\div(-7)=-8$
+! (b) $x=6-15=-9$
+! (c) $x=14\times\dfrac32=21$
+~ solve(Eq(-7*x,56),x) == [-8] and solve(Eq(x+15,6),x) == [-9] and solve(Eq(R(2,3)*x,14),x) == [21]
+#12 A player needs at least $45$ points to pass a level.
+(a) **Write** an inequality for the number of points $p$.
+%line 1
+(b) **Graph** the inequality.
+%fig win 0 12 -1 1 noaxes equal ; seg 0 0 12 0 ; seg 1 -0.15 1 0.15 ; txt 1 -0.8 "30" ; seg 3 -0.15 3 0.15 ; txt 3 -0.8 "35" ; seg 5 -0.15 5 0.15 ; txt 5 -0.8 "40" ; seg 7 -0.15 7 0.15 ; txt 7 -0.8 "45" ; seg 9 -0.15 9 0.15 ; txt 9 -0.8 "50" ; seg 11 -0.15 11 0.15 ; txt 11 -0.8 "55"
+(c) Is $45$ a solution? **Explain.**
+%line 1
+! (a) $p\ge45$
+! (b) Draw a closed circle at $45$ and shade to the right.
+! %fig win 0 12 -1 1 noaxes equal ; seg 0 0 12 0 ; seg 1 -0.15 1 0.15 ; txt 1 -0.8 "30" ; seg 3 -0.15 3 0.15 ; txt 3 -0.8 "35" ; seg 5 -0.15 5 0.15 ; txt 5 -0.8 "40" ; seg 7 -0.15 7 0.15 ; txt 7 -0.8 "45" ; seg 9 -0.15 9 0.15 ; txt 9 -0.8 "50" ; seg 11 -0.15 11 0.15 ; txt 11 -0.8 "55" ; seg 7 0 12 0 ; seg 12 0 11.65 0.25 ; seg 12 0 11.65 -0.25 ; pt 7 0
+! (c) Yes. $45$ is a solution because $45\ge45$ is true.
+~ 45 >= 45
+#12 Renting a boat costs \$25 plus \$15 per hour.
+(a) **Identify** the independent variable and the dependent variable.
+%line 1
+(b) **Write** an equation for the total cost $c$ for $h$ hours.
+%line 1
+(c) Zoe paid \$100. **Determine** the number of hours. **Show work.**
+%line 2
+! (a) Independent: the number of hours, $h$. Dependent: the total cost, $c$.
+! (b) $c=15h+25$
+! (c) $100-25=75$, $75\div15=5$ hours
+~ solve(Eq(15*h+25,100),h) == [5]
+#12 Ratios and rates.
+(a) A music club has $8$ guitar players and $12$ violin players. **Write** the ratio of guitar players to all players in simplest form.
+%line 1
+(b) Juice and water are mixed in the ratio $7:3$ to make $450$ mL. **Determine** the amount of each.
+%line 2
+(c) Shop A sells $4$ lb of apples for \$7.00. Shop B sells $6$ lb for \$10.20. **Determine** which shop has the better price. **Explain.**
+%line 2
+! (a) $8:20=2:5$
+! (b) $450\div10=45$. Juice: $7\times45=315$ mL. Water: $3\times45=135$ mL.
+! (c) A: $7.00\div4=1.75$. B: $10.20\div6=1.70$. Shop B has the better price because its unit price is lower.
+~ R(8,20) == R(2,5) and 450*R(7,10) == 315 and R(102,60) < R(7,4)
+#10 Measurement.
+(a) A ribbon is $4.5$ m long. **Determine** how many $30$ cm pieces can be cut from it. **Show work.**
+%line 1
+(b) A cyclist rides $12$ miles per hour. **Determine** this speed in kilometers per minute. ($1$ mile $\approx1.6$ km) **Show work.**
+%line 2
+! (a) $4.5$ m $=450$ cm, $450\div30=15$ pieces
+! (b) $12\times1.6=19.2$ km per hour, $19.2\div60=0.32$ km per minute
+~ 450/30 == 15 and 12*R(16,10)/60 == R(32,100)
+#16 The graph shows the total cost $y$ of $x$ movie tickets for children.
+%fig win 0 4 0 32 ; step 1 8 ; xl "Number of tickets, x" ; yl "Total cost in dollars, y" ; fn 8*x dash ; pt 1 8 ; pt 2 16 ; pt 3 24 ; txt 1.45 5.6 "(1, 8)" ; txt 2.45 13.6 "(2, 16)" ; txt 3.45 21.6 "(3, 24)"
+(a) **Determine** whether the relationship is proportional. **Explain.**
+%line 2
+(b) **Determine** the constant of proportionality. **Show work.**
+%line 1
+(c) **Write** an equation to represent the relationship.
+%line 1
+(d) **Determine** the cost of $9$ tickets.
+%line 1
+(e) **Explain** why the graph is dashed.
+%line 1
+! (a) Yes. The points lie on a straight line that passes through the origin $(0,0)$.
+! (b) $\dfrac81=\dfrac{16}2=\dfrac{24}3=8$. The constant of proportionality is $k=8$.
+! (c) $y=8x$
+! (d) $8\times9=72$, so \$72
+! (e) The number of tickets must be a whole number.
+~ R(16,2) == R(24,3) == 8 and 8*9 == 72
+#10 Percents. **Show work.**
+(a) What is $65\%$ of $40$?
+%line 1
+(b) $33$ is what percent of $60$?
+%line 1
+(c) $21$ is $28\%$ of what number?
+%line 1
+! (a) $40\times0.65=26$
+! (b) $33\div60=0.55=55\%$
+! (c) $0.28n=21$, $n=21\div0.28=75$
+~ 40*R(65,100) == 26 and R(33,60) == R(55,100) and solve(Eq(R(28,100)*n,21),n) == [75]
+#16 A store buys a bicycle for \$120 and marks it up $45\%$.
+(a) **Determine** the retail price.
+%line 1
+(b) Later the bicycle is $25\%$ off the retail price. **Determine** the sale price.
+%line 1
+(c) Sales tax is $6\%$. **Determine** the total cost of the bicycle on sale.
+%line 1
+(d) The store owner deposits \$3,600 at $4\%$ simple interest per year. **Determine** the interest after $1$ year $9$ months. **Show work.**
+%line 2
+! (a) $120\times1.45=174$, so \$174
+! (b) $174\times0.75=130.50$, so \$130.50
+! (c) $130.50\times1.06=138.33$, so \$138.33
+! (d) $3600\times0.04\times1.75=252$, so \$252
+~ 120*R(145,100)*R(3,4)*R(106,100) == R(13833,100) and 3600*R(4,100)*R(7,4) == 252

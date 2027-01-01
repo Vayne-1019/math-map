@@ -17,6 +17,14 @@ simple interest | 單利
 - 先看小數字：\$10 漲到 \$12，多了 \$2。\$2 是原來 \$10 的 $20\%$，所以漲了 $20\%$。
 - 變化百分率 $=\dfrac{\text{變化量}}{\text{原來的量}}$。分母永遠是**原來的**量，也就是 from 後面的數。
 - 增加 $20\%$ 是 $100\%+20\%=120\%$，一步寫成**乘 $1.2$**；減少 $20\%$ 剩 $80\%$，寫成**乘 $0.8$**。
+%fig win -32 128 -0.5 8.5 noaxes ; poly 0 6 100 6 100 8 0 8 fill ; poly 0 3 100 3 100 5 0 5 fill ; poly 100 3 120 3 120 5 100 5 ; poly 0 0 96 0 96 2 0 2 fill ; poly 96 0 120 0 120 2 96 2 dash ; txt -16 6.8 "原價" ; txt -16 3.8 "加 20%" ; txt -16 0.8 "再減 20%" ; txt 50 6.8 "100" ; txt 50 3.8 "100" ; txt 110 3.8 "+20" ; txt 48 0.8 "96" ; txt 108 0.8 "-24"
+- 看上圖：第一次是 $100$ 的 $20\%$，第二次是 $120$ 的 $20\%$。**基準不同**，所以回不到原價。
+%table 題目說 | 變成原來的 | 乘以
+%table $15\%$ increase 或 markup | $115\%$ | $1.15$
+%table $15\%$ decrease 或 off | $85\%$ | $0.85$
+%table $6\%$ sales tax | $106\%$ | $1.06$
+%table $2.5\%$ decrease | $97.5\%$ | $0.975$
+%table $125\%$ markup | $225\%$ | $2.25$
 - 誤差百分率（percent error）$=\dfrac{\text{估計和實際的差}}{\text{實際值}}$。分母是實際值，不是猜的數。
 - may vary by $2\%$ 是可以多 $2\%$，也可以少 $2\%$。先算出可以差多少，再減、再加。
 ? 游泳館會員由 $320$ 人增加到 $376$ 人，增加百分之幾？
@@ -275,3 +283,77 @@ $$1.09n\qquad n+0.09\qquad n+0.09n\qquad 0.91n$$
 ! (c) Let $x$ be the original price: $0.85x=76.50$, so $x=76.50\div0.85=90$. The original price was \$90.
 ~ R(50-42,50) == R(16,100) and simplify(n+R(9,100)*n-R(109,100)*n) == 0
 ~ solve(Eq(R(85,100)*x,R(765,10)),x) == [90]
+
+@paper Percent
+#15 Prices and measurements change.
+(a) The number of students in a club rose from $64$ to $80$. **Determine** the percent increase. **Show work.**
+%line 2
+(b) The price of a pair of headphones went down from \$150 to \$111. **Determine** the percent decrease. **Show work.**
+%line 2
+(c) A $16$-foot board may vary in length by $1.5\%$. **Determine** the shortest and longest acceptable lengths. **Show work.**
+%line 2
+! (a) $80-64=16$, $16\div64=0.25$, so the number increased by $25\%$.
+! (b) $150-111=39$, $39\div150=0.26$, so the price decreased by $26\%$.
+! (c) $16\times0.015=0.24$. Shortest $15.76$ ft; longest $16.24$ ft.
+~ R(16,64) == R(25,100) and R(39,150) == R(26,100) and 16*R(15,1000) == R(24,100)
+#20 A store buys a helmet for \$50 and marks it up $40\%$.
+(a) **Determine** the amount of the markup.
+%line 1
+(b) **Determine** the retail price.
+%line 1
+(c) **Write** an equation for the retail price $r$ of an item that costs the store $c$ dollars.
+%line 1
+(d) Later the helmet is on sale for $25\%$ off the retail price. **Determine** the sale price.
+%line 1
+(e) Is this the same as marking up the cost by $15\%$? **Explain.**
+%line 2
+! (a) $50\times0.40=20$, so \$20.
+! (b) $50+20=70$, so \$70.
+! (c) $r=c+0.40c=1.40c$
+! (d) $70\times0.75=52.50$, so \$52.50.
+! (e) No. A $15\%$ markup gives $50\times1.15=57.50$, so \$57.50. The sale price is \$52.50, so they are not the same.
+~ 50*R(140,100)*R(75,100) == R(525,10) and 50*R(115,100) == R(575,10)
+#20 A family's dinner costs \$54.00. They leave a $20\%$ tip and pay $5\%$ sales tax. The tip is not taxed.
+(a) **Determine** the tip. **Show work.**
+%line 1
+(b) **Determine** the sales tax. **Show work.**
+%line 1
+(c) **Determine** the total cost.
+%line 1
+(d) Another bill is \$91.80 including $8\%$ sales tax and no tip. **Determine** the price before tax. **Show work.**
+%line 2
+! (a) $54\times0.20=10.80$, so \$10.80.
+! (b) $54\times0.05=2.70$, so \$2.70.
+! (c) $54+10.80+2.70=67.50$, so \$67.50.
+! (d) Let $x$ be the price before tax: $1.08x=91.80$, so $x=91.80\div1.08=85$. The price before tax is \$85.
+~ 54*R(125,100) == R(675,10) and solve(Eq(R(108,100)*x,R(918,10)),x) == [85]
+#15 Leo sells bicycles. Each month Leo earns a \$2,200 salary, a $2.5\%$ commission on sales, and \$7 for each bicycle delivered.
+(a) In April the sales were \$36,000 and Leo delivered $30$ bicycles. **Determine** the income. **Show work.**
+%line 3
+(b) In a month with no deliveries, **write** an equation for the income $y$ on sales of $s$ dollars. Is the relationship proportional? **Explain.**
+%line 3
+! (a) Commission: $36000\times0.025=900$. Deliveries: $30\times7=210$. Income: $2200+900+210=3310$. The income in April is \$3,310.
+! (b) $y=0.025s+2200$. No. When $s=0$, $y=2200$, so the line does not pass through the origin.
+~ 2200+36000*R(25,1000)+30*7 == 3310
+#15 Simple interest.
+(a) Ava deposits \$4,500 at a simple interest rate of $3\%$ per year. **Determine** the interest after $2$ years $6$ months. **Show work.**
+%line 2
+(b) **Determine** the total amount in the account then.
+%line 1
+(c) Sam borrows \$8,000 at $4\%$ simple interest and pays back \$9,920 in total. **Determine** the number of years. **Show work.**
+%line 2
+! (a) $2$ years $6$ months is $2.5$ years. $I=4500\times0.03\times2.5=337.50$, so \$337.50.
+! (b) $4500+337.50=4837.50$, so \$4,837.50.
+! (c) Interest: $9920-8000=1920$. One year: $8000\times0.04=320$. $1920\div320=6$ years.
+~ 4500*R(3,100)*R(5,2) == R(3375,10) and solve(Eq(8000*R(4,100)*t,1920),t) == [6]
+#15 Review.
+(a) Nora estimated there were $276$ seats in a theater. There were actually $240$. **Determine** the percent error. **Show work.**
+%line 2
+(b) Circle **all** expressions that show $n$ increased by $7\%$:
+$$1.07n\qquad n+0.07\qquad n+0.07n\qquad 0.07n$$
+(c) A coat costs \$58.50 after a $35\%$ discount. **Determine** the original price. **Show work.**
+%line 2
+! (a) $276-240=36$, $36\div240=0.15$. The percent error is $15\%$.
+! (b) $1.07n$ and $n+0.07n$.
+! (c) Let $x$ be the original price: $0.65x=58.50$, so $x=58.50\div0.65=90$. The original price was \$90.
+~ R(36,240) == R(15,100) and solve(Eq(R(65,100)*x,R(585,10)),x) == [90]
