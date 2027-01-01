@@ -133,7 +133,16 @@ def figure(spec, where):
             else: err(where, f"不認得的圖形指令 {k}")
         except (ValueError, IndexError, TypeError) as e: err(where, f"圖形指令 {' '.join(c)}：{e}")
     w, h = W + L + R, H + T + B
-    return f'<svg class="fig" viewBox="0 0 {fnum(w)} {fnum(h)}" style="max-width:{fnum(w)}px" role="img">{"".join(o)}{"".join(lab)}</svg>'
+    top = 0.0
+    if not axes and "<path" not in "".join(o + lab):   # 沒有坐標軸的圖：裁掉上下空白
+        ys = []
+        for t in o + lab:
+            r = float((re.search(r' ry?="([\d.]+)"', t) or [0, 0])[1])
+            for v in re.findall(r' (?:y|y1|y2|cy)="(-?[\d.]+)"', t): ys += [float(v) - r - (14 if "<text" in t else 0), float(v) + r]
+            for p in re.findall(r'points="([^"]*)"', t): ys += [float(q.split(",")[1]) for q in p.split()]
+        if ys:
+            top = max(0.0, min(ys) - 10); h = min(h, max(ys) + 10) - top
+    return f'<svg class="fig" viewBox="0 {fnum(top)} {fnum(w)} {fnum(h)}" style="max-width:{fnum(w)}px" role="img">{"".join(o)}{"".join(lab)}</svg>'
 
 
 # ---------------- 文字 ----------------

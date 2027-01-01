@@ -6,7 +6,7 @@ part | 部分量
 whole | 基準量（全部）
 equivalent | 相等的
 benchmark percent | 基準百分率
-@les 12.1 | Understand, Express, and Compare Percent Ratios | 百分比的理解、表示與比較
+@les 12.1 | Understand, Express, and Compare Percent Ratios | 百分率的理解、表示與比較
 - $n\%$ 就是 $\dfrac{n}{100}$，是分母固定為 $100$ 的比。$7\%$ 是每 $100$ 份占 $7$ 份。
 - 小數換百分率：乘 $100$，$0.35=35\%$。百分率換小數：除以 $100$，$7\%=0.07$，$12.5\%=0.125$。
 - 分數換百分率：先看分母能不能變成 $100$，$\dfrac{3}{20}=\dfrac{15}{100}=15\%$。不行就用除的，$\dfrac58=5\div8=0.625=62.5\%$。
@@ -75,7 +75,7 @@ benchmark percent | 基準百分率
 ! (a) $0.45\times320=144$
 ! (b) $320-144=176$, which is $55\%$ of $320$.
 ~ R(45,100)*320 == 144 and R(55,100)*320 == 176
-@les 12.3 | Solve a Variety of Percent Problems | 百分比綜合問題
+@les 12.3 | Solve a Variety of Percent Problems | 百分率綜合問題
 - 核心式子只有一個：**部分 $=$ 百分率 $\times$ 全部**。三個量知道兩個，就能求第三個。
 - 求部分用乘；求百分率是 部分 $\div$ 全部；求全部是 部分 $\div$ 百分率。
 - 看英文找全部：**of 後面**的就是全部。$26$ is what percent of $40$，全部是 $40$。

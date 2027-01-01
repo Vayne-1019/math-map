@@ -53,8 +53,9 @@ mjx-container.w{display:block;overflow-x:auto;overflow-y:hidden}
 .tiles.big .tile{min-height:140px}.tiles.big b{font:700 1.9rem/1.2 var(--head)}.tile.now{outline:2px solid var(--now)}.tile.now span{color:var(--now)}
 .side details{border-top:1px solid var(--line)}.side summary{padding:8px 0;font-size:.95rem;font-weight:500;line-height:1.5}
 @media(max-width:600px){.kp:not(.sheets) .hd{flex-wrap:wrap}}
-@media(max-width:860px){.tiles.big{gap:10px}.tiles.big .tile{padding:12px 14px;min-height:120px}.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side .list{display:none}.side.open .list{display:block}.err li{grid-template-columns:1fr}.ques{grid-template-columns:42px minmax(0,1fr);gap:0 10px}}
-@media(min-width:861px){#more{display:none}}
+@media(max-width:860px){.tiles.big{gap:10px}.tiles.big .tile{padding:12px 14px;min-height:120px}.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side .list{display:none}.side.open .list{display:block}.side{display:flex;flex-direction:column}#more{order:1;align-self:flex-start;margin-top:10px}.side .list{order:2}.err li{grid-template-columns:1fr}.ques{grid-template-columns:42px minmax(0,1fr);gap:0 10px}}
+@media(min-width:861px){#more{display:block;width:100%;margin:0 0 10px;padding:6px 12px;font-size:.9rem;text-align:left}#more::before{content:"◂ 收合選單"}#more span{display:none}
+.nosb .wrap{grid-template-columns:44px minmax(0,1fr);gap:24px}.nosb .side{padding:0;overflow:visible}.nosb .side>:not(#more){display:none}.nosb #more{padding:10px 0;text-align:center;font-size:1.1rem}.nosb #more::before{content:"☰"}}
 @media print{:root{color-scheme:light}header.top,.side,.tools,.pn,.crumb,.disc{display:none!important}.wrap{display:block}main{padding:0;max-width:none}body{background:#fff;font-size:11.5pt}.paper{border:0;padding:0}.ques{break-inside:avoid;padding-bottom:70px}.show .ques{padding-bottom:10px}}
 .prh{font-size:1.05rem;margin:20px 0 4px;color:var(--c)}.pr{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;padding:10px 0;border-top:1px solid var(--line)}.pr p,.qa p{margin:4px 0}.pr summary{color:var(--c);font-weight:700;cursor:pointer}
 .wl{border-bottom:1px solid var(--mut);height:34px}.kp .hd{border:0;padding:0;margin-bottom:12px;flex-wrap:nowrap}.kp .hd h1{margin-bottom:6px}.kp .sc{border:1.5px solid var(--ink);flex:0 0 112px;height:56px;padding:4px 8px;font-weight:700}
@@ -74,12 +75,12 @@ body.sheeting>:not(.sheets){display:none!important}.sheets{position:static;visib
 <body data-page="study">
 <main id="main"></main>
 <script src="nav.js?v=82987b4c0a"></script>
-<script src="hub/grades.js?v=2b3d2f04c7"></script>
+<script src="hub/grades.js?v=67dcd2376b"></script>
 <script src="hub/courses.js?v=67dccfa401"></script>
 <script src="progress.js?v=e594cc27c5"></script>
-<script src="study/G7.js?v=eade11928c"></script>
-<script src="study/G8.js?v=ada94e8379"></script>
-<script src="study/G9.js?v=8a7801bdcb"></script>
+<script src="study/G7.js?v=6b821dda68"></script>
+<script src="study/G8.js?v=30e1bc6ca5"></script>
+<script src="study/G9.js?v=28eb318f11"></script>
 <script>
 {
 const $=s=>document.querySelector(s),S=window.STUDY||{},G=window.GRADES,NM={G7:'G7 Pre-Algebra',G8:'G8 Algebra 1',G9:'G9 Geometry'};
@@ -91,6 +92,7 @@ const {cur,ALIAS,weeks,wtag}=window.PROGRESS;
 // 班別：g 是年級，k 是代號；單元 = {n,t,w,codes,txt,u}
 const REG=g=>{const L=units(g).map(u=>({n:u.n,t:u.t,w:u.w,codes:u.mods.map(m=>m[0]),txt:[],u,href:`#${g}-${u.id}`}));if(S[g]?.mods.Review)L.splice(4,0,{n:'',t:S[g].mods.Review.zh,w:null,codes:['Review'],txt:[],href:`#${g}-Review`});return L};
 // 教師版：全部答案展開，記住上次的選擇
+try{if(localStorage.getItem('study-nosb')==='1')document.documentElement.classList.add('nosb')}catch(e){}
 let tv=false;try{tv=localStorage.getItem('study-teacher')==='1'}catch(e){}
 const tvText=()=>tv?'收起答案和中文':'教師版：答案＋中文對照';
 const tvBar=()=>`<div class="tools"><button class="btn" id="tv" type="button" aria-pressed="${tv}">${tvText()}</button><button class="btn alt" onclick="print()" type="button">列印</button></div>`;
@@ -109,7 +111,7 @@ const pick=(g,h)=>`<nav class="pick ${g.toLowerCase()}" aria-label="年級和班
 const nowLn=()=>CAL.week>=1&&CAL.week<41?`<p class="mut sm">W＝學校第幾週。這週是 <b>W${Math.floor(CAL.week)}</b>（${CAL.range(Math.floor(CAL.week),Math.floor(CAL.week))}）</p>`:'';
 function side(g,on){const h=isH(g),W=weeks(g,h),a=(c,t,w,o,s)=>`<a class="m${o?' on':''}${!s&&nowIn(w)?' nw':''}" href="${c}"${o?' aria-current="page"':''}><span>${t}</span><span class="w">${wtag(w)}</span></a>`;
   const L=h?HON(g):REG(g);
-  return `<aside class="side ${g.toLowerCase()}">${pick(g,h)}<button class="btn alt" id="more" type="button">章節目錄</button><div class="list${h?' hn':''}">${L.map((u,i)=>{
+  return `<aside class="side ${g.toLowerCase()}"><button class="btn alt" id="more" type="button" aria-label="章節選單" title="收合或展開選單"><span>章節目錄</span></button>${pick(g,h)}<div class="list${h?' hn':''}">${L.map((u,i)=>{
     if(!u.w)return a(u.href,u.t,null,u.codes.includes(on));
     const T=!h&&S[g]?.units[u.u.id]?.test,key=h?'H'+(i+1):u.u.id;
     return `<details${on===key||u.codes.includes(on)?' open':''}><summary${nowU(u)?' class="nw"':''}><span>${u.n.replace('Unit ','U')}</span><span>${u.t}</span><span class="w">${wtag(u.w)}</span></summary>${u.codes.map(c=>a(`#${g}-${c}`,zh(g,c),W[c],on===c,u.u?.skip)).join('')}${T?a(`#${g}-${u.u.id}`,'小考與單元考',[T.w,T.w],on===u.u.id,u.u.skip):''}</details>`}).join('')}</div></aside>`}
@@ -195,7 +197,7 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j)
   if(e.target.id==='ans'){const on=$('.paper').classList.toggle('show');e.target.textContent=on?'收起答案和中文':'看答案＋中文';fit()}
   if(e.target.dataset.print){const P=$('.paper');keep=P.classList.contains('show');P.classList.toggle('show',e.target.dataset.print==='1');print()}
   if(e.target.id==='tv'){tv=!tv;try{localStorage.setItem('study-teacher',tv?'1':'0')}catch(x){}e.target.textContent=tvText();e.target.setAttribute('aria-pressed',tv);applyTv();fit()}
-  if(e.target.id==='more')$('.side').classList.toggle('open')});
+  if(e.target.closest('#more')){if(innerWidth>860){const n=document.documentElement.classList.toggle('nosb');try{localStorage.setItem('study-nosb',n?'1':'0')}catch(x){}e.target.closest('#more').setAttribute('aria-expanded',!n);fit()}else $('.side').classList.toggle('open')}});
 if(window.MathJax?.startup?.promise)MathJax.startup.promise.then(show,show);else show();
 }
 </script>
