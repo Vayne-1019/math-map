@@ -1,0 +1,896 @@
+= Determine the value of $k$ for which there are infinitely many solutions.
+求使方程組有無限多組解的 $k$ 值。
+
+= Using that value of $k$, the number $20$ is changed to $25$. Determine the number of solutions. Explain.
+把 $k$ 換成上一題的值後，將數字 $20$ 改為 $25$。求解的個數。說明理由。
+
+= A jar contains $34$ coins, all dimes ($10$ cents) and quarters ($25$ cents). The total value is \$5.50.
+一個罐子裡有 $34$ 枚硬幣，全部是一角（$10$ 分）與二角五分（$25$ 分）的硬幣。總價值為 \$5.50。
+
+= Write a system of equations.
+寫出一個方程組。
+
+= Determine the number of each coin. Show work.
+求每種硬幣各有幾枚。寫出計算過程。
+
+= Determine how many more cents the quarters are worth than the dimes.
+求二角五分硬幣的總值比一角硬幣多幾分。
+
+= At a bakery, $3$ muffins and $2$ cookies cost \$13. Also, $4$ muffins and $5$ cookies cost \$22.
+在一家麵包店，$3$ 個馬芬與 $2$ 塊餅乾共 \$13。另外，$4$ 個馬芬與 $5$ 塊餅乾共 \$22。
+
+= Determine the price of one muffin and of one cookie.
+求一個馬芬與一塊餅乾的價格。
+
+= A box of $6$ muffins and $6$ cookies is sold at $10\%$ off. Determine the price of the box.
+一盒 $6$ 個馬芬與 $6$ 塊餅乾減價 $10\%$ 出售。求這盒的價格。
+
+= Determine whether each point is a solution of $2x-y>3$. Show work.
+判斷每個點是否為 $2x-y>3$ 的解。寫出計算過程。
+
+= Graph $y\le -x+4$. State whether the boundary line is solid or dashed, and explain how you chose the side to shade.
+畫出 $y\le -x+4$ 的圖形。說明邊界直線是實線還是虛線，並說明你如何選擇要塗色的那一側。
+
+= Write the inequality shown by the graph.
+寫出圖形所表示的不等式。
+
+= Consider the system $y\ge x$ and $y<3$.
+考慮不等式組 $y\ge x$ 與 $y<3$。
+
+= Graph the system.
+畫出此不等式組的圖形。
+
+= Determine whether $(1,2)$ and $(3,3)$ are solutions.
+判斷 $(1,2)$ 與 $(3,3)$ 是否為解。
+
+= Kai has at most \$18 to buy granola bars at \$2 each and bottles of juice at \$3 each.
+Kai 最多有 \$18，要買每根 \$2 的燕麥棒與每瓶 \$3 的果汁。
+
+= Write an inequality for $x$ bars and $y$ bottles.
+設買了 $x$ 根燕麥棒與 $y$ 瓶果汁，寫出不等式。
+
+= Graph the inequality in the first quadrant.
+在第一象限畫出此不等式的圖形。
+
+= Determine whether Kai can buy $4$ bars and $4$ bottles.
+判斷 Kai 能否買 $4$ 根燕麥棒與 $4$ 瓶果汁。
+
+= Kai buys $6$ bars. Determine the greatest number of bottles he can buy.
+Kai 買了 $6$ 根燕麥棒。求 Kai 最多能買幾瓶果汁。
+
+= Lena earns \$12 per hour babysitting and \$9 per hour walking dogs. She can work at most $15$ hours and wants to earn at least \$144.
+Lena 當保母每小時賺 \$12，遛狗每小時賺 \$9。Lena 最多能工作 $15$ 小時，並且想至少賺到 \$144。
+
+= Write a system of inequalities. Let $x$ be babysitting hours and $y$ be dog-walking hours.
+寫出一組不等式組。設 $x$ 為當保母的時數，$y$ 為遛狗的時數。
+
+= Determine whether working $10$ hours babysitting and $4$ hours walking dogs meets both conditions.
+判斷當保母 $10$ 小時、遛狗 $4$ 小時，是否同時符合兩個條件。
+
+= Lena works exactly $15$ hours. Determine the least number of babysitting hours she needs.
+Lena 恰好工作 $15$ 小時。求 Lena 至少需要當保母幾小時。
+
+= Solve the system $y=x+1$ and $y=-x+5$ by graphing. Explain why the intersection point is the solution.
+用圖解法解方程組 $y=x+1$ 與 $y=-x+5$。說明為什麼交點就是解。
+
+= The tables show values of two linear functions.
+下表列出兩個一次函數的值。
+
+= Determine the solution of the system $y=2x+1$, $y=10-x$.
+求方程組 $y=2x+1$、$y=10-x$ 的解。
+
+= Explain how the table shows the solution.
+說明此表如何表示解。
+
+= Solve each system. State the method you chose and explain why it is efficient.
+解下列各方程組。寫出你選擇的解法，並說明為什麼這個方法有效率。
+
+= $y=3x-2$ and $2x+y=13$
+$y=3x-2$ 與 $2x+y=13$
+
+= $5x+4y=2$ and $3x-4y=14$
+$5x+4y=2$ 與 $3x-4y=14$
+
+= Solve. Show each step and check your answer.
+解。寫出每個步驟，並檢驗答案。
+
+= The graph shows the solution region of a system of two inequalities.
+圖形表示一個由兩個不等式組成的不等式組的解區域。
+
+= The solution region is where the two shaded areas overlap. It contains $(0,0)$.
+解區域是兩個塗色區域重疊的部分。它包含 $(0,0)$。
+
+= Write the system.
+寫出此方程組。
+
+= Determine whether $(3,1)$ is a solution. Explain.
+判斷 $(3,1)$ 是否為解。說明理由。
+
+= One equation of a system is $y=4x-1$.
+方程組中的一個方程式為 $y=4x-1$。
+
+= Write a second equation so that the system has no solution.
+再寫一個方程式，使方程組無解。
+
+= Write a second equation so that the system has infinitely many solutions.
+再寫一個方程式，使方程組有無限多組解。
+
+= Explain both answers using slopes and $y$-intercepts.
+利用斜率與 $y$ 截距說明你的兩個答案。
+
+= A parking lot holds $45$ vehicles, all cars ($4$ wheels) and motorcycles ($2$ wheels). There are $150$ wheels.
+一個停車場可停 $45$ 輛車，全部是汽車（$4$ 個輪子）與機車（$2$ 個輪子）。車輪總數為 $150$ 個。
+
+= Determine the number of each vehicle.
+求每種車輛各有幾輛。
+
+= Explain why your answer makes sense.
+說明你的答案為什麼合理。
+
+= Plan A costs \$20 per month plus \$5 per GB. Plan B costs \$35 per month plus \$2 per GB.
+方案 A 每月收 \$20，另外每 GB 收 \$5。方案 B 每月收 \$35，另外每 GB 收 \$2。
+
+= Determine the number of GB for which the plans cost the same.
+求兩個方案費用相同時的 GB 數。
+
+= Sam uses about $8$ GB each month. Recommend a plan and justify.
+Sam 每月大約使用 $8$ GB。請推薦一個方案，並說明理由。
+
+= A shop mixes nuts costing \$14 per kg with raisins costing \$6 per kg to make $10$ kg of a mix worth \$9 per kg.
+某店把每公斤 \$14 的堅果與每公斤 \$6 的葡萄乾混合，做成 $10$ 公斤、每公斤價值 \$9 的綜合果乾。
+
+= Determine the mass of each ingredient.
+求每種材料的重量。
+
+= Explain why there must be more raisins than nuts.
+說明為什麼葡萄乾的用量一定要比堅果多。
+
+= A farm has chickens and goats. There are $28$ heads and $80$ legs.
+一個農場養了雞與羊。總共有 $28$ 個頭與 $80$ 隻腳。
+
+= Determine the number of each animal. Show work.
+求每種動物各有幾隻。寫出計算過程。
+
+= Explain whether $28$ heads and $81$ legs would be possible.
+判斷 $28$ 個頭與 $81$ 隻腳是否可能。說明理由。
+
+= A van carries small boxes of $10$ kg and large boxes of $25$ kg. The load can be at most $500$ kg, and at least $8$ large boxes must be carried.
+一輛貨車載運每箱 $10$ kg 的小箱與每箱 $25$ kg 的大箱。載重最多為 $500$ kg，而且至少要載 $8$ 箱大箱。
+
+= Write a system of inequalities for $x$ small and $y$ large boxes.
+設載 $x$ 箱小箱與 $y$ 箱大箱，寫出不等式組。
+
+= Determine whether $20$ small and $10$ large boxes can be carried.
+判斷能否載運 $20$ 箱小箱與 $10$ 箱大箱。
+
+= Determine the greatest number of small boxes when exactly $8$ large boxes are carried.
+當恰好載 $8$ 箱大箱時，求小箱最多能載幾箱。
+
+= Explain why only some points in the solution region of the system make sense.
+說明為什麼不等式組解區域中只有部分的點合理。
+
+= Shop X charges a \$50 setup fee plus \$4 per T-shirt. Shop Y charges \$6 per T-shirt with no setup fee.
+X 店收 \$50 的開辦費，另外每件 T 恤收 \$4。Y 店每件 T 恤收 \$6，沒有開辦費。
+
+= Write an equation for each shop and solve the system.
+分別寫出兩家店的方程式，並解此方程組。
+
+= A club needs $40$ shirts and has \$220. Determine which shop it can use.
+某社團需要 $40$ 件 T 恤，並且有 \$220。求該社團可以選擇哪一家店。
+
+= State the range of shirt numbers for which Shop Y is cheaper.
+寫出 Y 店較便宜時，T 恤件數的範圍。
+
+= State the vertex, the axis of symmetry and the direction of opening of $y=-3|x+2|+5$.
+寫出 $y=-3|x+2|+5$ 的頂點、對稱軸與開口方向。
+
+= The graph shows $y=a|x-h|+k$. Determine $a$, $h$ and $k$.
+圖形表示 $y=a|x-h|+k$。求 $a$、$h$ 與 $k$。
+
+= Solve and graph on a number line.
+解下列各題，並在數線上畫出解。
+
+= A town hall is at mile marker $14$ on a straight road. A cyclist's distance from it is $d(x)=|x-14|$, where $x$ is the cyclist's mile marker.
+市政廳位於一條直路上的 $14$ 英里標示處。一位騎單車的人與市政廳的距離為 $d(x)=|x-14|$，其中 $x$ 是騎車人所在的英里標示。
+
+= Graph $d$ for $0\le x\le 24$.
+畫出 $0\le x\le 24$ 時 $d$ 的圖形。
+
+= Determine all markers where the cyclist is $6$ miles from the town hall.
+求騎車人距離市政廳 $6$ 英里的所有英里標示。
+
+= Determine all markers where the cyclist is at most $6$ miles from it.
+求騎車人距離市政廳不超過 $6$ 英里的所有英里標示。
+
+= A factory cuts rods that should be $250$ mm long. A rod is accepted if its length differs from $250$ mm by no more than $1.5$ mm.
+一家工廠裁切應為 $250$ mm 長的金屬桿。若金屬桿的長度與 $250$ mm 的差不超過 $1.5$ mm，即視為合格。
+
+= Write an absolute value inequality for the length $L$.
+寫出長度 $L$ 的絕對值不等式。
+
+= Determine the accepted lengths.
+求合格的長度範圍。
+
+= A rod is $248.4$ mm long. Determine whether it is accepted, and explain.
+一根金屬桿長 $248.4$ mm。判斷它是否合格，並說明理由。
+
+= Complete the table for $y=|x-1|$ and describe the pattern.
+完成 $y=|x-1|$ 的表格，並描述其規律。
+
+= The solutions of some equations are shown.
+下表列出某些方程式的解。
+
+= Equation
+方程式
+
+= Solutions
+解
+
+= Predict the solutions of $|x-10|=3$.
+預測 $|x-10|=3$ 的解。
+
+= Write a general rule for the solutions of $|x-h|=c$, where $c>0$.
+寫出 $|x-h|=c$ 的解的一般規則，其中 $c>0$。
+
+= Verify your rule with $|x+4|=7$.
+用 $|x+4|=7$ 檢驗你的規則。
+
+= Investigate the number of solutions of $|x-3|=k$.
+研究 $|x-3|=k$ 的解的個數。
+
+= Find the number of solutions when $k=4$, $k=0$ and $k=-2$.
+求 $k=4$、$k=0$ 與 $k=-2$ 時的解的個數。
+
+= State a general rule.
+寫出一般規則。
+
+= Justify the rule using the graph of $y=|x-3|$.
+利用 $y=|x-3|$ 的圖形說明此規則成立的理由。
+
+= The areas enclosed by $y=|x|$ and the lines $y=1,2,3$ are $1,4,9$.
+由 $y=|x|$ 與直線 $y=1,2,3$ 所圍成的面積分別為 $1,4,9$。
+
+= Predict the area for $y=4$.
+預測 $y=4$ 時的面積。
+
+= Write a rule for $y=n$ and prove it.
+寫出 $y=n$ 的規則，並加以證明。
+
+= A pattern of equations is $|x|=1$, $|x-1|=2$, $|x-2|=3$, …
+一組方程式依序為 $|x|=1$、$|x-1|=2$、$|x-2|=3$、…
+
+= Write the $n$th equation.
+寫出第 $n$ 個方程式。
+
+= Determine its solutions in terms of $n$, and state what you notice.
+用 $n$ 表示它的解，並說明你發現了什麼。
+
+= The line $y=6$ is drawn across the graphs of $y=a\lvert x\rvert$. The distance between the two intersection points is $12$ when $a=1$, $6$ when $a=2$ and $4$ when $a=3$.
+直線 $y=6$ 與 $y=a\lvert x\rvert$ 的圖形相交。當 $a=1$ 時，兩交點的距離為 $12$；當 $a=2$ 時為 $6$；當 $a=3$ 時為 $4$。
+
+= Predict the distance when $a=6$.
+預測 $a=6$ 時的距離。
+
+= Write a rule for the distance in terms of $a>0$ and justify it.
+寫出以 $a>0$ 表示距離的規則，並說明理由。
+
+= Graph $y=|x+1|-2$ and label the vertex and both $x$-intercepts.
+畫出 $y=|x+1|-2$ 的圖形，並標出頂點與兩個 $x$ 截距。
+
+= Describe the transformations from $y=|x|$ to $y=-2|x-4|+1$. Use correct vocabulary.
+說明由 $y=|x|$ 變換到 $y=-2|x-4|+1$ 的過程。請使用正確的用語。
+
+= Write $y=|2x-8|$ as a piecewise function. Explain where the rule changes.
+把 $y=|2x-8|$ 寫成分段函數。說明規則在哪裡改變。
+
+= A student solved $|2x+1|<9$ and wrote $x<4$. Explain the error and give the correct solution.
+某生解 $|2x+1|<9$，寫出 $x<4$。請說明錯誤之處，並寫出正確的解。
+
+= The graph shows $y=|x-2|$ and $y=3$.
+圖形同時畫出 $y=|x-2|$ 與 $y=3$。
+
+= Determine the coordinates of $A$ and $B$.
+求 $A$、$B$ 的坐標。
+
+= Explain how the graph shows the solution of $|x-2|\le3$.
+說明圖形如何表示 $|x-2|\le3$ 的解。
+
+= A thermostat keeps a greenhouse within $2^\circ$C of $24^\circ$C. Write an absolute value inequality, solve it, and explain the meaning of the solution in a sentence.
+一台恆溫器將溫室的溫度維持在與 $24^\circ$C 相差 $2^\circ$C 以內。寫出一個絕對值不等式，解出它，並用一句話說明解的意義。
+
+= For each function, state whether it shows growth or decay, the initial value, and the percent rate of change.
+對每個函數，說明它表示成長還是衰減、初始值，以及百分率變化率。
+
+= The graph shows $y=a\cdot b^x$.
+圖形表示 $y=a\cdot b^x$。
+
+= Determine $a$ and $b$.
+求 $a$ 與 $b$。
+
+= Write a function that models the table, and use it to find the value at $x=5$.
+寫出一個能描述此表的函數，並用它求 $x=5$ 時的值。
+
+= A savings account starts with \$2,000 and earns $5\%$ interest each year, compounded yearly.
+一個儲蓄帳戶開始時有 \$2,000，每年以複利計息，年利率為 $5\%$。
+
+= Write a function for the balance after $t$ years.
+寫出 $t$ 年後帳戶餘額的函數。
+
+= Determine the balance after $2$ years. Show work.
+求 $2$ 年後的餘額。寫出計算過程。
+
+= A phone is bought for \$640. Its resale value falls by $25\%$ each year.
+一支手機以 \$640 買進，其轉售價值每年下降 $25\%$。
+
+= Write a function for the value after $t$ years.
+寫出 $t$ 年後價值的函數。
+
+= Determine the value after $3$ years.
+求 $3$ 年後的價值。
+
+= Determine the first whole year in which the value is below \$200.
+求價值首次低於 \$200 是在第幾個整年。
+
+= The number of members of an app is $N=3000(1.21)^t$, where $t$ is in years.
+某應用程式的成員人數為 $N=3000(1.21)^t$，其中 $t$ 以年為單位。
+
+= Rewrite the function in the form $N=3000(b)^{2t}$.
+把函數改寫成 $N=3000(b)^{2t}$ 的形式。
+
+= State the growth rate for each half year.
+寫出每半年的成長率。
+
+= Explain why the half-year rate is not $10.5\%$.
+說明為什麼半年的成長率不是 $10.5\%$。
+
+= A knockout tournament starts with $64$ players. In each round, half of the players are eliminated.
+一場淘汰賽開始時有 $64$ 位選手。每一輪淘汰一半的選手。
+
+= Rounds n
+回合數 n
+
+= Players left
+剩餘人數
+
+= Write a rule for the number of players left after $n$ rounds.
+寫出 $n$ 輪後剩餘人數的規則。
+
+= Determine how many rounds are needed to have one winner.
+求需要幾輪才能產生一位優勝者。
+
+= Investigate the table.
+研究此表。
+
+= Describe the pattern.
+描述其規律。
+
+= Write a rule and predict $y$ when $x=7$.
+寫出規則，並預測 $x=7$ 時的 $y$。
+
+= The table shows another pattern.
+下表顯示另一組規律。
+
+= Write a rule, and test it by predicting $y$ when $x=3$.
+寫出規則，並以預測 $x=3$ 時的 $y$ 來檢驗。
+
+= Extend the pattern $y=3\cdot2^x$ to the left.
+把 $y=3\cdot2^x$ 的規律向左延伸。
+
+= Use the pattern to explain the value of $2^0$ and of $2^{-1}$.
+利用此規律說明 $2^0$ 與 $2^{-1}$ 的值。
+
+= In a chain message, each person forwards it to $3$ new people. One person starts.
+在一則連鎖訊息中，每人會再轉發給 $3$ 個新的人。一開始由一人發出。
+
+= Write the number of new people in round $n$.
+寫出第 $n$ 輪新增的人數。
+
+= Determine the total number of people, including the starter, after $4$ rounds.
+求 $4$ 輪後的總人數，包括最初發出的人。
+
+= A triangle is divided into $4$ equal triangles and the middle one (shaded) is removed. The step is repeated on every remaining triangle.
+把一個三角形分成 $4$ 個全等的小三角形，挖去中間那一個（塗色）。對剩下的每個三角形重複這個步驟。
+
+= Write the number of remaining triangles at Stage $n$.
+寫出第 $n$ 階段剩下的三角形個數。
+
+= If the original area is $1$, write the remaining area at Stage $n$.
+若原來的面積為 $1$，寫出第 $n$ 階段剩下的面積。
+
+= Investigate the sums $1$, $1+2$, $1+2+4$, $1+2+4+8$.
+研究和 $1$、$1+2$、$1+2+4$、$1+2+4+8$。
+
+= Calculate them and compare each with a power of $2$.
+計算這些和，並把每個和與 $2$ 的某次方比較。
+
+= Write a general rule for the sum of the first $n$ terms and test it for $n=8$.
+寫出前 $n$ 項和的一般規則，並以 $n=8$ 檢驗。
+
+= A ball is dropped from $81$ cm. After each bounce it rises to $\dfrac23$ of its previous height.
+一顆球從 $81$ cm 高處落下。每次彈跳後，彈起的高度為前一次高度的 $\dfrac23$。
+
+= Write a rule for the height after bounce $n$.
+寫出第 $n$ 次彈跳後高度的規則。
+
+= Determine the heights after the first three bounces.
+求前三次彈跳後的高度。
+
+= Determine the first bounce whose height is below $10$ cm.
+求彈跳高度首次低於 $10$ cm 是在第幾次彈跳。
+
+= Plan A gives $200+100n$ points after week $n$. Plan B gives $25\cdot2^n$ points.
+方案 A 在第 $n$ 週後得到 $200+100n$ 分。方案 B 得到 $25\cdot2^n$ 分。
+
+= Make a table for $n=1$ to $6$.
+列出 $n=1$ 到 $6$ 的表格。
+
+= Determine the first week in which Plan B gives more points.
+求方案 B 首次得分比方案 A 多的是第幾週。
+
+= Explain why Plan B stays ahead.
+說明為什麼方案 B 之後一直領先。
+
+= A sample of $240$ mg of a substance has a half-life of $6$ hours.
+一份 $240$ 毫克的物質樣本，半衰期為 $6$ 小時。
+
+= Complete values for $0$, $6$, $12$, and $18$ hours.
+完成 $0$、$6$、$12$、$18$ 小時的剩餘量。
+
+= Write a rule for the amount after $t$ hours.
+寫出 $t$ 小時後剩餘量的規則。
+
+= Determine when $15$ mg remain.
+求何時剩下 $15$ 毫克。
+
+= Compare $4^x$ and $2^{2x}$.
+比較 $4^x$ 與 $2^{2x}$。
+
+= Evaluate both for $x=0,1,2,3$.
+分別求 $x=0,1,2,3$ 時兩者的值。
+
+= State a general rule for rewriting $(b^k)^x$.
+寫出改寫 $(b^k)^x$ 的一般規則。
+
+= Use the rule to write $8^x$ as a power of $2$ and verify with $x=2$.
+利用此規則把 $8^x$ 寫成 $2$ 的次方，並以 $x=2$ 檢驗。
+
+= Investigate the differences $y(x+1)-y(x)$ for $y=2^x$ and for $y=3^x$, using $x=0,1,2,3$.
+利用 $x=0,1,2,3$，研究 $y=2^x$ 與 $y=3^x$ 的差 $y(x+1)-y(x)$。
+
+= List the differences for each function.
+列出每個函數的差值。
+
+= Write a general rule for $y=b^x$ and justify it.
+寫出 $y=b^x$ 的一般規則，並說明理由。
+
+= Simplify. Show work.
+化簡。寫出計算過程。
+
+= Determine the missing monomial.
+求缺少的單項式。
+
+= $(\square)^2=81y^8$, where the coefficient is positive.
+$(\square)^2=81y^8$，其中係數為正。
+
+= A rectangle has length $6t^3$ cm and width $4t^2$ cm.
+一個長方形的長為 $6t^3$ cm，寬為 $4t^2$ cm。
+
+= Write its area as a monomial.
+寫出其面積的單項式。
+
+= Determine the area when $t=2$.
+求 $t=2$ 時的面積。
+
+= The length is doubled and the width is tripled. Determine how many times as large the new area is, and justify.
+長變為兩倍、寬變為三倍。求新面積是原面積的幾倍，並說明理由。
+
+= A cube has edge length $3n^2$.
+一個正方體的稜長為 $3n^2$。
+
+= Write its volume.
+寫出其體積。
+
+= Write its total surface area.
+寫出其表面積。
+
+= A student says doubling $n$ makes the volume $2$ times as large. Determine the correct factor and explain.
+某生說把 $n$ 變為兩倍，體積會變為 $2$ 倍。求正確的倍數，並說明理由。
+
+= Expand.
+展開。
+
+= Expand and simplify. Show work.
+展開並化簡。寫出計算過程。
+
+= Expand using a special product.
+利用乘法公式展開。
+
+= Expand and simplify.
+展開並化簡。
+
+= A photo is $x+6$ cm long and $x$ cm wide. A frame $2$ cm wide goes all around it.
+一張照片長 $x+6$ cm、寬 $x$ cm。照片四周有寬 $2$ cm 的相框。
+
+= Write the outer length and width.
+寫出外框的長與寬。
+
+= Write the total area in standard form.
+以標準形式寫出總面積。
+
+= Write the area of the frame only and determine it when $x=10$.
+寫出只有相框的面積，並求 $x=10$ 時的值。
+
+= Use special products.
+利用乘法公式。
+
+= Calculate $31^2$ by writing it as $(30+1)^2$.
+利用 $(30+1)^2$ 計算 $31^2$。
+
+= Calculate $64\times56$.
+計算 $64\times56$。
+
+= Explain why $(n+1)^2-n^2$ is always odd when $n$ is a whole number.
+說明為什麼當 $n$ 為整數時，$(n+1)^2-n^2$ 必為奇數。
+
+= Add. Write the answer in standard form.
+相加。以標準形式寫出答案。
+
+= Subtract. Show work.
+相減。寫出計算過程。
+
+= Determine the polynomial that must be added to $x^2-4x+9$ to get $3x^2+x+2$.
+求必須加上的多項式，使 $x^2-4x+9$ 加上它後得到 $3x^2+x+2$。
+
+= A triangle has sides $2x+1$, $3x-2$ and $x+5$.
+一個三角形的三邊長為 $2x+1$、$3x-2$ 與 $x+5$。
+
+= Write the perimeter.
+寫出周長。
+
+= Determine the perimeter when $x=4$.
+求 $x=4$ 時的周長。
+
+= A square garden has side $2x+3$ m. A square pond of side $x$ m is dug inside it.
+一個正方形花園的邊長為 $2x+3$ m。在花園內挖一個邊長為 $x$ m 的正方形池塘。
+
+= Write the area of the garden and of the pond.
+寫出花園與池塘的面積。
+
+= Write the area of grass that remains, in standard form.
+以標準形式寫出剩下的草地面積。
+
+= Determine the grass area when $x=5$.
+求 $x=5$ 時的草地面積。
+
+= A club sells $n$ calendars. The revenue is $15n-0.05n^2$ dollars and the cost is $120+4n$ dollars.
+某社團販售 $n$ 本月曆。收入為 $15n-0.05n^2$ 美元，成本為 $120+4n$ 美元。
+
+= Write a polynomial for the profit.
+寫出利潤的多項式。
+
+= Determine the profit for $n=60$.
+求 $n=60$ 時的利潤。
+
+= Determine whether selling $10$ calendars makes a profit. Explain.
+判斷賣出 $10$ 本月曆是否會有利潤。說明理由。
+
+= Simplify $7w^3\cdot 5w^4$.
+化簡 $7w^3\cdot 5w^4$。
+
+= Simplify $(-5c^4d)^2$.
+化簡 $(-5c^4d)^2$。
+
+= Simplify $(4x^2)^2\cdot(-x^3)$.
+化簡 $(4x^2)^2\cdot(-x^3)$。
+
+= Subtract $(2n^2-7)-(6n^2-3n+4)$.
+相減：$(2n^2-7)-(6n^2-3n+4)$。
+
+= Expand $-3y^2(2y^2+y-4)$.
+展開 $-3y^2(2y^2+y-4)$。
+
+= Expand $(x-8)(x+5)$.
+展開 $(x-8)(x+5)$。
+
+= Expand $(5a-2)^2$.
+展開 $(5a-2)^2$。
+
+= Expand $(3k+7)(3k-7)$.
+展開 $(3k+7)(3k-7)$。
+
+= Expand and simplify $(2x-1)(x^2+4x-5)$.
+展開並化簡 $(2x-1)(x^2+4x-5)$。
+
+= Simplify $(x+6)^2-(x-6)^2$. Show work.
+化簡 $(x+6)^2-(x-6)^2$。寫出計算過程。
+
+= Determine the values of $p$ and $q$ if $(x+p)(x-4)=x^2+3x+q$ for all $x$.
+若 $(x+p)(x-4)=x^2+3x+q$ 對所有 $x$ 都成立，求 $p$ 與 $q$ 的值。
+
+= A trapezoid has parallel sides $x+2$ and $3x+4$, and height $2x$.
+一個梯形的兩平行邊長為 $x+2$ 與 $3x+4$，高為 $2x$。
+
+= Write its area as a polynomial in standard form.
+以標準形式寫出其面積的多項式。
+
+= Determine the area when $x=3$.
+求 $x=3$ 時的面積。
+
+= A rectangle has width $2x$ and the same area. Determine its length.
+一個長方形的寬為 $2x$，面積與上面的梯形相同。求其長。
+
+= A box with no lid is made from a square sheet of side $20$ cm by cutting a square of side $x$ cm from each corner and folding up the sides.
+用邊長 $20$ cm 的正方形紙板做一個無蓋盒子：在四個角各剪去邊長 $x$ cm 的正方形，再把四邊摺起。
+
+= Write the side length of the base and the volume in standard form.
+寫出底面的邊長，並以標準形式寫出體積。
+
+= Determine the volume when $x=3$.
+求 $x=3$ 時的體積。
+
+= Explain why $x$ must be less than $10$.
+說明為什麼 $x$ 必須小於 $10$。
+
+= The graph of $y=x^2-4x-5$ is shown.
+圖形表示 $y=x^2-4x-5$。
+
+= Write the solutions of $x^2-4x-5=0$.
+寫出 $x^2-4x-5=0$ 的解。
+
+= Verify one of your solutions by substitution. Show work.
+以代入法驗證其中一個解。寫出計算過程。
+
+= Solve each equation.
+解下列各方程式。
+
+= Solve by factoring. Show work.
+以因式分解法解。寫出計算過程。
+
+= Solve $x^2+4x=45$. Show work.
+解 $x^2+4x=45$。寫出計算過程。
+
+= A rectangular banner is $5$ ft longer than it is wide. Its area is $66$ square feet.
+一條長方形布條比寬多 $5$ ft。其面積為 $66$ 平方 ft。
+
+= Write an equation using $w$ for the width.
+以 $w$ 表示寬，寫出一個方程式。
+
+= Solve the equation by factoring. Show work.
+以因式分解法解此方程式。寫出計算過程。
+
+= Determine the perimeter of the banner.
+求布條的周長。
+
+= The product of two consecutive positive even integers is $168$.
+兩個連續正偶數的乘積為 $168$。
+
+= Let $n$ be the smaller integer. Write an equation.
+設較小的整數為 $n$，寫出一個方程式。
+
+= Determine the two integers. Show work.
+求這兩個整數。寫出計算過程。
+
+= Explain why the negative solution is rejected, and state the other pair of even integers whose product is $168$.
+說明為什麼負的解要捨去，並寫出另一組乘積為 $168$ 的連續偶數。
+
+= Solve using a special factoring pattern. Name the pattern.
+利用特殊的因式分解公式解。寫出該公式的名稱。
+
+= Solve $5x^2=30x-45$. Show work.
+解 $5x^2=30x-45$。寫出計算過程。
+
+= A student wrote: "$2x^2-x-6=0$, so $(2x-3)(x+2)=0$, so $x=\dfrac32$ or $x=-2$."
+某生寫道：「$2x^2-x-6=0$，所以 $(2x-3)(x+2)=0$，所以 $x=\dfrac32$ 或 $x=-2$。」
+
+= Expand $(2x-3)(x+2)$ and identify the error.
+展開 $(2x-3)(x+2)$，並指出錯誤之處。
+
+= Determine the correct solutions.
+求正確的解。
+
+= A tennis ball is hit upward. Its height after $t$ seconds is $h=-5t^2+14t+3$ meters.
+一顆網球被向上擊出。$t$ 秒後的高度為 $h=-5t^2+14t+3$ 公尺。
+
+= State the height at which the ball is hit.
+寫出球被擊出時的高度。
+
+= Determine when the ball hits the ground. Show work.
+求球落地的時間。寫出計算過程。
+
+= Determine the two times when the ball is $11$ m high.
+求球高為 $11$ m 的兩個時間。
+
+= A photo is $12$ cm by $8$ cm. It has a frame of uniform width $x$ cm. The total area of the photo and frame is $192$ square cm.
+一張照片長 $12$ cm、寬 $8$ cm。照片外圍有寬度相同的相框，寬 $x$ cm。照片與相框的總面積為 $192$ 平方 cm。
+
+= Write an equation for $x$.
+寫出關於 $x$ 的方程式。
+
+= Show that the equation can be written as $x^2+10x-24=0$.
+說明此方程式可以寫成 $x^2+10x-24=0$。
+
+= Determine the width of the frame and the outside dimensions.
+求相框的寬，以及外框的尺寸。
+
+= Solve. Leave your answer in simplest radical form.
+解。答案請保留最簡根式的形式。
+
+= Determine the value of $c$ that makes each expression a perfect square. Then write it as a square.
+求使每個式子成為完全平方式的 $c$ 值，再把它寫成平方的形式。
+
+= Solve by completing the square. Show work.
+利用配方法解。寫出計算過程。
+
+= A circular rug has an area of $49\pi$ square feet. A square mat has the same area as the rug.
+一張圓形地毯的面積為 $49\pi$ 平方 ft。一張正方形墊子的面積與地毯相同。
+
+= Determine the radius of the rug.
+求地毯的半徑。
+
+= Determine the exact side length of the square mat.
+求正方形墊子的精確邊長。
+
+= Estimate the side length to one decimal place and explain why only the positive root is used.
+估計邊長，精確到小數點後一位，並說明為什麼只取正的根。
+
+= A rectangular patio has a length $6$ m longer than its width. Its area is $60$ square meters.
+一個長方形露台的長比寬多 $6$ m，面積為 $60$ 平方公尺。
+
+= Solve by completing the square. Give the exact width.
+利用配方法解。求精確的寬。
+
+= Estimate the width to the nearest tenth of a meter.
+估計寬，精確到最接近的十分位（公尺）。
+
+= Use the quadratic formula to solve. Show work.
+利用二次公式解。寫出計算過程。
+
+= Determine the discriminant and the number of real solutions of each equation.
+求各方程式的判別式與實數解的個數。
+
+= Solve $3x^2=8x-2$. Give exact answers in simplest form.
+解 $3x^2=8x-2$。精確解請以最簡形式表示。
+
+= Choose an efficient method for each equation, explain your choice, and solve.
+為每個方程式選出一個有效率的解法，說明你的選擇，並解出來。
+
+= A model rocket is launched from a platform. Its height after $t$ seconds is $h=-5t^2+30t+2$ meters.
+一枚火箭模型從平台發射。$t$ 秒後的高度為 $h=-5t^2+30t+2$ 公尺。
+
+= Write the equation to find when the rocket is $42$ m high.
+寫出求火箭高度為 $42$ m 時的方程式。
+
+= Determine whether the rocket reaches $50$ m. Justify using the discriminant.
+判斷火箭是否能到達 $50$ m。利用判別式說明理由。
+
+= A farmer uses $34$ m of fencing to make a rectangular pen with area $60$ square meters.
+農夫用 $34$ m 的圍欄圍成一個面積為 $60$ 平方公尺的長方形圍欄。
+
+= Let the width be $w$. Write an expression for the length.
+設寬為 $w$，寫出長的式子。
+
+= Write and solve a quadratic equation for $w$.
+寫出並解關於 $w$ 的二次方程式。
+
+= State the dimensions, and determine whether the same fencing could enclose $80$ square meters. Justify.
+寫出圍欄的尺寸，並判斷同樣長的圍欄能否圍出面積為 $80$ 平方公尺的範圍。說明理由。
+
+= Solve $(x+8)(x-1)=0$.
+解 $(x+8)(x-1)=0$。
+
+= Solve by factoring: $x^2-13x+36=0$.
+以因式分解法解：$x^2-13x+36=0$。
+
+= Solve: $6x^2=54$.
+解：$6x^2=54$。
+
+= Solve by factoring: $2x^2-9x-5=0$.
+以因式分解法解：$2x^2-9x-5=0$。
+
+= Solve: $25x^2+30x+9=0$.
+解：$25x^2+30x+9=0$。
+
+= Solve by completing the square: $x^2+4x-9=0$.
+以配方法解：$x^2+4x-9=0$。
+
+= Use the quadratic formula: $2x^2+3x-7=0$.
+利用二次公式解：$2x^2+3x-7=0$。
+
+= Determine all values of $k$ for which $x^2+kx+16=0$ has exactly one real solution.
+求所有使 $x^2+kx+16=0$ 恰有一個實數解的 $k$ 值。
+
+= The graph of $y=-x^2+2x+8$ is shown.
+圖形表示 $y=-x^2+2x+8$。
+
+= Write the solutions of $-x^2+2x+8=0$ and explain how the graph shows them.
+寫出 $-x^2+2x+8=0$ 的解，並說明圖形如何表示這些解。
+
+= Confirm your answer by factoring. Show each step.
+以因式分解法檢驗你的答案。寫出每個步驟。
+
+= Kai solved $x^2=12x$ by dividing both sides by $x$ and got $x=12$.
+某生將 $x^2=12x$ 的兩邊同除以 $x$，得到 $x=12$。
+
+= Explain what is wrong with this method.
+說明這個方法錯在哪裡。
+
+= Write a complete correct solution and check each answer.
+寫出完整正確的解法，並檢驗每個答案。
+
+= Solve $x^2-8x+12=0$ in three ways: factoring, completing the square, and the quadratic formula. State which you prefer and why.
+以因式分解、配方法與二次公式三種方法解 $x^2-8x+12=0$。說明你最喜歡哪一種，以及原因。
+
+= A right triangle has legs $x$ and $x+7$ and hypotenuse $13$, in centimeters.
+一個直角三角形的兩股長為 $x$ cm 與 $x+7$ cm，斜邊長為 $13$ cm。
+
+= Write an equation and simplify it to standard form.
+寫出方程式，並化為標準形式。
+
+= Solve it, showing all steps.
+解此方程式，寫出所有步驟。
+
+= State the side lengths and explain which solution you rejected.
+寫出三角形的三邊長，並說明你捨去了哪一個解。
+
+= A rectangular pool is $10$ m by $6$ m. A walkway of uniform width $x$ surrounds it. The walkway alone has an area of $80$ square meters.
+一個長 $10$ m、寬 $6$ m 的長方形游泳池。池邊有寬度為 $x$ 的等寬步道環繞。只有步道的面積為 $80$ 平方公尺。
+
+= Draw and label a diagram, or describe it in words.
+畫出並標示圖形，或用文字描述。
+
+= Write an equation and solve it. Justify your method.
+寫出方程式並解出。說明你的方法為什麼可行。
+
+= Interpret both solutions.
+說明兩個解的意義。
+
+= For $y=(x-3)^2-4$, write:
+對 $y=(x-3)^2-4$，請寫出：
+
+= the vertex and the axis of symmetry
+頂點與對稱軸
+
+= whether the graph opens up or down, and the minimum value
+圖形開口向上還是向下，以及最小值
+
+= The graph has vertex $(-1,8)$ and passes through $(1,0)$. Write its equation in vertex form.
+圖形的頂點為 $(-1,8)$，並通過 $(1,0)$。以頂點式寫出其方程式。
+
+= Explain how the graph of $y=x^2$ is transformed to obtain $y=3(x+4)^2-5$.
+說明 $y=x^2$ 的圖形如何變換，得到 $y=3(x+4)^2-5$。
+
+= Determine the $x$-intercepts of $y=2(x-5)^2-18$. Show work.
+求 $y=2(x-5)^2-18$ 的 $x$ 截距。寫出計算過程。
+
+= A dolphin's jump follows $y=-(x-3)^2+4$, where $x$ is the horizontal distance and $y$ is the height above the water, both in meters.
+海豚跳出水面的軌跡為 $y=-(x-3)^2+4$，其中 $x$ 是水平距離，$y$ 是離水面的高度，單位都是公尺。
+
+= State the greatest height and where it occurs.
+說明最大高度，以及它發生的位置。
+
+= Determine the horizontal distance the dolphin travels above the water.
+求海豚在水面上方移動的水平距離。
+
+= Determine the value of $y$ when $x=0$ and explain its meaning.
+求 $x=0$ 時 $y$ 的值，並說明其意義。
+
+= The cross-section of a skate ramp is modelled by $y=0.25(x-6)^2$ for $0\le x\le10$, in feet.
+滑板坡道的斷面以 $y=0.25(x-6)^2$ 建模，其中 $0\le x\le10$，單位為 ft。
+
+= Identify the lowest point of the ramp.
+找出坡道的最低點。
+
+= Determine the height of each end of the ramp.
+求坡道兩端各自的高度。
+
+= Determine where the ramp is exactly $1$ ft high.
+求坡道恰好高 $1$ ft 的位置。
+
+= For $y=x^2+8x+7$, determine:
+對 $y=x^2+8x+7$，求：
+
+= the $y$-intercept
+$y$ 截距
+
+= the axis of symmetry and the vertex
+對稱軸與頂點

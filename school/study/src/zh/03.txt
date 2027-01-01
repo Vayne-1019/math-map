@@ -1,0 +1,890 @@
+= Determine the simple interest earned on \$1,500 at $3\%$ per year for $4$ years.
+求 \$1,500 以年利率 $3\%$ 計算單利，存 $4$ 年所賺得的利息。
+
+= A car salesperson earns \$1,800 per month plus $2\%$ commission on sales.
+一位汽車業務員每月底薪 \$1,800，另加銷售額的 $2\%$ 佣金。
+
+= Determine the total pay for a month with sales of \$90,000.
+求某月銷售額為 \$90,000 時的總收入。
+
+= The next month the total pay is \$4,200. Determine the sales that month.
+下個月的總收入為 \$4,200。求該月的銷售額。
+
+= Determine the percent increase in total pay from (a) to (b), to the nearest tenth of a percent.
+求總收入從 (a) 變為 (b) 的增加百分率，四捨五入到小數點後第一位。
+
+= A shop buys a skateboard for \$60 and marks it up by $50\%$.
+某店以 \$60 買進一塊滑板，並加價 $50\%$。
+
+= Determine the selling price.
+求售價。
+
+= During a sale, the price is reduced by $20\%$. Determine the sale price.
+特賣期間，價格降價 $20\%$。求特價。
+
+= A customer says the shop now makes no profit because $50\%-20\%$ is $30\%$. Determine the actual percent profit compared with the cost, and explain the error.
+某顧客說，因為 $50\%-20\%$ 是 $30\%$，所以店家現在沒有賺錢。求相對於成本的實際獲利百分率，並說明錯誤之處。
+
+= A pattern of shapes is made with square and triangle tiles. Figure $1$ has $3$ squares and $2$ triangles, and each new figure repeats this group once.
+一組圖形由正方形與三角形的磚片排成。圖形 $1$ 有 $3$ 個正方形與 $2$ 個三角形，之後每個新圖形都重複一次這樣的組合。
+
+= figure $n$
+圖形 $n$
+
+= squares
+正方形
+
+= triangles
+三角形
+
+= Complete the table.
+完成下表。
+
+= Determine a rule for the number of squares $s$ and triangles $t$ in figure $n$.
+求圖形 $n$ 中正方形數 $s$ 與三角形數 $t$ 的規律。
+
+= Explain why the ratio of squares to triangles is the same in every figure.
+說明為什麼每個圖形中正方形數與三角形數的比都相同。
+
+= A price of \$100 is increased by $p\%$ and then decreased by $p\%$.
+一件 \$100 的商品先漲價 $p\%$，再降價 $p\%$。
+
+= final price (\$)
+最終價格（\$）
+
+= Describe the pattern in the amount lost.
+描述損失金額的規律。
+
+= Predict the final price when $p=40$ and verify it.
+預測 $p=40$ 時的最終價格，並加以驗算。
+
+= A ratio table starts with $(2,7)$. Each new column adds $2$ to the first number and $7$ to the second.
+一個比的表格從 $(2,7)$ 開始。每新增一欄，第一個數加 $2$，第二個數加 $7$。
+
+= Write the first four pairs.
+寫出前四組數對。
+
+= Write an equation relating $y$ to $x$.
+寫出 $y$ 與 $x$ 的關係式。
+
+= Determine whether the pair $(30,105)$ belongs to the pattern. Justify.
+判斷數對 $(30,105)$ 是否屬於這個規律，並說明理由。
+
+= Write each comparison three ways: with a colon, as a fraction, and with the word "to".
+把每個比較用三種方式寫出：用冒號、用分數，以及用文字「to」。
+
+= A music playlist has $18$ pop songs and $12$ jazz songs; compare jazz songs to pop songs in simplest form.
+某份音樂播放清單有 $18$ 首流行歌和 $12$ 首爵士樂；求爵士樂歌曲與流行歌曲的比，化為最簡形式。
+
+= A candle burns at a constant rate. The table shows the length burned.
+一根蠟燭以固定速率燃燒。下表顯示燃燒的長度。
+
+= time (min)
+時間（分）
+
+= length burned (mm)
+燃燒長度（毫米）
+
+= Explain how the table shows a proportional relationship, write the equation, and state the meaning of the constant.
+說明此表如何顯示成正比的關係，寫出方程式，並說明常數的意義。
+
+= A student converts $2.5$ km to metres and writes: $2.5\div1000=0.0025$ m. Explain the error and show the correct conversion using a conversion factor.
+某生將 $2.5$ km 換算成公尺，寫出：$2.5\div1000=0.0025$ m。說明錯誤之處，並用換算因子寫出正確的換算。
+
+= A rope is divided between two campers in the ratio $3:5$. The longer piece is $45$ m. Draw a tape diagram and determine the length of the shorter piece and of the whole rope.
+一條繩子以 $3:5$ 的比分給兩位露營者。較長的一段為 $45$ m。畫出線段圖，並求較短的一段與整條繩子的長度。
+
+= A laundry shop charges a fixed price per kilogram. $3.5$ kg of washing costs \$10.50.
+某洗衣店每公斤收取固定價格。$3.5$ kg 的衣物花了 \$10.50。
+
+= Determine the cost of $8$ kg.
+求 $8$ kg 的費用。
+
+= A customer has \$40. Determine the greatest number of whole kilograms they can have washed.
+某顧客有 \$40，求最多可以洗的整公斤數。
+
+= An elevator rises $42$ floors in $1.5$ minutes. Each floor is $3$ m high.
+一部電梯 $1.5$ 分鐘上升 $42$ 層。每層樓高 $3$ m。
+
+= Determine its speed in metres per second.
+求電梯的速率，單位為公尺每秒。
+
+= Determine the speed in kilometres per hour. Is this a reasonable speed for an elevator? Explain.
+求速率，單位為公里每小時。這樣的速率對電梯來說合理嗎？說明理由。
+
+= A school museum trip has $120$ students. $45\%$ choose the space exhibit, $\dfrac13$ choose the dinosaur exhibit, and the rest choose the ocean exhibit.
+某校的博物館參觀團有 $120$ 位學生。$45\%$ 選擇太空展區，$\dfrac13$ 選擇恐龍展區，其餘選擇海洋展區。
+
+= Determine the number in each group.
+求每一組的人數。
+
+= Determine which group is largest and write the ratio of space to ocean in simplest form.
+求哪一組人數最多，並寫出太空組與海洋組人數之比，化為最簡形式。
+
+= A family orders food for \$84. They have a coupon for $25\%$ off, then pay $5\%$ tax on the discounted price and a $10\%$ tip on the discounted price.
+一家人點餐共 \$84，用一張減價 $25\%$ 的優惠券，再依減價後的價格付 $5\%$ 的稅和 $10\%$ 的小費。
+
+= The family has \$75. Determine whether this is enough, and by how much.
+這家人有 \$75。求此金額是否足夠，並說明差多少。
+
+= Ruby invests \$2,400 at $4.5\%$ simple interest per year.
+Ruby 以每年 $4.5\%$ 的單利投資 \$2,400。
+
+= Determine the balance after $2$ years.
+求 $2$ 年後的本利和。
+
+= Determine how many years it takes for the interest to reach \$540.
+求利息達到 \$540 需要幾年。
+
+= The points $P(-5,2)$, $Q(3,-4)$ and $R(-1,-6)$ are on a city map.
+城市地圖上標示了點 $P(-5,2)$、$Q(3,-4)$ 與 $R(-1,-6)$。
+
+= State the quadrant of each point.
+寫出每個點所在的象限。
+
+= A bus stop is the reflection of $P$ across the $x$-axis. Write its coordinates.
+公車站是 $P$ 對 $x$ 軸的鏡射點。寫出其坐標。
+
+= A tent is at $(-3,4)$, a water tap is at $(-3,-5)$, and a fire pit is at $(6,-5)$. Each unit is $1$ m.
+帳篷位於 $(-3,4)$，水龍頭位於 $(-3,-5)$，營火坑位於 $(6,-5)$。每單位為 $1$ m。
+
+= Determine the distance from the tent to the tap.
+求帳篷到水龍頭的距離。
+
+= Determine the distance from the tap to the fire pit.
+求水龍頭到營火坑的距離。
+
+= The points $(-2,-1)$, $(4,-1)$, $(4,3)$ and $(-2,3)$ are joined in order.
+依序連接點 $(-2,-1)$、$(4,-1)$、$(4,3)$ 與 $(-2,3)$。
+
+= Name the shape.
+說出此圖形的名稱。
+
+= Determine its perimeter. Each unit is $1$ cm.
+求其周長。每單位為 $1$ cm。
+
+= A parking space is shaped like a parallelogram with a base of $5.5$ m and a height of $2.4$ m. The slanted side is $2.6$ m. Determine its area.
+一個停車格為平行四邊形，底為 $5.5$ m，高為 $2.4$ m，斜邊為 $2.6$ m。求其面積。
+
+= A window has the shape of a trapezoid. The bottom is $90$ cm, the top is $54$ cm and the height is $60$ cm.
+一扇窗戶為梯形。下底為 $90$ cm，上底為 $54$ cm，高為 $60$ cm。
+
+= Determine the area of the glass.
+求玻璃的面積。
+
+= Glass costs \$0.02 per square centimetre. Determine the cost.
+玻璃每平方公分 \$0.02。求費用。
+
+= A frame goes around the window. Each slanted side is $62.6$ cm. Determine the length of frame needed.
+窗框繞著窗戶一圈。每條斜邊為 $62.6$ cm。求所需窗框的長度。
+
+= A garden has vertices $A(0,0)$, $B(8,0)$, $C(8,6)$, $D(2,6)$. Each unit is $1$ m.
+某花園的頂點為 $A(0,0)$、$B(8,0)$、$C(8,6)$、$D(2,6)$。每單位為 $1$ m。
+
+= Graph the garden and name the shape.
+畫出花園的圖形，並說出圖形的名稱。
+
+= Grass seed costs \$4 per square metre. Determine the total cost.
+草種每平方公尺 \$4。求總費用。
+
+= A boat's sail is a triangle with base $3.2$ m and height $4.5$ m. Determine its area.
+一張船帆是底為 $3.2$ m、高為 $4.5$ m 的三角形。求其面積。
+
+= A triangular road sign has an area of $1350$ cm$^2$ and a base of $60$ cm. Determine its height.
+一個三角形路標的面積為 $1350$ cm$^2$，底為 $60$ cm。求其高。
+
+= A cube-shaped gift box has edges of $12$ cm.
+一個正方體禮盒的稜長為 $12$ cm。
+
+= Determine its surface area.
+求其表面積。
+
+= Determine its volume.
+求其體積。
+
+= An arrow-shaped sign is a rectangle $20$ cm by $8$ cm with a triangle on its right end. The triangle has base $14$ cm (vertical) and height $9$ cm. Determine the total area.
+一個箭頭形標誌是長 $20$ cm、寬 $8$ cm 的長方形，右端接一個三角形。此三角形的底（垂直方向）為 $14$ cm，高為 $9$ cm。求總面積。
+
+= An open-top planter box is $60$ cm long, $25$ cm wide and $20$ cm high.
+一個無蓋花盆箱長 $60$ cm、寬 $25$ cm、高 $20$ cm。
+
+= Sketch its net.
+畫出其展開圖的草圖。
+
+= Determine the area of material needed.
+求所需材料的面積。
+
+= Determine the volume of soil, in litres, that fills it to a depth of $16$ cm.
+求裝土至深度 $16$ cm 時，土的體積，單位為公升。
+
+= A storage bin is a rectangular prism with a volume of $2.4$ m$^3$. Its base is $1.6$ m by $1.2$ m.
+一個儲物箱是長方體，體積為 $2.4$ m$^3$，底面為 $1.6$ m 乘 $1.2$ m。
+
+= Determine its height.
+求其高。
+
+= Small crates are cubes with edges of $0.4$ m. Determine the number of crates that fit along each edge of the bin.
+小箱子是稜長 $0.4$ m 的正方體。求沿箱子每一條稜可以放幾個小箱子。
+
+= Determine how many crates fit in the bin without cutting any.
+求在不切割任何小箱子的情況下，儲物箱能放入幾個小箱子。
+
+= Points on the line $y=4$ are used to make segments that start at $(-3,4)$.
+以直線 $y=4$ 上的點為端點作線段，每條線段的起點都是 $(-3,4)$。
+
+= $x$ of end point
+端點的 $x$ 值
+
+= length
+長度
+
+= Write a rule for the length when the end point is at $(x,4)$ with $x>-3$.
+當端點為 $(x,4)$ 且 $x>-3$ 時，寫出長度的規律。
+
+= Point $(a,b)$ is reflected across the $y$-axis, and then across the $x$-axis.
+點 $(a,b)$ 先對 $y$ 軸鏡射，再對 $x$ 軸鏡射。
+
+= start
+起點
+
+= Write the final point for each start.
+寫出每個起點對應的最終點。
+
+= Describe the rule and explain why it works.
+描述此規律，並說明為什麼成立。
+
+= Squares have vertices $(0,0)$, $(n,0)$, $(n,n)$, $(0,n)$.
+正方形的頂點為 $(0,0)$、$(n,0)$、$(n,n)$、$(0,n)$。
+
+= perimeter
+周長
+
+= area
+面積
+
+= Determine which of perimeter or area is proportional to $n$. Explain.
+判斷周長或面積哪一個與 $n$ 成正比，並說明理由。
+
+= A rectangle on a grid has length $10$ and width $4$. Each dimension is multiplied by $k$.
+格線上有一個長 $10$、寬 $4$ 的長方形。每個邊長都乘以 $k$。
+
+= Write a rule for the area in terms of $k$ and describe what happens when $k$ doubles.
+寫出面積關於 $k$ 的規律，並說明 $k$ 加倍時會發生什麼事。
+
+= Rhombuses have diagonals $d_1=6$ and $d_2=2n$.
+菱形的對角線為 $d_1=6$ 與 $d_2=2n$。
+
+= The diagonals of a rhombus cross at right angles and cut each other in half.
+菱形的對角線互相垂直，並且彼此平分。
+
+= Find the area for $n=1,2,3$ by splitting each rhombus along the diagonal of length $6$ into two triangles.
+求 $n=1,2,3$ 時的面積：沿長為 $6$ 的對角線把每個菱形分成兩個三角形。
+
+= Write a general rule.
+寫出一般規律。
+
+= Trapezoids have top base $3$, height $4$ and bottom base $3+2n$.
+梯形的上底為 $3$，高為 $4$，下底為 $3+2n$。
+
+= Write a rule for $A$ in terms of $n$.
+寫出 $A$ 關於 $n$ 的規律。
+
+= Verify the rule for $n=10$ using the trapezoid formula.
+用梯形面積公式驗算 $n=10$ 時的規律。
+
+= Triangles have a fixed base of $8$ cm and heights $h$.
+三角形的底固定為 $8$ cm，高為 $h$。
+
+= Determine each area.
+求每個面積。
+
+= Explain whether area is proportional to height.
+說明面積是否與高成正比。
+
+= A shape is made of $n$ unit squares in a straight row.
+某圖形由 $n$ 個單位正方形排成一直列。
+
+= Write a rule and explain it using the figure.
+寫出規律，並利用圖形加以說明。
+
+= Determine $n$ when the perimeter is $50$.
+周長為 $50$ 時，求 $n$。
+
+= Staircase shapes are built from unit squares: step $1$ has $1$ square, step $2$ has $1+2$, step $3$ has $1+2+3$.
+階梯形由單位正方形組成：第 $1$ 階有 $1$ 個正方形，第 $2$ 階有 $1+2$，第 $3$ 階有 $1+2+3$。
+
+= step $n$
+第 $n$ 階
+
+= Write a rule for the perimeter.
+寫出周長的規律。
+
+= Show how two copies of step $n$ make a rectangle, and use it to find a rule for the area.
+說明兩個第 $n$ 階圖形如何拼成一個長方形，並利用此結果求面積的規律。
+
+= Cubes are glued in a straight row of $n$ unit cubes.
+把 $n$ 個單位正方體黏成一直列。
+
+= surface area
+表面積
+
+= Write a rule for the surface area.
+寫出表面積的規律。
+
+= Explain the rule by counting the faces that are hidden when cubes are glued.
+透過數黏合時被遮住的面，說明此規律。
+
+= A box is $3$ cm by $2$ cm by $h$ cm.
+一個箱子長 $3$ cm、寬 $2$ cm、高 $h$ cm。
+
+= volume
+體積
+
+= Which quantity is proportional to $h$? Justify.
+哪一個量與 $h$ 成正比？說明理由。
+
+= A cube with edge $s$ has volume $V$.
+邊長為 $s$ 的正方體，其體積為 $V$。
+
+= Determine each volume.
+求每個體積。
+
+= Describe what happens to the volume when the edge doubles.
+描述稜長加倍時體積會發生什麼變化。
+
+= Predict the volume when $s=16$ without multiplying $16$ by itself three times, and check.
+不把 $16$ 自乘三次，預測 $s=16$ 時的體積，並加以驗算。
+
+= Determine whether each is a statistical question. Explain.
+判斷每一個是否為統計問題，並說明理由。
+
+= How many days are in February this year?
+今年二月有幾天？
+
+= How long do students at this school spend on homework each night?
+這所學校的學生每晚花多少時間寫功課？
+
+= Classify each set of data as numerical or categorical.
+將每組資料分類為數值型或類別型。
+
+= the heights of sunflowers
+向日葵的高度
+
+= the favourite ice cream flavour of each customer
+每位顧客最喜歡的冰淇淋口味
+
+= the number of pets in each home
+每戶家庭的寵物數量
+
+= The dot plot shows the number of siblings of the students in a club.
+點圖顯示某社團學生的兄弟姊妹人數。
+
+= Determine the number of students.
+求學生人數。
+
+= Determine how many students have at least $2$ siblings.
+求至少有 $2$ 位兄弟姊妹的學生人數。
+
+= A survey asks only the members of a school swim team how often they swim each week.
+一份調查只問學校游泳隊隊員每週游泳的頻率。
+
+= Explain why this cannot describe all students at the school.
+說明為什麼這份調查無法描述全校的學生。
+
+= Write a better way to choose the students.
+寫出一個選出學生更好的方法。
+
+= A gardener records the number of flowers on $14$ plants: $3,4,4,5,5,5,5,6,6,6,7,7,9,9$.
+園丁記錄了 $14$ 株植物的花朵數：$3,4,4,5,5,5,5,6,6,6,7,7,9,9$。
+
+= Make a dot plot.
+畫出點圖。
+
+= Identify the most common number.
+找出最常出現的數。
+
+= Determine the fraction of plants with more than $5$ flowers. Show work.
+求花朵數多於 $5$ 的植物所佔的分數。寫出計算過程。
+
+= The dot plot shows the goals scored by a hockey team in each of its games.
+點圖顯示某冰球隊每場比賽的進球數。
+
+= Determine the number of games.
+求比賽場數。
+
+= Determine the total number of goals.
+求總進球數。
+
+= The next game has $3$ goals. Explain how the dot plot changes.
+下一場比賽進了 $3$ 球。說明點圖會如何改變。
+
+= The waiting times (minutes) at a clinic are: $4,7,12,13,15,18,21,22,24,29,33,35$. Complete the frequency table with equal intervals $0$–$9$, $10$–$19$, $20$–$29$, $30$–$39$.
+某診所的候診時間（分鐘）為：$4,7,12,13,15,18,21,22,24,29,33,35$。以等距區間 $0$–$9$、$10$–$19$、$20$–$29$、$30$–$39$ 完成次數分配表。
+
+= The histogram shows the heights (cm) of seedlings.
+直方圖顯示幼苗的高度（cm）。
+
+= Determine the total number of seedlings.
+求幼苗總數。
+
+= Determine the percent with a height of $10$ cm or more.
+求高度達 $10$ cm 以上的百分率。
+
+= Find the mean, median and mode of $12,15,15,18,20,22,24,26$.
+求 $12,15,15,18,20,22,24,26$ 的平均數、中位數與眾數。
+
+= The mean of five test scores is $84$. Four scores are $78,81,88$ and $90$. Determine the fifth score.
+五次測驗成績的平均為 $84$。其中四次成績為 $78,81,88$ 與 $90$。求第五次成績。
+
+= The prices (\$) of seven used bicycles are $90,95,100,110,115,120,640$.
+七輛二手腳踏車的價格（\$）為 $90,95,100,110,115,120,640$。
+
+= Determine the mean and the median.
+求平均數與中位數。
+
+= Identify the outlier.
+找出離群值。
+
+= Determine which measure better describes a typical price. Explain.
+判斷哪一個量更能代表一般價格，並說明理由。
+
+= A student records minutes of piano practice on $6$ days: $20,30,30,45,50,65$.
+某生記錄了 $6$ 天練琴的分鐘數：$20,30,30,45,50,65$。
+
+= Determine the mean.
+求平均數。
+
+= The student wants a mean of $45$ minutes over $7$ days. Determine the practice needed on the seventh day.
+該生希望 $7$ 天的平均為 $45$ 分鐘。求第七天需要練習的分鐘數。
+
+= Explain whether the median changes after the seventh day.
+說明第七天之後中位數是否會改變。
+
+= The dot plot shows the number of text messages sent in one hour by a group of students.
+點圖顯示一群學生在一小時內傳送的簡訊數。
+
+= Describe the cluster, the gap and any outlier.
+描述群聚、間隔與任何離群值。
+
+= The data are $6,8,9,11,13,14,17$. Determine the five-number summary.
+資料為 $6,8,9,11,13,14,17$。求五數摘要。
+
+= The box plot shows song lengths (seconds) on an album.
+盒狀圖顯示某張專輯中歌曲的長度（秒）。
+
+= Determine the median song length.
+求歌曲長度的中位數。
+
+= Determine the percent of songs that are longer than $250$ seconds.
+求超過 $250$ 秒的歌曲所佔的百分率。
+
+= Determine whether each description is symmetric, skewed left or skewed right.
+判斷每一段描述是對稱、左偏或右偏。
+
+= Most data are small, with a long tail to large values.
+大部分資料都很小，並有一條拖向大數值的長尾。
+
+= The data look like a mirror image on both sides of the middle.
+資料在中間兩側形狀像鏡像。
+
+= The times (seconds) to solve a puzzle are $32,35,38,40,41,44,47,52,60,75$.
+某謎題的解題時間（秒）為 $32,35,38,40,41,44,47,52,60,75$。
+
+= Determine the five-number summary.
+求五數摘要。
+
+= Make a box plot.
+畫出盒狀圖。
+
+= Describe the shape and explain using the plot.
+描述形狀，並利用圖形加以說明。
+
+= The box plots show the number of pages read in a week by two reading groups.
+兩個閱讀小組一週閱讀頁數的盒狀圖。
+
+= Determine the median of each group.
+求每組的中位數。
+
+= Determine which group reads more. Explain.
+判斷哪一組閱讀較多，並說明理由。
+
+= About what percent of group A read less than $50$ pages?
+A 組約有百分之幾的人閱讀少於 $50$ 頁？
+
+= Determine the range and the IQR of $3,7,8,10,12,13,19$.
+求 $3,7,8,10,12,13,19$ 的全距與四分位距。
+
+= Determine the MAD of $5,7,9,11,13$.
+求 $5,7,9,11,13$ 的平均絕對離差。
+
+= Two bus routes have the same mean arrival delay of $4$ minutes. Route A has a MAD of $0.8$ minutes and Route B has a MAD of $3.5$ minutes. Determine which route is more reliable. Explain.
+兩條公車路線的到站延誤平均數都是 $4$ 分鐘。路線 A 的平均絕對離差為 $0.8$ 分鐘，路線 B 為 $3.5$ 分鐘。判斷哪一條路線較可靠，並說明理由。
+
+= A data set has the values $20,22,23,24,25,26,60$. Determine which measure of variability is better, the range or the IQR. Explain.
+某資料組的數值為 $20,22,23,24,25,26,60$。判斷全距與四分位距哪一種離散程度的量數較好，並說明理由。
+
+= The masses (g) of six apples from one tree are $140,150,155,165,170,180$.
+同一棵樹上六顆蘋果的質量（g）為 $140,150,155,165,170,180$。
+
+= Determine the MAD.
+求平均絕對離差。
+
+= A seventh apple has a mass of $160$ g. Explain how the MAD changes.
+第七顆蘋果質量為 $160$ g。說明平均絕對離差會如何改變。
+
+= The table shows the daily high temperatures ($^\circ$C) of two towns for five days.
+下表顯示兩個城鎮五天的每日最高溫（$^\circ$C）。
+
+= Town P
+P 鎮
+
+= Town Q
+Q 鎮
+
+= Determine the mean of each town.
+求每個城鎮的平均數。
+
+= Determine the MAD of each town.
+求每個城鎮的平均絕對離差。
+
+= Describe how the two towns differ.
+描述兩個城鎮的差異。
+
+= Decide whether "What is the height of the tallest tree in the park?" is a statistical question. Explain, then rewrite it so that it is.
+判斷「公園裡最高的樹有多高？」是否為統計問題，說明理由，再改寫成統計問題。
+
+= Classify as numerical or categorical: eye colour, race time, shoe size, favourite subject.
+將下列項目分類為數值型或類別型：眼睛顏色、比賽時間、鞋號、最喜歡的科目。
+
+= The ages of $9$ members of a chess club are $11,12,12,13,13,13,14,15,32$. Determine the median and the mode.
+西洋棋社 $9$ 位社員的年齡為 $11,12,12,13,13,13,14,15,32$。求中位數與眾數。
+
+= Use the ages in the previous question.
+使用上一題的年齡。
+
+= Explain whether the mean or the median is a better measure of center.
+說明平均數與中位數哪一個是較好的集中趨勢量數，並說明理由。
+
+= The histogram shows the number of minutes that customers spend in a bookshop.
+直方圖顯示顧客在書店停留的分鐘數。
+
+= Determine the total number of customers.
+求顧客總數。
+
+= Determine the interval that contains the median.
+求包含中位數的區間。
+
+= The dot plot shows the number of birds seen on ten mornings.
+點圖顯示十個早晨看到的鳥的數量。
+
+= Describe any gap and outlier.
+描述任何間隔與離群值。
+
+= The data are $14,16,17,19,21,22,25,30,34$. Determine the five-number summary and the IQR.
+資料為 $14,16,17,19,21,22,25,30,34$。求五數摘要與四分位距。
+
+= The box plot shows how far (cm) athletes jumped.
+盒狀圖顯示運動員跳遠的距離（cm）。
+
+= Determine the range and the IQR.
+求全距與四分位距。
+
+= A student says more athletes jumped between $200$ and $280$ than between $170$ and $220$. Explain whether this is correct.
+某生說，跳遠距離在 $200$ 到 $280$ 之間的運動員比在 $170$ 到 $220$ 之間的多。說明這個說法是否正確。
+
+= Determine the MAD of the scores $72,76,80,84,88$. Show work.
+求分數 $72,76,80,84,88$ 的平均絕對離差。寫出計算過程。
+
+= A store recorded the daily sales of umbrellas for seven days: $2,3,3,4,4,5,28$.
+某商店記錄七天的雨傘每日銷量：$2,3,3,4,4,5,28$。
+
+= Determine the median and the IQR.
+求中位數與四分位距。
+
+= Explain why one large day has little effect on them.
+說明其中一天的大量銷售為什麼對它們的影響很小。
+
+= Two archery teams have the same mean score. Team A has MAD $1.5$ and Team B has MAD $4$. A coach needs a team for a match where consistency matters. Recommend one and justify.
+兩支射箭隊的平均分數相同。A 隊的平均絕對離差為 $1.5$，B 隊為 $4$。教練需要為一場重視穩定度的比賽選一隊。請推薦一隊並說明理由。
+
+= A data set is $6,6,7,8,8,9,9,10,10,11$. Describe its shape, center and spread using numbers.
+某資料組為 $6,6,7,8,8,9,9,10,10,11$。以數字描述其形狀、集中趨勢與離散程度。
+
+= The mean of six numbers is $10$. A seventh number is added and the mean becomes $12$.
+六個數的平均為 $10$。加入第七個數後，平均變為 $12$。
+
+= Determine the seventh number.
+求第七個數。
+
+= Explain how this new value could affect the median and the MAD.
+說明這個新數值可能如何影響中位數與平均絕對離差。
+
+= Solve each equation. Show work.
+解下列各方程式。寫出計算過程。
+
+= Seven less than three times a number is $29$.
+某數的三倍減去七等於 $29$。
+
+= Write an equation. Use $n$ for the number.
+列出方程式，以 $n$ 表示該數。
+
+= Solve the equation.
+解此方程式。
+
+= A student solved $2x+10=4$ and wrote $2x=14$, so $x=7$.
+某生解 $2x+10=4$，寫出 $2x=14$，因此 $x=7$。
+
+= Identify the error.
+找出錯誤之處。
+
+= Determine the correct solution and verify it.
+求正確的解，並加以驗算。
+
+= A pottery studio charges a \$150 class fee plus \$45 for each bag of clay. Lena paid \$420 in total.
+陶藝教室收取 \$150 的課程費，另每袋黏土 \$45。Lena 總共付了 \$420。
+
+= Write an equation to find the number of bags $b$.
+列出方程式，求購買黏土的袋數 $b$。
+
+= Solve the equation. Show work.
+解此方程式。寫出計算過程。
+
+= Explain whether \$500 is enough to pay for one class and $8$ bags of clay.
+說明 \$500 是否足夠支付一堂課與 $8$ 袋黏土的費用。
+
+= A water tank holds $360$ litres. A pump removes $12$ litres each minute.
+一個水箱可裝 $360$ 公升。抽水機每分鐘抽出 $12$ 公升。
+
+= Write an equation to find the time $t$, in minutes, when $96$ litres are left.
+列出方程式，求水箱還剩 $96$ 公升時的時間 $t$（分鐘）。
+
+= Determine the time needed to empty the full tank.
+求排空滿水箱所需的時間。
+
+= Determine whether each equation has one solution, no solution, or infinitely many solutions. Explain.
+判斷每個方程式有一個解、無解，或有無限多解。說明理由。
+
+= Two angles form a straight line. One angle measures $(4x+15)^\circ$ and the other measures $(2x+21)^\circ$.
+兩個角形成一直線。一個角為 $(4x+15)^\circ$，另一個角為 $(2x+21)^\circ$。
+
+= Determine the value of $x$. Show work.
+求 $x$ 的值。寫出計算過程。
+
+= Determine the measure of each angle.
+求每個角的度數。
+
+= Print Shop A charges \$60 for design plus \$3 for each poster. Print Shop B charges \$5 for each poster and no design fee.
+印刷店 A 收取 \$60 設計費，另外每張海報 \$3。印刷店 B 每張海報收 \$5，不收設計費。
+
+= Write an expression for the cost of $p$ posters at each shop.
+寫出在每家店印製 $p$ 張海報的費用式子。
+
+= Determine the number of posters for which the costs are equal. Show work.
+求兩店費用相等時的海報張數。寫出計算過程。
+
+= A club needs $50$ posters. Determine which shop costs less, and by how much.
+某社團需要 $50$ 張海報。求哪家店較便宜，並求便宜多少。
+
+= Solve each inequality.
+解下列各不等式。
+
+= Solve each inequality. Explain what happens to the inequality sign.
+解下列各不等式。說明不等號會發生什麼變化。
+
+= The number line shows the solution of an inequality.
+數線顯示某不等式的解。
+
+= Write the inequality for the variable $x$.
+寫出變數 $x$ 的不等式。
+
+= Determine whether $x=3$ and $x=5$ are solutions.
+判斷 $x=3$ 與 $x=5$ 是否為解。
+
+= A lift can carry at most $600$ kg. A worker who weighs $75$ kg rides in it with boxes that weigh $40$ kg each.
+電梯最多可承載 $600$ kg。一位體重 $75$ kg 的工人搭乘電梯，同時有每箱 $40$ kg 的箱子。
+
+= Write an inequality for the number of boxes $b$.
+寫出箱子數 $b$ 的不等式。
+
+= Solve the inequality. Show work.
+解此不等式。寫出計算過程。
+
+= Determine the greatest number of boxes for one trip. Explain.
+求一趟最多可以載幾箱。說明理由。
+
+= Noah sells hand-made bracelets for \$25 each. The materials cost \$180 in total. Noah wants a profit of at least \$500.
+Noah 以每條 \$25 販售手工手鍊。材料費共 \$180。Noah 想要至少獲利 \$500。
+
+= Write an inequality for the number of bracelets $n$.
+寫出手鍊數 $n$ 的不等式。
+
+= Determine the smallest number of bracelets Noah must sell.
+求 Noah 至少必須賣出的手鍊數。
+
+= Determine the value of $c$ so that $4(x+c)=4x+28$ has infinitely many solutions. Explain.
+求 $c$ 的值，使 $4(x+c)=4x+28$ 有無限多解。說明理由。
+
+= Write an inequality for each sentence. Use $h$.
+將每個句子寫成不等式，使用 $h$。
+
+= A rider must be at least $130$ cm tall.
+騎乘者身高至少須為 $130$ cm。
+
+= A bag can weigh no more than $7$ kg.
+一袋的重量不可超過 $7$ kg。
+
+= The perimeter of an isosceles triangle is $47$ cm. Each of the two equal sides is $4$ cm longer than the base.
+等腰三角形的周長為 $47$ cm。兩等腰邊各比底邊長 $4$ cm。
+
+= Write an equation. Use $b$ for the length of the base.
+列出方程式，以 $b$ 表示底邊長。
+
+= Determine the length of each side. Show work.
+求每一邊的長度。寫出計算過程。
+
+= A museum offers two plans. Plan A: pay \$90 for each visit. Plan B: pay a \$360 yearly fee and \$30 for each visit.
+某博物館提供兩種方案。方案 A：每次參觀付 \$90。方案 B：每年付 \$360 年費，另每次參觀 \$30。
+
+= Determine the number of visits for which the two plans cost the same. Show work.
+求兩種方案費用相同時的參觀次數。寫出計算過程。
+
+= Emma plans $10$ visits. Recommend a plan and justify your answer.
+Emma 計畫參觀 $10$ 次。請推薦一個方案，並說明理由。
+
+= A phone battery is at $96\%$. During a video it drops by $8\%$ every $30$ minutes.
+手機電量為 $96\%$。看影片時，每 $30$ 分鐘電量下降 $8\%$。
+
+= Write an inequality for the number of half-hour periods $p$ for which the battery stays at least $20\%$.
+寫出半小時時段數 $p$ 的不等式，使電量至少保持在 $20\%$ 以上。
+
+= Determine the longest whole number of half-hour periods.
+求半小時時段數的最大整數值。
+
+= A student solved $-5x+4\le 29$ and wrote $x\le -5$.
+某生解 $-5x+4\le 29$，寫出 $x\le -5$。
+
+= Determine the correct solution and test one value to verify it.
+求正確的解，並代入一個值加以驗算。
+
+= The graph shows a line through the origin.
+圖形顯示一條通過原點的直線。
+
+= Determine the slope of the line. Point $P$ is $(2,3)$ and point $Q$ is $(4,6)$.
+求直線的斜率。點 $P$ 為 $(2,3)$，點 $Q$ 為 $(4,6)$。
+
+= Write the equation of the line.
+寫出此直線的方程式。
+
+= Determine the slope of the line through each pair of points. Show work.
+求每一對點所決定直線的斜率。寫出計算過程。
+
+= $(1,7)$ and $(5,-1)$
+$(1,7)$ 與 $(5,-1)$
+
+= $(-3,-4)$ and $(6,2)$
+$(-3,-4)$ 與 $(6,2)$
+
+= Decide whether each table shows a function. Explain.
+判斷每個表格是否表示函數。說明理由。
+
+= Explain, using similar triangles, why the slope between any two points on one straight line is the same.
+利用相似三角形，說明同一直線上任意兩點間的斜率都相同的原因。
+
+= A machine fills $y$ bottles in $x$ minutes. The table is proportional.
+某機器在 $x$ 分鐘內裝填 $y$ 個瓶子。此表為成正比的關係。
+
+= x (min)
+x（分）
+
+= y (bottles)
+y（瓶）
+
+= Determine the unit rate.
+求單位率。
+
+= Write an equation in the form $y=mx$.
+寫出 $y=mx$ 形式的方程式。
+
+= Determine the time needed to fill $270$ bottles.
+求裝填 $270$ 個瓶子所需的時間。
+
+= The graph shows the distance Car A travels. Car B travels $y=70x$ kilometres in $x$ hours.
+圖形顯示汽車 A 行駛的距離。汽車 B 在 $x$ 小時內行駛 $y=70x$ 公里。
+
+= Determine the speed of Car A.
+求汽車 A 的速率。
+
+= Determine which car is faster, and by how much.
+判斷哪一輛車較快，並求快多少。
+
+= Determine how much farther the faster car travels in $4.5$ hours.
+求在 $4.5$ 小時內，較快的車多走了多少距離。
+
+= A linear function is $y=-3x+8$.
+一次函數為 $y=-3x+8$。
+
+= State the rate of change and the initial value.
+寫出變化率與起始值。
+
+= Determine $y$ when $x=5$.
+求 $x=5$ 時的 $y$ 值。
+
+= The graph shows a linear function.
+圖形顯示一個一次函數。
+
+= Determine the slope.
+求斜率。
+
+= Write the equation in the form $y=mx+b$.
+將方程式寫成 $y=mx+b$ 的形式。
+
+= A table shows a linear function.
+某表格顯示一個一次函數。
+
+= Determine the rate of change and the initial value.
+求變化率與起始值。
+
+= Write the equation.
+寫出方程式。
+
+= Function $P$ is $y=5x+2$. Function $Q$ has $y$-values $9$, $12$ and $15$ when $x$ is $0$, $1$ and $2$.
+函數 $P$ 為 $y=5x+2$。函數 $Q$ 在 $x$ 為 $0$、$1$、$2$ 時的 $y$ 值分別為 $9$、$12$、$15$。
+
+= Determine which function has the greater initial value.
+求哪一個函數的起始值較大。
+
+= Determine which function has the greater rate of change.
+求哪一個函數的變化率較大。
+
+= A soap maker rents a market stall. The total cost $C$ for one day with $n$ bars of soap made is $C=6n+240$.
+一位肥皂製作者租了一個市集攤位。製作 $n$ 塊肥皂、經營一天的總成本 $C$ 為 $C=6n+240$。
+
+= Explain what $6$ and $240$ mean.
+說明 $6$ 與 $240$ 分別代表什麼。
+
+= Each bar sells for \$14. Write the sales amount $S$ as a function of $n$.
+每塊肥皂售價 \$14。寫出銷售金額 $S$ 關於 $n$ 的函數。
+
+= Determine the number of bars for which $S=C$.
+求使 $S=C$ 的肥皂數量。
+
+= A ball is thrown upward. Its height $h$ metres after $t$ seconds is shown in the table.
+一顆球被向上拋出。表中顯示它在 $t$ 秒後的高度 $h$ 公尺。
+
+= Sketch the graph in words or on paper: describe where it increases and decreases.
+以文字或在紙上畫出圖形的草圖：描述它在哪裡遞增、哪裡遞減。
+
+= Is the function linear? Justify using the changes in $h$.
+此函數是否為一次函數？利用 $h$ 的變化量說明理由。
+
+= State the greatest height in the table and when it occurs.
+寫出表中的最大高度，以及它發生的時間。
+
+= Determine the slope of the line through $(2,-5)$ and $(7,10)$. Show work.
+求通過 $(2,-5)$ 與 $(7,10)$ 的直線斜率。寫出計算過程。
+
+= A line passes through the origin and $(-8,10)$.
+一條直線通過原點與 $(-8,10)$。
+
+= Determine its slope.
+求其斜率。

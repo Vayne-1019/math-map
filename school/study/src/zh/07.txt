@@ -1,0 +1,899 @@
+= Determine whether $y=-3x^2+12x-5$ has a maximum or a minimum, and find that value. Show work.
+求 $y=-3x^2+12x-5$ 有最大值還是最小值，並求出該值。寫出計算過程。
+
+= Write $y=2x^2-12x+11$ in vertex form. Show work.
+把 $y=2x^2-12x+11$ 寫成頂點式。寫出計算過程。
+
+= The function $y=ax^2+bx+3$ has axis of symmetry $x=2$ and passes through $(1,-3)$. Determine $a$ and $b$.
+函數 $y=ax^2+bx+3$ 的對稱軸為 $x=2$，且通過 $(1,-3)$。求 $a$ 與 $b$。
+
+= A bakery's daily profit is $P=-5x^2+100x-320$ dollars when each cake box is priced at $x$ dollars.
+某烘焙坊每個蛋糕盒的售價為 $x$ 元時，每日利潤為 $P=-5x^2+100x-320$ 元。
+
+= Determine the price that gives the greatest profit.
+求出使利潤最大的售價。
+
+= Determine that greatest profit.
+求出最大利潤。
+
+= Determine the prices at which the profit is zero.
+求出使利潤為零的售價。
+
+= A cable of a footbridge hangs between two towers. Its height above the deck is $y=0.01x^2-0.8x+20$ meters, where $0\le x\le80$.
+某座人行天橋的纜線懸掛在兩座塔之間。纜線離橋面的高度為 $y=0.01x^2-0.8x+20$ 公尺，其中 $0\le x\le80$。
+
+= Determine the height of the cable at each tower.
+求纜線在每座塔處的高度。
+
+= Determine the lowest height of the cable and where it occurs.
+求纜線的最低高度，以及最低點的位置。
+
+= Determine where the cable is $8$ m above the deck.
+求纜線離橋面 $8$ m 的位置。
+
+= For $y=(x+1)(x-7)$, determine the $x$-intercepts, the axis of symmetry, and the vertex.
+對於 $y=(x+1)(x-7)$，求 $x$ 截距、對稱軸與頂點。
+
+= Write the equation of the parabola shown in intercept form.
+寫出圖中拋物線的截距式。
+
+= Write $y=2x^2-4x-30$ in intercept form. Then state its $x$-intercepts.
+把 $y=2x^2-4x-30$ 寫成截距式，再寫出它的 $x$ 截距。
+
+= Function $f(x)=x^2-6x+10$. Function $g$ is quadratic and is given by the table. Determine which has the smaller minimum value. Explain.
+函數 $f(x)=x^2-6x+10$。函數 $g$ 為二次函數，由表格給出。求哪一個函數的最小值較小。說明理由。
+
+= A tunnel entrance is a parabolic arch modelled by $y=-\dfrac14x(x-12)$, in meters.
+隧道入口是一個拋物線拱門，以 $y=-\dfrac14x(x-12)$ 建模，單位為公尺。
+
+= Determine the width of the arch at ground level.
+求拱門在地面處的寬度。
+
+= Determine the greatest height.
+求最大高度。
+
+= A truck $4$ m wide and $7$ m tall drives through the middle. Determine whether it fits. Justify.
+一輛寬 $4$ m、高 $7$ m 的卡車要從中間通過。求它能否通過。說明理由。
+
+= Water cannon A sprays along $y=-0.5x(x-12)$. Water cannon B sprays along $y=-(x-4)^2+16$. Both start at the origin; units are meters.
+水砲 A 沿 $y=-0.5x(x-12)$ 噴水。水砲 B 沿 $y=-(x-4)^2+16$ 噴水。兩者都從原點出發，單位為公尺。
+
+= Determine which spray goes higher, and by how much.
+求哪一道水柱噴得較高，並求高多少。
+
+= Determine which spray lands farther away, and by how much.
+求哪一道水柱落得較遠，並求遠多少。
+
+= Compare the heights of the two sprays at $x=4$.
+比較兩道水柱在 $x=4$ 時的高度。
+
+= Investigate the family $y=x^2-2kx$.
+探討函數族 $y=x^2-2kx$。
+
+= Determine the vertex for $k=1$, $k=2$, and $k=3$.
+求 $k=1$、$k=2$、$k=3$ 時的頂點。
+
+= Using your results for $y=x^2-2kx$:
+利用你對 $y=x^2-2kx$ 的結果：
+
+= Write the vertex in terms of $k$.
+用 $k$ 表示頂點。
+
+= Verify your rule for $k=-5$.
+驗證 $k=-5$ 時你的規則。
+
+= Justify why the rule for the vertex of $y=x^2-2kx$ is true for every $k$, and name the graph on which all these vertices lie.
+說明為什麼對所有的 $k$，$y=x^2-2kx$ 的頂點規則都成立，並說出所有這些頂點都落在哪一條圖形上。
+
+= The numbers of dots in a pattern are shown.
+某圖形排列的點數如下。
+
+= Stage n
+第 n 階段
+
+= Dots
+點數
+
+= Determine the first and second differences.
+求一次差與二次差。
+
+= Predict the number of dots in Stage 5.
+預測第 5 階段的點數。
+
+= For the dot pattern with $3,8,15,24,\dots$ dots:
+對於點數為 $3,8,15,24,\dots$ 的點圖排列：
+
+= Write a rule for Stage $n$.
+寫出第 $n$ 階段的規則。
+
+= Verify it for Stage 4 and use it to find Stage 20.
+以第 4 階段驗證，並用它求第 20 階段。
+
+= Consider $y=(x-p)(x-p-4)$ for $p=0,1,2$.
+考慮 $p=0,1,2$ 時的 $y=(x-p)(x-p-4)$。
+
+= Find the axis of symmetry and minimum value in each case.
+在每種情形下，求對稱軸與最小值。
+
+= State a general result for any $p$.
+寫出對任意 $p$ 都成立的一般性結論。
+
+= Justify it.
+說明理由。
+
+= Investigate the second differences of $y=x^2$, $y=2x^2$, and $y=3x^2$ for $x=0,1,2,3$.
+探討 $x=0,1,2,3$ 時，$y=x^2$、$y=2x^2$、$y=3x^2$ 的二次差。
+
+= State the second difference for each.
+寫出每一個的二次差。
+
+= Write a general rule for $y=ax^2+bx+c$ with step $1$, and test it on $y=4x^2-x+2$.
+對於步長為 $1$ 的 $y=ax^2+bx+c$，寫出一般規則，並以 $y=4x^2-x+2$ 測試。
+
+= Write $y=x^2-2x-8$ in vertex form and in intercept form. State what feature each of the three forms shows directly.
+把 $y=x^2-2x-8$ 寫成頂點式與截距式。說明這三種形式各自直接顯示的特徵。
+
+= Sketch $y=-(x-2)^2+4$. Label the vertex, the axis of symmetry, and all intercepts, and describe your steps.
+畫出 $y=-(x-2)^2+4$ 的圖形。標出頂點、對稱軸與所有截距，並描述你的步驟。
+
+= A student says the vertex of $y=2(x+3)^2-1$ is $(3,-1)$. Explain the error and convince the student using two function values.
+有學生說 $y=2(x+3)^2-1$ 的頂點是 $(3,-1)$。說明錯誤在哪裡，並用兩個函數值說服這位學生。
+
+= The table gives a quadratic function.
+表格給出一個二次函數。
+
+= Represent it with an equation, explaining your choice of form.
+用方程式表示它，並說明你選擇這種形式的理由。
+
+= Compare its maximum with that of $y=-x^2+6x$. Communicate your conclusion in a sentence.
+比較它的最大值與 $y=-x^2+6x$ 的最大值。用一句話寫出你的結論。
+
+= Without solving any equation, determine the number of $x$-intercepts of each graph. Explain using the vertex and the direction of opening.
+不解任何方程式，求出每個圖形的 $x$ 截距個數。利用頂點與開口方向說明。
+
+= Use the figure. Points $A$, $B$, $C$ lie on one line and $D$ does not.
+看圖。點 $A$、$B$、$C$ 在同一直線上，點 $D$ 不在該直線上。
+
+= Write the name of the ray opposite to $\overrightarrow{BA}$.
+寫出與 $\overrightarrow{BA}$ 方向相反的射線名稱。
+
+= Determine how many different lines can be drawn through pairs of the points $A$, $B$, $C$, $D$. List them.
+求出由點 $A$、$B$、$C$、$D$ 兩兩連成的不同直線有幾條。列出它們。
+
+= $Q$ is between $P$ and $R$. $PQ=4x-3$, $QR=2x+5$ and $PR=38$. Determine $x$, $PQ$ and $QR$. Show work.
+$Q$ 在 $P$ 與 $R$ 之間。$PQ=4x-3$，$QR=2x+5$，$PR=38$。求 $x$、$PQ$ 與 $QR$。寫出計算過程。
+
+= In the figure, $m\angle AOB=35^\circ$ and $m\angle AOC=110^\circ$.
+圖中，$m\angle AOB=35^\circ$，$m\angle AOC=110^\circ$。
+
+= Determine $m\angle BOC$.
+求 $m\angle BOC$。
+
+= Classify $\angle AOC$ and $\angle BOC$ as acute, right or obtuse.
+將 $\angle AOC$ 與 $\angle BOC$ 分類為銳角、直角或鈍角。
+
+= The supplement of an angle is $20^\circ$ more than three times its complement. Determine the angle. Show work.
+某角的補角比它餘角的三倍多 $20^\circ$。求此角。寫出計算過程。
+
+= In the figure, $\overrightarrow{OB}$ bisects $\angle AOC$, and $\overrightarrow{OA}$, $\overrightarrow{OD}$ are opposite rays. $m\angle AOB=(5x-4)^\circ$ and $m\angle BOC=(3x+20)^\circ$.
+圖中，$\overrightarrow{OB}$ 平分 $\angle AOC$，且 $\overrightarrow{OA}$、$\overrightarrow{OD}$ 為反向射線。$m\angle AOB=(5x-4)^\circ$，$m\angle BOC=(3x+20)^\circ$。
+
+= Determine $m\angle AOC$.
+求 $m\angle AOC$。
+
+= Determine $m\angle COD$ and classify it.
+求 $m\angle COD$ 並分類。
+
+= Points $E$, $F$, $G$, $H$ lie on a line in that order. $EH=30$, $EF=GH$, and $FG$ is $6$ more than $EF$.
+點 $E$、$F$、$G$、$H$ 依序在同一直線上。$EH=30$，$EF=GH$，且 $FG$ 比 $EF$ 多 $6$。
+
+= Let $EF=x$. Write an equation for $EH$.
+設 $EF=x$，寫出 $EH$ 的方程式。
+
+= Determine $EF$ and $FG$.
+求 $EF$ 與 $FG$。
+
+= Determine whether $F$ is the midpoint of $\overline{EG}$. Justify.
+判斷 $F$ 是否為 $\overline{EG}$ 的中點。說明理由。
+
+= $A(-2,1)$ and $B(4,9)$ are shown.
+圖中有 $A(-2,1)$ 與 $B(4,9)$。
+
+= Determine the length $AB$.
+求線段 $AB$ 的長度。
+
+= Determine the midpoint of $\overline{AB}$.
+求 $\overline{AB}$ 的中點。
+
+= $M(3,-2)$ is the midpoint of $\overline{AB}$ and $A$ is $(-1,4)$. Determine the coordinates of $B$. Show work.
+$M(3,-2)$ 是 $\overline{AB}$ 的中點，且 $A$ 為 $(-1,4)$。求 $B$ 的坐標。寫出計算過程。
+
+= A polygon is shown, and a separate regular octagon has two sides of lengths $x+3$ and $3x-7$.
+圖中有一個多邊形，另有一個正八邊形，其兩邊長分別為 $x+3$ 與 $3x-7$。
+
+= Classify the polygon in the figure by its number of sides, and state whether it is convex or concave.
+依邊數為圖中的多邊形分類，並說明它是凸多邊形還是凹多邊形。
+
+= Determine the perimeter of the regular octagon.
+求正八邊形的周長。
+
+= Consider the statement "All squares are rectangles."
+考慮敘述「所有正方形都是長方形」。
+
+= Write it in if-then form.
+寫成「若……，則……」的形式。
+
+= Write the converse. Determine whether the converse is true. If it is false, give a counterexample.
+寫出逆命題。判斷逆命題是否為真。若為假，舉出反例。
+
+= Triangle $ABC$ has vertices $A(0,0)$, $B(6,0)$ and $C(3,4)$.
+三角形 $ABC$ 的頂點為 $A(0,0)$、$B(6,0)$ 與 $C(3,4)$。
+
+= Determine the three side lengths.
+求三邊長。
+
+= Determine the perimeter and state whether the triangle is scalene, isosceles or equilateral.
+求周長，並說明此三角形是不等邊三角形、等腰三角形還是正三角形。
+
+= $M$ is the midpoint of $\overline{AB}$. Determine $CM$.
+$M$ 是 $\overline{AB}$ 的中點。求 $CM$。
+
+= Use the statement "If two angles are complementary, then the sum of their measures is $90^\circ$."
+使用敘述「若兩角互餘，則它們的度數和為 $90^\circ$」。
+
+= Write the converse.
+寫出逆命題。
+
+= Write the contrapositive.
+寫出逆否命題。
+
+= Determine whether a biconditional can be written. If so, write it.
+判斷能否寫成雙條件敘述。若能，請寫出。
+
+= The figures are made of dots.
+圖形由點所組成。
+
+= The numbers of dots are $3$, $7$, $11$. Write the next two numbers.
+點數分別為 $3$、$7$、$11$。寫出接下來的兩個數。
+
+= Write a conjecture for the number of dots in figure $n$.
+對第 $n$ 個圖形的點數寫出一個猜想。
+
+= State whether your conjecture was reached by inductive or deductive reasoning.
+說明你的猜想是用歸納推理還是演繹推理得到的。
+
+= Use these true statements: "If it is Friday, then the library closes early." "If the library closes early, then Leo studies at home."
+使用以下真命題：「若今天是星期五，則圖書館提早關門。」「若圖書館提早關門，則 Leo 在家唸書。」
+
+= What can you conclude from the two statements together? Name the law.
+由這兩個敘述合起來，能推出什麼？寫出其規則名稱。
+
+= Today is Friday. What can you conclude? Name the law.
+今天是星期五。能推出什麼？寫出其規則名稱。
+
+= Two lines intersect as shown. $m\angle1=(5x+10)^\circ$ and $m\angle3=(7x-30)^\circ$.
+兩直線如圖相交。$m\angle1=(5x+10)^\circ$，$m\angle3=(7x-30)^\circ$。
+
+= Determine $m\angle1$ and $m\angle2$. State the theorem or postulate you used for each.
+求 $m\angle1$ 與 $m\angle2$。並寫出各自所用的定理或公設。
+
+= Complete the reasons.
+完成理由。
+
+= Statements
+陳述
+
+= Reasons
+理由
+
+= Given: $B$ is the midpoint of $\overline{AC}$, and $C$ is the midpoint of $\overline{BD}$. Prove: $AB=CD$.
+已知：$B$ 是 $\overline{AC}$ 的中點，$C$ 是 $\overline{BD}$ 的中點。證明：$AB=CD$。
+
+= 1. $B$ is the midpoint of $\overline{AC}$
+1. $B$ 是 $\overline{AC}$ 的中點
+
+= Definition of midpoint
+中點的定義
+
+= 3. $C$ is the midpoint of $\overline{BD}$
+3. $C$ 是 $\overline{BD}$ 的中點
+
+= Given: $\angle1\cong\angle4$, with the angles as shown. Prove: $\angle2\cong\angle3$. Write a two-column proof.
+已知：$\angle1\cong\angle4$，角的位置如圖。證明：$\angle2\cong\angle3$。寫出兩欄式證明。
+
+= 1. $\angle1$ and $\angle2$ form a linear pair; $\angle3$ and $\angle4$ form a linear pair
+1. $\angle1$ 與 $\angle2$ 互為鄰補角；$\angle3$ 與 $\angle4$ 互為鄰補角
+
+= Planes $P$ and $Q$ intersect. Points $J$ and $K$ lie in both planes.
+平面 $P$ 與 $Q$ 相交。點 $J$ 與 $K$ 在兩個平面上。
+
+= Name the intersection of the two planes.
+寫出兩平面的交線名稱。
+
+= A point $L$ is not on that intersection. How many planes contain $J$, $K$ and $L$?
+點 $L$ 不在該交線上。有幾個平面同時包含 $J$、$K$ 與 $L$？
+
+= Determine the distance between $(1,-3)$ and $(6,9)$. Show work.
+求 $(1,-3)$ 與 $(6,9)$ 之間的距離。寫出計算過程。
+
+= One endpoint of $\overline{CD}$ is $C(5,-1)$ and the midpoint is $(-2,3)$. Determine $D$.
+$\overline{CD}$ 的一個端點為 $C(5,-1)$，中點為 $(-2,3)$。求 $D$。
+
+= $M$ is the midpoint of $\overline{PQ}$, $PM=3x+2$ and $MQ=5x-8$. Determine $PQ$. Show work.
+$M$ 是 $\overline{PQ}$ 的中點，$PM=3x+2$，$MQ=5x-8$。求 $PQ$。寫出計算過程。
+
+= $\overrightarrow{BD}$ bisects $\angle ABC$, $m\angle ABD=(6x+1)^\circ$ and $m\angle CBD=(4x+13)^\circ$. Determine $m\angle ABC$.
+$\overrightarrow{BD}$ 平分 $\angle ABC$，$m\angle ABD=(6x+1)^\circ$，$m\angle CBD=(4x+13)^\circ$。求 $m\angle ABC$。
+
+= Two supplementary angles have measures in the ratio $2:7$. Determine both measures.
+兩個補角的度數比為 $2:7$。求兩角的度數。
+
+= Two lines intersect. A pair of vertical angles measures $(8x-6)^\circ$ and $(6x+18)^\circ$. Determine all four angle measures.
+兩直線相交。一組對頂角分別為 $(8x-6)^\circ$ 與 $(6x+18)^\circ$。求四個角的度數。
+
+= Determine the perimeter of the quadrilateral with vertices $(0,0)$, $(4,3)$, $(4,8)$, $(0,5)$.
+求頂點為 $(0,0)$、$(4,3)$、$(4,8)$、$(0,5)$ 的四邊形周長。
+
+= Consider "A number divisible by $10$ is divisible by $5$."
+考慮「能被 $10$ 整除的數，一定能被 $5$ 整除」。
+
+= Write the statement in if-then form.
+把此敘述寫成「若……，則……」的形式。
+
+= Write the converse and explain whether it is true.
+寫出逆命題，並說明它是否為真。
+
+= Ana tested $n=1,2,3,4$ and saw that $n^2-n+11$ is prime. Ana concluded that it is prime for every positive integer $n$. Explain what type of reasoning was used and whether the conclusion is justified.
+Ana 測試了 $n=1,2,3,4$，發現 $n^2-n+11$ 都是質數。Ana 因此推論：對每個正整數 $n$，它都是質數。說明 Ana 用的是哪一種推理，以及這個結論是否合理。
+
+= Given: $AC=BD$, with $A$, $B$, $C$, $D$ on a line in that order. Prove: $AB=CD$. Write a two-column proof.
+已知：$AC=BD$，$A$、$B$、$C$、$D$ 依序在同一直線上。證明：$AB=CD$。寫出兩欄式證明。
+
+= Two lines intersect, forming $\angle1$, $\angle2$, $\angle3$ in order around the point. Prove that $\angle1\cong\angle3$ without using the Vertical Angles Theorem.
+兩直線相交，在交點周圍依序形成 $\angle1$、$\angle2$、$\angle3$。不使用對頂角定理，證明 $\angle1\cong\angle3$。
+
+= A triangle has vertices $A(0,0)$, $B(5,1)$ and $C(4,6)$. Explain, using lengths, whether it is isosceles and whether it has a right angle.
+三角形的頂點為 $A(0,0)$、$B(5,1)$ 與 $C(4,6)$。利用邊長說明它是否為等腰三角形，以及是否有直角。
+
+= A fair number cube labeled $1$ to $6$ is rolled once. Let $A$ be "an even number" and $B$ be "a number greater than $3$".
+一顆標有 $1$ 到 $6$ 的公正骰子擲一次。設 $A$ 為「偶數」，$B$ 為「大於 $3$ 的數」。
+
+= List the outcomes in $A\cap B$ and in $A\cup B$.
+列出 $A\cap B$ 與 $A\cup B$ 中的結果。
+
+= Determine $P(A\cup B)$.
+求 $P(A\cup B)$。
+
+= A card is drawn at random from cards numbered $1$ to $25$. Determine the probability that the number is **not** a perfect square. Show work.
+從編號 $1$ 到 $25$ 的卡片中隨機抽出一張。求抽到的數不是完全平方數的機率。寫出計算過程。
+
+= Evaluate each and explain what it counts for a club with $8$ members.
+計算每一項，並說明在一個有 $8$ 位成員的社團中，它各計算什麼。
+
+= Three fair coins are tossed. Determine the probability of getting at least one head. Justify your method.
+擲三枚公正硬幣。求至少出現一次正面的機率。說明你的方法為何正確。
+
+= A team has $5$ juniors and $4$ seniors. Two players are chosen at random to carry the flag.
+某隊有 $5$ 位十一年級學生與 $4$ 位十二年級學生。隨機選出兩位選手負責持旗。
+
+= Determine the number of possible pairs.
+求可能的兩人組合數。
+
+= Determine the probability that both are seniors.
+求兩人都是十二年級學生的機率。
+
+= Determine the probability that at least one is a junior.
+求至少有一人是十一年級學生的機率。
+
+= A password uses $2$ different letters chosen from A, B, C, D, E followed by $1$ digit from $0$ to $9$.
+密碼由從 A、B、C、D、E 中選出的 $2$ 個不同字母，後接 $1$ 個由 $0$ 到 $9$ 中選出的數字組成。
+
+= Determine the size of the sample space. Show work.
+求樣本空間的大小。寫出計算過程。
+
+= A password is chosen at random. Determine the probability that it starts with A.
+隨機選取一組密碼。求它開頭為 A 的機率。
+
+= Determine the probability that it contains the letter A or ends in $0$.
+求它含字母 A 或以 $0$ 結尾的機率。
+
+= Events $A$ and $B$ have $P(A)=0.45$, $P(B)=0.30$, and $P(A\text{ and }B)=0.10$. Determine $P(A\text{ or }B)$.
+事件 $A$ 與 $B$ 有 $P(A)=0.45$、$P(B)=0.30$、$P(A\text{ and }B)=0.10$。求 $P(A\text{ or }B)$。
+
+= A card is drawn from a standard deck of $52$ cards. Determine the probability of drawing a heart or a king. Show work.
+從標準撲克牌 $52$ 張中抽一張。求抽到紅心或 K 的機率。寫出計算過程。
+
+= Explain whether each pair of events is disjoint when one number cube is rolled.
+擲一顆骰子時，說明每一對事件是否互斥。
+
+= "odd" and "a $4$"
+「奇數」與「點數為 $4$」。
+
+= "prime" and "even"
+「質數」與「偶數」。
+
+= In a survey, $P(\text{has a dog})=0.4$ and $P(\text{has a dog and a cat})=0.1$. Given that a student has a dog, determine the probability that the student also has a cat.
+某調查中，$P(\text{has a dog})=0.4$，$P(\text{has a dog and a cat})=0.1$。已知某學生有養狗，求該學生也有養貓的機率。
+
+= The table shows how $60$ students travel to school.
+表格顯示 $60$ 位學生上學的交通方式。
+
+= Walk
+走路
+
+= Grade 10
+10年級
+
+= Determine $P(\text{Bus}\mid\text{Grade 9})$.
+求 $P(\text{Bus}\mid\text{Grade 9})$。
+
+= Determine $P(\text{Grade 9}\mid\text{Bus})$.
+求 $P(\text{Grade 9}\mid\text{Bus})$。
+
+= Determine $P(\text{Bus or Grade 10})$.
+求 $P(\text{Bus or Grade 10})$。
+
+= Of $50$ people at a fair, $28$ bought a drink, $22$ bought a snack, and $8$ bought neither.
+某次園遊會有 $50$ 人，其中 $28$ 人買了飲料，$22$ 人買了點心，$8$ 人兩者都沒買。
+
+= Determine how many bought both. Show work.
+求兩者都買的人數。寫出計算過程。
+
+= One person is chosen at random. Determine $P(\text{drink or snack})$.
+隨機選一人。求 $P(\text{drink or snack})$。
+
+= Given that the person bought a snack, determine the probability that the person also bought a drink.
+已知此人買了點心，求此人也買了飲料的機率。
+
+= A coin is tossed and a number cube is rolled. Determine the probability of heads and a number greater than $4$.
+擲一枚硬幣並擲一顆骰子。求出現正面且點數大於 $4$ 的機率。
+
+= $P(A)=\dfrac25$, $P(B)=\dfrac34$, and $P(A\text{ and }B)=\dfrac14$. Determine whether $A$ and $B$ are independent. Justify.
+$P(A)=\dfrac25$，$P(B)=\dfrac34$，$P(A\text{ and }B)=\dfrac14$。求 $A$ 與 $B$ 是否獨立。說明理由。
+
+= A drawer has $6$ black socks and $4$ white socks. Two socks are taken without replacement. Determine the probability that both are white.
+抽屜裡有 $6$ 隻黑襪與 $4$ 隻白襪。不放回地抽取兩隻襪子。求兩隻都是白襪的機率。
+
+= A spinner has $4$ equal sections: $1,2,3,4$. It is spun twice. Determine the probability that the sum is $5$. Show work.
+轉盤有 $4$ 個等分區塊：$1,2,3,4$。轉兩次。求兩次點數和為 $5$ 的機率。寫出計算過程。
+
+= A bag has $4$ green and $5$ yellow tiles. Two tiles are drawn one at a time.
+袋中有 $4$ 顆綠色與 $5$ 顆黃色的磁磚。一次取一顆，共取兩顆。
+
+= With replacement, determine $P(\text{two green})$.
+有放回時，求 $P(\text{two green})$。
+
+= Without replacement, determine $P(\text{two green})$.
+不放回時，求 $P(\text{two green})$。
+
+= Without replacement, determine the probability of one tile of each color.
+不放回時，求兩顆顏色各不相同的機率。
+
+= On any morning, the probability of rain is $0.3$. If it rains, the probability that Leo is late is $0.4$. If it does not rain, the probability is $0.1$.
+任一天早上下雨的機率為 $0.3$。若下雨，Leo 遲到的機率為 $0.4$。若不下雨，遲到的機率為 $0.1$。
+
+= Determine $P(\text{rain and late})$.
+求 $P(\text{rain and late})$。
+
+= Determine $P(\text{late})$.
+求 $P(\text{late})$。
+
+= Given that Leo is late, determine the probability that it rained.
+已知 Leo 遲到，求當天下雨的機率。
+
+= A number cube is rolled once. Determine $P(\text{not a }6)$.
+擲一顆骰子一次。求 $P(\text{not a }6)$。
+
+= Evaluate ${}_6C_2$ and ${}_6P_2$.
+求 ${}_6C_2$ 與 ${}_6P_2$ 的值。
+
+= $P(A)=0.5$, $P(B)=0.2$, and $A$ and $B$ are disjoint. Determine $P(A\text{ or }B)$ and $P(A\text{ and }B)$.
+$P(A)=0.5$，$P(B)=0.2$，且 $A$ 與 $B$ 互斥。求 $P(A\text{ or }B)$ 與 $P(A\text{ and }B)$。
+
+= $P(C)=0.6$ and $P(C\text{ and }D)=0.24$. Determine $P(D\mid C)$.
+$P(C)=0.6$，$P(C\text{ and }D)=0.24$。求 $P(D\mid C)$。
+
+= $E$ and $F$ are independent with $P(E)=\dfrac13$ and $P(F)=\dfrac35$. Determine $P(E\text{ and }F)$ and $P(E\text{ or }F)$.
+$E$ 與 $F$ 獨立，$P(E)=\dfrac13$，$P(F)=\dfrac35$。求 $P(E\text{ and }F)$ 與 $P(E\text{ or }F)$。
+
+= A box has $7$ pens, of which $2$ are red. Two pens are chosen without replacement. Determine the probability that neither is red.
+盒中有 $7$ 支筆，其中 $2$ 支是紅色。不放回地選取兩支。求兩支都不是紅色的機率。
+
+= A letter is chosen at random from the word MATHEMATICS. Determine the probability that it is an M.
+從單字 MATHEMATICS 中隨機選一個字母。求選到 M 的機率。
+
+= Explain the difference between disjoint events and independent events. Give one example of each using number cubes.
+說明互斥事件與獨立事件的差異。各以擲骰子舉一個例子。
+
+= In a group of $30$ students, $16$ play music, $12$ play a sport, and $5$ do both.
+某群有 $30$ 位學生，其中 $16$ 位玩音樂，$12$ 位從事某項運動，$5$ 位兩者都有。
+
+= Describe the four regions of a Venn diagram and give the number in each.
+說明文氏圖的四個區域，並寫出每個區域的人數。
+
+= Write $P(\text{music or sport})$ using the addition rule and evaluate it.
+利用加法公式寫出 $P(\text{music or sport})$，並求其值。
+
+= A student says, "Without replacement, the probability of two aces from $52$ cards is $\dfrac4{52}\cdot\dfrac4{52}$." Explain the error and write the correct calculation.
+有學生說：「不放回時，從 $52$ 張牌中抽到兩張 A 的機率是 $\dfrac4{52}\cdot\dfrac4{52}$。」說明錯誤所在，並寫出正確的計算。
+
+= A factory has two machines. Machine X makes $60\%$ of the parts and $2\%$ of its parts are defective. Machine Y makes the rest and $4\%$ of its parts are defective.
+某工廠有兩台機器。機器 X 生產 $60\%$ 的零件，其中 $2\%$ 為瑕疵品。機器 Y 生產其餘的零件，其中 $4\%$ 為瑕疵品。
+
+= Determine the probability that a random part is defective.
+求隨機抽到的零件為瑕疵品的機率。
+
+= A part is defective. Determine the probability that it came from Machine Y, to the nearest percent.
+已知某零件為瑕疵品，求它來自機器 Y 的機率，精確到整數百分率。
+
+= The manager wants to check only one machine first. Recommend one and justify.
+主管想先只檢查一台機器。建議檢查哪一台，並說明理由。
+
+= A game costs \$2 to play. You draw two marbles without replacement from a bag with $3$ gold and $7$ white. You win \$10 if both are gold.
+玩一次遊戲要 \$2。你從一袋有 $3$ 顆金色與 $7$ 顆白色的彈珠中不放回地抽出兩顆。若兩顆都是金色，你贏得 \$10。
+
+= Determine the probability of winning.
+求贏的機率。
+
+= The booth is played $150$ times. Predict the number of wins and the booth's profit.
+攤位玩 $150$ 次。預測贏的次數與攤位的利潤。
+
+= Explain whether the game is good for the player.
+說明這個遊戲對玩家是否有利。
+
+= In the figure, $m\parallel n$. Use the numbered angles.
+圖中 $m\parallel n$。使用圖中標號的角。
+
+= Name one pair of corresponding angles.
+寫出一組同位角。
+
+= Name both pairs of alternate interior angles.
+寫出兩組內錯角。
+
+= Name both pairs of same-side interior angles.
+寫出兩組同旁內角。
+
+= In the figure, $m\parallel n$ and $m\angle1=112^\circ$.
+圖中 $m\parallel n$，且 $m\angle1=112^\circ$。
+
+= Determine $m\angle5$. Justify.
+求 $m\angle5$。說明理由。
+
+= Determine $m\angle3$ and $m\angle6$.
+求 $m\angle3$ 與 $m\angle6$。
+
+= In the figure, $m\parallel n$, $m\angle2=(4x-5)^\circ$ and $m\angle6=(3x+20)^\circ$. Determine $x$ and $m\angle2$.
+圖中 $m\parallel n$，$m\angle2=(4x-5)^\circ$，$m\angle6=(3x+20)^\circ$。求 $x$ 與 $m\angle2$。
+
+= In the figure, $m\parallel n$, $m\angle4=(2x+15)^\circ$ and $m\angle6=(3x+10)^\circ$. Determine both angle measures.
+圖中 $m\parallel n$，$m\angle4=(2x+15)^\circ$，$m\angle6=(3x+10)^\circ$。求兩角的度數。
+
+= The top and bottom lines are parallel. The upper angle is $(2x+4)^\circ$, the lower angle is $(x+16)^\circ$ and the angle at the bend is $(5x)^\circ$.
+上下兩條直線平行。上方的角為 $(2x+4)^\circ$，下方的角為 $(x+16)^\circ$，折點處的角為 $(5x)^\circ$。
+
+= Draw an auxiliary line through the bend point parallel to both lines. Explain why the bend angle equals the sum of the other two angles.
+過折點畫一條同時平行於兩直線的輔助線。說明為什麼折點處的角等於另外兩角的和。
+
+= Determine all three angle measures.
+求三個角的度數。
+
+= Given: $m\parallel n$. Prove: $\angle1\cong\angle8$ (Alternate Exterior Angles).
+已知：$m\parallel n$。證明：$\angle1\cong\angle8$（外錯角）。
+
+= Vertical Angles Theorem
+對頂角定理
+
+= A transversal crosses lines $p$ and $q$. For each case, determine whether $p\parallel q$ must be true. Explain. (Figure not to scale.)
+一條截線穿過直線 $p$ 與 $q$。對每一種情形，判斷是否必然有 $p\parallel q$。說明理由。（圖形未按比例繪製。）
+
+= $m\angle3=64^\circ$ and $m\angle6=64^\circ$
+$m\angle3=64^\circ$ 且 $m\angle6=64^\circ$
+
+= $m\angle4=116^\circ$ and $m\angle6=66^\circ$
+$m\angle4=116^\circ$ 且 $m\angle6=66^\circ$
+
+= In the figure, $m\angle1=(6x-14)^\circ$ and $m\angle8=(4x+30)^\circ$. For what value of $x$ is $p\parallel q$? Justify.
+圖中 $m\angle1=(6x-14)^\circ$，$m\angle8=(4x+30)^\circ$。$x$ 為何值時 $p\parallel q$？說明理由。
+
+= Two lines intersect and form a linear pair with measures $(3x+15)^\circ$ and $(5x-35)^\circ$. (Figure not to scale.)
+兩直線相交，形成一組鄰補角，度數為 $(3x+15)^\circ$ 與 $(5x-35)^\circ$。（圖形未按比例繪製。）
+
+= Are the lines perpendicular? Explain.
+這兩條直線是否垂直？說明理由。
+
+= Line $a$ passes through $(1,2)$ and $(5,4)$. Line $b$ passes through $(2,7)$ and $(4,3)$. Determine whether $a\perp b$. Show work.
+直線 $a$ 通過 $(1,2)$ 與 $(5,4)$。直線 $b$ 通過 $(2,7)$ 與 $(4,3)$。判斷 $a\perp b$ 是否成立。寫出計算過程。
+
+= Point $P$ is $(2,9)$ and line $\ell$ is $y=\dfrac12x+3$.
+點 $P$ 為 $(2,9)$，直線 $\ell$ 為 $y=\dfrac12x+3$。
+
+= Write an equation of the line through $P$ perpendicular to $\ell$.
+寫出過 $P$ 且垂直於 $\ell$ 的直線方程式。
+
+= Determine where the two lines intersect.
+求兩直線的交點。
+
+= Determine the distance from $P$ to $\ell$.
+求 $P$ 到 $\ell$ 的距離。
+
+= Given: $\angle1\cong\angle8$. Prove: $m\parallel n$. Write a two-column proof.
+已知：$\angle1\cong\angle8$。證明：$m\parallel n$。寫出兩欄式證明。
+
+= Given
+已知
+
+= Transitive Property
+遞移性質
+
+= Translate $\triangle ABC$ by $(x,y)\to(x-3,\,y+5)$. Give the coordinates of $A'$, $B'$, $C'$.
+將 $\triangle ABC$ 平移 $(x,y)\to(x-3,\,y+5)$。求 $A'$、$B'$、$C'$ 的坐標。
+
+= A translation maps $A(3,4)$ to $A'(-1,9)$. Write the rule in coordinate notation and in vector form.
+某平移把 $A(3,4)$ 映到 $A'(-1,9)$。分別以坐標記法與向量形式寫出此平移規則。
+
+= Under the translation $(x,y)\to(x+6,\,y-2)$, a point has image $(2,5)$. Determine the preimage.
+在平移 $(x,y)\to(x+6,\,y-2)$ 下，某點的像為 $(2,5)$。求原像。
+
+= Segment $\overline{PQ}$ has $P(0,0)$, $Q(3,4)$. Determine whether each rule is a rigid motion by comparing $PQ$ and $P'Q'$.
+線段 $\overline{PQ}$ 的端點為 $P(0,0)$、$Q(3,4)$。比較 $PQ$ 與 $P'Q'$，判斷各規則是否為剛體運動。
+
+= A figure is translated by $\langle3,-4\rangle$ and then by $\langle-7,1\rangle$.
+一個圖形先平移 $\langle3,-4\rangle$，再平移 $\langle-7,1\rangle$。
+
+= Write one translation with the same result.
+寫出一個與之效果相同的平移。
+
+= Determine the distance that each point moves.
+求每個點移動的距離。
+
+= Determine the image of $(5,2)$.
+求 $(5,2)$ 的像。
+
+= A translation maps $P(x_1,y_1)$ and $Q(x_2,y_2)$ to $P'(x_1+a,\,y_1+b)$ and $Q'(x_2+a,\,y_2+b)$. Prove $P'Q'=PQ$ using a two-column proof.
+某平移把 $P(x_1,y_1)$、$Q(x_2,y_2)$ 分別映到 $P'(x_1+a,\,y_1+b)$、$Q'(x_2+a,\,y_2+b)$。用兩欄式證明 $P'Q'=PQ$。
+
+= Point $P(3,5)$ is rotated about the origin. Give the image for each counterclockwise rotation: (a) $90^\circ$ (b) $180^\circ$ (c) $270^\circ$
+點 $P(3,5)$ 繞原點旋轉。求每個逆時針旋轉的像：(a) $90^\circ$ (b) $180^\circ$ (c) $270^\circ$
+
+= Reflect the point $(-4,7)$ (a) over the $x$-axis (b) over the $y$-axis (c) over the line $y=-x$.
+求點 $(-4,7)$ 的反射像：(a) 對 $x$ 軸 (b) 對 $y$ 軸 (c) 對直線 $y=-x$。
+
+= Determine the image of $(7,2)$ after each reflection: (a) over $y=x$ (b) over $x=3$
+求 $(7,2)$ 經過下列每次反射後的像：(a) 對 $y=x$ (b) 對 $x=3$
+
+= The figure shows a preimage (solid) and its image (dashed). Describe the single rotation about the origin that maps one to the other.
+圖中實線為原像，虛線為像。描述一次繞原點的旋轉，能把其中一個映到另一個。
+
+= Point $A(5,3)$ is rotated $180^\circ$ about $C(2,1)$.
+點 $A(5,3)$ 繞 $C(2,1)$ 旋轉 $180^\circ$。
+
+= Determine $A'$.
+求 $A'$。
+
+= Write a rule for the image of $(x,y)$.
+寫出 $(x,y)$ 的像的規則。
+
+= Show that $C$ is the midpoint of $\overline{AA'}$.
+證明 $C$ 是 $\overline{AA'}$ 的中點。
+
+= A point is reflected over the $y$-axis and then over the $x$-axis.
+一點先對 $y$ 軸反射，再對 $x$ 軸反射。
+
+= Write the image of $(x,y)$ after each step.
+寫出每一步之後 $(x,y)$ 的像。
+
+= Prove, using a two-column proof, that the result equals a $180^\circ$ rotation about the origin.
+用兩欄式證明，此結果等於繞原點旋轉 $180^\circ$。
+
+= Apply your result to $(6,-1)$.
+將你的結果應用於 $(6,-1)$。
+
+= Determine the number of lines of symmetry of each figure: (a) equilateral triangle (b) rectangle that is not a square (c) square (d) parallelogram that is not a rectangle or rhombus.
+求下列各圖形的對稱軸條數：(a) 正三角形 (b) 不是正方形的長方形 (c) 正方形 (d) 既不是長方形也不是菱形的平行四邊形。
+
+= List all the rotation angles greater than $0^\circ$ and less than $360^\circ$ that map a regular hexagon onto itself.
+列出所有大於 $0^\circ$ 且小於 $360^\circ$、使正六邊形映到自身的旋轉角。
+
+= Consider the block capital letters $A$, $H$, $S$, $Z$, $M$.
+考慮正楷大寫字母 $A$、$H$、$S$、$Z$、$M$。
+
+= Which have line symmetry?
+哪些字母有線對稱？
+
+= Which have rotational symmetry?
+哪些字母有旋轉對稱？
+
+= Three vertices of a quadrilateral are $(0,0)$, $(4,0)$ and $(3,3)$. Determine the fourth vertex so that the figure is symmetric about the line $x=2$.
+四邊形的三個頂點為 $(0,0)$、$(4,0)$ 與 $(3,3)$。求第四個頂點，使圖形對 $x=2$ 對稱。
+
+= A parallelogram has $A(1,1)$ and $B(7,2)$, and its diagonals meet at $O(4,4)$. A parallelogram has point symmetry at the intersection of its diagonals.
+平行四邊形有 $A(1,1)$ 與 $B(7,2)$，其對角線交於 $O(4,4)$。平行四邊形在其對角線的交點處具有點對稱。
+
+= Determine $C$ and $D$.
+求 $C$ 與 $D$。
+
+= State the smallest angle of rotation that maps it onto itself.
+寫出使圖形映到自身的最小旋轉角。
+
+= Determine whether it has line symmetry. Explain using side lengths and angles.
+判斷它是否有線對稱。利用邊長與角說明。
+
+= A regular polygon has a smallest rotational symmetry angle of $40^\circ$.
+正多邊形的最小旋轉對稱角為 $40^\circ$。
+
+= Determine the number of sides.
+求邊數。
+
+= Determine the number of lines of symmetry.
+求對稱軸條數。
+
+= Determine whether rotations of $200^\circ$ and $180^\circ$ map it onto itself. Explain.
+判斷旋轉 $200^\circ$ 與 $180^\circ$ 是否使它映到自身。說明理由。
+
+= Dilate $\triangle ABC$ with center at the origin and scale factor $3$. Give the coordinates of the image.
+以原點為中心、比例係數為 $3$，對 $\triangle ABC$ 作縮放。求像的坐標。
+
+= A dilation centered at the origin maps $A(4,6)$ to $A'(6,9)$. Determine the scale factor and state whether it is an enlargement or a reduction.
+以原點為中心的縮放把 $A(4,6)$ 映到 $A'(6,9)$。求比例係數，並說明這是放大還是縮小。
+
+= Determine the image of $(8,-1)$ under a dilation with center $(2,3)$ and scale factor $\dfrac12$. Show work.
+在中心為 $(2,3)$、比例係數為 $\dfrac12$ 的縮放下，求 $(8,-1)$ 的像。寫出計算過程。
+
+= Triangle $(0,0)$, $(3,0)$, $(3,4)$ is transformed by $(x,y)\to(x,2y)$.
+三角形頂點為 $(0,0)$、$(3,0)$、$(3,4)$，經 $(x,y)\to(x,2y)$ 變換。
+
+= Determine the area of the image.
+求像的面積。
+
+= Is the image similar to the original? Explain.
+像與原圖形相似嗎？說明理由。
+
+= Triangle $A(1,2)$, $B(4,2)$, $C(4,4)$ is reflected over the $x$-axis and then dilated by $2$ from the origin.
+三角形 $A(1,2)$、$B(4,2)$、$C(4,4)$ 先對 $x$ 軸反射，再以原點為中心作比例係數 $2$ 的縮放。
+
+= Determine the final vertices.
+求最後的頂點。
+
+= Is the final triangle congruent or similar to the original?
+最後的三角形與原三角形全等還是相似？
+
+= Determine the perimeter of the final triangle.
+求最後三角形的周長。
+
+= Point $P(1,5)$ is transformed by two steps: $T$: $(x,y)\to(x+4,\,y-1)$ and $D$: dilation by $2$ from the origin.
+點 $P(1,5)$ 經過兩步變換：$T$：$(x,y)\to(x+4,\,y-1)$，$D$：以原點為中心、比例係數為 $2$ 的縮放。
+
+= Determine the image for $T$ then $D$.
+求先 $T$ 再 $D$ 的像。
+
+= Determine the image for $D$ then $T$.
+求先 $D$ 再 $T$ 的像。
+
+= Explain why the results differ.
+解釋為什麼兩個結果不同。
+
+= In the figure, $m\parallel n$, $m\angle3=(5x-8)^\circ$ and $m\angle6=(3x+22)^\circ$. Determine $x$ and $m\angle3$.
+圖中 $m\parallel n$，$m\angle3=(5x-8)^\circ$，$m\angle6=(3x+22)^\circ$。求 $x$ 與 $m\angle3$。
+
+= Same-side interior angles formed by parallel lines are $(4y+5)^\circ$ and $(y+25)^\circ$. Determine $y$.
+平行線所形成的同旁內角為 $(4y+5)^\circ$ 與 $(y+25)^\circ$。求 $y$。
+
+= Write the equation of the line through $(2,5)$ perpendicular to $y=3x-1$.
+寫出過 $(2,5)$ 且垂直於 $y=3x-1$ 的直線方程式。
+
+= A translation maps $(1,-2)$ to $(-3,4)$. Determine the image of $(5,0)$.
+某平移把 $(1,-2)$ 映到 $(-3,4)$。求 $(5,0)$ 的像。
+
+= Determine the image of $(-2,6)$ after a $270^\circ$ counterclockwise rotation about the origin.
+求 $(-2,6)$ 繞原點逆時針旋轉 $270^\circ$ 後的像。
+
+= Determine the image of $(4,3)$ after a reflection over the line $y=-1$.
+求 $(4,3)$ 對直線 $y=-1$ 反射後的像。
+
+= A dilation has center $(-1,2)$ and scale factor $3$. Determine the image of $(1,3)$.
+某縮放的中心為 $(-1,2)$，比例係數為 $3$。求 $(1,3)$ 的像。
+
+= Determine how many lines of symmetry a regular pentagon has and its smallest angle of rotational symmetry.
+求正五邊形有幾條對稱軸，以及其最小旋轉對稱角。
+
+= Given: $m\parallel n$. Prove: $\angle3$ and $\angle5$ are supplementary. Write a two-column proof.
+已知：$m\parallel n$。證明：$\angle3$ 與 $\angle5$ 互補。寫出兩欄式證明。
+
+= Given: $m\parallel n$ and $t\perp m$. Prove: $t\perp n$. Write a two-column proof.
+已知：$m\parallel n$ 且 $t\perp m$。證明：$t\perp n$。寫出兩欄式證明。
+
+= Triangle I has vertices $(1,1)$, $(3,1)$, $(1,2)$. Triangle II has vertices $(-1,-3)$, $(-3,-3)$, $(-1,-2)$. Describe a sequence of rigid motions from I to II, and explain how you know the triangles are congruent.
+三角形 I 的頂點為 $(1,1)$、$(3,1)$、$(1,2)$。三角形 II 的頂點為 $(-1,-3)$、$(-3,-3)$、$(-1,-2)$。描述由 I 變到 II 的一連串剛體運動，並說明你如何知道兩三角形全等。
+
+= A student claims that the order of a translation and a dilation never matters. Use the point $(1,0)$, the translation $\langle0,3\rangle$ and a dilation by $2$ from the origin to evaluate the claim.
+某學生主張平移與縮放的先後順序從來不影響結果。利用點 $(1,0)$、平移 $\langle0,3\rangle$ 與以原點為中心、比例係數 $2$ 的縮放，評估這個主張。
+
+= A transversal forms $\angle4=(7x+2)^\circ$ and $\angle5=(9x-24)^\circ$ with lines $p$ and $q$ (alternate interior angles). Determine $x$ so that $p\parallel q$, and write a paragraph proof.
+一條截線與直線 $p$、$q$ 形成 $\angle4=(7x+2)^\circ$ 與 $\angle5=(9x-24)^\circ$（內錯角）。求 $x$ 使 $p\parallel q$，並寫出段落式證明。
+
+= The two triangles are congruent, and matching tick marks show equal sides. Write a congruence statement and list the three pairs of corresponding angles.
+兩個三角形全等，對應的記號線段表示對應邊相等。寫出全等敘述，並列出三組對應角。
+
+= $\triangle ABC\cong\triangle DEF$, $m\angle A=52^\circ$ and $m\angle B=71^\circ$. Determine $m\angle F$.
+$\triangle ABC\cong\triangle DEF$，$m\angle A=52^\circ$，$m\angle B=71^\circ$。求 $m\angle F$。
+
+= $ABCD\cong PQRS$. $AB=2x+3$, $PQ=17$, $m\angle C=(5y)^\circ$ and $m\angle R=110^\circ$. Determine $x$ and $y$.
+$ABCD\cong PQRS$。$AB=2x+3$，$PQ=17$，$m\angle C=(5y)^\circ$，$m\angle R=110^\circ$。求 $x$ 與 $y$。
+
+= Determine whether each statement is true or false. If false, give a counterexample.
+判斷每個敘述是真還是假。若為假，舉出反例。
+
+= Congruent figures have equal areas.
+全等的圖形面積相等。
+
+= Rectangles with equal areas are congruent.
+面積相等的長方形全等。
+
+= $\triangle JKL\cong\triangle MNP$. $JK=3x-2$, $MN=x+10$, $KL=x+5$ and $JL=2x$. (Figure not to scale.)
+$\triangle JKL\cong\triangle MNP$。$JK=3x-2$，$MN=x+10$，$KL=x+5$，$JL=2x$。（圖形未按比例繪製。）
+
+= Determine all three side lengths of $\triangle JKL$.
+求 $\triangle JKL$ 的三邊長。
+
+= Determine the perimeter of $\triangle MNP$.
+求 $\triangle MNP$ 的周長。
+
+= Given: $\angle A\cong\angle D$ and $\angle B\cong\angle E$. Prove: $\angle C\cong\angle F$ (Third Angles Theorem).
+已知：$\angle A\cong\angle D$，$\angle B\cong\angle E$。證明：$\angle C\cong\angle F$（第三角定理）。
+
+= Triangle Sum Theorem
+三角形內角和定理
+
+= Describe one rigid motion that maps $\triangle ABC$ to $\triangle DEF$.
+描述一個把 $\triangle ABC$ 映到 $\triangle DEF$ 的剛體運動。
+
+= $\triangle PQR$ has vertices $(1,1)$, $(4,1)$, $(2,3)$ and $\triangle STU$ has vertices $(-4,-2)$, $(-1,-2)$, $(-3,0)$ in matching order. Describe a rigid motion that shows the triangles are congruent.
+$\triangle PQR$ 的頂點為 $(1,1)$、$(4,1)$、$(2,3)$，$\triangle STU$ 的頂點為 $(-4,-2)$、$(-1,-2)$、$(-3,0)$，兩者依對應順序排列。描述一個能說明兩三角形全等的剛體運動。
+
+= In $\triangle ABC$ and $\triangle DEF$, $\angle A\cong\angle D$ and $\overline{AB}\cong\overline{DE}$. What additional pair of angles is needed to prove congruence by ASA? Explain.
+在 $\triangle ABC$ 與 $\triangle DEF$ 中，$\angle A\cong\angle D$，$\overline{AB}\cong\overline{DE}$。要用 ASA 證明全等，還需要哪一對角相等？說明理由。
+
+= $\triangle ABC\cong\triangle DEF$ by ASA with $A\leftrightarrow D$, $B\leftrightarrow E$. $m\angle B=(2x+10)^\circ$, $m\angle E=54^\circ$, $AC=2y-1$ and $DF=y+6$. Determine $x$ and $y$.
+$\triangle ABC\cong\triangle DEF$，依 ASA，對應 $A\leftrightarrow D$、$B\leftrightarrow E$。$m\angle B=(2x+10)^\circ$，$m\angle E=54^\circ$，$AC=2y-1$，$DF=y+6$。求 $x$ 與 $y$。
+
+= Given: $\overline{AC}$ bisects $\angle BAD$ and $\angle BCD$. Prove: $\triangle ABC\cong\triangle ADC$.
+已知：$\overline{AC}$ 平分 $\angle BAD$ 與 $\angle BCD$。證明：$\triangle ABC\cong\triangle ADC$。
+
+= 1. $\overline{AC}$ bisects $\angle BAD$ and $\angle BCD$
+1. $\overline{AC}$ 平分 $\angle BAD$ 與 $\angle BCD$
+
+= Definition of angle bisector
+角平分線的定義
+
+= $\triangle ABC$ has $A(2,1)$, $B(5,1)$, $C(5,3)$ and $\triangle DEF$ has $D(-1,2)$, $E(-1,5)$, $F(-3,5)$.
+$\triangle ABC$ 的頂點為 $A(2,1)$、$B(5,1)$、$C(5,3)$，$\triangle DEF$ 的頂點為 $D(-1,2)$、$E(-1,5)$、$F(-3,5)$。
+
+= Write a rule for a rotation that maps $A$ to $D$.
+寫出把 $A$ 映到 $D$ 的旋轉規則。
+
+= Verify that the rule maps $B$ to $E$ and $C$ to $F$.
+驗證此規則把 $B$ 映到 $E$，$C$ 映到 $F$。
+
+= Explain why $\triangle ABC\cong\triangle DEF$.
+說明為什麼 $\triangle ABC\cong\triangle DEF$。
+
+= Which congruence criterion proves $\triangle ABC\cong\triangle ADC$? Name the three pairs of congruent parts.
+哪一個全等條件能證明 $\triangle ABC\cong\triangle ADC$？寫出三組全等的對應部分。
+
+= $E$ is the midpoint of both $\overline{AC}$ and $\overline{BD}$. Which criterion proves $\triangle ABE\cong\triangle CDE$? Justify each pair of parts.
+$E$ 同時是 $\overline{AC}$ 與 $\overline{BD}$ 的中點。哪一個條件能證明 $\triangle ABE\cong\triangle CDE$？說明每一組對應部分的理由。
+
+= Two right triangles each have a hypotenuse of $13$ and one leg of $5$.
+兩個直角三角形的斜邊都是 $13$，且各有一股長 $5$。
+
+= Which criterion shows they are congruent?
+哪一個條件能說明它們全等？
+
+= Determine the length of the other leg.
+求另一股的長度。
+
+= Which of these sets of information is not enough to guarantee congruent triangles? Explain each choice. (i) SSS (ii) SSA (iii) AAA (iv) AAS
+下列哪一組資訊不足以保證兩三角形全等？說明每個選項。(i) SSS (ii) SSA (iii) AAA (iv) AAS
+
+= Given: $\overline{AB}\parallel\overline{CD}$ and $\overline{AB}\cong\overline{CD}$. Prove: $\overline{BC}\cong\overline{DA}$.
+已知：$\overline{AB}\parallel\overline{CD}$ 且 $\overline{AB}\cong\overline{CD}$。證明：$\overline{BC}\cong\overline{DA}$。

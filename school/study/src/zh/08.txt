@@ -1,0 +1,782 @@
+= Reflexive Property
+反身性質
+
+= Given: $\overrightarrow{BD}$ bisects $\angle ABC$ and $\angle A\cong\angle C$. Prove: $\overline{AD}\cong\overline{CD}$. Write a two-column proof.
+已知：$\overrightarrow{BD}$ 平分 $\angle ABC$，且 $\angle A\cong\angle C$。證明：$\overline{AD}\cong\overline{CD}$。寫出兩欄式證明。
+
+= The angles of a triangle are $(2x)^\circ$, $(3x)^\circ$ and $(4x)^\circ$. Determine all three angles.
+三角形的三個內角分別為 $(2x)^\circ$、$(3x)^\circ$、$(4x)^\circ$。求三個角的度數。
+
+= In the figure, the two remote interior angles are $48^\circ$ and $(2x+5)^\circ$, and the exterior angle is $(4x-13)^\circ$.
+圖中兩個遠內角分別為 $48^\circ$ 與 $(2x+5)^\circ$，外角為 $(4x-13)^\circ$。
+
+= Determine the exterior angle.
+求外角的度數。
+
+= $\triangle ABC$ has $AB=AC$ and $m\angle A=38^\circ$. Determine $m\angle B$.
+$\triangle ABC$ 中 $AB=AC$，且 $m\angle A=38^\circ$。求 $m\angle B$。
+
+= $P$ is on the perpendicular bisector of $\overline{AB}$. $PA=4x-3$ and $PB=2x+11$. Determine $PA$. (Figure not to scale.)
+$P$ 在 $\overline{AB}$ 的垂直平分線上。$PA=4x-3$，$PB=2x+11$。求 $PA$。（圖形未依比例繪製。）
+
+= Triangle vertices are $A(0,0)$, $B(8,0)$ and $C(2,6)$.
+三角形的頂點為 $A(0,0)$、$B(8,0)$、$C(2,6)$。
+
+= Determine the equations of the perpendicular bisectors of $\overline{AB}$ and $\overline{AC}$.
+求 $\overline{AB}$ 與 $\overline{AC}$ 的垂直平分線方程式。
+
+= Determine the circumcenter $O$.
+求外心 $O$。
+
+= Verify that $OA=OC$.
+驗證 $OA=OC$。
+
+= Given: $PA=PB$ and $M$ is the midpoint of $\overline{AB}$. Prove: $\overline{PM}\perp\overline{AB}$ (Converse of the Perpendicular Bisector Theorem). Write a two-column proof.
+已知：$PA=PB$，且 $M$ 為 $\overline{AB}$ 的中點。證明：$\overline{PM}\perp\overline{AB}$（垂直平分線定理的逆定理）。寫出兩欄式證明。
+
+= $P$ is on the bisector of $\angle AOB$. The distances from $P$ to the sides are $3x+1$ and $5x-9$. Determine the distance. (Figure not to scale.)
+$P$ 在 $\angle AOB$ 的角平分線上。$P$ 到兩邊的距離分別為 $3x+1$ 與 $5x-9$。求此距離。（圖形未依比例繪製。）
+
+= $I$ is the incenter of $\triangle ABC$ and $m\angle A=64^\circ$. Determine $m\angle BIC$. Show work.
+$I$ 為 $\triangle ABC$ 的內心，且 $m\angle A=64^\circ$。求 $m\angle BIC$。寫出計算過程。
+
+= In $\triangle ABC$, medians $\overline{AD}$ and $\overline{BE}$ meet at $G$. $AD=24$ and $BG=10$. Determine $AG$, $GD$ and $GE$.
+在 $\triangle ABC$ 中，中線 $\overline{AD}$ 與 $\overline{BE}$ 交於 $G$。$AD=24$，$BG=10$。求 $AG$、$GD$ 與 $GE$。
+
+= Determine the centroid of the triangle with vertices $(0,0)$, $(9,0)$ and $(3,6)$.
+求頂點為 $(0,0)$、$(9,0)$、$(3,6)$ 的三角形重心。
+
+= $\triangle ABC$ has $A(0,0)$, $B(8,0)$ and $C(2,4)$.
+$\triangle ABC$ 的頂點為 $A(0,0)$、$B(8,0)$、$C(2,4)$。
+
+= Write the equation of the altitude from $C$.
+寫出由 $C$ 所作的高的方程式。
+
+= Write the equation of the altitude from $A$.
+寫出由 $A$ 所作的高的方程式。
+
+= Determine the orthocenter.
+求垂心。
+
+= Given: $AB=AC$ and $\overline{AD}$ is a median. Prove: $\overline{AD}\perp\overline{BC}$ and $\overline{AD}$ bisects $\angle BAC$.
+已知：$AB=AC$，且 $\overline{AD}$ 為中線。證明：$\overline{AD}\perp\overline{BC}$，且 $\overline{AD}$ 平分 $\angle BAC$。
+
+= 1. $AB=AC$, $\overline{AD}$ is a median
+1. $AB=AC$，$\overline{AD}$ 為中線
+
+= 6. $\overline{AD}\perp\overline{BC}$; $\overline{AD}$ bisects $\angle BAC$
+6. $\overline{AD}\perp\overline{BC}$；$\overline{AD}$ 平分 $\angle BAC$
+
+= $D$ and $E$ are the midpoints of $\overline{AB}$ and $\overline{AC}$. $DE=2x+1$ and $BC=5x-4$. Determine $DE$ and $BC$.
+$D$、$E$ 分別為 $\overline{AB}$、$\overline{AC}$ 的中點。$DE=2x+1$，$BC=5x-4$。求 $DE$ 與 $BC$。
+
+= $\triangle ABC$ has $AB=7$, $BC=11$ and $CA=9$. List the angles from smallest to largest.
+$\triangle ABC$ 中 $AB=7$、$BC=11$、$CA=9$。請由小到大列出各角。
+
+= Two sides of a triangle are $6$ and $14$. Determine the range of possible lengths $x$ of the third side.
+三角形的兩邊長為 $6$ 與 $14$。求第三邊長 $x$ 的可能範圍。
+
+= Two triangles each have sides of length $5$ and $8$. The included angle is $40^\circ$ in the first and $70^\circ$ in the second. Which has the longer third side? Justify.
+兩個三角形各有長為 $5$ 與 $8$ 的兩邊。第一個三角形的夾角為 $40^\circ$，第二個為 $70^\circ$。哪一個的第三邊較長？說明理由。
+
+= $\triangle ABC$ has $A(0,0)$, $B(10,0)$, $C(4,8)$. $D$, $E$, $F$ are the midpoints of $\overline{AB}$, $\overline{BC}$, $\overline{AC}$.
+$\triangle ABC$ 的頂點為 $A(0,0)$、$B(10,0)$、$C(4,8)$。$D$、$E$、$F$ 分別為 $\overline{AB}$、$\overline{BC}$、$\overline{AC}$ 的中點。
+
+= Determine $D$, $E$, $F$.
+求 $D$、$E$、$F$。
+
+= Verify that $\overline{DE}\parallel\overline{AC}$ and $DE=\dfrac12AC$.
+驗證 $\overline{DE}\parallel\overline{AC}$ 且 $DE=\dfrac12AC$。
+
+= Determine the perimeter of $\triangle DEF$.
+求 $\triangle DEF$ 的周長。
+
+= Use an indirect proof to show that a triangle cannot have two obtuse angles.
+用間接證法說明三角形不可能有兩個鈍角。
+
+= State the assumption.
+寫出假設。
+
+= Show the contradiction.
+寫出矛盾。
+
+= Write the conclusion.
+寫出結論。
+
+= The midpoints of a triangle with perimeter $48$ are joined to form a new triangle, and the process is repeated.
+周長為 $48$ 的三角形，連接三邊中點形成一個新三角形，並重複此過程。
+
+= Determine the perimeters $P_1$, $P_2$, $P_3$ of the first three new triangles.
+求前三個新三角形的周長 $P_1$、$P_2$、$P_3$。
+
+= Write a general rule for $P_n$.
+寫出 $P_n$ 的一般規則。
+
+= Verify the rule for $n=4$ and explain why it works.
+驗證 $n=4$ 時的規則，並說明為什麼它成立。
+
+= Joining the midpoints of a triangle splits it into $4$ congruent triangles. The same is then done in every small triangle.
+連接三角形三邊的中點，可將它分成 $4$ 個全等的三角形。接著對每個小三角形做同樣的事。
+
+= Determine the number of smallest triangles after $1$, $2$ and $3$ steps.
+求進行 $1$、$2$、$3$ 步後，最小三角形的個數。
+
+= Write a rule for $n$ steps and justify it.
+寫出進行 $n$ 步的規則，並說明理由。
+
+= Diagonals drawn from one vertex split a polygon into triangles.
+從一個頂點引出對角線，可以把多邊形分成若干個三角形。
+
+= sides
+邊數
+
+= Write a formula for the interior angle sum of an $n$-gon and verify it for $n=4$.
+寫出 $n$ 邊形內角和的公式，並以 $n=4$ 驗證。
+
+= Determine the angle sum of a $10$-gon.
+求 $10$ 邊形的內角和。
+
+= $G$ is the centroid and $\overline{AD}$ is a median.
+$G$ 為重心，且 $\overline{AD}$ 為中線。
+
+= Verify the rule using the triangle with $A(0,30)$, $B(-6,0)$, $C(6,0)$.
+用頂點為 $A(0,30)$、$B(-6,0)$、$C(6,0)$ 的三角形驗證此規則。
+
+= $I$ is the incenter of $\triangle ABC$.
+$I$ 為 $\triangle ABC$ 的內心。
+
+= angle A
+角 A
+
+= angle BIC
+角 BIC
+
+= Complete the table (degrees).
+完成表格（單位：度）。
+
+= Explain why the rule is true.
+說明此規則為什麼成立。
+
+= One side of a triangle is $10$ and another side is a whole number $s$, with $s\le10$. The third side is also a whole number.
+三角形的一邊長為 $10$，另一邊為整數 $s$，且 $s\le10$。第三邊也是整數。
+
+= Determine the number of possible third sides for $s=2,3,4$.
+求 $s=2,3,4$ 時，第三邊可能的個數。
+
+= Write a rule in terms of $s$.
+寫出以 $s$ 表示的規則。
+
+= Justify the rule with the Triangle Inequality.
+用三角形不等式說明此規則。
+
+= Given: $AB=AC$. Prove: $\angle B\cong\angle C$ (Base Angles Theorem). Draw the bisector $\overline{AD}$ of $\angle A$.
+已知：$AB=AC$。證明：$\angle B\cong\angle C$（等腰三角形底角定理）。作 $\angle A$ 的角平分線 $\overline{AD}$。
+
+= Given: $\overline{AB}\parallel\overline{CD}$, $\overline{AB}\cong\overline{DC}$, and $\overline{AD}$, $\overline{BC}$ meet at $O$. Prove: $O$ is the midpoint of $\overline{AD}$.
+已知：$\overline{AB}\parallel\overline{CD}$，$\overline{AB}\cong\overline{DC}$，且 $\overline{AD}$、$\overline{BC}$ 交於 $O$。證明：$O$ 為 $\overline{AD}$ 的中點。
+
+= Given: $\angle B$ and $\angle D$ are right angles and $\overline{AB}\cong\overline{CD}$. Prove: $\overline{BC}\cong\overline{DA}$.
+已知：$\angle B$ 與 $\angle D$ 為直角，且 $\overline{AB}\cong\overline{CD}$。證明：$\overline{BC}\cong\overline{DA}$。
+
+= Using the figure, where $m\angle A=30^\circ$, $AB=10$ and $BC_1=BC_2=6$, explain why SSA is not a congruence criterion.
+依圖形，其中 $m\angle A=30^\circ$、$AB=10$、$BC_1=BC_2=6$，說明為什麼 SSA 不是全等判定準則。
+
+= Use an indirect proof: in $\triangle ABC$, if $m\angle A\ne m\angle B$, then $BC\ne AC$.
+用間接證法：在 $\triangle ABC$ 中，若 $m\angle A\ne m\angle B$，則 $BC\ne AC$。
+
+= Given: $P$ is on the bisector of $\angle ABC$, $\overline{PD}\perp\overline{BA}$ and $\overline{PE}\perp\overline{BC}$. Prove: $PD=PE$.
+已知：$P$ 在 $\angle ABC$ 的角平分線上，$\overline{PD}\perp\overline{BA}$，且 $\overline{PE}\perp\overline{BC}$。證明：$PD=PE$。
+
+= $ABCD$ is a parallelogram with $AB=7$ and $\angle A=64^\circ$. Determine $CD$, $m\angle C$, and $m\angle B$.
+$ABCD$ 為平行四邊形，且 $AB=7$，$\angle A=64^\circ$。求 $CD$、$m\angle C$ 與 $m\angle B$。
+
+= The diagonals of parallelogram $PQRS$ intersect at $T$. $PT=3x-1$ and $TR=x+7$. Determine $x$ and $PR$. (Not to scale.)
+平行四邊形 $PQRS$ 的對角線交於 $T$。$PT=3x-1$，$TR=x+7$。求 $x$ 與 $PR$。（未依比例繪製。）
+
+= Determine whether each quadrilateral must be a parallelogram. Justify.
+判斷每個四邊形是否一定是平行四邊形，並說明理由。
+
+= Both pairs of opposite sides are congruent.
+兩組對邊都全等。
+
+= One pair of sides is parallel and the other pair is congruent.
+一組對邊平行，另一組對邊全等。
+
+= The vertices are $A(-1,0)$, $B(4,1)$, $C(5,5)$, and $D(0,4)$. Show that $ABCD$ is a parallelogram.
+頂點為 $A(-1,0)$、$B(4,1)$、$C(5,5)$、$D(0,4)$。說明 $ABCD$ 為平行四邊形。
+
+= $ABCD$ is a parallelogram. Points $E$ and $F$ are on diagonal $\overline{AC}$ with $\overline{AE}\cong\overline{CF}$. Complete the proof that $\overline{BE}\cong\overline{DF}$.
+$ABCD$ 為平行四邊形。點 $E$、$F$ 在對角線 $\overline{AC}$ 上，且 $\overline{AE}\cong\overline{CF}$。完成 $\overline{BE}\cong\overline{DF}$ 的證明。
+
+= 1. $ABCD$ is a parallelogram; $\overline{AE}\cong\overline{CF}$
+1. $ABCD$ 為平行四邊形；$\overline{AE}\cong\overline{CF}$
+
+= Definition of parallelogram
+平行四邊形的定義
+
+= Alternate Interior Angles Theorem
+內錯角定理
+
+= In parallelogram $KLMN$, $m\angle K=(5y-15)^\circ$, $m\angle M=(3y+25)^\circ$, $KL=2z+3$, and $MN=4z-9$.
+在平行四邊形 $KLMN$ 中，$m\angle K=(5y-15)^\circ$，$m\angle M=(3y+25)^\circ$，$KL=2z+3$，$MN=4z-9$。
+
+= Determine $y$ and $z$. Show work.
+求 $y$ 與 $z$。寫出計算過程。
+
+= Determine $m\angle L$.
+求 $m\angle L$。
+
+= The perimeter is $50$. Determine $LM$.
+周長為 $50$。求 $LM$。
+
+= $ABCD$ is a rectangle with $AB=8$ and $BC=6$. The diagonals intersect at $E$. Determine $AC$ and $BE$.
+$ABCD$ 為長方形，且 $AB=8$，$BC=6$。對角線交於 $E$。求 $AC$ 與 $BE$。
+
+= $PQRS$ is a rhombus and $m\angle PQR=70^\circ$. The diagonals intersect at $T$. Determine $m\angle PQT$, $m\angle PTQ$, and $m\angle QPT$.
+$PQRS$ 為菱形，且 $m\angle PQR=70^\circ$。對角線交於 $T$。求 $m\angle PQT$、$m\angle PTQ$ 與 $m\angle QPT$。
+
+= A parallelogram has one right angle. Explain why all four of its angles are right angles, and name the figure.
+一個平行四邊形有一個直角。請說明為什麼它的四個角都是直角，並寫出此圖形的名稱。
+
+= Determine the most specific name for parallelogram $ABCD$ with $A(0,0)$, $B(3,4)$, $C(8,4)$, $D(5,0)$. Justify.
+求頂點為 $A(0,0)$、$B(3,4)$、$C(8,4)$、$D(5,0)$ 的平行四邊形 $ABCD$ 最精確的名稱。說明理由。
+
+= $ABCD$ is a rectangle and $M$ is the midpoint of $\overline{AB}$. Complete the proof that $\overline{MD}\cong\overline{MC}$.
+$ABCD$ 為長方形，$M$ 為 $\overline{AB}$ 的中點。完成 $\overline{MD}\cong\overline{MC}$ 的證明。
+
+= 1. $ABCD$ is a rectangle; $M$ is the midpoint of $\overline{AB}$
+1. $ABCD$ 為長方形；$M$ 為 $\overline{AB}$ 的中點
+
+= 4. $\angle A$ and $\angle B$ are right angles, so $\angle A\cong\angle B$
+4. $\angle A$ 與 $\angle B$ 為直角，故 $\angle A\cong\angle B$
+
+= A frame maker builds a four-sided frame with sides $30$ cm, $40$ cm, $30$ cm, $40$ cm.
+框架師傅做一個四邊形框架，四邊長分別為 $30$ cm、$40$ cm、$30$ cm、$40$ cm。
+
+= Explain why the frame must be a parallelogram.
+說明為什麼此框架一定是平行四邊形。
+
+= The diagonals measure $50$ cm each. Determine whether the frame is a rectangle. Justify.
+兩條對角線各長 $50$ cm。判斷此框架是否為長方形。說明理由。
+
+= If the frame is pushed out of shape so that one diagonal is $52$ cm, explain whether it is still a rectangle.
+若框架被壓歪，使其中一條對角線變為 $52$ cm，說明它是否仍是長方形。
+
+= A trapezoid has bases $9$ and $17$. Determine the length of its midsegment.
+梯形的兩底分別為 $9$ 與 $17$。求其中線的長度。
+
+= $ABCD$ is an isosceles trapezoid with $\overline{AB}\parallel\overline{CD}$ and $m\angle A=72^\circ$. Determine the other three angle measures.
+$ABCD$ 為等腰梯形，$\overline{AB}\parallel\overline{CD}$，且 $m\angle A=72^\circ$。求其餘三個角的度數。
+
+= In kite $WXYZ$, the diagonals meet at $O$, $WO=5$, $XO=12$, and $\overline{XZ}$ is bisected by $\overline{WY}$. $YO=9$. Determine $WX$ and $XY$.
+鳶形 $WXYZ$ 中，對角線交於 $O$，$WO=5$，$XO=12$，且 $\overline{WY}$ 平分 $\overline{XZ}$。$YO=9$。求 $WX$ 與 $XY$。
+
+= $\triangle ABC$ has vertices $A(1,2)$, $B(3,2)$, $C(1,5)$. It is dilated by a factor of $3$ about the origin, then reflected over the $y$-axis.
+$\triangle ABC$ 的頂點為 $A(1,2)$、$B(3,2)$、$C(1,5)$。先以原點為中心放大 $3$ 倍，再對 $y$ 軸鏡射。
+
+= Give the image of $C$.
+求 $C$ 的像點。
+
+= Explain whether the image is similar to $\triangle ABC$.
+說明此像與 $\triangle ABC$ 是否相似。
+
+= Rectangle $A$ is $4$ by $6$. Rectangle $B$ is $10$ by $15$. Rectangle $C$ is $10$ by $16$.
+長方形 $A$ 為 $4$ 乘 $6$。長方形 $B$ 為 $10$ 乘 $15$。長方形 $C$ 為 $10$ 乘 $16$。
+
+= Determine whether $A$ is similar to $B$. Justify.
+判斷 $A$ 與 $B$ 是否相似。說明理由。
+
+= Determine whether $A$ is similar to $C$. Justify.
+判斷 $A$ 與 $C$ 是否相似。說明理由。
+
+= Determine the ratio of the areas of $B$ and $A$.
+求 $B$ 與 $A$ 的面積比。
+
+= The vertices of a quadrilateral are $J(0,0)$, $K(8,0)$, $L(6,4)$, $M(2,4)$.
+四邊形的頂點為 $J(0,0)$、$K(8,0)$、$L(6,4)$、$M(2,4)$。
+
+= Show that $JKLM$ is a trapezoid.
+說明 $JKLM$ 為梯形。
+
+= Determine whether it is isosceles.
+判斷它是否為等腰梯形。
+
+= Determine the length of the midsegment.
+求中線的長度。
+
+= In $\triangle ABC$ and $\triangle DEF$, $m\angle A=m\angle D=47^\circ$, $m\angle B=68^\circ$, and $m\angle F=65^\circ$. Determine whether the triangles are similar. Explain.
+在 $\triangle ABC$ 與 $\triangle DEF$ 中，$m\angle A=m\angle D=47^\circ$，$m\angle B=68^\circ$，$m\angle F=65^\circ$。判斷兩個三角形是否相似。說明理由。
+
+= In the figure, $\overline{DE}\parallel\overline{BC}$, $AD=8$, $DB=4$, and $AE=10$. Determine $EC$. (Not to scale.)
+圖中 $\overline{DE}\parallel\overline{BC}$，$AD=8$，$DB=4$，$AE=10$。求 $EC$。（未依比例繪製。）
+
+= A $2$ m post casts a $3$ m shadow. At the same time, a tower casts a $27$ m shadow. Determine the height of the tower.
+一根 $2$ m 的柱子投下 $3$ m 的影子。同一時間，一座塔投下 $27$ m 的影子。求塔的高度。
+
+= The altitude to the hypotenuse divides it into segments of length $3$ and $12$. Determine the length of the altitude.
+斜邊上的高把斜邊分成長度為 $3$ 與 $12$ 的兩段。求此高的長度。
+
+= In $\triangle PQR$, $S$ is on $\overline{PQ}$ and $T$ is on $\overline{PR}$ with $\overline{ST}\parallel\overline{QR}$. Complete the proof that $\triangle PST\sim\triangle PQR$.
+在 $\triangle PQR$ 中，$S$ 在 $\overline{PQ}$ 上，$T$ 在 $\overline{PR}$ 上，且 $\overline{ST}\parallel\overline{QR}$。完成 $\triangle PST\sim\triangle PQR$ 的證明。
+
+= Reflexive Property of Congruence
+全等的反身性質
+
+= In right $\triangle ABC$ with right angle $C$, $\overline{CD}$ is the altitude to $\overline{AB}$. $AD=9$ and $DB=16$.
+直角 $\triangle ABC$ 中，直角在 $C$，$\overline{CD}$ 為斜邊 $\overline{AB}$ 上的高。$AD=9$，$DB=16$。
+
+= Name the three similar triangles.
+寫出三個相似的三角形。
+
+= Determine $CD$, $AC$, and $BC$. Show work.
+求 $CD$、$AC$ 與 $BC$。寫出計算過程。
+
+= Check your answer with the area of $\triangle ABC$ found two ways.
+用兩種方法求出 $\triangle ABC$ 的面積，檢查你的答案。
+
+= $ABCD$ is a parallelogram with $m\angle B=125^\circ$. Determine $m\angle A$ and $m\angle D$. (Not to scale.)
+$ABCD$ 為平行四邊形，且 $m\angle B=125^\circ$。求 $m\angle A$ 與 $m\angle D$。（未依比例繪製。）
+
+= A rectangle has diagonals $4x+2$ and $6x-8$. Determine $x$.
+長方形的兩條對角線長分別為 $4x+2$ 與 $6x-8$。求 $x$。
+
+= A rhombus has diagonals $14$ and $48$. Determine its perimeter.
+菱形的對角線長分別為 $14$ 與 $48$。求它的周長。
+
+= A trapezoid has midsegment $15$ and one base $11$. Determine the other base.
+梯形的中線長為 $15$，其中一底為 $11$。求另一底。
+
+= $\triangle JKL\sim\triangle MNP$ with $JK=8$, $MN=12$, and $KL=10$. Determine $NP$.
+$\triangle JKL\sim\triangle MNP$，且 $JK=8$，$MN=12$，$KL=10$。求 $NP$。
+
+= The altitude to the hypotenuse divides it into segments $5$ and $20$. Determine the altitude and the shorter leg.
+斜邊上的高把斜邊分成 $5$ 與 $20$ 兩段。求此高與較短的股。
+
+= Given: $ABCD$ is a parallelogram and its diagonals intersect at $E$, with $\overline{AC}\perp\overline{BD}$. Write a two-column proof that $\overline{AB}\cong\overline{AD}$.
+已知：$ABCD$ 為平行四邊形，對角線交於 $E$，且 $\overline{AC}\perp\overline{BD}$。寫出兩欄式證明 $\overline{AB}\cong\overline{AD}$。
+
+= Determine whether the quadrilateral with vertices $(0,0)$, $(4,2)$, $(3,4)$, $(-1,2)$ is a rectangle. Justify with slopes.
+判斷頂點為 $(0,0)$、$(4,2)$、$(3,4)$、$(-1,2)$ 的四邊形是否為長方形。請用斜率說明理由。
+
+= A kite has side lengths $7$ and $12$. Determine its perimeter.
+鳶形的兩組鄰邊長分別為 $7$ 與 $12$。求它的周長。
+
+= Two similar triangles have scale factor $3:5$. Determine the ratio of their areas.
+兩個相似三角形的相似比為 $3:5$。求它們面積的比。
+
+= Look at the diagonals of convex polygons.
+觀察凸多邊形的對角線。
+
+= Number of sides $n$
+邊數 $n$
+
+= Number of diagonals
+對角線條數
+
+= Describe the pattern in the differences.
+說明差的規律。
+
+= Write a general rule for the number of diagonals $d$ of an $n$-gon.
+寫出 $n$ 邊形的對角線條數 $d$ 的一般規則。
+
+= Verify your rule for $n=8$ and justify why it works.
+以 $n=8$ 驗證你的規則，並說明為什麼它成立。
+
+= A square has side $8$. Connecting the midpoints of its sides forms a new square. The process is repeated.
+正方形的邊長為 $8$。連接各邊中點形成一個新的正方形。重複此過程。
+
+= Make a table of the area for steps $0,1,2,3$, where step $0$ is the original square.
+列出表格，記錄步驟 $0,1,2,3$ 的面積，其中步驟 $0$ 為原正方形。
+
+= Write a rule for the area $A_n$ at step $n$.
+寫出第 $n$ 步面積 $A_n$ 的規則。
+
+= Determine the first step with area less than $1$.
+求第一個面積小於 $1$ 的步驟。
+
+= Justify why each step halves the area.
+說明為什麼每一步面積都會變為前一步的一半。
+
+= In right $\triangle ABC$ with $\angle C=90^\circ$, $AC=12$, $BC=5$, and $AB=13$. Write $\sin A$, $\cos A$, and $\tan A$ as fractions.
+直角 $\triangle ABC$ 中 $\angle C=90^\circ$，$AC=12$，$BC=5$，$AB=13$。請以分數寫出 $\sin A$、$\cos A$ 與 $\tan A$。
+
+= Solve for $x$ to the nearest tenth. The triangle has a $38^\circ$ angle, the leg adjacent to it is $15$, and the opposite leg is $x$. (Not to scale.)
+解出 $x$，精確到小數點後一位。三角形有一個 $38^\circ$ 的角，與它相鄰的股長為 $15$，對邊為 $x$。（未依比例繪製。）
+
+= Determine $m\angle P$ to the nearest degree if the side opposite $\angle P$ is $7$ and the hypotenuse is $20$. Show work.
+若 $\angle P$ 的對邊為 $7$，斜邊為 $20$，求 $m\angle P$（精確到整數度）。寫出計算過程。
+
+= Explain why $\sin25^\circ=\cos65^\circ$ using a right triangle.
+利用直角三角形說明為什麼 $\sin25^\circ=\cos65^\circ$。
+
+= A $20$ ft ladder leans against a wall and makes a $72^\circ$ angle with level ground.
+一把 $20$ ft 長的梯子靠在牆上，與水平地面成 $72^\circ$ 的角。
+
+= Determine how high up the wall the ladder reaches, to the nearest tenth.
+求梯子碰到牆的高度，精確到小數點後一位。
+
+= Determine the distance from the wall to the foot of the ladder.
+求牆到梯子底端的距離。
+
+= Check your answers with the Pythagorean Theorem.
+用畢氏定理檢查你的答案。
+
+= A ramp must rise $3$ ft. The building code allows an angle of at most $4.8^\circ$ with the ground.
+一座斜坡必須上升 $3$ ft。建築法規規定斜坡與地面的夾角至多為 $4.8^\circ$。
+
+= Determine the shortest horizontal length that meets the code, in whole feet.
+求符合法規的最短水平長度，以整數英尺表示。
+
+= For that horizontal length, determine the length of the ramp surface to the nearest tenth.
+對該水平長度，求斜坡面的長度，精確到小數點後一位。
+
+= A builder uses a horizontal length of $30$ ft. Determine whether it meets the code. Justify.
+某建築商使用 $30$ ft 的水平長度。判斷是否符合法規。說明理由。
+
+= A square has side length $9$. Determine the length of its diagonal. Give an exact answer.
+正方形的邊長為 $9$。求它的對角線長。請給出精確答案。
+
+= In a $30^\circ$-$60^\circ$-$90^\circ$ triangle, the side opposite $60^\circ$ is $12$. Determine the exact lengths of the other two sides.
+在 $30^\circ$-$60^\circ$-$90^\circ$ 三角形中，$60^\circ$ 的對邊為 $12$。求另外兩邊的精確長度。
+
+= An equilateral triangle has side length $10$. Determine its exact area.
+正三角形的邊長為 $10$。求它的精確面積。
+
+= From the top of a $45$ m lighthouse, the angle of depression to a boat is $18^\circ$. Determine the horizontal distance to the boat, to the nearest meter.
+從 $45$ m 高的燈塔頂端看一艘船，俯角為 $18^\circ$。求到船的水平距離，精確到整數公尺。
+
+= A kite string is $60$ m long and makes a $48^\circ$ angle with the ground. The holder's hand is $1.2$ m above the ground.
+一條風箏線長 $60$ m，與地面成 $48^\circ$ 的角。放風箏者的手高於地面 $1.2$ m。
+
+= Sketch the situation and label the known values.
+畫出情境草圖，並標示已知值。
+
+= Determine the height of the kite, to the nearest tenth.
+求風箏的高度，精確到小數點後一位。
+
+= State one assumption in your model.
+寫出你的模型中的一個假設。
+
+= Two buildings are $30$ m apart. From the roof of the shorter building, $20$ m tall, the angle of elevation to the top of the taller building is $40^\circ$.
+兩棟建築相距 $30$ m。從高 $20$ m 的較矮建築屋頂，看較高建築的頂端，仰角為 $40^\circ$。
+
+= Determine the height of the taller building, to the nearest tenth.
+求較高建築的高度，精確到小數點後一位。
+
+= Determine the straight-line distance between the two roofs.
+求兩個屋頂之間的直線距離。
+
+= Determine the angle of depression from the taller roof to the shorter roof.
+求從較高屋頂看較矮屋頂的俯角。
+
+= In $\triangle ABC$, $m\angle A=35^\circ$, $m\angle B=80^\circ$, and $a=10$. Determine $b$ to the nearest tenth.
+$\triangle ABC$ 中，$m\angle A=35^\circ$，$m\angle B=80^\circ$，$a=10$。求 $b$，精確到小數點後一位。
+
+= Determine the third side to the nearest tenth: two sides are $7$ and $10$ and the included angle is $50^\circ$.
+兩邊長分別為 $7$ 與 $10$，夾角為 $50^\circ$。求第三邊，精確到小數點後一位。
+
+= A triangle has sides $8$, $13$, and $15$. Determine the measure of the angle opposite the side of length $13$.
+三角形的三邊為 $8$、$13$、$15$。求長為 $13$ 的邊所對的角的度數。
+
+= Determine the area of a triangle with sides $8$ and $11$ and an included angle of $30^\circ$.
+三角形的兩邊為 $8$ 與 $11$，夾角為 $30^\circ$。求此三角形的面積。
+
+= In $\triangle PQR$, $m\angle P=30^\circ$, $p=6$, and $q=10$.
+$\triangle PQR$ 中，$m\angle P=30^\circ$，$p=6$，$q=10$。
+
+= Determine both possible measures of $\angle Q$, to the nearest tenth.
+求 $\angle Q$ 的兩個可能度數，精確到小數點後一位。
+
+= Explain why both give a triangle.
+說明為什麼兩個解都能構成三角形。
+
+= Determine the two possible lengths of side $r$, to the nearest tenth.
+求邊 $r$ 的兩個可能長度，精確到小數點後一位。
+
+= Two hikers leave the same point. One walks $5$ km and the other walks $8$ km. Their paths form a $120^\circ$ angle.
+兩位健行者從同一點出發。一人走 $5$ km，另一人走 $8$ km。兩人的路徑形成 $120^\circ$ 的角。
+
+= Determine the distance between them, to the nearest tenth.
+求兩人之間的距離，精確到小數點後一位。
+
+= Determine the area enclosed by the two paths and the line joining them.
+求兩條路徑與連接兩人的直線所圍成的面積。
+
+= Determine the angle at the hiker who walked $8$ km, between that path and the joining line.
+求走了 $8$ km 那位健行者所在的角，即該路徑與連線之間的角。
+
+= A right triangle has legs $9$ and $40$. Determine the tangent of the smaller acute angle.
+直角三角形的兩股為 $9$ 與 $40$。求較小銳角的正切值。
+
+= Determine $\cos28^\circ$ to three decimals and name a sine with the same value.
+求 $\cos28^\circ$，精確到小數點後三位，並寫出一個與其值相同的正弦。
+
+= A $45^\circ$-$45^\circ$-$90^\circ$ triangle has hypotenuse $14$. Determine the exact length of a leg.
+$45^\circ$-$45^\circ$-$90^\circ$ 三角形的斜邊為 $14$。求一股的精確長度。
+
+= The legs of a right triangle are $11$ and $6$. Determine both acute angles to the nearest degree.
+直角三角形的兩股為 $11$ 與 $6$。求兩個銳角，精確到整數度。
+
+= In $\triangle ABC$, $m\angle A=50^\circ$, $m\angle C=70^\circ$, and $c=12$. Determine $a$ to the nearest tenth.
+$\triangle ABC$ 中，$m\angle A=50^\circ$，$m\angle C=70^\circ$，$c=12$。求 $a$，精確到小數點後一位。
+
+= A triangle has sides $4$, $6$, and $8$. Determine its largest angle to the nearest degree.
+三角形的三邊為 $4$、$6$、$8$。求其最大角，精確到整數度。
+
+= A triangle has sides $9$ and $14$ with an included angle of $110^\circ$. Determine its area to the nearest tenth.
+三角形的兩邊為 $9$ 與 $14$，夾角為 $110^\circ$。求其面積，精確到小數點後一位。
+
+= State whether you would use the Law of Sines or the Law of Cosines first, and why: (i) SAS, (ii) AAS.
+請說明先用正弦定理還是餘弦定理，並說明理由：(i) SAS，(ii) AAS。
+
+= A drone hovers $80$ m above level ground. The angle of depression to its pilot is $25^\circ$.
+無人機懸停在水平地面上方 $80$ m 處。它對飛手的俯角為 $25^\circ$。
+
+= Determine the horizontal distance to the pilot, to the nearest meter.
+求到飛手的水平距離，精確到整數公尺。
+
+= The drone's signal reaches $200$ m in a straight line. Determine whether it stays connected.
+無人機的訊號沿直線最遠可傳到 $200$ m。判斷它是否仍保持連線。
+
+= A surveyor wants the width of a lake $\overline{AB}$. From point $C$, $CA=250$ m, $CB=310$ m, and $m\angle ACB=72^\circ$.
+測量員想求湖的寬度 $\overline{AB}$。從點 $C$ 量得 $CA=250$ m，$CB=310$ m，$m\angle ACB=72^\circ$。
+
+= Determine $AB$ to the nearest meter.
+求 $AB$，精確到整數公尺。
+
+= Explain whether the answer is reasonable.
+說明此答案是否合理。
+
+= Two fire towers $P$ and $Q$ are $12$ km apart. A fire $F$ is seen with $m\angle FPQ=54^\circ$ and $m\angle FQP=67^\circ$.
+兩座消防塔 $P$ 與 $Q$ 相距 $12$ km。看到火源 $F$，其中 $m\angle FPQ=54^\circ$，$m\angle FQP=67^\circ$。
+
+= Determine the distance from each tower to the fire, to the nearest tenth.
+求每座塔到火源的距離，精確到小數點後一位。
+
+= Recommend which tower should send help.
+建議應由哪一座塔派出救援。
+
+= A roof is $24$ ft wide and symmetric. Each side rises at $32^\circ$ from the horizontal.
+一個屋頂寬 $24$ ft，且左右對稱。每一邊從水平面以 $32^\circ$ 的角上升。
+
+= Determine the height of the peak above the base of the roof, to the nearest tenth.
+求屋脊高於屋頂底部的高度，精確到小數點後一位。
+
+= Determine the length of each sloping side.
+求每一條斜邊的長度。
+
+= The roof is $40$ ft long. A bundle of shingles covers $33$ ft$^2$. Determine how many bundles to buy.
+屋頂長 $40$ ft。一捆瓦片可以鋪 $33$ ft$^2$。求需要買幾捆。
+
+= In circle $O$, $m\angle AOB=96^\circ$. Point $C$ is on the major arc. Determine $m\overset{\frown}{AB}$ and $m\angle ACB$.
+圓 $O$ 中，$m\angle AOB=96^\circ$。點 $C$ 在優弧上。求 $m\overset{\frown}{AB}$ 與 $m\angle ACB$。
+
+= $\overline{AB}$ is a diameter and $m\angle CAB=34^\circ$. Determine $m\angle ACB$ and $m\angle ABC$. Justify.
+$\overline{AB}$ 為直徑，且 $m\angle CAB=34^\circ$。求 $m\angle ACB$ 與 $m\angle ABC$。說明理由。
+
+= An inscribed angle measures $(2x+5)^\circ$ and intercepts an arc of $(5x-4)^\circ$. Determine $x$ and the angle.
+一個圓周角的度數為 $(2x+5)^\circ$，它所對的弧為 $(5x-4)^\circ$。求 $x$ 與此角的度數。
+
+= Points $A$, $B$, $C$, $D$ are on a circle, with $C$ and $D$ on the same side of chord $\overline{AB}$. $m\angle ACB=41^\circ$. Determine $m\angle ADB$ and explain.
+$A$、$B$、$C$、$D$ 在圓上，且 $C$ 與 $D$ 在弦 $\overline{AB}$ 的同一側。$m\angle ACB=41^\circ$。求 $m\angle ADB$，並說明理由。
+
+= Points $A$, $B$, $C$ divide a circle into arcs with $m\overset{\frown}{AB}:m\overset{\frown}{BC}:m\overset{\frown}{CA}=2:3:4$.
+$A$、$B$、$C$ 把圓分成數段弧，其度數比為 $m\overset{\frown}{AB}:m\overset{\frown}{BC}:m\overset{\frown}{CA}=2:3:4$。
+
+= Determine the three arc measures.
+求三段弧的度數。
+
+= Determine the three angles of $\triangle ABC$.
+求 $\triangle ABC$ 的三個內角。
+
+= Determine the central angle that intercepts the largest arc.
+求所對最大弧的圓心角。
+
+= $\overline{AB}$ is a diameter of a circle with radius $13$. $C$ is on the circle and $AC=10$.
+$\overline{AB}$ 是半徑為 $13$ 的圓的直徑。$C$ 在圓上，且 $AC=10$。
+
+= Explain why $\triangle ABC$ is a right triangle.
+說明為什麼 $\triangle ABC$ 是直角三角形。
+
+= Determine $BC$.
+求 $BC$。
+
+= Determine the area of $\triangle ABC$ and the length of the altitude to $\overline{AB}$.
+求 $\triangle ABC$ 的面積，以及 $\overline{AB}$ 上的高的長度。
+
+= $ABCD$ is inscribed in a circle with $m\angle A=78^\circ$ and $m\angle B=104^\circ$. Determine $m\angle C$ and $m\angle D$. (Not to scale.)
+$ABCD$ 內接於圓，$m\angle A=78^\circ$，$m\angle B=104^\circ$。求 $m\angle C$ 與 $m\angle D$。（未依比例繪製。）
+
+= $\overline{PA}$ and $\overline{PB}$ are tangents. $PA=4x-3$ and $PB=2x+9$. Determine $PA$.
+$\overline{PA}$ 與 $\overline{PB}$ 為切線。$PA=4x-3$，$PB=2x+9$。求 $PA$。
+
+= A tangent touches a circle of radius $8$ at $T$. Point $P$ on the tangent has $PT=15$. Determine the distance from $P$ to the center.
+切線在 $T$ 點與半徑為 $8$ 的圓相切。切線上的點 $P$ 滿足 $PT=15$。求 $P$ 到圓心的距離。
+
+= Two tangents from $P$ touch circle $O$ at $A$ and $B$, and $m\angle APB=52^\circ$. Determine $m\angle AOB$ and $m\angle OAB$.
+從 $P$ 引出的兩條切線分別切圓 $O$ 於 $A$、$B$，且 $m\angle APB=52^\circ$。求 $m\angle AOB$ 與 $m\angle OAB$。
+
+= Complete the proof. Given: $\overline{PA}$ and $\overline{PB}$ are tangent to circle $O$ at $A$ and $B$. Prove: $\overline{PA}\cong\overline{PB}$.
+完成證明。已知：$\overline{PA}$ 與 $\overline{PB}$ 分別在 $A$、$B$ 與圓 $O$ 相切。證明：$\overline{PA}\cong\overline{PB}$。
+
+= 1. $\overline{PA}$, $\overline{PB}$ are tangents
+1. $\overline{PA}$、$\overline{PB}$ 為切線
+
+= 2. $\angle OAP$ and $\angle OBP$ are right angles
+2. $\angle OAP$ 與 $\angle OBP$ 為直角
+
+= $ABCD$ is inscribed in a circle with $m\angle A=(4x+8)^\circ$, $m\angle C=(5x-8)^\circ$, $m\angle B=(3y)^\circ$, and $m\angle D=(2y+10)^\circ$.
+$ABCD$ 內接於圓，且 $m\angle A=(4x+8)^\circ$，$m\angle C=(5x-8)^\circ$，$m\angle B=(3y)^\circ$，$m\angle D=(2y+10)^\circ$。
+
+= Determine $x$ and $y$.
+求 $x$ 與 $y$。
+
+= Determine all four angles.
+求四個角的度數。
+
+= Determine whether $ABCD$ could be a rectangle. Explain.
+判斷 $ABCD$ 是否可能為長方形。說明理由。
+
+= Write the equation of the circle with center $(-4,1)$ and radius $6$.
+寫出圓心為 $(-4,1)$、半徑為 $6$ 的圓的方程式。
+
+= Determine the center and radius of $x^2+y^2+10x-2y+10=0$. Show work.
+求 $x^2+y^2+10x-2y+10=0$ 的圓心與半徑。寫出計算過程。
+
+= Chords $\overline{AB}$ and $\overline{CD}$ intersect at $P$. $AP=6$, $PB=10$, $CP=5$. Determine $PD$. (Not to scale.)
+弦 $\overline{AB}$ 與 $\overline{CD}$ 交於 $P$。$AP=6$，$PB=10$，$CP=5$。求 $PD$。（未依比例繪製。）
+
+= From point $P$, a secant has external segment $4$ and internal segment $12$. A tangent is drawn from $P$. Determine its length.
+從點 $P$ 引出一條割線，圓外部分長為 $4$，圓內部分長為 $12$。另從 $P$ 引一條切線。求切線的長度。
+
+= A cell tower at $(2,-1)$ covers points within $5$ miles.
+位於 $(2,-1)$ 的基地台，涵蓋範圍為 $5$ 英里以內。
+
+= Write the equation of the boundary circle.
+寫出邊界圓的方程式。
+
+= Determine whether a house at $(5,3)$ and a school at $(7,2)$ are inside, on, or outside.
+判斷位於 $(5,3)$ 的房子與位於 $(7,2)$ 的學校，分別在圓內、圓上或圓外。
+
+= Determine the points where the boundary meets the $x$-axis.
+求邊界與 $x$ 軸的交點。
+
+= Two secants are drawn from $P$. One has external segment $PB=6$ and chord $BA=10$. The other has external segment $PD=8$. (Not to scale.)
+從 $P$ 引出兩條割線。其中一條的圓外部分 $PB=6$，弦 $BA=10$；另一條的圓外部分 $PD=8$。（未依比例繪製。）
+
+= Determine the chord length $DC$.
+求弦 $DC$ 的長。
+
+= A tangent from $P$ is drawn. Determine its length.
+從 $P$ 引一條切線。求其長度。
+
+= Explain why $\triangle PAD\sim\triangle PCB$.
+說明為什麼 $\triangle PAD\sim\triangle PCB$。
+
+= Two chords intersect inside a circle. The arcs intercepted by one angle and its vertical angle are $70^\circ$ and $38^\circ$. Determine the angle.
+兩弦在圓內相交。一個角與其對頂角所截的弧分別為 $70^\circ$ 與 $38^\circ$。求此角的度數。
+
+= Two secants from $P$ intercept arcs of $96^\circ$ and $30^\circ$. Determine $m\angle P$. (Not to scale.)
+從 $P$ 引出的兩條割線所截的弧分別為 $96^\circ$ 與 $30^\circ$。求 $m\angle P$。（未依比例繪製。）
+
+= A tangent and a chord meet at a point on the circle and form an angle of $64^\circ$. Determine the measure of the intercepted arc.
+切線與弦在圓上的一點相交，形成 $64^\circ$ 的角。求所截弧的度數。
+
+= Determine the exact circumference and area of a circle with diameter $14$.
+直徑為 $14$ 的圓，求其精確周長與面積。
+
+= Two tangents from $P$ touch a circle at $A$ and $B$. The major arc $AB$ measures $250^\circ$.
+從 $P$ 引出的兩條切線分別切圓於 $A$、$B$。優弧 $AB$ 的度數為 $250^\circ$。
+
+= Determine the minor arc $AB$.
+求劣弧 $AB$。
+
+= Determine $m\angle P$.
+求 $m\angle P$。
+
+= Determine the angle between chord $\overline{AB}$ and tangent $\overline{PA}$.
+求弦 $\overline{AB}$ 與切線 $\overline{PA}$ 的夾角。
+
+= A circular running track has inner radius $30$ m and is $4$ m wide.
+一條圓形跑道的內半徑為 $30$ m，寬 $4$ m。
+
+= Determine the exact difference between the outer and inner circumferences.
+求外圈與內圈周長的精確差。
+
+= Determine the exact area of the track.
+求跑道的精確面積。
+
+= Surfacing costs \$12 per square meter. Estimate the cost to the nearest hundred dollars.
+鋪面每平方公尺需 \$12。請估計費用，精確到百元。
+
+= Convert $135^\circ$ to radians and $\dfrac{2\pi}5$ radians to degrees.
+將 $135^\circ$ 化為弧度，並將 $\dfrac{2\pi}5$ 弧度化為度。
+
+= A circle has radius $9$. Determine the exact length of an arc with central angle $80^\circ$.
+圓的半徑為 $9$。求圓心角為 $80^\circ$ 的弧長精確值。
+
+= Determine the exact area of the sector with radius $10$ and central angle $72^\circ$.
+半徑為 $10$、圓心角為 $72^\circ$ 的扇形，求其精確面積。
+
+= An arc of length $15$ lies on a circle of radius $6$. Determine the central angle in radians.
+一段長為 $15$ 的弧位於半徑為 $6$ 的圓上。求圓心角（弧度）。
+
+= A pizza with a $16$ inch diameter is cut into $8$ equal slices.
+直徑為 $16$ 吋的披薩切成 $8$ 片相等的切片。
+
+= Determine the central angle of a slice in degrees and radians.
+求每一片的圓心角（分別以度與弧度表示）。
+
+= Determine the exact area of one slice.
+求每一片的精確面積。
+
+= Determine the perimeter of one slice, to the nearest tenth.
+求每一片的周長，精確到小數點後一位。
+
+= A circle has radius $12$, and $\overline{OA}$ and $\overline{OB}$ form a $60^\circ$ angle.
+圓的半徑為 $12$，$\overline{OA}$ 與 $\overline{OB}$ 形成 $60^\circ$ 的角。
+
+= Determine the exact area of sector $AOB$.
+求扇形 $AOB$ 的精確面積。
+
+= Determine the exact area of $\triangle AOB$.
+求 $\triangle AOB$ 的精確面積。
+
+= Determine the area of the region between chord $\overline{AB}$ and the arc, to the nearest tenth.
+求弦 $\overline{AB}$ 與弧之間區域的面積，精確到小數點後一位。
+
+= An inscribed angle intercepts an arc of $118^\circ$. Determine the angle.
+圓周角所截的弧為 $118^\circ$。求此角的度數。
+
+= Quadrilateral $ABCD$ is inscribed in a circle and $m\angle B=67^\circ$. Determine $m\angle D$.
+四邊形 $ABCD$ 內接於圓，且 $m\angle B=67^\circ$。求 $m\angle D$。
+
+= A tangent segment from $P$ is $24$ and the radius is $7$. Determine the distance from $P$ to the center.
+從 $P$ 引出的切線段長為 $24$，半徑為 $7$。求 $P$ 到圓心的距離。
+
+= Chords intersect so that one has segments $9$ and $4$ and the other has segments $x$ and $x$. Determine $x$.
+兩弦相交，其中一弦被分成 $9$ 與 $4$ 兩段，另一弦被分成 $x$ 與 $x$ 兩段。求 $x$。
+
+= Determine the center and radius of $(x-3)^2+(y+8)^2=121$.
+求 $(x-3)^2+(y+8)^2=121$ 的圓心與半徑。
+
+= Determine the exact arc length for radius $15$ and central angle $\dfrac{2\pi}3$ radians.
+半徑為 $15$、圓心角為 $\dfrac{2\pi}3$ 弧度，求弧長的精確值。
+
+= A sector with radius $6$ has area $15\pi$. Determine its central angle in degrees.
+半徑為 $6$ 的扇形面積為 $15\pi$。求其圓心角的度數。
+
+= Two secants from an outside point intercept arcs of $140^\circ$ and $52^\circ$. Determine the angle between them.
+從圓外一點引出的兩條割線所截的弧分別為 $140^\circ$ 與 $52^\circ$。求兩條割線的夾角。
+
+= Explain how an angle formed by two lines meeting a circle depends on where the vertex is: inside, on, or outside the circle. Include a formula for each.
+說明由兩線與圓相交所形成的角，如何依頂點位於圓內、圓上或圓外而不同。每種情形都請寫出公式。
+
+= Given: chords $\overline{AB}$ and $\overline{CD}$ intersect at $P$. Write a two-column proof that $AP\cdot PB=CP\cdot PD$. (Draw $\overline{AC}$ and $\overline{BD}$.)
+已知：弦 $\overline{AB}$ 與 $\overline{CD}$ 交於 $P$。寫出兩欄式證明 $AP\cdot PB=CP\cdot PD$。（連接 $\overline{AC}$ 與 $\overline{BD}$。）
+
+= $\overline{AB}$ is a diameter of circle $O$ and $C$ is another point on the circle. Explain, with a diagram and complete sentences, why $m\angle ACB=90^\circ$ using isosceles triangles.
+$\overline{AB}$ 為圓 $O$ 的直徑，$C$ 為圓上另一點。請用圖形與完整句子，利用等腰三角形說明為什麼 $m\angle ACB=90^\circ$。
+
+= A student says the circle $x^2+y^2-8x+6y=0$ has center $(-4,3)$ and radius $0$. Identify the errors and show the correct work.
+有學生說圓 $x^2+y^2-8x+6y=0$ 的圓心為 $(-4,3)$、半徑為 $0$。請指出錯誤，並寫出正確的計算過程。

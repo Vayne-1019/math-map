@@ -1,0 +1,884 @@
+= Write each number as a percent.
+把每個數寫成百分率。
+
+= Write $37.5\%$ as a decimal and as a fraction in simplest form.
+把 $37.5\%$ 寫成小數，並寫成最簡分數。
+
+= Order from least to greatest: $\dfrac{3}{5}$, $0.58$, $59\%$. Show work.
+由小到大排列：$\dfrac{3}{5}$、$0.58$、$59\%$。寫出計算過程。
+
+= Kim answered $17$ of $20$ questions correctly. Leo answered $21$ of $25$ correctly. Determine who has the higher percent. Explain.
+Kim 答對 $20$ 題中的 $17$ 題，Leo 答對 $25$ 題中的 $21$ 題。求誰的百分率較高。說明理由。
+
+= Determine each value.
+求出每個值。
+
+= Determine $64\%$ of $150$. Show work.
+求 $150$ 的 $64\%$。寫出計算過程。
+
+= Determine $130\%$ of $90$. Explain why the answer is greater than $90$.
+求 $90$ 的 $130\%$。說明為什麼答案比 $90$ 大。
+
+= A school has $320$ students. $45\%$ take the bus and the rest do not.
+某校有 $320$ 位學生，其中 $45\%$ 搭公車，其餘的人不搭公車。
+
+= Determine how many students take the bus.
+求搭公車的學生人數。
+
+= Determine how many do not.
+求不搭公車的學生人數。
+
+= Solve each problem.
+解下列各題。
+
+= What is $32\%$ of $75$?
+$75$ 的 $32\%$ 是多少？
+
+= $18$ is what percent of $48$?
+$18$ 是 $48$ 的百分之幾？
+
+= $63$ is $45\%$ of what number?
+$63$ 是某數的 $45\%$，求此數。
+
+= A tank is $60\%$ full and holds $54$ liters of water. Determine how much it holds when full. Show work.
+水箱裝了 $60\%$ 的水，現有水 $54$ 公升。求水箱全滿時可以裝多少公升。寫出計算過程。
+
+= A music club has $28$ members. $7$ of them play the drums. Determine the percent who do **not** play the drums.
+某音樂社有 $28$ 位社員，其中 $7$ 位會打鼓。求不會打鼓的人所佔的百分率。
+
+= A charity has collected \$960, which is $80\%$ of its goal.
+某慈善團體募到 \$960，相當於目標金額的 $80\%$。
+
+= Determine the goal.
+求目標金額。
+
+= Determine how much more money is needed.
+求還需要再募多少錢。
+
+= Fractions, decimals and percents.
+分數、小數與百分率。
+
+= **Write** $\dfrac{7}{8}$ as a decimal and as a percent. **Show work.**
+把 $\dfrac{7}{8}$ 寫成小數與百分率。寫出計算過程。
+
+= **Write** the numbers in order from least to greatest: $0.6$, $\dfrac{5}{8}$, $61\%$. **Show work.**
+由小到大排列：$0.6$、$\dfrac{5}{8}$、$61\%$。寫出計算過程。
+
+= Ana made $18$ of $24$ free throws. Ben made $21$ of $30$. **Determine** who made the greater percent. **Explain.**
+Ana 罰球 $24$ 次投進 $18$ 球，Ben 罰球 $30$ 次投進 $21$ 球。求誰的命中百分率較高。說明理由。
+
+= A survey asked $160$ students how they get to school. $45\%$ of them walk, $\dfrac14$ of them take the bus, and the rest go by car.
+某調查詢問 $160$ 位學生怎麼到學校。其中 $45\%$ 走路，$\dfrac14$ 搭公車，其餘搭汽車。
+
+= **Determine** the number of students who walk. **Show work.**
+求走路的學生人數。寫出計算過程。
+
+= **Determine** the number of students who take the bus.
+求搭公車的學生人數。
+
+= **Determine** the percent of students who go by car. **Show work.**
+求搭汽車的學生所佔的百分率。寫出計算過程。
+
+= **Write** the ratio of students who walk to students who go by car in simplest form.
+寫出走路的學生人數與搭汽車的學生人數之比，並化為最簡形式。
+
+= Percent of a quantity.
+一個量的百分率。
+
+= **Determine** $35\%$ of $220$. **Show work.**
+求 $220$ 的 $35\%$。寫出計算過程。
+
+= **Determine** $6\%$ of $450$. **Show work.**
+求 $450$ 的 $6\%$。寫出計算過程。
+
+= **Determine** $125\%$ of $64$. **Explain** why the answer is greater than $64$.
+求 $64$ 的 $125\%$。說明為什麼答案比 $64$ 大。
+
+= Find the whole.
+求全量。
+
+= $54$ is $45\%$ of what number? **Show work.**
+$54$ 是某數的 $45\%$，求此數。寫出計算過程。
+
+= Mei answered $36$ questions correctly, which is $80\%$ of the questions on a test. **Determine** the number of questions on the test. **Show work.**
+Mei 答對 $36$ 題，相當於考卷題目的 $80\%$。求考卷的題數。寫出計算過程。
+
+= A water tank holds $w$ liters when full. Today it is $45\%$ full. **Write** an equation for the amount of water $p$ in the tank.
+水箱全滿時可裝 $w$ 公升。今天水箱裝了 $45\%$。寫出水箱內水量 $p$ 的方程式。
+
+= Is $p$ proportional to $w$? **Explain.**
+$p$ 是否與 $w$ 成正比？說明理由。
+
+= In Game $1$, a team made $33$ of $60$ shots. In Game $2$, the team made $18$ of $40$ shots.
+第 $1$ 場比賽，球隊投了 $60$ 次，命中 $33$ 次。第 $2$ 場投了 $40$ 次，命中 $18$ 次。
+
+= **Determine** the percent of shots made in Game $1$.
+求第 $1$ 場投籃的命中百分率。
+
+= **Determine** the percent of shots made in Game $2$.
+求第 $2$ 場投籃的命中百分率。
+
+= Lee says the team made $50\%$ of its shots in the two games together. Is Lee correct? **Explain.**
+Lee 說，兩場比賽合計，球隊的命中率是 $50\%$。Lee 說得對嗎？說明理由。
+
+= Review.
+複習。
+
+= A phone with $30\%$ of its battery left can run for $1.5$ more hours. At the same rate, **determine** how long a full battery lasts. **Show work.**
+手機剩下 $30\%$ 的電量時，還能再用 $1.5$ 小時。以相同速率，求電池充滿時可以用多久。寫出計算過程。
+
+= Circle **all** expressions that show $8\%$ of $n$:
+圈出所有表示 $8\%$ 的 $n$ 的式子：
+
+= A class has $12$ girls and $18$ boys. **Determine** the percent of the class who are girls. **Show work.**
+班上有 $12$ 位女生與 $18$ 位男生。求女生佔全班的百分率。寫出計算過程。
+
+= Determine each percent change. State whether it is an increase or a decrease.
+求每題的百分率變化，並說明是增加還是減少。
+
+= from $50$ to $62$
+從 $50$ 變為 $62$
+
+= from $75$ to $60$
+從 $75$ 變為 $60$
+
+= A plant grew from $16$ cm to $22$ cm. Determine the percent increase. Show work.
+一株植物從 $16$ cm 長到 $22$ cm。求增加的百分率。寫出計算過程。
+
+= A $250$-gram bag of nuts may vary in mass by $2\%$. Determine the least and greatest acceptable masses.
+一袋 $250$ 克的堅果，質量可能有 $2\%$ 的誤差。求可接受的最小與最大質量。
+
+= Maya estimated that a trip would take $69$ minutes. It actually took $60$ minutes. Determine the percent error. Show work.
+Maya 估計一趟旅程要 $69$ 分鐘，實際花了 $60$ 分鐘。求誤差的百分率。寫出計算過程。
+
+= A store buys a lamp for \$80 and marks it up $25\%$.
+某商店以 \$80 買進一盞檯燈，並加價 $25\%$。
+
+= Determine the amount of the markup.
+求加價的金額。
+
+= Determine the retail price.
+求定價。
+
+= Write an equation for the retail price $r$ of an item that costs the store $c$ dollars and is marked up $55\%$.
+某商品成本為 $c$ 元，商店加價 $55\%$。寫出定價 $r$ 的方程式。
+
+= A shop buys a game for \$20 and marks it up $75\%$. Later it is on sale for $40\%$ off the retail price.
+某店以 \$20 買進一款遊戲片，加價 $75\%$。之後按定價減價 $40\%$ 出售。
+
+= Determine the sale price.
+求特價。
+
+= Is this the same as marking up the cost by $35\%$? Explain.
+這與把成本加價 $35\%$ 的結果相同嗎？說明理由。
+
+= A bike costs \$136 after a $15\%$ discount. Determine the original price. Show work.
+一輛腳踏車減價 $15\%$ 後售價為 \$136。求原價。寫出計算過程。
+
+= A lunch costs \$30. The sales tax is $8\%$. Determine the tax and the total cost.
+一餐的費用為 \$30，消費稅為 $8\%$。求稅額與總費用。
+
+= A dinner costs \$64.00. A family leaves a $15\%$ tip and pays $5\%$ sales tax. The tip is not taxed.
+一餐的費用為 \$64.00。一家人留下 $15\%$ 的小費，並支付 $5\%$ 的消費稅。小費不計稅。
+
+= Determine the tip.
+求小費。
+
+= Determine the sales tax.
+求消費稅。
+
+= Determine the total cost.
+求總費用。
+
+= A bill is \$50.40 including $12\%$ tax. Determine the price before tax. Show work.
+一張帳單金額為 \$50.40，含 $12\%$ 的稅。求未稅前的價格。寫出計算過程。
+
+= A haircut costs \$25. Zoe pays \$29.50 in total, including a tip and no tax. Determine the tip as a percent of the price.
+理髮費用為 \$25。Zoe 共付 \$29.50，包含小費，不含稅。求小費佔理髮費用的百分率。
+
+= An agent sells a house for \$400,000 and earns a $2.5\%$ commission. Determine the commission.
+仲介以 \$400,000 賣出一棟房子，抽 $2.5\%$ 的佣金。求佣金。
+
+= Ben earns a \$1,900 salary each month, a $3\%$ commission on sales, and \$8 for each repair plan sold. In March the sales were \$24,000 and Ben sold $15$ plans. Determine the income. Show work.
+Ben 每月薪水 \$1,900，另有銷售額 $3\%$ 的佣金，並且每賣出一份維修方案可得 \$8。三月的銷售額為 \$24,000，Ben 賣出 $15$ 份維修方案。求收入。寫出計算過程。
+
+= Use Ben's pay from question $2$ for a month with no repair plans.
+若某月沒有賣出維修方案，請沿用第 $2$ 題 Ben 的薪水計算方式。
+
+= Write an equation for the income $y$ on sales of $s$ dollars.
+寫出銷售額為 $s$ 元時，收入 $y$ 的方程式。
+
+= Is the relationship proportional? Explain.
+此關係是否成正比？說明理由。
+
+= Determine the sales needed for an income of \$2,800.
+求收入要達到 \$2,800 時，需要的銷售額。
+
+= Determine the simple interest on \$700 at $6\%$ per year for $3$ years.
+求 \$700 以每年 $6\%$ 的利率計算 $3$ 年的單利。
+
+= Lin deposits \$1,600 at $5\%$ simple interest per year for $2$ years $6$ months.
+Lin 存入 \$1,600，以每年 $5\%$ 的單利計息，存了 $2$ 年 $6$ 個月。
+
+= Determine the interest. Show work.
+求利息。寫出計算過程。
+
+= Determine the total amount in the account.
+求帳戶中的總金額。
+
+= Omar borrows \$3,000 at $7\%$ simple interest and pays back \$4,260 in total. Determine the number of years. Show work.
+Omar 以 $7\%$ 的單利借款 \$3,000，最後共還 \$4,260。求借款年數。寫出計算過程。
+
+= \$2,500 earns \$300 in simple interest in $4$ years. Determine the annual interest rate.
+\$2,500 存了 $4$ 年，得到 \$300 的單利利息。求年利率。
+
+= Prices and measurements change.
+價格與測量的變化。
+
+= The price of a swim pass rose from \$24.00 to \$27.00. **Determine** the percent increase. **Show work.**
+一張泳池通行證的價格從 \$24.00 漲到 \$27.00。求增加的百分率。寫出計算過程。
+
+= The mass of a crate went down from $75$ kg to $63$ kg. **Determine** the percent decrease. **Show work.**
+一箱的質量從 $75$ kg 降到 $63$ kg。求減少的百分率。寫出計算過程。
+
+= A $40$-pound bag of rice may vary in weight by $1.5\%$. **Determine** the least and greatest acceptable weights. **Show work.**
+一袋 $40$ 磅的米，重量可能有 $1.5\%$ 的誤差。求可接受的最輕與最重重量。寫出計算過程。
+
+= A store buys a backpack for \$30 and marks it up $60\%$.
+某商店以 \$30 買進一個背包，加價 $60\%$。
+
+= **Determine** the amount of the markup.
+求加價的金額。寫出計算過程。
+
+= **Determine** the retail price.
+求定價。寫出計算過程。
+
+= **Write** an equation for the retail price $r$ of an item that costs the store $c$ dollars.
+寫出成本為 $c$ 元的商品，其定價 $r$ 的方程式。
+
+= Later the backpack is on sale for $25\%$ off the retail price. **Determine** the sale price.
+之後背包按定價減價 $25\%$ 出售。求特價。寫出計算過程。
+
+= Is this the same as marking up the cost by $35\%$? **Explain.**
+這與把成本加價 $35\%$ 的結果相同嗎？說明理由。
+
+= A family's lunch costs \$45.00. They leave a $20\%$ tip and pay $6\%$ sales tax. The tip is not taxed.
+某家人的午餐費用為 \$45.00。他們留下 $20\%$ 的小費，並支付 $6\%$ 的消費稅。小費不計稅。
+
+= **Determine** the tip. **Show work.**
+求小費。寫出計算過程。
+
+= **Determine** the sales tax. **Show work.**
+求消費稅。寫出計算過程。
+
+= **Determine** the total cost.
+求總費用。
+
+= Another bill is \$81.90 including $5\%$ sales tax and no tip. **Determine** the price before tax. **Show work.**
+另一張帳單金額為 \$81.90，含 $5\%$ 的消費稅，沒有小費。求未稅前的價格。寫出計算過程。
+
+= Ray sells phones. Each month Ray earns a \$1,600 salary, a $3.5\%$ commission on sales, and \$5 for each phone case sold.
+Ray 賣手機。每月 Ray 有 \$1,600 的薪水、銷售額 $3.5\%$ 的佣金，並且每賣出一個手機殼可得 \$5。
+
+= In May the sales were \$28,000 and Ray sold $40$ cases. **Determine** the income. **Show work.**
+五月的銷售額為 \$28,000，Ray 賣出 $40$ 個手機殼。求收入。寫出計算過程。
+
+= In a month with no cases sold, **write** an equation for the income $y$ on sales of $s$ dollars. Is the relationship proportional? **Explain.**
+在某個沒有賣出手機殼的月份，寫出銷售額為 $s$ 元時，收入 $y$ 的方程式。此關係是否成正比？說明理由。
+
+= Simple interest.
+單利。
+
+= Ella deposits \$3,600 at a simple interest rate of $2.5\%$ per year. **Determine** the interest after $1$ year $9$ months. **Show work.**
+Ella 存入 \$3,600，單利年利率為 $2.5\%$。求 $1$ 年 $9$ 個月後的利息。寫出計算過程。
+
+= **Determine** the total amount in the account then.
+求那時帳戶中的總金額。
+
+= Tom borrows \$5,000 at $6\%$ simple interest and pays back \$6,500 in total. **Determine** the number of years. **Show work.**
+Tom 以 $6\%$ 的單利借款 \$5,000，最後共還 \$6,500。求借款年數。寫出計算過程。
+
+= Ivy estimated there were $42$ books on a shelf. There were actually $50$. **Determine** the percent error. **Show work.**
+Ivy 估計架上有 $42$ 本書，實際上有 $50$ 本。求誤差的百分率。寫出計算過程。
+
+= Circle **all** expressions that show $n$ increased by $9\%$:
+圈出所有表示 $n$ 增加 $9\%$ 的式子：
+
+= A jacket costs \$76.50 after a $15\%$ discount. **Determine** the original price. **Show work.**
+一件夾克減價 $15\%$ 後售價為 \$76.50。求原價。寫出計算過程。
+
+= The number of students in a club rose from $64$ to $80$. **Determine** the percent increase. **Show work.**
+某社團人數從 $64$ 人增加到 $80$ 人。求增加的百分率。寫出計算過程。
+
+= The price of a pair of headphones went down from \$150 to \$111. **Determine** the percent decrease. **Show work.**
+一副耳機的價格從 \$150 降到 \$111。求減少的百分率。寫出計算過程。
+
+= A $16$-foot board may vary in length by $1.5\%$. **Determine** the shortest and longest acceptable lengths. **Show work.**
+一根 $16$ 英尺的木板，長度可能有 $1.5\%$ 的誤差。求最短與最長的可接受長度。寫出計算過程。
+
+= A store buys a helmet for \$50 and marks it up $40\%$.
+某商店以 \$50 買進一個安全帽，加價 $40\%$。
+
+= Later the helmet is on sale for $25\%$ off the retail price. **Determine** the sale price.
+之後安全帽按定價減價 $25\%$ 出售。求特價。
+
+= Is this the same as marking up the cost by $15\%$? **Explain.**
+這與把成本加價 $15\%$ 的結果相同嗎？說明理由。
+
+= A family's dinner costs \$54.00. They leave a $20\%$ tip and pay $5\%$ sales tax. The tip is not taxed.
+某家人的晚餐費用為 \$54.00。他們留下 $20\%$ 的小費，並支付 $5\%$ 的消費稅。小費不計稅。
+
+= Another bill is \$91.80 including $8\%$ sales tax and no tip. **Determine** the price before tax. **Show work.**
+另一張帳單金額為 \$91.80，含 $8\%$ 的消費稅，沒有小費。求未稅前的價格。寫出計算過程。
+
+= Leo sells bicycles. Each month Leo earns a \$2,200 salary, a $2.5\%$ commission on sales, and \$7 for each bicycle delivered.
+Leo 賣腳踏車。每月 Leo 有 \$2,200 的薪水、銷售額 $2.5\%$ 的佣金，並且每送出一輛腳踏車可得 \$7。
+
+= In April the sales were \$36,000 and Leo delivered $30$ bicycles. **Determine** the income. **Show work.**
+四月的銷售額為 \$36,000，Leo 送出 $30$ 輛腳踏車。求收入。寫出計算過程。
+
+= In a month with no deliveries, **write** an equation for the income $y$ on sales of $s$ dollars. Is the relationship proportional? **Explain.**
+在某個沒有送出腳踏車的月份，寫出銷售額為 $s$ 元時，收入 $y$ 的方程式。此關係是否成正比？說明理由。
+
+= Ava deposits \$4,500 at a simple interest rate of $3\%$ per year. **Determine** the interest after $2$ years $6$ months. **Show work.**
+Ava 存入 \$4,500，單利年利率為 $3\%$。求 $2$ 年 $6$ 個月後的利息。寫出計算過程。
+
+= Sam borrows \$8,000 at $4\%$ simple interest and pays back \$9,920 in total. **Determine** the number of years. **Show work.**
+Sam 以 $4\%$ 的單利借款 \$8,000，最後共還 \$9,920。求借款年數。寫出計算過程。
+
+= Nora estimated there were $276$ seats in a theater. There were actually $240$. **Determine** the percent error. **Show work.**
+Nora 估計劇院有 $276$ 個座位，實際上有 $240$ 個。求誤差的百分率。寫出計算過程。
+
+= Circle **all** expressions that show $n$ increased by $7\%$:
+圈出所有表示 $n$ 增加 $7\%$ 的式子：
+
+= A coat costs \$58.50 after a $35\%$ discount. **Determine** the original price. **Show work.**
+一件外套減價 $35\%$ 後售價為 \$58.50。求原價。寫出計算過程。
+
+= Determine the distance between each pair of points. Show work.
+求每一對點之間的距離。寫出計算過程。
+
+= $(-2,4)$ and $(4,4)$
+$(-2,4)$ 與 $(4,4)$
+
+= $(1,3)$ and $(1,-4)$
+$(1,3)$ 與 $(1,-4)$
+
+= $(-7,-5)$ and $(-2,-5)$
+$(-7,-5)$ 與 $(-2,-5)$
+
+= Write the coordinates of the image.
+寫出像的坐標。
+
+= $(5,-3)$ is reflected across the $y$-axis.
+$(5,-3)$ 對 $y$ 軸作鏡射。
+
+= $(-4,6)$ is reflected across the $x$-axis.
+$(-4,6)$ 對 $x$ 軸作鏡射。
+
+= Point $P(-3,5)$ is reflected across the $x$-axis. Determine the distance between $P$ and its image. Explain.
+點 $P(-3,5)$ 對 $x$ 軸作鏡射。求 $P$ 與其像之間的距離。說明理由。
+
+= On a city map, one unit represents $200$ m. The school is at $(-4,3)$ and the library is at $(5,3)$. Determine the actual distance in meters.
+某城市地圖中，一單位代表 $200$ m。學校位於 $(-4,3)$，圖書館位於 $(5,3)$。求實際距離（單位：m）。
+
+= The vertices of a quadrilateral are $(0,0)$, $(6,0)$, $(5,3)$ and $(2,3)$. Determine the lengths of the two horizontal sides. Name the quadrilateral. Explain.
+四邊形的頂點為 $(0,0)$、$(6,0)$、$(5,3)$ 與 $(2,3)$。求兩條水平邊的長。說出此四邊形的名稱，並說明理由。
+
+= Three vertices of a rectangle are $(-5,1)$, $(2,1)$ and $(2,-4)$. Write the coordinates of the fourth vertex.
+長方形的三個頂點為 $(-5,1)$、$(2,1)$ 與 $(2,-4)$。寫出第四個頂點的坐標。
+
+= A square has vertices $(1,2)$ and $(6,2)$ on its bottom side. Write the coordinates of the other two vertices. Explain.
+正方形的底邊上有兩個頂點 $(1,2)$ 與 $(6,2)$。寫出另外兩個頂點的坐標。說明理由。
+
+= A rectangle has vertices $(-4,-3)$, $(2,-3)$, $(2,1)$ and $(-4,1)$. Determine its perimeter and area. Show work.
+長方形的頂點為 $(-4,-3)$、$(2,-3)$、$(2,1)$ 與 $(-4,1)$。求其周長與面積。寫出計算過程。
+
+= The vertices of a figure are $(1,1)$, $(6,1)$, $(6,6)$, $(3,6)$, $(3,4)$ and $(1,4)$.
+某圖形的頂點依序為 $(1,1)$、$(6,1)$、$(6,6)$、$(3,6)$、$(3,4)$ 與 $(1,4)$。
+
+= Determine the perimeter.
+求周長。
+
+= Determine the area. Show work.
+求面積。寫出計算過程。
+
+= A rectangle has two vertices $(-1,2)$ and $(7,2)$. Its perimeter is $26$ units. Determine its area. Show work.
+長方形有兩個頂點 $(-1,2)$ 與 $(7,2)$，周長為 $26$ 單位。求面積。寫出計算過程。
+
+= On a garden plan, one unit represents $2$ m. The vertices of the garden are $(0,0)$, $(6,0)$, $(6,4)$ and $(0,4)$. Determine the actual area.
+花園平面圖中，一單位代表 $2$ m。花園的頂點為 $(0,0)$、$(6,0)$、$(6,4)$ 與 $(0,4)$。求實際面積。
+
+= Use the graph.
+請看圖形。
+
+= **Write** the coordinates of $A$, $B$ and $C$.
+寫出 $A$、$B$ 與 $C$ 的坐標。
+
+= **Determine** the lengths of $AB$ and $BC$. **Show work.**
+求 $AB$ 與 $BC$ 的長。寫出計算過程。
+
+= $ABCD$ is a rectangle. **Write** the coordinates of $D$.
+$ABCD$ 是長方形。寫出 $D$ 的坐標。
+
+= Reflections and distances.
+鏡射與距離。
+
+= $P(-5,3)$ is reflected across the $x$-axis. **Write** the coordinates of the image.
+$P(-5,3)$ 對 $x$ 軸作鏡射。寫出像的坐標。
+
+= **Determine** the distance between $P$ and its image. **Show work.**
+求 $P$ 與其像之間的距離。寫出計算過程。
+
+= $Q(4,-7)$ is reflected across the $y$-axis. **Determine** the distance between $Q$ and its image. **Show work.**
+$Q(4,-7)$ 對 $y$ 軸作鏡射。求 $Q$ 與其像之間的距離。寫出計算過程。
+
+= Mia says the distance between $(-6,2)$ and $(3,2)$ is $3$ units. **Explain** the error and **determine** the correct distance.
+Mia 說 $(-6,2)$ 與 $(3,2)$ 之間的距離是 $3$ 單位。請說明錯誤之處，並求正確的距離。
+
+= A rectangle has vertices $A(-3,2)$, $B(5,2)$, $C(5,-4)$ and $D(-3,-4)$.
+長方形的頂點為 $A(-3,2)$、$B(5,2)$、$C(5,-4)$ 與 $D(-3,-4)$。
+
+= **Determine** the perimeter.
+求周長。
+
+= **Determine** the area.
+求面積。
+
+= On a plan of a field, one unit represents $5$ m. **Determine** the actual area of the field. **Show work.**
+某塊田地的平面圖中，一單位代表 $5$ m。求田地的實際面積。寫出計算過程。
+
+= The vertices of a quadrilateral are $(1,1)$, $(7,1)$, $(5,4)$ and $(2,4)$.
+四邊形的頂點為 $(1,1)$、$(7,1)$、$(5,4)$ 與 $(2,4)$。
+
+= **Draw** the quadrilateral on the grid.
+在方格紙上畫出此四邊形。
+
+= **Name** the quadrilateral. **Explain.**
+說出此四邊形的名稱，並說明理由。
+
+= The vertices of a figure are $(0,0)$, $(9,0)$, $(9,4)$, $(4,4)$, $(4,7)$ and $(0,7)$.
+某圖形的頂點依序為 $(0,0)$、$(9,0)$、$(9,4)$、$(4,4)$、$(4,7)$ 與 $(0,7)$。
+
+= **Determine** the perimeter. **Show work.**
+求周長。寫出計算過程。
+
+= **Determine** the area. **Show work.**
+求面積。寫出計算過程。
+
+= Problem solving.
+應用問題。
+
+= On a park map, one unit represents $10$ m. Ana walks from the gate $(-2,5)$ to the pool $(6,5)$, and then to the cafe $(6,-1)$. **Determine** the distance Ana walks. **Show work.**
+某公園地圖中，一單位代表 $10$ m。Ana 從大門 $(-2,5)$ 走到水池 $(6,5)$，再走到咖啡廳 $(6,-1)$。求 Ana 走的距離。寫出計算過程。
+
+= A rectangle has vertices $(-1,1)$ and $(5,1)$ and an area of $24$ square units. The side between these two points is a full side. **Determine** all possible coordinates of the other two vertices. **Explain.**
+長方形有兩個頂點 $(-1,1)$ 與 $(5,1)$，面積為 $24$ 平方單位。這兩個頂點之間的邊是完整的一邊。求其餘兩個頂點所有可能的坐標。說明理由。
+
+= Determine the area of each figure. Show work.
+求每個圖形的面積。寫出計算過程。
+
+= a parallelogram with a base of $7.5$ m and a height of $4$ m
+底為 $7.5$ m、高為 $4$ m 的平行四邊形
+
+= a trapezoid with bases of $8$ cm and $14$ cm and a height of $6$ cm
+上底為 $8$ cm、下底為 $14$ cm、高為 $6$ cm 的梯形
+
+= a rhombus with a side of $5$ in. and a height of $4$ in.
+邊長為 $5$ in.、高為 $4$ in. 的菱形
+
+= A parallelogram has sides of $12$ cm and $7$ cm. The height to the $12$ cm side is $6$ cm. Determine its area. Which length is not needed? Explain.
+平行四邊形的兩邊長為 $12$ cm 與 $7$ cm，$12$ cm 邊上的高為 $6$ cm。求其面積。哪一個長度用不到？說明理由。
+
+= A trapezoid has an area of $45$ m$^2$. Its bases are $7$ m and $11$ m. Determine its height. Show work.
+梯形的面積為 $45$ m$^2$，上底與下底分別為 $7$ m 與 $11$ m。求其高。寫出計算過程。
+
+= Determine the area of each triangle.
+求每個三角形的面積。
+
+= base $9$ m, height $4$ m
+底 $9$ m、高 $4$ m
+
+= base $6.4$ cm, height $5$ cm
+底 $6.4$ cm、高 $5$ cm
+
+= A triangle has an area of $35$ ft$^2$ and a base of $7$ ft. Determine its height. Show work.
+三角形的面積為 $35$ ft$^2$，底為 $7$ ft。求其高。寫出計算過程。
+
+= The vertices of a triangle are $(-2,1)$, $(4,1)$ and $(1,6)$. Determine its area. Show work.
+三角形的頂點為 $(-2,1)$、$(4,1)$ 與 $(1,6)$。求其面積。寫出計算過程。
+
+= A right triangle has sides of $6$ cm, $8$ cm and $10$ cm.
+直角三角形的三邊長為 $6$ cm、$8$ cm 與 $10$ cm。
+
+= Determine its area.
+求其面積。
+
+= Determine the height to the $10$ cm side. Show work.
+求 $10$ cm 邊上的高。寫出計算過程。
+
+= A $14$ cm by $8$ cm rectangle has a triangle cut from one corner. The triangle has legs of $6$ cm and $4$ cm. Determine the area that is left.
+一個 $14$ cm 乘 $8$ cm 的長方形，從一角剪去一個三角形，該三角形的兩股為 $6$ cm 與 $4$ cm。求剩下的面積。
+
+= An $8$ m by $5$ m rectangle has a right triangle with legs of $4$ m and $5$ m attached to one end. Determine the total area.
+一個 $8$ m 乘 $5$ m 的長方形，在一端接上一個兩股為 $4$ m 與 $5$ m 的直角三角形。求總面積。
+
+= A wall is $6$ m wide and $3$ m high. It has a window that is $2$ m by $1.5$ m. Paint costs \$4 per square meter. Determine the cost to paint the wall. Show work.
+一面牆寬 $6$ m、高 $3$ m，上面有一扇 $2$ m 乘 $1.5$ m 的窗戶。油漆每平方公尺 \$4。求粉刷這面牆的費用。寫出計算過程。
+
+= Find each area. **Show work.**
+求每個面積。寫出計算過程。
+
+= A parallelogram has a base of $6.5$ cm, a height of $4$ cm and a slanted side of $5$ cm.
+平行四邊形的底為 $6.5$ cm、高為 $4$ cm，斜邊為 $5$ cm。
+
+= A trapezoid has bases of $9$ m and $15$ m and a height of $8$ m.
+梯形的上底為 $9$ m、下底為 $15$ m，高為 $8$ m。
+
+= A rhombus has a side of $7$ in. and a height of $6$ in.
+菱形的邊長為 $7$ in.，高為 $6$ in.
+
+= Triangles.
+三角形。
+
+= A triangle has a base of $13$ m and a height of $8$ m. **Determine** its area.
+三角形的底為 $13$ m、高為 $8$ m。求其面積。
+
+= A triangle has an area of $63$ in$^2$ and a base of $14$ in. **Determine** its height. **Show work.**
+三角形的面積為 $63$ in$^2$，底為 $14$ in.。求其高。寫出計算過程。
+
+= A triangle has a base of $8$ cm and a height of $3$ cm. Ben says its area is $24$ cm$^2$. **Explain** the error and **determine** the correct area.
+三角形的底為 $8$ cm、高為 $3$ cm。Ben 說其面積是 $24$ cm$^2$。請說明錯誤之處，並求正確的面積。
+
+= The front wall of a barn is a rectangle $16$ ft wide and $10$ ft high with a triangle on top. The triangle is $6$ ft high. The wall has a door that is $4$ ft wide and $5$ ft high.
+穀倉的正面牆是寬 $16$ ft、高 $10$ ft 的長方形，上方接一個三角形，三角形的高為 $6$ ft。牆上有一扇寬 $4$ ft、高 $5$ ft 的門。
+
+= **Determine** the area of the rectangle.
+求長方形的面積。
+
+= **Determine** the area of the triangle. **Show work.**
+求三角形的面積。寫出計算過程。
+
+= The wall will be painted, but not the door. **Determine** the area to be painted. **Show work.**
+牆面要粉刷，但門不刷。求要粉刷的面積。寫出計算過程。
+
+= One can of paint covers $100$ ft$^2$. **Determine** the number of cans needed. **Explain.**
+一罐油漆可以塗 $100$ ft$^2$。求需要幾罐。說明理由。
+
+= A card is a $15$ cm by $10$ cm rectangle. A right triangle with legs of $6$ cm and $5$ cm is cut from each of two corners.
+一張卡片是 $15$ cm 乘 $10$ cm 的長方形。從兩個角各剪去一個兩股為 $6$ cm 與 $5$ cm 的直角三角形。
+
+= **Determine** the total area of the two triangles. **Show work.**
+求兩個三角形的總面積。寫出計算過程。
+
+= **Determine** the area of the card that is left.
+求卡片剩下的面積。
+
+= **Determine** the percent of the card that was cut off. **Show work.**
+求被剪去部分佔卡片的百分率。寫出計算過程。
+
+= The vertices of a triangle are $A(-2,-1)$, $B(6,-1)$ and $C(1,5)$.
+三角形的頂點為 $A(-2,-1)$、$B(6,-1)$ 與 $C(1,5)$。
+
+= **Determine** the area of triangle $ABC$. **Show work.**
+求三角形 $ABC$ 的面積。寫出計算過程。
+
+= Point $C$ moves to $(4,5)$. Does the area change? **Explain.**
+若點 $C$ 移到 $(4,5)$，面積會改變嗎？說明理由。
+
+= A trapezoid has an area of $60$ cm$^2$ and bases of $7$ cm and $13$ cm. **Determine** its height. **Show work.**
+梯形的面積為 $60$ cm$^2$，上底與下底分別為 $7$ cm 與 $13$ cm。求其高。寫出計算過程。
+
+= Circle **all** expressions for the area of a triangle with base $b$ and height $h$:
+圈出所有表示底為 $b$、高為 $h$ 的三角形面積的式子：
+
+= A parallelogram has an area of $54$ cm$^2$. **Determine** the area of a triangle with the same base and height. **Explain.**
+平行四邊形的面積為 $54$ cm$^2$。求同底同高的三角形面積。說明理由。
+
+= Determine the surface area of each solid. Show work.
+求每個立體的表面積。寫出計算過程。
+
+= a cube with an edge of $5$ cm
+稜長為 $5$ cm 的正方體
+
+= a $7$ m by $5$ m by $2$ m rectangular prism
+$7$ m 乘 $5$ m 乘 $2$ m 的長方體
+
+= An open-top box is $12$ cm long, $9$ cm wide and $4$ cm high. Determine the area of cardboard needed.
+一個無蓋的箱子長 $12$ cm、寬 $9$ cm、高 $4$ cm。求所需紙板的面積。
+
+= The surface area of a cube is $96$ cm$^2$. Determine the length of an edge. Show work.
+正方體的表面積為 $96$ cm$^2$。求其稜長。寫出計算過程。
+
+= Determine the volume of each rectangular prism.
+求每個長方體的體積。
+
+= A prism has a base area of $18.5$ cm$^2$ and a height of $6$ cm. Determine its volume.
+一個角柱的底面積為 $18.5$ cm$^2$，高為 $6$ cm。求其體積。
+
+= A cube has an edge of $\dfrac12$ in. Determine the number of these cubes that fill a $1$ in. by $1$ in. by $1$ in. cube. Explain.
+一個正方體的稜長為 $\dfrac12$ in.。求需要多少個這樣的小正方體，才能填滿一個 $1$ in. 乘 $1$ in. 乘 $1$ in. 的正方體。說明理由。
+
+= $6$ liters of water are poured into a tank with a $25$ cm by $20$ cm base. Determine the depth of the water. Show work.
+將 $6$ 公升的水倒入底面為 $25$ cm 乘 $20$ cm 的水箱。求水的深度。寫出計算過程。
+
+= A pool is $10$ m long and $6$ m wide. Determine the volume of water needed to fill it to a depth of $1.5$ m.
+一座游泳池長 $10$ m、寬 $6$ m。求注到深度 $1.5$ m 所需的水量。
+
+= A stone is placed in a tank with a $40$ cm by $20$ cm base. It is completely under water, and the water rises $3$ cm. Determine the volume of the stone. Explain.
+一顆石頭放入底面為 $40$ cm 乘 $20$ cm 的水箱，完全浸在水中，水面上升 $3$ cm。求石頭的體積。說明理由。
+
+= A step is made of two prisms. One is $8$ dm by $5$ dm by $2$ dm. The other is $4$ dm by $5$ dm by $2$ dm. Determine the total volume.
+一個階梯由兩個角柱組成。一個是 $8$ dm 乘 $5$ dm 乘 $2$ dm，另一個是 $4$ dm 乘 $5$ dm 乘 $2$ dm。求總體積。
+
+= A box is a rectangular prism $9$ in. long, $6$ in. wide and $4$ in. high.
+一個箱子是長 $9$ in.、寬 $6$ in.、高 $4$ in. 的長方體。
+
+= **Sketch** a net of the box and label the lengths.
+畫出箱子的展開圖草圖，並標示各邊長。
+
+= **Determine** the surface area. **Show work.**
+求表面積。寫出計算過程。
+
+= The box has no lid. **Determine** the new surface area.
+箱子沒有蓋子。求新的表面積。
+
+= Volume.
+體積。
+
+= A storage box is $2\dfrac12$ m by $1\dfrac15$ m by $3$ m. **Determine** its volume. **Show work.**
+一個儲物箱長 $2\dfrac12$ m、寬 $1\dfrac15$ m、高 $3$ m。求其體積。寫出計算過程。
+
+= A cube has a surface area of $150$ cm$^2$. **Determine** its volume. **Show work.**
+正方體的表面積為 $150$ cm$^2$。求其體積。寫出計算過程。
+
+= A tank has a $45$ cm by $30$ cm base and a height of $25$ cm. $27$ liters of water are poured into it. ($1$ L $=1000$ cm$^3$)
+一個水箱底面為 $45$ cm 乘 $30$ cm，高為 $25$ cm。倒入 $27$ 公升的水。（$1$ L $=1000$ cm$^3$）
+
+= **Determine** the depth of the water. **Show work.**
+求水的深度。寫出計算過程。
+
+= **Determine** the percent of the tank that is full. **Show work.**
+求水箱已注入水的百分率。寫出計算過程。
+
+= **Determine** how many more liters are needed to fill the tank. **Show work.**
+求還需要再注入幾公升才能注滿水箱。寫出計算過程。
+
+= A company has two box designs. Box P is $10$ cm by $8$ cm by $3$ cm. Box Q is $6$ cm by $5$ cm by $8$ cm.
+某公司有兩種盒子設計。盒子 P 為 $10$ cm 乘 $8$ cm 乘 $3$ cm，盒子 Q 為 $6$ cm 乘 $5$ cm 乘 $8$ cm。
+
+= **Determine** the volume of each box.
+求每個盒子的體積。
+
+= **Determine** the surface area of each box. **Show work.**
+求每個盒子的表面積。寫出計算過程。
+
+= The company wants to use less cardboard. **Determine** which box it should choose. **Explain.**
+公司想要用較少的紙板。求應選哪一個盒子。說明理由。
+
+= A planter is made of two rectangular prisms. One is $8$ dm by $5$ dm by $3$ dm. The other is $4$ dm by $5$ dm by $2$ dm.
+一個花盆由兩個長方體組成。一個是 $8$ dm 乘 $5$ dm 乘 $3$ dm，另一個是 $4$ dm 乘 $5$ dm 乘 $2$ dm。
+
+= **Determine** the total volume. **Show work.**
+求總體積。寫出計算過程。
+
+= Soil costs \$0.50 per cubic decimeter. **Determine** the cost to fill the planter.
+土壤每立方公寸 \$0.50。求裝滿這個花盆的費用。
+
+= A prism has a volume of $1{,}260$ cm$^3$. Its base is $15$ cm by $12$ cm. **Determine** its height. **Show work.**
+一個角柱的體積為 $1{,}260$ cm$^3$，底面為 $15$ cm 乘 $12$ cm。求其高。寫出計算過程。
+
+= Circle **all** units that can be used for area:
+圈出所有可以用來表示面積的單位：
+
+= Each dimension of a $2$ by $3$ by $4$ prism is doubled. Is the volume doubled? **Explain.**
+一個 $2$ 乘 $3$ 乘 $4$ 的角柱，每個邊長都加倍。體積會變成兩倍嗎？說明理由。
+
+= Solve: $x\div(-4)=6$
+解：$x\div(-4)=6$
+
+= You must be at least $12$ years old to join. Write an inequality for the age $a$.
+你必須年滿 $12$ 歲才能參加。寫出年齡 $a$ 的不等式。
+
+= Write an equation for the table.
+寫出此表的方程式。
+
+= A box has $12$ red pens and $20$ blue pens. Write the ratio of red pens to **all** pens in simplest form.
+一個盒子裡有 $12$ 支紅筆與 $20$ 支藍筆。寫出紅筆與全部筆的比，並化為最簡形式。
+
+= $6$ notebooks cost \$15. At the same rate, determine the cost of $10$ notebooks.
+$6$ 本筆記本售價 \$15。以相同單價計算，求 $10$ 本筆記本的價格。
+
+= A car travels $90$ km per hour. Determine how many meters it travels per minute.
+一輛汽車每小時行駛 $90$ km。求它每分鐘行駛多少公尺。
+
+= A line passes through $(0,0)$ and $(4,10)$. Determine $k$ and write an equation.
+一條直線通過 $(0,0)$ 與 $(4,10)$。求 $k$ 並寫出方程式。
+
+= $18$ is $45\%$ of what number?
+$18$ 是某數的 $45\%$，求此數。
+
+= An \$80 jacket is $25\%$ off. Then $5\%$ sales tax is added. Determine the total cost.
+一件 \$80 的夾克減價 $25\%$，再加收 $5\%$ 的消費稅。求總費用。
+
+= Determine the simple interest on \$2,000 at $3\%$ per year for $18$ months.
+求 \$2,000 以每年 $3\%$ 計算 $18$ 個月的單利。
+
+= Solve.
+解下列問題。
+
+= After spending \$18.50, Ivy has \$31.50 left. Write and solve an equation to find how much Ivy had at first.
+Ivy 花了 \$18.50，剩下 \$31.50。寫出並解一個方程式，求 Ivy 原本有多少錢。
+
+= A rider must be taller than $130$ cm. Write an inequality for the height $h$ and graph it. Is $130$ a solution? Explain.
+某遊樂設施要求身高必須高於 $130$ cm。寫出身高 $h$ 的不等式，並畫出其圖形。$130$ 是否為解？說明理由。
+
+= Write an equation for each table.
+寫出每個表的方程式。
+
+= $y$ (table 1)
+$y$（表 1）
+
+= $y$ (table 2)
+$y$（表 2）
+
+= A $20$ cm candle burns $2$ cm every hour. Write an equation for its length $L$ after $t$ hours. Determine the length after $6$ hours.
+一根 $20$ cm 的蠟燭每小時燒掉 $2$ cm。寫出經過 $t$ 小時後，長度 $L$ 的方程式。求 $6$ 小時後的長度。
+
+= Store A sells $6$ pens for \$9.60. Store B sells $10$ pens for \$15.50. Determine which store has the better price. Explain.
+A 商店 $6$ 支筆賣 \$9.60，B 商店 $10$ 支筆賣 \$15.50。求哪一家商店的價格較划算。說明理由。
+
+= Jay walks $\dfrac34$ mile in $\dfrac12$ hour. Determine the speed in miles per hour.
+Jay 以 $\dfrac12$ 小時走了 $\dfrac34$ mile。求其速率（每小時幾英里）。
+
+= The ratio of boys to girls is $4:5$. There are $36$ students. Determine the number of boys and girls.
+男生與女生的比為 $4:5$，共有 $36$ 位學生。求男生與女生各有幾位。
+
+= Convert.
+換算。
+
+= $5$ miles to km ($1$ mile $\approx1.6$ km)
+將 $5$ 英里換算成 km（$1$ 英里 $\approx1.6$ km）
+
+= A bus travels $30$ miles per hour. Determine its speed in km per minute. ($1$ mile $\approx1.6$ km)
+一輛公車每小時行駛 $30$ 英里。求其速率（每分鐘幾公里）。（$1$ 英里 $\approx1.6$ km）
+
+= Determine whether the table represents a proportional relationship. Explain.
+判斷此表是否表示成正比關係。說明理由。
+
+= Distance (km), $x$
+距離（km），$x$
+
+= Cost (\$), $y$
+費用（\$），$y$
+
+= $4$ kg of rice costs \$22. The cost is proportional to the mass.
+$4$ kg 的米售價 \$22。費用與質量成正比。
+
+= Determine the constant of proportionality.
+求比例常數。
+
+= Write an equation.
+寫出方程式。
+
+= Determine the cost of $7$ kg.
+求 $7$ kg 的費用。
+
+= What is $45\%$ of $80$?
+$80$ 的 $45\%$ 是多少？
+
+= $14$ is what percent of $56$?
+$14$ 是 $56$ 的百分之幾？
+
+= $42$ is $35\%$ of what number?
+$42$ 是某數的 $35\%$，求此數。
+
+= Order from least to greatest: $\dfrac38$, $0.36$, $37\%$.
+由小到大排列：$\dfrac38$、$0.36$、$37\%$。
+
+= A price rises from \$72 to \$90. Determine the percent increase.
+價格從 \$72 漲到 \$90。求增加的百分率。
+
+= A bag costs \$54 after a $40\%$ discount. Determine the original price.
+一個包包減價 $40\%$ 後售價為 \$54。求原價。
+
+= Nina earns \$1,500 a month plus a $6\%$ commission.
+Nina 每月薪水 \$1,500，另加 $6\%$ 的佣金。
+
+= The sales were \$20,000. Determine the income.
+銷售額為 \$20,000。求收入。
+
+= Determine the sales needed for an income of \$2,100.
+求收入要達到 \$2,100 時，需要的銷售額。
+
+= Determine the simple interest on \$2,400 at $5\%$ per year for $1$ year $6$ months.
+求 \$2,400 以每年 $5\%$ 計算 $1$ 年 $6$ 個月的單利。
+
+= Solve each equation. **Show work.**
+解下列各方程式。寫出計算過程。
+
+= A player needs at least $45$ points to pass a level.
+玩家至少需要 $45$ 分才能過關。
+
+= **Write** an inequality for the number of points $p$.
+寫出得分 $p$ 的不等式。
+
+= **Graph** the inequality.
+畫出此不等式的圖形。
+
+= Is $45$ a solution? **Explain.**
+$45$ 是不是解？說明理由。
+
+= Renting a boat costs \$25 plus \$15 per hour.
+租一艘船要 \$25，另加每小時 \$15。
+
+= **Identify** the independent variable and the dependent variable.
+指出自變數與應變數。
+
+= **Write** an equation for the total cost $c$ for $h$ hours.
+寫出租 $h$ 小時的總費用 $c$ 的方程式。
+
+= Zoe paid \$100. **Determine** the number of hours. **Show work.**
+Zoe 付了 \$100。求租用的小時數。寫出計算過程。
+
+= Ratios and rates.
+比與比率。
+
+= A music club has $8$ guitar players and $12$ violin players. **Write** the ratio of guitar players to all players in simplest form.
+某音樂社有 $8$ 位吉他手與 $12$ 位小提琴手。寫出吉他手與全部社員的比，並化為最簡形式。
+
+= Juice and water are mixed in the ratio $7:3$ to make $450$ mL. **Determine** the amount of each.
+果汁與水以 $7:3$ 的比混合，得到 $450$ mL。求各自的量。
+
+= Shop A sells $4$ lb of apples for \$7.00. Shop B sells $6$ lb for \$10.20. **Determine** which shop has the better price. **Explain.**
+A 店 $4$ 磅蘋果賣 \$7.00，B 店 $6$ 磅賣 \$10.20。求哪一家店比較划算。說明理由。
+
+= Measurement.
+測量。
+
+= A ribbon is $4.5$ m long. **Determine** how many $30$ cm pieces can be cut from it. **Show work.**
+一條緞帶長 $4.5$ m。求可以剪出幾段 $30$ cm 的緞帶。寫出計算過程。
+
+= A cyclist rides $12$ miles per hour. **Determine** this speed in kilometers per minute. ($1$ mile $\approx1.6$ km) **Show work.**
+一位單車騎士每小時騎 $12$ 英里。求其速率（每分鐘幾公里）。（$1$ 英里 $\approx1.6$ km）寫出計算過程。
+
+= The graph shows the total cost $y$ of $x$ movie tickets for children.
+圖形表示兒童電影票 $x$ 張的總費用 $y$。
+
+= **Determine** whether the relationship is proportional. **Explain.**
+判斷此關係是否成正比。說明理由。
+
+= **Determine** the constant of proportionality. **Show work.**
+求比例常數。寫出計算過程。
+
+= **Write** an equation to represent the relationship.
+寫出表示此關係的方程式。
+
+= **Determine** the cost of $9$ tickets.
+求 $9$ 張票的費用。
+
+= **Explain** why the graph is dashed.
+說明圖形為什麼是虛線。
+
+= Percents. **Show work.**
+百分率。寫出計算過程。

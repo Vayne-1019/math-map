@@ -149,21 +149,52 @@ def inline(s, where):
     return re.sub("\0", lambda _: math_.pop(0), s)
 
 
-def block(lines, where):
+# 題目的中文對照：src/zh/*.txt，兩行一組「= 英文原句」「中文」，用英文原句配對
+MATH = r"(?<!\\)\$.*?(?<!\\)\$"
+ZH, MISSING = {}, {}
+
+
+def load_zh():
+    for f in sorted(glob.glob(f"{SRC}/zh/*.txt")):
+        key = None
+        for l in open(f, encoding="utf-8-sig").read().splitlines():
+            if l.startswith("= "): key = l[2:].strip()
+            elif l.strip() and key: ZH[key] = l.strip(); key = None
+
+
+def facts(s):
+    """式子和數字：中英文要完全一樣（順序可以不同）"""
+    t = re.sub(MATH, " ", s)
+    return sorted(re.findall(MATH, s)), sorted(re.findall(r"\d+(?:[.,:]\d+)*", t))
+
+
+def zh(s, where):
+    s = s.strip(); t = re.sub(MATH, " ", re.sub(r"\$\$.*?\$\$", " ", s))   # 整行算式不用翻
+    if re.search(r"[\u4e00-\u9fff]", t) or not re.search(r"[a-z]{3}", t): return ""
+    if s not in ZH: MISSING.setdefault(s, where); return ""
+    if facts(s) != facts(ZH[s]): err(where, f"中文對照的式子或數字和英文不同：{s[:60]}")
+    return inline(ZH[s], where)
+
+
+def block(lines, where, bi=False):
     """多行題目：%fig、%table 開頭是圖表；(a) 開頭是小題。"""
     out, tbl = [], []
 
+    def wrap(s, tag):
+        z = zh(s, where) if bi else ""
+        return f'<{tag} class="zh">{z}</{tag}>' if z else ""
+
     def flush():
         if tbl:
-            out.append('<div class="tw"><table class="dt">' + "".join("<tr>" + "".join(f"<{'th' if j == 0 else 'td'}>{inline(c.strip(), where)}</{'th' if j == 0 else 'td'}>" for j, c in enumerate(r.split("|"))) + "</tr>" for r in tbl) + "</table></div>"); tbl.clear()
+            out.append('<div class="tw"><table class="dt">' + "".join("<tr>" + "".join(f"<{'th' if j == 0 else 'td'}>{inline(c.strip(), where)}{wrap(c, "span")}</{'th' if j == 0 else 'td'}>" for j, c in enumerate(r.split("|"))) + "</tr>" for r in tbl) + "</table></div>"); tbl.clear()
     for l in lines:
         if l.startswith("%table"): tbl.append(l[6:].strip()); continue
         flush()
         if l.startswith("%fig"): out.append(figure(l[4:].strip(), where))
         elif l.startswith("%line"): out.append('<div class="wl"></div>' * int(l[5:]))   # 書寫橫線
         elif l.startswith("%space"): out.append('<div class="sp"></div>')   # 畫圖用的空白
-        elif m := re.match(r"\(([a-z]+)\)\s*(.*)", l): out.append(f'<p class="sub"><i>({m[1]})</i><span>{inline(m[2], where)}</span></p>')
-        elif l.strip(): out.append(f"<p>{inline(l, where)}</p>")
+        elif m := re.match(r"\(([a-z]+)\)\s*(.*)", l): out.append(f'<p class="sub"><i>({m[1]})</i><span>{inline(m[2], where)}{wrap(m[2], "span")}</span></p>')
+        elif l.strip(): out.append(f"<p>{inline(l, where)}</p>" + wrap(l, "p"))
     flush()
     return "".join(out)
 
@@ -201,7 +232,7 @@ def questions(lines, where):
         if not q["a"]: err(w, "沒有答案")
         if not q["k"]: err(w, "沒有驗算式（真的無法驗算才寫 ~ True）")
         for e in q["k"]: check(e, w)
-        q["q"], q["a"] = block(q["q"], w), block(q["a"], w); del q["k"]
+        q["q"], q["a"] = block(q["q"], w, True), block(q["a"], w); del q["k"]
     return qs
 
 
@@ -282,7 +313,8 @@ def unit(path):
 
 
 def main():
-    only = [a.replace("\\", "/") for a in sys.argv[1:] if a != "--check"]
+    load_zh()
+    only = [a.replace("\\", "/") for a in sys.argv[1:] if not a.startswith("--")]
     if "--check" in sys.argv:
         for p in only: (unit if re.search(r"/U[\d-]+\.txt$", p) else module)(p)
     else:
@@ -299,6 +331,8 @@ def main():
             print(g, len(ms), "章", sum(len(u["quiz"]) for u in us.values()), "份小考", sum(bool(u["test"]) for u in us.values()), "份單元考")
         with open(f"{OUT}/index.js", "w", encoding="utf-8", newline="\n") as fo:
             fo.write("// 建置產物\nwindow.STUDY_INDEX=" + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    if "--missing" in sys.argv: print("\n".join(f"{w}\t{s}" for s, w in MISSING.items())); return
+    if MISSING: err(next(iter(MISSING.values())), f"有 {len(MISSING)} 句題目沒有中文對照（列出：--missing）：{next(iter(MISSING))[:60]}")
     if errors: print("\n".join(errors)); sys.exit(f"{len(errors)} 個問題")
     print("檢查通過")
 

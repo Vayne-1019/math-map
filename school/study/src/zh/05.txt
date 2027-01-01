@@ -1,0 +1,881 @@
+= Determine the joint relative frequency of students with a packed lunch and a bottle.
+求出有帶便當與帶水瓶的學生，其聯合相對次數。
+
+= Determine the marginal relative frequency of students who bought lunch.
+求出有買午餐的學生，其邊際相對次數。
+
+= The table shows $80$ students.
+下表顯示 $80$ 位學生。
+
+= Activity
+活動
+
+= Plays an instrument
+會演奏樂器
+
+= No instrument
+不會演奏樂器
+
+= On a sports team
+是運動隊隊員
+
+= Not on a team
+不是隊員
+
+= Of the students on a sports team, determine the fraction who play an instrument.
+在運動隊的學生中，求會演奏樂器的學生所佔的分數。
+
+= Of the students who play an instrument, determine the fraction who are on a sports team.
+在會演奏樂器的學生中，求是運動隊隊員的學生所佔的分數。
+
+= Explain why the two answers are different.
+說明為什麼這兩個答案不同。
+
+= In a class of $32$ students, $20$ have a library card. Of the $18$ students who walk home, $15$ have a library card.
+某班有 $32$ 位學生，其中 $20$ 位有圖書證。在走路回家的 $18$ 位學生中，有 $15$ 位有圖書證。
+
+= Make a two-way frequency table using "walks home" and "does not walk home".
+用「走路回家」與「不走路回家」製作雙向次數表。
+
+= Determine the percent of students who do not walk home and have no library card.
+求不走路回家且沒有圖書證的學生所佔的百分率。
+
+= A survey asked $200$ people about a favorite kind of movie. There were $80$ teens and $120$ adults. Comedy was chosen by $90$ people, including $52$ teens. Everyone else chose action.
+某次調查詢問 $200$ 人最喜歡的電影類型。其中有 $80$ 位青少年與 $120$ 位成人。選喜劇的有 $90$ 人，其中 $52$ 位是青少年。其他人都選動作片。
+
+= Make a two-way frequency table.
+製作雙向次數表。
+
+= Determine the relative frequency of adults who chose action, out of all people.
+在所有人中，求選動作片的成人所佔的相對次數。
+
+= Determine the conditional relative frequency of choosing comedy among adults. Round to the nearest percent.
+求成人中選喜劇的條件相對次數。四捨五入到整數百分率。
+
+= The table shows relative frequencies from a survey of $150$ students about owning a bike and a skateboard.
+下表是對 $150$ 位學生進行的調查，內容為是否擁有腳踏車與滑板，表中數字為相對次數。
+
+= Owns
+擁有
+
+= Skateboard
+有滑板
+
+= No skateboard
+沒有滑板
+
+= Bike
+有腳踏車
+
+= No bike
+沒有腳踏車
+
+= Determine $p$, $q$ and $r$.
+求 $p$、$q$ 與 $r$。
+
+= Determine the number of students who own a bike but no skateboard.
+求擁有腳踏車但沒有滑板的學生人數。
+
+= Of the students who own a skateboard, determine the fraction who also own a bike.
+在擁有滑板的學生中，求也擁有腳踏車的學生所佔的分數。
+
+= The table shows phone use before bed and sleep.
+下表是睡前使用手機的習慣與睡眠時間。
+
+= Habit
+習慣
+
+= 8 hours or more
+8 小時以上
+
+= Less than 8 hours
+不到 8 小時
+
+= Uses phone
+使用手機
+
+= No phone
+不使用手機
+
+= For each group, determine the percent who sleep $8$ hours or more.
+對每一組，求睡眠時間達 $8$ 小時以上的人所佔的百分率。
+
+= Determine whether there is a possible association. Explain.
+判斷是否可能有關聯。說明理由。
+
+= At a school, $27$ of $45$ students in the morning group and $36$ of $60$ students in the afternoon group passed a swimming test. Determine whether there is an association between group and result. Explain.
+某校早上組有 $45$ 位學生，其中 $27$ 位通過游泳測驗；下午組有 $60$ 位學生，其中 $36$ 位通過。判斷組別與測驗結果之間是否有關聯。說明理由。
+
+= A student says, "More left-side riders than right-side riders wear helmets, so side is associated with helmet use."
+某學生說：「左側騎士戴安全帽的人數比右側騎士多，所以左右側與戴安全帽有關聯。」
+
+= Side
+側別
+
+= Helmet
+安全帽
+
+= No helmet
+沒戴安全帽
+
+= Left
+左側
+
+= Right
+右側
+
+= Identify the mistake.
+指出錯誤之處。
+
+= State the correct conclusion with numbers.
+用數字寫出正確的結論。
+
+= Complete the table so that there is no association between choosing art club and grade.
+填寫下表，使選擇美術社與年級沒有關聯。
+
+= Art club
+美術社
+
+= Not art club
+非美術社
+
+= Grade 9
+9 年級
+
+= A coach recorded $90$ players. Of the $50$ who warmed up, $6$ were injured during the season. Of the $40$ who did not warm up, $12$ were injured.
+教練記錄了 $90$ 位球員。其中 $50$ 位有做熱身，賽季中有 $6$ 位受傷；$40$ 位沒有做熱身，其中有 $12$ 位受傷。
+
+= Compare the conditional relative frequencies of injury.
+比較受傷的條件相對次數。
+
+= A parent says this proves that skipping warm-up causes injuries. Explain whether you agree.
+家長說這證明不做熱身會導致受傷。你同意嗎？說明理由。
+
+= The table shows $160$ students.
+下表為 $160$ 位學生的資料。
+
+= Reading habit
+閱讀習慣
+
+= Reads daily
+每天閱讀
+
+= Does not
+不是每天閱讀
+
+= Passed vocabulary test
+通過詞彙測驗
+
+= Did not pass
+未通過
+
+= Determine the pass rate for daily readers and for the others.
+求每天閱讀者與其他人的通過率。
+
+= Describe the association.
+描述其關聯。
+
+= If $40$ more daily readers have the same pass rate, determine how many of them would be expected to pass.
+若另外 $40$ 位每天閱讀者的通過率相同，求預期其中會有多少人通過。
+
+= The numbers of goals in six games are $3, 1, 4, 2, 6, 2$. Determine the mean and the median. Show work.
+六場比賽的進球數為 $3, 1, 4, 2, 6, 2$。求平均數與中位數。寫出計算過程。
+
+= The histogram shows the minutes students spent on a puzzle.
+直方圖顯示學生玩拼圖所花的分鐘數。
+
+= Describe the shape of the distribution.
+描述分布的形狀。
+
+= Choose an appropriate measure of center and of spread. Explain.
+選擇適當的集中量數與離散量數。說明理由。
+
+= The prices, in dollars, of five used books are $5, 6, 7, 8, 49$.
+五本二手書的價格（元）為 $5, 6, 7, 8, 49$。
+
+= Explain which better describes a typical price.
+說明哪一個數值較能代表一般的價格。
+
+= Determine the median, $Q_1$, $Q_3$ and IQR of $4, 7, 8, 10, 13, 15, 16, 20, 22$. Find each quartile as the median of one half, leaving out the middle value.
+求 $4, 7, 8, 10, 13, 15, 16, 20, 22$ 的中位數、$Q_1$、$Q_3$ 與四分位距（IQR）。每個四分位數都取一半資料的中位數，不含正中間的數。
+
+= The waiting times, in minutes, for a bus on five days are $7, 9, 10, 11, 13$.
+五天的公車等候時間（分鐘）為 $7, 9, 10, 11, 13$。
+
+= Determine the standard deviation of these five values. Round to the nearest tenth.
+求這五個數值的標準差。四捨五入到小數點後一位。
+
+= On a second route the mean is also $10$ and the standard deviation is $5$. Explain which route is more predictable.
+第二條路線的平均數也是 $10$，標準差是 $5$。說明哪一條路線比較可預測。
+
+= A café counted customers on seven days: $42, 45, 47, 50, 52, 55, 130$. The last day had a street festival.
+咖啡店連續七天統計客人人數：$42, 45, 47, 50, 52, 55, 130$。最後一天有街頭慶典。
+
+= Remove the festival day and determine the new mean and median.
+去掉慶典那天，求新的平均數與中位數。
+
+= Explain which measure changed more, and which one the owner should use to plan a normal day.
+說明哪一個量數變動較大，以及店主規劃一般日子時應該用哪一個量數。
+
+= The box plot shows the heights, in cm, of a group of plants.
+盒狀圖顯示一群植物的高度（公分）。
+
+= State the median, the range and the IQR.
+寫出中位數、全距與四分位距。
+
+= The box plots show test scores of Class A and Class B.
+盒狀圖顯示 A 班與 B 班的測驗成績。
+
+= Determine which class has the greater median.
+判斷哪一班的中位數較大。
+
+= Determine which class has more consistent scores. Justify.
+判斷哪一班的成績較一致。說明理由。
+
+= A data set has $Q_1=30$ and $Q_3=42$. Determine whether $10$ and $58$ are outliers. Show work.
+某筆資料的 $Q_1=30$，$Q_3=42$。判斷 $10$ 與 $58$ 是否為離群值。寫出計算過程。
+
+= Player X scores $12, 14, 15, 16, 18$ points. Player Y scores $5, 9, 15, 21, 25$ points. Compare the center and spread of the two sets.
+選手 X 得 $12, 14, 15, 16, 18$ 分，選手 Y 得 $5, 9, 15, 21, 25$ 分。比較兩組資料的集中趨勢與離散程度。
+
+= Two delivery services each recorded the number of days taken for five deliveries, as shown.
+兩家快遞公司各記錄五次送件所需的天數，如下表。
+
+= Service
+公司
+
+= Delivery A
+送件 A
+
+= Delivery B
+送件 B
+
+= Delivery C
+送件 C
+
+= Delivery D
+送件 D
+
+= Delivery E
+送件 E
+
+= Determine the mean for each service.
+求每家公司的平均數。
+
+= Determine the range for each service.
+求每家公司的全距。
+
+= Choose a service for a gift that must arrive within $4$ days, and justify.
+要寄一份必須在 $4$ 天內送達的禮物，選哪一家公司？說明理由。
+
+= The five-number summaries of the screen time, in minutes, of two groups are shown.
+下表為兩組人螢幕使用時間（分鐘）的五數摘要。
+
+= Group
+組別
+
+= Median
+中位數
+
+= Students
+學生
+
+= Parents
+家長
+
+= Determine the IQR of each group.
+求每一組的四分位距。
+
+= About what percent of students have more than $90$ minutes?
+約有百分之幾的學生使用超過 $90$ 分鐘？
+
+= Write two sentences comparing the groups.
+寫兩句話比較兩組。
+
+= The table shows $40$ students.
+下表是 $40$ 位學生的資料。
+
+= Has a pet
+有寵物
+
+= No pet
+沒有寵物
+
+= Has a sibling
+有兄弟姊妹
+
+= No sibling
+沒有兄弟姊妹
+
+= Explain what the number $16$ means.
+說明數字 $16$ 的意義。
+
+= Make a relative frequency table using all $40$ students.
+用全部 $40$ 位學生製作相對次數表。
+
+= Explain the difference between a joint relative frequency and a conditional relative frequency. Use the value $\dfrac{9}{60}$ or $\dfrac{9}{20}$, where $9$ of $60$ students are in choir and wear glasses, and $20$ students are in choir.
+說明聯合相對次數與條件相對次數的差別。可用 $\dfrac{9}{60}$ 或 $\dfrac{9}{20}$ 來說明：$60$ 位學生中有 $9$ 位既參加合唱團又戴眼鏡，而參加合唱團的學生共有 $20$ 位。
+
+= Make a box plot of $12, 15, 17, 20, 21, 24, 30$. State the five-number summary.
+畫出 $12, 15, 17, 20, 21, 24, 30$ 的盒狀圖。寫出五數摘要。
+
+= The histogram shows the ages of members of a hiking group.
+直方圖顯示一個登山社團成員的年齡。
+
+= Describe the shape.
+描述形狀。
+
+= State which measures of center and spread you would use, and why.
+寫出你會使用哪些集中量數與離散量數，並說明原因。
+
+= State how many members the group has.
+寫出該社團共有多少位成員。
+
+= Two data sets are $8, 10, 12$ and $4, 10, 16$. Without a calculator, explain which has the larger standard deviation. Then verify by calculation.
+兩組資料為 $8, 10, 12$ 與 $4, 10, 16$。不用計算機，說明哪一組的標準差較大。然後用計算加以驗證。
+
+= A table of two-way frequencies has rows "Rainy" and "Sunny". A day counts as "hot" if a shop sold mostly hot drinks. There were $9$ hot days out of $12$ rainy days, and $3$ hot days out of $18$ sunny days.
+雙向次數表的列為「下雨」與「晴天」。若一家商店當天大多賣熱飲，就算作「熱」的一天。下雨的 $12$ 天中有 $9$ 天是熱的，晴天的 $18$ 天中有 $3$ 天是熱的。
+
+= Draw the table with the column "Mostly cold drinks" filled in.
+畫出此表，並填入「大多賣冷飲」一欄。
+
+= Explain what the table suggests.
+說明此表顯示什麼。
+
+= A community center asked $120$ members whether they come in the morning and whether they take classes. Of $50$ morning members, $35$ take classes. Of the other $70$ members, $21$ take classes.
+某社區活動中心詢問 $120$ 位會員是否早上來、是否上課。$50$ 位早上來的會員中有 $35$ 位上課；其餘 $70$ 位會員中有 $21$ 位上課。
+
+= Determine whether there is a possible association.
+判斷是否可能有關聯。
+
+= The center can add one class. Recommend a time and justify.
+中心可以增開一堂課。建議開在哪個時段，並說明理由。
+
+= A store owner wants to know which product to stock more. Of $90$ customers under $30$, $54$ prefer oat milk. Of $60$ customers $30$ or older, $24$ prefer oat milk.
+店主想知道該多進哪一種產品。在 $90$ 位未滿 $30$ 歲的顧客中，有 $54$ 位偏好燕麥奶；在 $60$ 位 $30$ 歲以上的顧客中，有 $24$ 位偏好燕麥奶。
+
+= Compare the two groups using relative frequencies.
+用相對次數比較兩組。
+
+= Predict how many of $200$ new customers under $30$ will prefer oat milk.
+預測 $200$ 位新的未滿 $30$ 歲顧客中，會有多少位偏好燕麥奶。
+
+= Two archers each shot five arrows. Their scores are shown.
+兩位射箭選手各射五箭，成績如下表。
+
+= Shot
+箭次
+
+= Dana
+Dana（選手）
+
+= Determine each mean.
+求每位選手的平均數。
+
+= Choose one archer for a team that needs every shot to be at least $7$. Justify.
+要為一支團隊選一位選手，團隊要求每一箭都至少 $7$ 分。選哪一位？說明理由。
+
+= The yearly salaries, in thousands of dollars, at a small company are $38, 40, 41, 43, 44, 46, 180$. A job ad says "average salary $\$62$ thousand".
+某小公司的年薪（千元）為 $38, 40, 41, 43, 44, 46, 180$。一則徵才廣告寫著「平均薪資 $\$62$ 千元」。
+
+= Check the claim.
+檢查這個說法。
+
+= Explain why the claim can mislead, and give a better number.
+說明這個說法為什麼可能誤導，並提出較好的數字。
+
+= A school compares reaction times, in hundredths of a second, before and after lunch.
+某學校比較午餐前後的反應時間（百分之一秒）。
+
+= Time
+時間
+
+= Before
+午餐前
+
+= After
+午餐後
+
+= Determine the IQR of each.
+求每一組的四分位距。
+
+= Determine whether $45$ is an outlier in the "After" data.
+判斷 $45$ 在「午餐後」的資料中是否為離群值。
+
+= Compare center and spread in context.
+結合情境比較集中趨勢與離散程度。
+
+= A farmer tests two fertilizers. Plot yields, in kg, are: A: $20, 22, 23, 25, 30$. B: $15, 24, 26, 27, 28$.
+農夫測試兩種肥料，各小區產量（公斤）如下：A：$20, 22, 23, 25, 30$；B：$15, 24, 26, 27, 28$。
+
+= Determine the mean and median of each.
+求每一組的平均數與中位數。
+
+= Explain which measure favors which fertilizer.
+說明哪一個量數有利於哪一種肥料。
+
+= Suggest one improvement to the test before making a decision.
+做決定之前，提出一項改進測試的建議。
+
+= Write $y=-\dfrac34x+2$ in standard form with integer coefficients.
+將 $y=-\dfrac34x+2$ 寫成係數為整數的標準式。
+
+= Determine the $x$-intercept and $y$-intercept of $5x-2y=20$. Show work.
+求 $5x-2y=20$ 的 $x$ 截距與 $y$ 截距。寫出計算過程。
+
+= The graph shows a line. Write its equation in standard form.
+圖形為一直線。寫出其標準式方程式。
+
+= Consider the line $4x+3y=7$.
+考慮直線 $4x+3y=7$。
+
+= Determine whether $(-2,5)$ is on the line. Show work.
+判斷 $(-2,5)$ 是否在此直線上。寫出計算過程。
+
+= The point $(k,-1)$ is on the line. Determine $k$.
+點 $(k,-1)$ 在此直線上。求 $k$。
+
+= A jar holds only quarters (\$0.25) and dimes (\$0.10) with a total value of \$4.00. Let $q$ be the number of quarters and $d$ the number of dimes.
+罐子裡只裝二角五分的硬幣（\$0.25）與一角的硬幣（\$0.10），總值為 \$4.00。設 $q$ 為二角五分硬幣的枚數，$d$ 為一角硬幣的枚數。
+
+= Write an equation in standard form with integer coefficients.
+寫出係數為整數的標準式方程式。
+
+= Determine both intercepts and explain what each means.
+求兩個截距，並說明各自的意義。
+
+= Determine the number of dimes if there are $10$ quarters.
+若有 $10$ 枚二角五分硬幣，求一角硬幣的枚數。
+
+= Nuts cost \$12 per kilogram and raisins cost \$8 per kilogram. A mix uses $n$ kg of nuts and $r$ kg of raisins and costs exactly \$48.
+堅果每公斤 \$12，葡萄乾每公斤 \$8。一種混合料用了 $n$ 公斤堅果與 $r$ 公斤葡萄乾，成本恰好為 \$48。
+
+= Write an equation in standard form.
+寫出標準式方程式。
+
+= Graph it with $n$ on the horizontal axis. State the two intercepts.
+以 $n$ 為水平軸畫出圖形，並寫出兩個截距。
+
+= Determine how many kilograms of raisins go with $2$ kg of nuts.
+求 $2$ 公斤堅果要搭配多少公斤葡萄乾。
+
+= Explain why negative values do not make sense here.
+說明為什麼在這個情境中負值沒有意義。
+
+= Determine the slope of the line through $(-3,4)$ and $(5,-2)$. Show work.
+求通過 $(-3,4)$ 與 $(5,-2)$ 的直線斜率。寫出計算過程。
+
+= State the slope of each line, or state that it is undefined. Explain.
+寫出每條直線的斜率；若斜率無定義，請寫出「無定義」。說明理由。
+
+= the line through $(2,7)$ and $(9,7)$
+通過 $(2,7)$ 與 $(9,7)$ 的直線。
+
+= the line through $(-4,1)$ and $(-4,6)$
+通過 $(-4,1)$ 與 $(-4,6)$ 的直線。
+
+= The table shows air temperature at different heights above a town.
+下表為某城鎮上空不同高度的氣溫。
+
+= Height (km)
+高度（公里）
+
+= Temperature (degrees C)
+溫度（攝氏 C）
+
+= Determine the rate of change, with units, and explain its meaning.
+求變化率（附單位），並說明其意義。
+
+= A relation is $\{(1,4),(2,4),(3,5),(3,6)\}$.
+一個關係為 $\{(1,4),(2,4),(3,5),(3,6)\}$。
+
+= State the domain and range.
+寫出定義域與值域。
+
+= Determine whether it is a function. Explain.
+判斷它是否為函數。說明理由。
+
+= The graph shows a cyclist's distance from home.
+圖形顯示一位騎車人離家的距離。
+
+= Determine the slope of each of the three parts.
+求三段各自的斜率。
+
+= Explain what each slope tells you about the ride.
+說明每一個斜率告訴我們這趟騎行的什麼事。
+
+= The graph shows a relation.
+圖形表示一個關係。
+
+= Use the vertical line test to decide whether it is a function.
+用鉛直線檢驗法判斷它是否為函數。
+
+= Write two ordered pairs that support your answer.
+寫出兩個有序對來支持你的答案。
+
+= Let $f(x)=4x-9$. Evaluate.
+設 $f(x)=4x-9$。求下列各值。
+
+= Let $g(x)=-2x+7$. Solve $g(x)=15$. Show work.
+設 $g(x)=-2x+7$。解 $g(x)=15$。寫出計算過程。
+
+= Determine which of these are linear functions. Justify.
+判斷下列哪些是一次函數。說明理由。
+
+= Determine whether the table represents a linear function. If it does, write the function.
+判斷此表是否表示一次函數。若是，寫出該函數。
+
+= A taxi fare in dollars is $C(d)=3.5+1.8d$, where $d$ is the distance in kilometres.
+計程車車資（元）為 $C(d)=3.5+1.8d$，其中 $d$ 為距離（公里）。
+
+= Determine $C(10)$ and explain its meaning.
+求 $C(10)$，並說明其意義。
+
+= Solve $C(d)=28.7$ and explain its meaning.
+解 $C(d)=28.7$，並說明其意義。
+
+= A print shop's charge is a linear function of the number of flyers. $100$ flyers cost \$22 and $250$ flyers cost \$40.
+某印刷店的收費是傳單張數的一次函數。$100$ 張傳單要 \$22，$250$ 張要 \$40。
+
+= Determine the rate of change and explain it.
+求變化率，並加以說明。
+
+= Write $C(n)$ in function notation.
+以函數記號寫出 $C(n)$。
+
+= Determine $C(400)$.
+求 $C(400)$。
+
+= State a reasonable domain.
+寫出合理的定義域。
+
+= Consider $y=-2x+8$. State the slope, the $x$-intercept, the $y$-intercept, and whether the function is increasing or decreasing.
+考慮 $y=-2x+8$。寫出斜率、$x$ 截距、$y$ 截距，以及此函數是遞增還是遞減。
+
+= A line has slope $5$ and passes through $(3,-1)$. Write its equation in point-slope form and then in slope-intercept form.
+一直線斜率為 $5$，且通過 $(3,-1)$。先寫出點斜式，再寫出斜截式。
+
+= Determine the equation of the line through $(-4,2)$ and $(2,5)$. Show work.
+求通過 $(-4,2)$ 與 $(2,5)$ 的直線方程式。寫出計算過程。
+
+= The graph shows the mass of sand left in the top of a sand timer.
+圖形顯示沙漏上半部剩餘沙子的質量。
+
+= State the zero of the function and explain its meaning.
+寫出此函數的零點，並說明其意義。
+
+= A bean plant was $14$ cm tall in week $3$ and $24$ cm tall in week $7$. Assume the growth is linear.
+一株豆苗在第 $3$ 週時高 $14$ cm，第 $7$ 週時高 $24$ cm。假設成長為線性。
+
+= Write a point-slope equation for the height $h$ in week $t$.
+寫出第 $t$ 週高度 $h$ 的點斜式方程式。
+
+= Explain the meaning of the slope and of the $h$-intercept.
+說明斜率與 $h$ 截距的意義。
+
+= Predict the height in week $12$.
+預測第 $12$ 週的高度。
+
+= A tablet's battery drains linearly. It shows $88\%$ after $1$ hour of video and $52\%$ after $4$ hours.
+平板電腦的電量線性下降。看影片 $1$ 小時後顯示 $88\%$，$4$ 小時後顯示 $52\%$。
+
+= Write a function $B(t)$ for the battery percentage after $t$ hours.
+寫出經過 $t$ 小時後電量百分率的函數 $B(t)$。
+
+= Determine the initial percentage.
+求初始電量百分率。
+
+= Determine when the battery reaches $0\%$.
+求電量何時降到 $0\%$。
+
+= State the domain of your model.
+寫出你的模型的定義域。
+
+= Describe how the graph of each function is obtained from the graph of $y=f(x)$.
+描述每個函數的圖形如何由 $y=f(x)$ 的圖形得到。
+
+= The point $(2,-3)$ is on the graph of $y=f(x)$. Determine the corresponding point on each graph.
+點 $(2,-3)$ 在 $y=f(x)$ 的圖形上。求各圖形上對應的點。
+
+= The graph of $f$ is shown. Let $g(x)=f(x-2)-1$. Determine the new positions of the three marked points.
+圖形為 $f$。設 $g(x)=f(x-2)-1$，求三個標記點的新位置。
+
+= The solid graph is $y=f(x)$ and the dashed graph is $y=g(x)=f(x)+k$. Determine $k$. Explain.
+實線為 $y=f(x)$，虛線為 $y=g(x)=f(x)+k$。求 $k$。說明理由。
+
+= Write $g(x)=f(x)+4$ in simplest form.
+將 $g(x)=f(x)+4$ 化為最簡形式。
+
+= Write $h(x)=f(x-4)$ in simplest form.
+將 $h(x)=f(x-4)$ 化為最簡形式。
+
+= Determine which graph has the lower $y$-intercept, and by how much.
+判斷哪一個圖形的 $y$ 截距較低，並低多少。
+
+= $P(t)$ is the number of people in a skating rink $t$ hours after $9$ a.m. on a normal day. At $t=3$, $P(3)=40$.
+$P(t)$ 為平常日上午 $9$ 點後 $t$ 小時時，溜冰場內的人數。當 $t=3$ 時，$P(3)=40$。
+
+= On a holiday the number is $H(t)=P(t-2)$. Explain what changes.
+假日時的人數為 $H(t)=P(t-2)$。說明改變了什麼。
+
+= On a weekend the number is $W(t)=P(t)+15$. Explain what changes.
+週末時的人數為 $W(t)=P(t)+15$。說明改變了什麼。
+
+= Determine $H(5)$ and $W(3)$.
+求 $H(5)$ 與 $W(3)$。
+
+= Let $f(x)=2x+3$. Write each new function in slope-intercept form.
+設 $f(x)=2x+3$。將每個新函數寫成斜截式。
+
+= Describe the transformations that change the graph of $f(x)=x$ into the graph of $g(x)=-4x+1$.
+描述使 $f(x)=x$ 的圖形變成 $g(x)=-4x+1$ 圖形的變換。
+
+= $f(x)=5x-2$. The function $g$ is linear and is given by the table. Which function has the greater slope? Which has the greater $y$-intercept?
+$f(x)=5x-2$。函數 $g$ 為一次函數，由下表給出。哪一個函數的斜率較大？哪一個的 $y$ 截距較大？
+
+= The graph shows $f$. Let $g(x)=-x+4$.
+圖形表示 $f$。設 $g(x)=-x+4$。
+
+= Compare the slopes.
+比較兩者的斜率。
+
+= Determine where $f(x)=g(x)$.
+求 $f(x)=g(x)$ 的解。
+
+= Two tanks are draining. Tank A holds $V(t)=500-18t$ litres after $t$ minutes. Tank B is described by the table.
+兩個水箱正在排水。水箱 A 在 $t$ 分鐘後的水量為 $V(t)=500-18t$ 公升。水箱 B 由下表描述。
+
+= $t$ (min)
+$t$（分鐘）
+
+= Tank B (L)
+水箱 B（公升）
+
+= Write a function for Tank B.
+寫出水箱 B 的函數。
+
+= Determine when the tanks hold the same amount.
+求兩水箱水量相同的時間。
+
+= Determine which tank empties first. Justify.
+判斷哪一個水箱先排空。說明理由。
+
+= Courier A charges $A(x)=0.8x+6$ dollars for a parcel sent $x$ km. Courier B's charge is linear, as shown.
+快遞 A 寄送 $x$ 公里的包裹，收費為 $A(x)=0.8x+6$ 元。快遞 B 的收費為一次函數，如圖所示。
+
+= Write a function $B(x)$.
+寫出函數 $B(x)$。
+
+= Determine the distance at which the two charges are equal.
+求兩家收費相同時的距離。
+
+= Which courier is cheaper for $12$ km, and by how much?
+寄送 $12$ 公里時，哪一家較便宜？便宜多少？
+
+= Squares are built from sticks in a row, as shown for $1$, $2$ and $3$ squares.
+如圖，用一排火柴棒排成正方形，分別為 $1$ 個、$2$ 個與 $3$ 個正方形。
+
+= Complete a table for $n=1,2,3,4$.
+完成 $n=1,2,3,4$ 的表格。
+
+= Write a rule $S(n)$ for the number of sticks and verify it for $n=5$.
+寫出火柴棒數 $S(n)$ 的規則，並以 $n=5$ 驗證。
+
+= Determine $S(50)$ and explain what the slope means.
+求 $S(50)$，並說明斜率的意義。
+
+= Translate the line $y=2x+1$ to the right by $h$ units.
+將直線 $y=2x+1$ 向右平移 $h$ 單位。
+
+= Write the new equations for $h=1,2,3$.
+寫出 $h=1,2,3$ 時的新方程式。
+
+= Write a rule for the new $y$-intercept in terms of $h$, and verify it for $h=5$.
+用 $h$ 寫出新 $y$ 截距的規則，並以 $h=5$ 驗證。
+
+= Generalize to the line $y=mx+b$ and justify your rule.
+推廣到直線 $y=mx+b$，並說明你的規則。
+
+= Consider the lines $2x+3y=6k$ for $k=1,2,3$, and the triangle each forms with the axes.
+考慮直線 $2x+3y=6k$（$k=1,2,3$），以及每條直線與兩座標軸所圍成的三角形。
+
+= Determine the intercepts and the area for each value of $k$.
+求每個 $k$ 值的截距與面積。
+
+= Write a rule for the area in terms of $k$.
+用 $k$ 寫出面積的規則。
+
+= Test your rule for $k=4$.
+以 $k=4$ 檢驗你的規則。
+
+= Small tables are pushed together in a row. One table seats $6$ people, two seat $10$, and three seat $14$.
+小桌子並排成一列。一張桌子可坐 $6$ 人，兩張可坐 $10$ 人，三張可坐 $14$ 人。
+
+= Write a rule for the number of seats $s$ for $n$ tables.
+寫出 $n$ 張桌子可坐人數 $s$ 的規則。
+
+= Explain why the rule is linear.
+說明為什麼這個規則是線性的。
+
+= Determine the fewest tables needed for $60$ people.
+求坐下 $60$ 人所需的最少桌數。
+
+= Reflect the line $y=2x+5$ in the $x$-axis and then in the $y$-axis.
+將直線 $y=2x+5$ 先對 $x$ 軸鏡射，再對 $y$ 軸鏡射。
+
+= Determine the final equation.
+求最後的方程式。
+
+= Repeat with $y=-3x+4$.
+對 $y=-3x+4$ 重做一次。
+
+= Make a conjecture for $y=mx+b$ and justify it.
+對 $y=mx+b$ 提出猜想，並說明理由。
+
+= Describe clearly how to graph $3x-4y=24$ using intercepts. Include the two points.
+清楚說明如何利用截距畫出 $3x-4y=24$ 的圖形，並寫出兩個點。
+
+= The table lists students' names and their lockers.
+下表列出學生的姓名與其置物櫃號碼。
+
+= Student
+學生
+
+= Locker
+置物櫃
+
+= Is locker a function of student? Explain.
+置物櫃是否為學生的函數？說明理由。
+
+= Is student a function of locker? Explain.
+學生是否為置物櫃的函數？說明理由。
+
+= A student found the slope through $(1,2)$ and $(4,11)$ as $\dfrac{4-1}{11-2}=\dfrac13$. Explain the error and give the correct slope with units if $x$ is in days and $y$ is in centimetres.
+某學生算出通過 $(1,2)$ 與 $(4,11)$ 的斜率為 $\dfrac{4-1}{11-2}=\dfrac13$。說明錯誤之處，並在 $x$ 以天、$y$ 以公分為單位時，給出正確的斜率（附單位）。
+
+= Describe in words how the graph of $g(x)=f(x+3)-2$ is obtained from the graph of $f$. Then give the image of the point $(1,4)$.
+用文字描述 $g(x)=f(x+3)-2$ 的圖形如何由 $f$ 的圖形得到。再求點 $(1,4)$ 的像點。
+
+= The graph shows a delivery robot's distance from its station.
+圖形顯示一台送貨機器人離站點的距離。
+
+= Describe the trip in words, using the speed in each part.
+用文字描述這趟行程，並利用每一段的速率。
+
+= A line passes through $(2,-5)$ and $(6,1)$. Write its equation in point-slope form, slope-intercept form and standard form. Show each step.
+一直線通過 $(2,-5)$ 與 $(6,1)$。寫出點斜式、斜截式與標準式。每一步都要寫出。
+
+= A drone starts $30$ m above the ground and climbs $5$ m each second. The height of a second drone is $W(t)=90-7t$ metres after $t$ seconds.
+無人機起始高度為地面上方 $30$ m，每秒上升 $5$ m。第二台無人機的高度為 $W(t)=90-7t$ 公尺，$t$ 為經過的秒數。
+
+= Represent the first drone with a function and with a table for $t=0,2,4,6$.
+以函數及 $t=0,2,4,6$ 的表格表示第一台無人機。
+
+= Compare the two rates of change in words.
+用文字比較兩個變化率。
+
+= Determine when the heights are equal and explain what this looks like on a graph.
+求兩者高度相等的時間，並說明這在圖形上的樣子。
+
+= The graph shows the two lines of a linear system.
+圖形顯示一個一次聯立方程組的兩條直線。
+
+= Determine the solution of the system.
+求此聯立方程組的解。
+
+= Verify your answer in both equations, $y=x-1$ and $y=-2x+5$. Show work.
+將解代入 $y=x-1$ 與 $y=-2x+5$ 驗證。寫出計算過程。
+
+= Consider the system $x+y=1$ and $2x-y=8$. Determine whether each point is a solution of the system. Justify.
+考慮聯立方程組 $x+y=1$ 與 $2x-y=8$。判斷每個點是否為此方程組的解。說明理由。
+
+= Without graphing, determine whether each system has one solution, no solution, or infinitely many solutions. Explain.
+不作圖，判斷每個方程組有一解、無解，或有無限多解。說明理由。
+
+= $y=3x+2$ and $y=3x-4$
+$y=3x+2$ 與 $y=3x-4$
+
+= $y=-2x+1$ and $4x+2y=2$
+$y=-2x+1$ 與 $4x+2y=2$
+
+= Solve the system by graphing. Show the two lines and check your answer.
+以作圖法解此方程組。畫出兩條直線並檢驗答案。
+
+= Candle P is $20$ cm tall and burns $2$ cm per hour. Candle Q is $14$ cm tall and burns $0.5$ cm per hour. They are lit at the same time.
+蠟燭 P 高 $20$ cm，每小時燒掉 $2$ cm。蠟燭 Q 高 $14$ cm，每小時燒掉 $0.5$ cm。兩支同時點燃。
+
+= Write an equation for the height $y$ of each candle after $x$ hours.
+寫出各蠟燭在 $x$ 小時後高度 $y$ 的方程式。
+
+= Graph the system and determine when the candles have the same height, and what that height is.
+畫出此方程組的圖形，求兩支蠟燭高度相同的時間與該高度。
+
+= Determine which candle is taller after $6$ hours, and by how much.
+求 $6$ 小時後哪一支蠟燭較高，高多少。
+
+= The graph shows the money Ana and Ben have saved after $x$ weeks.
+圖形顯示 Ana 與 Ben 在 $x$ 週後存下的錢。
+
+= Write an equation for each person. Ana starts with \$10 and Ben starts with \$30.
+分別寫出兩人的方程式。Ana 起始有 \$10，Ben 起始有 \$30。
+
+= Determine the intersection point and explain what it means.
+求交點並說明其意義。
+
+= Determine who has more money after $8$ weeks, and by how much.
+求 $8$ 週後誰的錢較多，多多少。
+
+= Solve by substitution. Show work.
+用代入法求解。寫出計算過程。
+
+= A student solved $\begin{cases}y=2x-5\\ 3x-2y=4\end{cases}$ and wrote $3x-4x-10=4$ as the first step.
+某學生解 $\begin{cases}y=2x-5\\ 3x-2y=4\end{cases}$，第一步寫成 $3x-4x-10=4$。
+
+= Determine the correct solution.
+求正確的解。
+
+= Solve by adding. Show work.
+用加法求解。寫出計算過程。
+
+= Solve by subtracting. Show work.
+用減法求解。寫出計算過程。
+
+= Gym A charges a \$40 joining fee and \$15 per month. Gym B charges a \$10 joining fee and \$20 per month.
+A 健身房收取 \$40 入會費與每月 \$15。B 健身房收取 \$10 入會費與每月 \$20。
+
+= Write an equation for the total cost $y$ after $x$ months for each gym.
+分別寫出每家健身房 $x$ 個月後總費用 $y$ 的方程式。
+
+= Use substitution to determine when the total costs are equal, and the cost at that time.
+用代入法求總費用相等的時間，以及那時的費用。
+
+= Mia plans to stay for one year. Determine which gym costs less, and by how much.
+Mia 打算待一年。求哪一家健身房較便宜，便宜多少。
+
+= The perimeter of a rectangular garden is $46$ m. The length is $2$ m more than twice the width.
+一座長方形花園的周長為 $46$ m。長比寬的兩倍多 $2$ m。
+
+= Define two variables and write a system of equations.
+設兩個變數，並寫出一個聯立方程組。
+
+= Solve the system by substitution. Show work.
+用代入法解此聯立方程組。寫出計算過程。
+
+= Fencing costs \$18 per metre. Determine the cost of fencing the two long sides only.
+圍籬每公尺 \$18。求只圍兩條長邊的費用。
+
+= Solve by multiplying first. Show work.
+先乘以適當的數，再求解。寫出計算過程。
+
+= Determine whether each system has one solution, no solution, or infinitely many solutions. Show work.
+判斷每個方程組有一解、無解或有無限多解。寫出計算過程。
+
+= $2x-3y=5$ and $6x-9y=15$
+$2x-3y=5$ 與 $6x-9y=15$
+
+= $4x+2y=7$ and $2x+y=1$
+$4x+2y=7$ 與 $2x+y=1$
+
+= Consider the system $3x+4y=10$ and $kx+8y=20$.
+考慮方程組 $3x+4y=10$ 與 $kx+8y=20$。

@@ -1,0 +1,896 @@
+= What is $65\%$ of $40$?
+求 $40$ 的 $65\%$ 是多少？
+
+= $33$ is what percent of $60$?
+$33$ 是 $60$ 的百分之幾？
+
+= $21$ is $28\%$ of what number?
+$21$ 是某數的 $28\%$，求此數。
+
+= A store buys a bicycle for \$120 and marks it up $45\%$.
+某商店以 \$120 買進一輛腳踏車，並加價 $45\%$。
+
+= Later the bicycle is $25\%$ off the retail price. **Determine** the sale price.
+之後這輛腳踏車以零售價減 $25\%$ 出售。求特價。
+
+= Sales tax is $6\%$. **Determine** the total cost of the bicycle on sale.
+消費稅為 $6\%$。求腳踏車在特價時的總成本。
+
+= The store owner deposits \$3,600 at $4\%$ simple interest per year. **Determine** the interest after $1$ year $9$ months. **Show work.**
+店主存入 \$3,600，年利率 $4\%$ 的單利。求存滿 $1$ 年 $9$ 個月後的利息。寫出計算過程。
+
+= The number line shows points $P$, $Q$, $R$, and $S$. Each small mark is $0.5$ unit apart.
+數線上標出點 $P$、$Q$、$R$ 與 $S$。每個小刻度之間相距 $0.5$ 單位。
+
+= Write the number for each point.
+寫出每個點所代表的數。
+
+= Determine which of these numbers are integers.
+判斷這些數中哪些是整數。
+
+= Write $<$ or $>$ between each pair. Show work.
+在每一對數之間填入 $<$ 或 $>$。寫出計算過程。
+
+= $-\dfrac74$ and $-1.5$
+$-\dfrac74$ 與 $-1.5$
+
+= $-0.6$ and $-\dfrac23$
+$-0.6$ 與 $-\dfrac23$
+
+= $|-2.3|$ and $\dfrac94$
+$|-2.3|$ 與 $\dfrac94$
+
+= In a golf game, each score is measured from par, which is $0$. The table shows four scores.
+在一場高爾夫遊戲中，每個成績都以標準桿為基準來計算，標準桿為 $0$。下表列出四位選手的成績。
+
+= Player
+選手
+
+= Cole
+Cole
+
+= Score
+成績
+
+= Write the scores in order from least to greatest.
+將成績由小到大排列。
+
+= Determine whose score is farthest from par. Justify your answer using absolute value.
+求哪位選手的成績離標準桿最遠。請用絕對值說明理由。
+
+= Determine the greatest common factor and the least common multiple of $42$ and $56$. Show work.
+求 $42$ 與 $56$ 的最大公因數與最小公倍數。寫出計算過程。
+
+= A teacher has $54$ pencils and $72$ erasers. She wants to make identical kits and use every item.
+一位老師有 $54$ 枝鉛筆與 $72$ 塊橡皮擦。老師想把這些物品做成完全相同的套組，並且所有物品都要用完。
+
+= Determine the greatest number of kits she can make.
+求最多能做出幾個套組。
+
+= Determine how many pencils and how many erasers are in each kit.
+求每個套組中有幾枝鉛筆與幾塊橡皮擦。
+
+= She buys $6$ more pencils and $8$ more erasers. Explain whether she can now make $20$ identical kits with nothing left over.
+再買 $6$ 枝鉛筆與 $8$ 塊橡皮擦後，說明是否能做出 $20$ 個完全相同的套組，且沒有剩餘。
+
+= One warning light flashes every $8$ seconds and another flashes every $14$ seconds. They flash together at 9:00:00.
+一個警示燈每 $8$ 秒閃一次，另一個每 $14$ 秒閃一次。兩燈在 9:00:00 同時閃爍。
+
+= Determine how many seconds pass before they next flash together.
+求再次同時閃爍前經過幾秒。
+
+= Determine how many times they flash together during the next $5$ minutes, not counting 9:00:00.
+求接下來的 $5$ 分鐘內（不計 9:00:00 這一次），兩燈同時閃爍幾次。
+
+= A third light flashes every $21$ seconds and also flashed at 9:00:00. Determine when all three next flash together.
+第三個燈每 $21$ 秒閃一次，也在 9:00:00 閃爍。求三個燈下一次同時閃爍的時刻。
+
+= Write the numbers in ascending order: $-0.8,\ \dfrac34,\ -\dfrac56,\ 0.7,\ -1$
+將下列各數由小到大排列：$-0.8,\ \dfrac34,\ -\dfrac56,\ 0.7,\ -1$
+
+= Solve. Write each answer in simplest form.
+解。每個答案都寫成最簡形式。
+
+= Determine the quotient $3\dfrac13\div1\dfrac14$. Show work.
+求商 $3\dfrac13\div1\dfrac14$。寫出計算過程。
+
+= A student wrote $\dfrac45\div\dfrac23=\dfrac54\times\dfrac23=\dfrac56$.
+一位學生寫出 $\dfrac45\div\dfrac23=\dfrac54\times\dfrac23=\dfrac56$。
+
+= Explain the error.
+說明錯在哪裡。
+
+= Determine the correct quotient.
+求正確的商。
+
+= Maya has $4\dfrac12$ liters of lemonade.
+Maya 有 $4\dfrac12$ 公升的檸檬汁。
+
+= Each small glass holds $\dfrac38$ liter. Determine how many glasses she can fill.
+每個小杯可裝 $\dfrac38$ 公升。求能裝滿幾杯。
+
+= Each large glass holds $\dfrac35$ liter. Determine how many large glasses she can fill completely.
+每個大杯可裝 $\dfrac35$ 公升。求能裝滿幾個大杯。
+
+= Determine how much lemonade is left in part (b).
+求 (b) 小題中剩下的檸檬汁有多少。
+
+= A carpenter cuts shelves that are each $1\dfrac14$ feet long.
+一位木工鋸出的層板，每片長 $1\dfrac14$ 英尺。
+
+= Determine how many shelves can be cut from a board $7\dfrac12$ feet long.
+求一塊長 $7\dfrac12$ 英尺的木板，能鋸出幾片層板。
+
+= A second board is $9\dfrac13$ feet long. Determine the number of whole shelves and the length left over.
+第二塊木板長 $9\dfrac13$ 英尺。求可鋸出的完整層板片數，以及剩下的長度。
+
+= The carpenter needs $20$ shelves and only has boards that are $7\dfrac12$ feet long. Determine the fewest boards needed. Justify your answer.
+木工需要 $20$ 片層板，但手上只有長 $7\dfrac12$ 英尺的木板。求所需木板的最少塊數。說明理由。
+
+= Solve. Show work.
+解。寫出計算過程。
+
+= Determine each product.
+求每個乘積。
+
+= Determine $4536\div28$. Check your answer by multiplication.
+求 $4536\div28$。請用乘法檢查答案。
+
+= Solve. Show how you changed the divisor to a whole number.
+解。寫出如何把除數改成整數。
+
+= At a movie theatre, popcorn costs \$4.75 and a drink costs \$2.85. A family buys $3$ popcorns and $4$ drinks and pays with \$30.
+電影院的爆米花售價 \$4.75，飲料售價 \$2.85。一家人買了 $3$ 份爆米花與 $4$ 杯飲料，付了 \$30。
+
+= Determine the change.
+求找回的零錢。
+
+= Explain whether the change is enough to buy $2$ more drinks.
+說明找回的零錢是否足夠再買 $2$ 杯飲料。
+
+= A car travels $312.5$ km and uses $25$ liters of fuel. Fuel costs \$1.48 per liter.
+一輛汽車行駛 $312.5$ km，耗用 $25$ 公升的燃油。油價每公升 \$1.48。
+
+= Determine the distance the car travels on $1$ liter.
+求汽車用 $1$ 公升燃油能行駛的距離。
+
+= Determine the cost of the fuel used.
+求所耗燃油的費用。
+
+= Determine the fuel needed and its cost for a $500$ km trip at the same rate.
+以相同的比率計算，求行駛 $500$ km 的行程需要的燃油量與其費用。
+
+= The arrow on the number line shows a move that starts at $3$.
+數線上的箭頭表示一次從 $3$ 開始的移動。
+
+= Write an addition equation for the move.
+寫出表示此移動的加法算式。
+
+= Write a subtraction equation that gives the same result.
+寫出一個結果相同的減法算式。
+
+= Solve. Write each step.
+解。寫出每一個步驟。
+
+= Explain why $-5-(-2)$ and $-5+2$ have the same value. Use a number line in your explanation.
+說明為什麼 $-5-(-2)$ 與 $-5+2$ 的值相同。說明時請使用數線。
+
+= A hot-air balloon is $850$ m above the ground. Its height then changes by $+120$ m, $-275$ m, $+90$ m, and $-340$ m.
+一台熱氣球離地面 $850$ m。之後它的高度依序改變 $+120$ m、$-275$ m、$+90$ m 與 $-340$ m。
+
+= Write one expression for the final height.
+寫出最後高度的一個算式。
+
+= Determine the final height.
+求最後的高度。
+
+= Determine the change needed to return to $850$ m.
+求需要改變多少，才能回到 $850$ m。
+
+= The table shows temperatures, in degrees Celsius, at a desert station.
+下表為某沙漠測站的溫度，單位為攝氏度。
+
+= High
+最高溫
+
+= Determine the temperature range (high minus low) for each day.
+求每天的溫差（最高溫減最低溫）。
+
+= Identify the day with the greatest range.
+找出溫差最大的那一天。
+
+= Determine how much warmer Wednesday's low is than Tuesday's low.
+求星期三的最低溫比星期二的最低溫高多少。
+
+= Write each number as a decimal. Use a bar for repeating digits.
+將每個數寫成小數，循環的數字上方加一條橫線。
+
+= Use properties of operations to solve. Show work.
+利用運算性質解題。寫出計算過程。
+
+= Determine the value of $-3\times(4-9)+(-18)\div6$. Show each step.
+求 $-3\times(4-9)+(-18)\div6$ 的值。寫出每一步。
+
+= The thickness of a glacier changes by $-0.45$ m each month.
+某冰川的厚度每個月改變 $-0.45$ m。
+
+= Determine the change in thickness after $8$ months.
+求 $8$ 個月後厚度的改變量。
+
+= Determine the number of months for a change of $-9$ m.
+求厚度改變 $-9$ m 所需的月數。
+
+= The glacier is $52.3$ m thick now. Determine its thickness after one year.
+冰川現在厚 $52.3$ m。求一年後的厚度。
+
+= In a quiz show, a correct answer is worth $+250$ points, a wrong answer is $-150$ points, and a pass is $-50$ points. A team has $6$ correct answers, $8$ wrong answers, and $2$ passes.
+在一場益智節目中，答對一題得 $+250$ 分，答錯一題得 $-150$ 分，跳過一題得 $-50$ 分。某隊答對 $6$ 題、答錯 $8$ 題、跳過 $2$ 題。
+
+= Write an expression for the team's score and determine its value.
+寫出該隊得分的算式，並求其值。
+
+= Determine the mean number of points per question.
+求平均每題得幾分。
+
+= Determine the fewest additional correct answers needed to reach at least $1000$ points.
+求至少還要答對幾題，才能達到 $1000$ 分或以上。
+
+= Write each number as a fraction of two integers. Then identify which numbers are integers: $-\dfrac{12}4,\ 0.45,\ -2\dfrac13$
+將每個數寫成兩整數的分數，再判斷哪些數是整數：$-\dfrac{12}4,\ 0.45,\ -2\dfrac13$
+
+= the opposite of $-6.5$
+求 $-6.5$ 的相反數。
+
+= Write in order from greatest to least: $-2.2,\ 2.05,\ -\dfrac94,\ \dfrac{17}8$
+由大到小排列：$-2.2,\ 2.05,\ -\dfrac94,\ \dfrac{17}8$
+
+= Determine each value. Show work.
+求下列各值。寫出計算過程。
+
+= the GCF of $60$ and $84$
+求 $60$ 與 $84$ 的最大公因數。
+
+= the LCM of $9$, $12$, and $15$
+求 $9$、$12$ 與 $15$ 的最小公倍數。
+
+= Solve. Show each step.
+解。寫出每一個步驟。
+
+= Write each as a decimal and state whether it terminates or repeats.
+將每個數寫成小數，並說明它是有限小數還是循環小數。
+
+= Points $A$ and $B$ are shown on the number line. Each mark is $0.5$ unit apart.
+數線上標出點 $A$ 與 $B$。每個刻度之間相距 $0.5$ 單位。
+
+= Determine the distance between $A$ and $B$.
+求 $A$ 與 $B$ 之間的距離。
+
+= Determine the number halfway between $A$ and $B$.
+求 $A$ 與 $B$ 正中間的數。
+
+= Two runners start together at the same line on a track. One takes $72$ seconds per lap and the other takes $90$ seconds per lap.
+兩位跑者在跑道上的同一條線同時出發。一人每圈耗時 $72$ 秒，另一人每圈耗時 $90$ 秒。
+
+= Determine how long it takes until they cross the starting line together again.
+求兩人再次同時通過起跑線所需的時間。
+
+= Determine how many laps each runner has completed then.
+求那時兩人各已跑了幾圈。
+
+= A cook has $6\dfrac34$ kg of rice. Each serving uses $\dfrac3{20}$ kg.
+一位廚師有 $6\dfrac34$ kg 的米。每一份用米 $\dfrac3{20}$ kg。
+
+= Determine the number of servings the rice can make.
+求這些米能做出幾份。
+
+= The cook uses $2\dfrac14$ kg at lunch. Determine how many servings can still be made.
+廚師午餐用掉 $2\dfrac14$ kg 的米。求剩下的米還能做幾份。
+
+= A cave explorer is $35$ m below the entrance, which is at $0$ m. The explorer climbs up $18.5$ m and then goes down $27.25$ m.
+一位洞穴探險者位於入口下方 $35$ m 處，入口位於 $0$ m。探險者向上爬 $18.5$ m，然後又向下走 $27.25$ m。
+
+= Write an expression for the final position.
+寫出最後位置的算式。
+
+= Determine the final position.
+求最後的位置。
+
+= Determine the distance the explorer must climb to reach the entrance.
+求探險者必須向上爬多少距離才能回到入口。
+
+= A club buys $40$ shirts for \$6.35 each. It sells $34$ shirts for \$11.50 each and returns the other $6$ shirts for \$2.00 each.
+某社團以每件 \$6.35 的價格買進 $40$ 件T恤。以每件 \$11.50 賣出 $34$ 件，並將其餘 $6$ 件退貨，每件退款 \$2.00。
+
+= Determine the total cost of the shirts.
+求買進T恤的總成本。
+
+= Determine the total money received.
+求收到的總金額。
+
+= Determine the profit.
+求利潤。
+
+= The profit is shared equally among $4$ projects. Determine the amount for each project.
+利潤平均分給 $4$ 個專案。求每個專案分得的金額。
+
+= Write each product using an exponent.
+用指數寫出每個乘積。
+
+= Determine the value. Show each step.
+求其值。寫出每一步。
+
+= A message is sent to $3$ people. Each of them sends it to $3$ new people, and this continues.
+一則訊息傳給 $3$ 個人。每個人再把訊息傳給 $3$ 個新的人，如此一直持續下去。
+
+= Write an expression with an exponent for the number of people who receive it in round $4$.
+用指數寫出第 $4$ 輪收到訊息的人數的算式。
+
+= Determine that number.
+求該人數。
+
+= A school theatre has $12$ rows with $12$ seats each, plus $3$ extra rows with $8$ seats each.
+某校禮堂有 $12$ 排，每排 $12$ 個座位，另外還有 $3$ 排，每排 $8$ 個座位。
+
+= Write a numerical expression, using an exponent, for the total number of seats.
+用指數寫出座位總數的數值算式。
+
+= Determine the total number of seats.
+求座位總數。
+
+= If $150$ tickets are sold at \$7 each, determine the number of empty seats and the money collected.
+若以每張 \$7 賣出 $150$ 張票，求空位的數目與收到的金額。
+
+= A sheet of paper is folded in half again and again. Each fold doubles the number of layers.
+一張紙反覆對折。每折一次，層數就變成兩倍。
+
+= Write an expression for the number of layers after $n$ folds, then determine it for $5$ folds.
+寫出折 $n$ 次後層數的算式，再求折 $5$ 次後的層數。
+
+= Each layer is $0.1$ mm thick. Determine the thickness after $8$ folds.
+每一層厚 $0.1$ mm。求折 $8$ 次後的厚度。
+
+= Determine the fewest folds that give more than $100$ layers.
+求最少要折幾次，才能使層數超過 $100$ 層。
+
+= Write an algebraic expression for each.
+為每一個寫出代數式。
+
+= $9$ less than a number $n$
+比數 $n$ 小 $9$ 的數。
+
+= twice a number $m$, increased by $5$
+數 $m$ 的兩倍，再增加 $5$。
+
+= a number $p$ divided by $6$
+數 $p$ 除以 $6$。
+
+= For the expression $7x^2-4x+9$:
+對於式子 $7x^2-4x+9$：
+
+= Write the terms.
+寫出各項。
+
+= Identify the coefficient of $x$ and the constant.
+指出 $x$ 的係數與常數項。
+
+= Determine the value when $x=-2$.
+求 $x=-2$ 時的值。
+
+= Determine whether $4(y+3)-2y$ and $2y+12$ are equivalent. Show work.
+判斷 $4(y+3)-2y$ 與 $2y+12$ 是否等價。寫出計算過程。
+
+= A student says $5+3x$ is the same as $8x$. Substitute $x=2$ into both expressions and explain the mistake.
+某學生說 $5+3x$ 與 $8x$ 相同。將 $x=2$ 代入兩個式子，並說明錯誤之處。
+
+= A food truck sells wraps for \$8 and drinks for \$2.
+一輛餐車每份捲餅賣 \$8，每杯飲料賣 \$2。
+
+= Write an expression for the money from $w$ wraps and $d$ drinks.
+寫出賣出 $w$ 份捲餅與 $d$ 杯飲料所得金額的算式。
+
+= Determine the value when $w=35$ and $d=50$.
+求 $w=35$、$d=50$ 時的值。
+
+= Interpret what the term $2d$ means.
+說明項 $2d$ 的意義。
+
+= A rectangle has width $w$ cm and length $2w+3$ cm.
+一個長方形的寬為 $w$ cm，長為 $2w+3$ cm。
+
+= Write an expression for the perimeter.
+寫出周長的算式。
+
+= Write an equivalent simplified expression.
+寫出一個等價且化簡後的式子。
+
+= Determine the perimeter and the area when $w=4$.
+當 $w=4$ 時，求周長與面積。
+
+= Simplify.
+化簡。
+
+= Expand and factor.
+展開與因式分解。
+
+= Expand $-3(2a-5)$.
+展開 $-3(2a-5)$。
+
+= Factor $12m+18$.
+因式分解 $12m+18$。
+
+= Write an equation for each situation.
+為每個情境列出方程式。
+
+= Lena had some stickers, gave away $17$, and has $46$ left.
+Lena 原本有一些貼紙，送出 $17$ 張後，剩下 $46$ 張。
+
+= Each of $8$ tables seats $g$ guests and there are $72$ guests.
+$8$ 張桌子每張可坐 $g$ 位客人，共有 $72$ 位客人。
+
+= A student says $x=9$ is the solution of $4x+5=41$. Determine whether this is correct. Show work.
+某學生說 $x=9$ 是 $4x+5=41$ 的解。判斷此說法是否正確。寫出計算過程。
+
+= A triangle has side lengths $3x+1$, $2x+5$, and $4x-2$ (in cm).
+一個三角形的三邊長分別為 $3x+1$、$2x+5$ 與 $4x-2$（單位：cm）。
+
+= Write and simplify an expression for the perimeter.
+寫出周長的算式並化簡。
+
+= The perimeter is $49$ cm. Write an equation to represent this.
+此三角形的周長為 $49$ cm。列出一個方程式表示此情形。
+
+= Determine whether $x=5$ is the solution, and if so, find the three side lengths.
+判斷 $x=5$ 是否為解；若是，求三邊長。
+
+= A bowling alley charges \$12 per game plus a \$5 shoe fee paid once.
+保齡球館每局收 \$12，另外收一次 \$5 的鞋子費。
+
+= Write an expression for the cost of $k$ games.
+寫出打 $k$ 局的費用算式。
+
+= A player pays \$137. Write an equation.
+某位玩家付了 \$137。列出一個方程式。
+
+= Determine whether the player bowled $10$ or $11$ games. Justify your answer.
+判斷該玩家打了 $10$ 局還是 $11$ 局，並說明理由。
+
+= Solve and check.
+解並檢驗。
+
+= Solve. Show the inverse operation used.
+解。寫出所用的反運算。
+
+= A puppy gained $3.4$ kg and now weighs $10$ kg.
+一隻小狗增重 $3.4$ kg，現在體重為 $10$ kg。
+
+= Determine the puppy's earlier weight.
+求小狗先前的體重。
+
+= A community garden divides soil equally into $6$ beds. Each bed receives $22.5$ liters.
+某社區花園把土壤平均分給 $6$ 個花床，每個花床分得 $22.5$ 公升。
+
+= Write and solve an equation for the total soil $s$.
+寫出並解出總土壤量 $s$ 的方程式。
+
+= The garden buys soil in bags of $20$ liters. Determine the number of bags needed.
+花園以每袋 $20$ 公升的方式購買土壤。求需要的袋數。
+
+= Determine how much soil is left over.
+求剩下的土壤量。
+
+= The perimeter of a regular pentagon is $62.5$ cm.
+正五邊形的周長為 $62.5$ cm。
+
+= Write an equation for the side length $x$.
+列出邊長 $x$ 的方程式。
+
+= Determine $x$.
+求 $x$。
+
+= A square has the same side length. Determine its perimeter and how much shorter it is than the pentagon's perimeter.
+正方形的邊長與五邊形的邊長相同。求正方形的周長，以及它比五邊形的周長短多少。
+
+= Write an inequality for each.
+為每一個列出不等式。
+
+= A number $x$ is greater than $-3$.
+數 $x$ 大於 $-3$。
+
+= The weight $w$ of a drone's package is at most $4.5$ kg.
+某無人機包裹的重量 $w$ 至多為 $4.5$ kg。
+
+= A score $s$ is at least $70$.
+某分數 $s$ 至少為 $70$。
+
+= Write the inequality shown on the number line. The variable is $n$.
+寫出數線上所示的不等式。變數為 $n$。
+
+= Write the inequality.
+寫出此不等式。
+
+= Determine whether $4$ is a solution. Explain.
+判斷 $4$ 是否為解，並說明理由。
+
+= Solve. Check each answer.
+解。每個答案都要檢驗。
+
+= A shelf can hold at most $30$ kg. It already holds $7.4$ kg of books, and a box weighing $b$ kg is added.
+一個架子最多可承重 $30$ kg。目前已放了 $7.4$ kg 的書，再加入一個重 $b$ kg 的箱子。
+
+= Write an inequality.
+寫出一個不等式。
+
+= Determine whether boxes of $22$ kg and of $23$ kg are allowed.
+判斷重 $22$ kg 與重 $23$ kg 的箱子是否允許放入。
+
+= Determine the greatest allowed weight of the box and describe the graph of the solutions.
+求箱子允許的最大重量，並描述解在數線上的圖形。
+
+= A tablet battery starts at $100$ percent. Its level changes by $-12$ percent every hour of video.
+平板電腦的電池電量一開始為 $100$%。每看一小時影片，電量就改變 $-12$%。
+
+= Write an equation for the time $t$ when the total change is $-60$ percent.
+寫出總變化量為 $-60$% 時，時間 $t$ 的方程式。
+
+= Solve it.
+解這個方程式。
+
+= A warning appears unless the level $h$ is greater than $20$ percent. Write an inequality and determine whether the level after $6$ hours satisfies it.
+除非電量 $h$ 大於 $20$%，否則會跳出警告。寫出一個不等式，並判斷 $6$ 小時後的電量是否符合此不等式。
+
+= A printer prints $18$ pages each minute. Let $m$ be the minutes and $p$ the pages.
+印表機每分鐘印 $18$ 頁。設 $m$ 為分鐘數，$p$ 為頁數。
+
+= Identify the independent and dependent variables.
+指出自變數與應變數。
+
+= Complete the table for $y=3x-1$.
+完成 $y=3x-1$ 的表格。
+
+= The graph shows the cost $y$ of $x$ kilograms of apples.
+圖形表示 $x$ 公斤蘋果的價格 $y$。
+
+= Determine the cost of $6$ kg.
+求 $6$ 公斤蘋果的價格。
+
+= A sunflower is $14$ cm tall and grows $6$ cm each week.
+一株向日葵高 $14$ cm，每週長高 $6$ cm。
+
+= Write an equation for the height $h$ after $w$ weeks.
+寫出 $w$ 週後高度 $h$ 的方程式。
+
+= Make a table for $w=0,1,2,3$.
+為 $w=0,1,2,3$ 製作表格。
+
+= Determine the week when the height is $62$ cm.
+求高度為 $62$ cm 的是第幾週。
+
+= Two stores sell the same notebooks. Store A's prices are in the table. Store B uses $y=1.8x$.
+兩家商店販售相同的筆記本。A 店的價格列於表中。B 店使用 $y=1.8x$。
+
+= Notebooks
+筆記本
+
+= Cost A (dollars)
+A 店費用（美元）
+
+= Write an equation for Store A.
+寫出 A 店的方程式。
+
+= Determine the cost of $20$ notebooks at each store.
+求兩店各買 $20$ 本筆記本的費用。
+
+= Explain which store is cheaper per notebook.
+說明哪一家店每本筆記本比較便宜。
+
+= A toy company packs cubes with edge length $4$ cm into a cube-shaped box with edge length $12$ cm.
+一家玩具公司把邊長 $4$ cm 的正方體積木，裝進邊長 $12$ cm 的正方體形盒子中。
+
+= Determine how many cubes fit along one edge of the box.
+求沿盒子的一條邊能排幾個積木。
+
+= Write an expression with an exponent for the total number of cubes and determine it.
+用指數寫出積木總數的算式，並求出其值。
+
+= Check your answer using volumes.
+用體積檢查你的答案。
+
+= A museum trip costs \$9 per student plus \$60 for the bus. A class of $28$ students goes.
+參觀博物館的費用為每位學生 \$9，另加交通車費 \$60。一班 $28$ 位學生前往。
+
+= Write a numerical expression for the total cost.
+寫出總費用的數值算式。
+
+= Determine the cost per student if it is shared equally. Round to the nearest cent.
+若費用平均分攤，求每位學生的費用，並四捨五入到最接近的分。
+
+= Explain whether your answer is reasonable.
+說明你的答案是否合理。
+
+= A ski shop charges \$25 to rent boots and \$18 per day to rent skis.
+滑雪店租借雪靴收 \$25，租借雪板每天收 \$18。
+
+= Write an expression for $d$ days, with the boots paid once.
+寫出 $d$ 天的費用算式，其中雪靴費只收一次。
+
+= Jordan says $3$ days cost $3(25+18)$. Explain whether Jordan is correct.
+Jordan 說 $3$ 天的費用是 $3(25+18)$。說明 Jordan 的說法是否正確。
+
+= Determine the correct cost of $3$ days.
+求 $3$ 天的正確費用。
+
+= A rectangular tablecloth has width $x$ m and length $x+4$ m. Lace is sewn around its edge.
+一塊長方形桌布寬 $x$ m，長 $x+4$ m。桌布四周縫上蕾絲。
+
+= Write and simplify an expression for the length of lace.
+寫出並化簡蕾絲長度的算式。
+
+= Determine the length of lace when $x=6.5$.
+當 $x=6.5$ 時，求蕾絲的長度。
+
+= Lace is sold in $5$ m rolls. Determine the number of rolls needed.
+蕾絲以每捲 $5$ m 出售。求所需的捲數。
+
+= A snack stand sells $3$ identical boxes, each with $2n$ granola bars and $5$ fruit cups.
+一個點心攤位賣 $3$ 個相同的盒子，每盒有 $2n$ 條燕麥棒與 $5$ 杯水果杯。
+
+= Write an expression for the total number of items and expand it.
+寫出物品總數的算式，並展開。
+
+= Determine the total when $n=8$.
+求 $n=8$ 時的總數。
+
+= Factor your expanded expression.
+將你展開後的式子因式分解。
+
+= A volunteer has stuffed $138$ envelopes and the goal is $300$ envelopes.
+一位志工已裝好 $138$ 個信封，目標是 $300$ 個信封。
+
+= Write an equation for the number $p$ of envelopes left.
+寫出尚未裝好的信封數 $p$ 的方程式。
+
+= The volunteer stuffs $27$ envelopes per day. Determine whether $6$ days are enough.
+志工每天裝 $27$ 個信封。判斷 $6$ 天是否足夠。
+
+= A rope is cut into $5$ equal pieces, and each piece is $7.8$ m long.
+一條繩子被剪成 $5$ 段等長的部分，每段長 $7.8$ m。
+
+= Write an equation for the original length $c$.
+寫出原長 $c$ 的方程式。
+
+= If the same rope is cut into $6$ equal pieces instead, determine the new length and how much shorter each piece is.
+若改將同一條繩子剪成 $6$ 段等長的部分，求新的每段長度，以及每段短了多少。
+
+= A savings jar has \$90. The same amount is taken out each week, and after $6$ weeks the total change is $-\$51$.
+一個存錢罐裡有 \$90。每週取出相同的金額，$6$ 週後總變化量為 $-\$51$。
+
+= Write an equation for the weekly change $a$.
+寫出每週變化量 $a$ 的方程式。
+
+= Determine the money left and whether another $5$ such weeks are possible.
+求剩下的錢，並判斷是否還能再進行 $5$ 週同樣的取款。
+
+= A delivery van can carry at most $900$ kg. It already has $285$ kg of goods, and each crate weighs $40$ kg.
+一輛送貨廂型車最多可載 $900$ kg。目前已有 $285$ kg 的貨物，每箱重 $40$ kg。
+
+= Write an inequality for the number of crates $c$.
+寫出箱數 $c$ 的不等式。
+
+= Determine whether $15$ crates and $16$ crates are allowed.
+判斷 $15$ 箱與 $16$ 箱是否允許。
+
+= State the greatest number of crates.
+寫出最多可裝的箱數。
+
+= A transit card has \$6 and may go below zero. Its balance changes by $-\$1.50$ each ride.
+交通卡內有 \$6，且餘額可以為負數。每搭乘一次，餘額改變 $-\$1.50$。
+
+= Write an equation for the number of rides $t$ when the balance is $-\$9$, using the total change.
+利用總變化量，寫出餘額為 $-\$9$ 時，搭乘次數 $t$ 的方程式。
+
+= Explain why the answer is reasonable.
+說明為什麼這個答案是合理的。
+
+= A tank has $12$ liters of water. A hose adds $8$ liters each minute.
+水箱內有 $12$ 公升的水。水管每分鐘注入 $8$ 公升。
+
+= Write an equation for the water $y$ after $x$ minutes.
+寫出 $x$ 分鐘後水量 $y$ 的方程式。
+
+= Make a table for $x=1,2,3$.
+為 $x=1,2,3$ 製作表格。
+
+= The tank holds $80$ liters. Determine when it is full.
+水箱容量為 $80$ 公升。求水箱何時裝滿。
+
+= A dog walker records the money earned.
+一位遛狗者記錄所賺的錢。
+
+= Walks
+遛狗次數
+
+= Earnings (dollars)
+所得（美元）
+
+= Determine whether the earnings per walk are constant.
+判斷每次遛狗的所得是否固定。
+
+= Write an equation for earnings $y$ after $x$ walks.
+寫出遛 $x$ 次後所得 $y$ 的方程式。
+
+= The walker wants at least \$200. Determine the fewest walks needed.
+遛狗者想至少賺 \$200。求最少需要遛幾次。
+
+= A school choir has $16$ sopranos and $24$ altos. Write each ratio in simplest form.
+某學校合唱團有 $16$ 位女高音與 $24$ 位女低音。將每個比化為最簡形式。
+
+= sopranos to altos
+女高音對女低音
+
+= altos to all singers
+女低音對全體歌手
+
+= A trail mix uses peanuts and raisins in the ratio $7:2$. Complete the ratio table. Write the missing numbers in order.
+綜合堅果乾中，花生與葡萄乾的比為 $7:2$。完成比例表，依序寫出缺少的數字。
+
+= peanuts (g)
+花生（克）
+
+= raisins (g)
+葡萄乾（克）
+
+= Determine each unit rate.
+求每個單位率。
+
+= A cyclist rides $54$ km in $3$ hours.
+一位騎車人 $3$ 小時騎了 $54$ km。
+
+= A printer prints $168$ pages in $7$ minutes.
+一台印表機 $7$ 分鐘印了 $168$ 頁。
+
+= Smoothie A uses $2$ cups of yogurt for every $5$ cups of fruit. Smoothie B uses $3$ cups of yogurt for every $8$ cups of fruit. Determine which smoothie has a stronger yogurt taste. Justify your answer.
+果昔 A 每 $5$ 杯水果搭配 $2$ 杯優格。果昔 B 每 $8$ 杯水果搭配 $3$ 杯優格。判斷哪一種果昔的優格味道較濃，並說明理由。
+
+= A bakery uses $3$ cups of sugar to make $48$ muffins.
+某麵包店用 $3$ 杯糖可做出 $48$ 個瑪芬。
+
+= Determine how many cups of sugar are needed for $128$ muffins.
+求做 $128$ 個瑪芬需要幾杯糖。
+
+= Determine how many muffins can be made with $10.5$ cups of sugar.
+求用 $10.5$ 杯糖可做出幾個瑪芬。
+
+= One muffin sells for \$2.25. Determine the money received if all muffins from (b) are sold.
+一個瑪芬售價 \$2.25。若 (b) 小題中做出的瑪芬全部賣出，求收到的金額。
+
+= A youth soccer club has boys and girls in the ratio $5:4$. There are $72$ players in total.
+某青少年足球社的男生與女生人數之比為 $5:4$。全部共有 $72$ 位球員。
+
+= Determine the number of boys and the number of girls.
+求男生與女生的人數。
+
+= Six more girls join. Determine the new ratio of boys to girls in simplest form.
+再加入六位女生。求男生與女生的新比例，並化為最簡形式。
+
+= Determine how many more girls must join, after (b), so that the ratio is $1:1$. Explain.
+求在 (b) 小題之後，還需再加入幾位女生，才能使比例為 $1:1$。並說明理由。
+
+= The circle graph shows how $60$ students get to school.
+圓形圖表示 $60$ 位學生上學的交通方式。
+
+= Determine the number of students who ride the bus.
+求搭公車的學生人數。
+
+= Determine the ratio of students who walk to students who come by car, in simplest form.
+求走路上學的學生人數與搭車來的學生人數之比，並化為最簡形式。
+
+= A garden hose is $15$ m long. Convert each length. Show work.
+一條園藝水管長 $15$ m。將每個長度換算。寫出計算過程。
+
+= Write the length in centimetres.
+寫出以公分為單位的長度。
+
+= The hose is cut into pieces that are each $750$ mm long. Determine the number of pieces.
+將水管剪成每段 $750$ mm 長的小段。求可剪成幾段。
+
+= A runner finishes a $15$-mile race. Use $1$ mile $\approx1.6$ km.
+一位跑者跑完 $15$ 英里的賽跑。使用 $1$ 英里 $\approx1.6$ km。
+
+= Determine the distance in kilometres.
+求以公里為單位的距離。
+
+= The runner's time is $2$ hours. Determine the average speed in kilometres per hour.
+跑者的時間為 $2$ 小時。求以每小時公里數表示的平均速率。
+
+= Determine whether the table shows a proportional relationship. Explain using ratios.
+判斷此表格是否表示成正比的關係。請用比說明。
+
+= hours worked
+工作時數
+
+= money earned (\$)
+所得金額（\$）
+
+= The table shows the mass of copper wire for different lengths.
+下表列出不同長度的銅線質量。
+
+= length (m)
+長度（m）
+
+= mass (g)
+質量（g）
+
+= Explain why the relationship is proportional, and state the constant of proportionality with units.
+說明為什麼此關係成正比，並寫出比例常數與單位。
+
+= Write an equation for the mass $m$ of $L$ metres of wire.
+寫出 $L$ 公尺銅線的質量 $m$ 的方程式。
+
+= A roll of this wire has a mass of $2.8$ kg. Determine its length. Show work.
+這種銅線一捲的質量為 $2.8$ kg。求其長度。寫出計算過程。
+
+= A phone plan charges \$5 per month plus \$2 for each gigabyte of data.
+某電話方案每月收 \$5，另外每 GB 的流量收 \$2。
+
+= Determine the monthly cost for $1$, $3$, and $5$ gigabytes.
+求 $1$、$3$ 與 $5$ GB 時的每月費用。
+
+= Determine whether the monthly cost is proportional to the number of gigabytes. Explain.
+判斷每月費用是否與流量的 GB 數成正比。請說明。
+
+= Another plan charges \$3.50 per gigabyte with no monthly fee. Determine which plan is cheaper for $4$ gigabytes and by how much.
+另一方案每 GB 收 \$3.50，且沒有月租費。求 $4$ GB 時哪一個方案較便宜，並求便宜多少。
+
+= The graph shows the distance $d$ (km) travelled by a ferry after $t$ hours.
+圖形表示渡輪行駛 $t$ 小時後行進的距離 $d$（km）。
+
+= Explain why the graph shows a proportional relationship.
+說明為什麼此圖形表示成正比的關係。
+
+= Determine the constant of proportionality and write an equation.
+求比例常數，並寫出方程式。
+
+= The amount of flour is proportional to the number of pizzas. A shop uses $2.4$ kg of flour for $16$ pizzas.
+麵粉的用量與披薩的個數成正比。某店用 $2.4$ kg 麵粉做 $16$ 個披薩。
+
+= Determine the flour needed for $45$ pizzas.
+求做 $45$ 個披薩所需的麵粉。
+
+= Determine how many pizzas can be made with $9$ kg of flour.
+求用 $9$ kg 麵粉可以做幾個披薩。
+
+= Write each value as a percent, then list them from least to greatest.
+將每個值寫成百分率，再由小到大排列。
+
+= In a survey of $250$ library members, $140$ prefer printed books, $30\%$ prefer e-books, and the rest prefer audiobooks.
+在一項對 $250$ 位圖書館會員的調查中，$140$ 位偏好紙本書，$30\%$ 偏好電子書，其餘偏好有聲書。
+
+= Determine the percent who prefer printed books.
+求偏好紙本書的人所佔的百分率。
+
+= Determine how many members prefer e-books.
+求偏好電子書的人數。
+
+= Determine how many prefer audiobooks, and write it as a percent of all members.
+求偏好有聲書的人數，並以所有會員的百分率表示。
+
+= A science centre's ticket price is proportional to the number of children in a group. A group of $6$ children pays \$51.
+某科學中心的門票價格與團體中的兒童人數成正比。一組 $6$ 位兒童付了 \$51。
+
+= Write an equation for the cost $C$ of $n$ children.
+寫出 $n$ 位兒童的費用 $C$ 的方程式。
+
+= Determine the cost for $22$ children.
+求 $22$ 位兒童的費用。
+
+= A teacher has \$200. Determine the greatest number of children that can be taken, and the money left over.
+某位老師有 \$200。求最多能帶的兒童人數，以及剩下的錢。
+
+= The price of a concert T-shirt rose from \$25 to \$29. Determine the percent increase. Show work.
+一件演唱會T恤的價格從 \$25 漲到 \$29。求增加的百分率。寫出計算過程。
+
+= A tent has an original price of \$180. It is on sale for $35\%$ off. Determine the sale price.
+一頂帳篷原價 \$180。現在減價 $35\%$ 出售。求特價。
+
+= A haircut costs \$40. The customer leaves a $15\%$ tip and pays $5\%$ tax on the price of the haircut. Determine the total amount paid.
+剪髮原價 \$40。顧客另給剪髮價格 $15\%$ 的小費，並以剪髮價格的 $5\%$ 繳納消費稅。求顧客總共付的金額。

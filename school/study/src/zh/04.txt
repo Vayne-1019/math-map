@@ -1,0 +1,893 @@
+= Write its equation.
+寫出它的方程式。
+
+= Determine whether each set of ordered pairs is a function. Explain.
+判斷每一組有序數對是否為函數。說明理由。
+
+= The graph is a curve. Use the vertical line test to decide whether it is a function.
+此圖形是一條曲線。請用鉛直線檢驗法判斷它是否為函數。
+
+= Write the equation of the line with slope $-\dfrac12$ and $y$-intercept $6$. Then determine $x$ when $y=1$.
+寫出斜率為 $-\dfrac12$、$y$ 截距為 $6$ 的直線方程式。接著求 $y=1$ 時的 $x$。
+
+= A line passes through $(4,9)$ and $(10,12)$. Determine its equation. Show work.
+一直線通過 $(4,9)$ 與 $(10,12)$。求其方程式。寫出計算過程。
+
+= Is $y=x^2+1$ a linear function? Justify with three pairs of values.
+$y=x^2+1$ 是一次函數嗎？請用三組數值對說明理由。
+
+= Point $(k,14)$ lies on the line $y=4x-6$. Determine $k$.
+點 $(k,14)$ 在直線 $y=4x-6$ 上。求 $k$。
+
+= A downhill cycling route is straight on a map profile. The elevation is $620$ m at $0$ km and $470$ m at $6$ km.
+一段下坡騎車路線在地圖的剖面圖上是直線。海拔在 $0$ km 處為 $620$ m，在 $6$ km 處為 $470$ m。
+
+= Determine the rate of change and explain its sign.
+求變化率，並說明其正負號的意義。
+
+= Write the elevation $E$ as a function of distance $d$.
+寫出海拔 $E$ 關於距離 $d$ 的函數。
+
+= Determine the elevation at $10$ km, assuming the slope stays the same.
+假設斜率維持不變，求 $10$ km 處的海拔。
+
+= A recipe uses flour and sugar in a proportional relationship. The graph shows grams of sugar $y$ for $x$ grams of flour.
+某食譜中麵粉與糖成正比。圖形表示 $x$ 克麵粉對應的糖量 $y$ 克。
+
+= Determine the slope and explain its meaning.
+求斜率，並說明其意義。
+
+= Another recipe uses $y=0.3x$. Determine which recipe is sweeter for the same amount of flour.
+另一食譜使用 $y=0.3x$。相同麵粉量下，判斷哪一種食譜比較甜。
+
+= Determine the difference in sugar for $800$ g of flour.
+求用 $800$ g 麵粉時，兩食譜糖量的差。
+
+= A car park charges a fixed entry fee plus the same amount for each hour. A $3$-hour stay costs \$170 and a $7$-hour stay costs \$330.
+某停車場收取固定入場費，另外每小時收費相同。停 $3$ 小時要 \$170，停 $7$ 小時要 \$330。
+
+= Determine the hourly charge.
+求每小時收費。
+
+= Determine the entry fee.
+求入場費。
+
+= Write the function and find the cost of a $10$-hour stay.
+寫出函數，並求停車 $10$ 小時的費用。
+
+= A kettle of water starts at $20^\circ$C. It heats quickly to $100^\circ$C, stays there for a short time, then cools, fast at first and then more slowly.
+一壺水起始溫度為 $20^\circ$C。它很快加熱到 $100^\circ$C，在此溫度停留一小段時間，接著降溫，一開始降得快，之後降得較慢。
+
+= Describe the shape of the temperature graph in three parts.
+用三個部分描述溫度圖形的形狀。
+
+= State which part has a rate of change of $0$.
+說出哪一部分的變化率為 $0$。
+
+= The water warms from $20^\circ$C to $100^\circ$C in $4$ minutes. Determine the average rate of change.
+水從 $20^\circ$C 在 $4$ 分鐘內升溫到 $100^\circ$C。求平均變化率。
+
+= Determine whether each number is rational or irrational. Explain.
+判斷每個數是有理數還是無理數。說明理由。
+
+= Order from least to greatest: $\sqrt{30}$, $5.6$, $\dfrac{27}{5}$. Explain.
+由小到大排列：$\sqrt{30}$、$5.6$、$\dfrac{27}{5}$。說明理由。
+
+= Determine whether each set of side lengths forms a right triangle. Show work.
+判斷每組邊長是否構成直角三角形。寫出計算過程。
+
+= A square poster has an area of $90$ cm$^2$.
+一張正方形海報的面積為 $90$ cm$^2$。
+
+= Write the exact side length.
+寫出正確的邊長。
+
+= Between which two consecutive whole numbers is the side length? Justify.
+邊長介於哪兩個相鄰整數之間？請說明理由。
+
+= Estimate the side length to one decimal place.
+將邊長估計到小數點後一位。
+
+= A square has side $a+b$. Four right triangles with legs $a$ and $b$ are placed in its corners, leaving a tilted square with side $c$.
+正方形邊長為 $a+b$。在四個角各放一個兩股為 $a$、$b$ 的直角三角形，中間留下一個傾斜的正方形，邊長為 $c$。
+
+= Write the area of the large square in two ways.
+用兩種方式寫出大正方形的面積。
+
+= Show that $a^2+b^2=c^2$.
+證明 $a^2+b^2=c^2$。
+
+= Determine $c$ when $a=5$ and $b=8$. Leave your answer as a square root.
+當 $a=5$、$b=8$ 時求 $c$。答案請以根式表示。
+
+= A right triangle has legs $20$ cm and $21$ cm. Determine the length of the hypotenuse.
+一直角三角形兩股分別為 $20$ cm 與 $21$ cm。求斜邊長。
+
+= Determine the distance between $A(-2,3)$ and $B(6,-3)$. Show work.
+求 $A(-2,3)$ 與 $B(6,-3)$ 的距離。寫出計算過程。
+
+= Simplify. Write each answer with positive exponents.
+化簡。請將每個答案寫成正指數。
+
+= Write in the form requested.
+請以指定形式寫出。
+
+= $0.00047$ in scientific notation
+將 $0.00047$ 寫成科學記號。
+
+= $6.02\times10^4$ in standard form
+將 $6.02\times10^4$ 寫成一般的數（不用科學記號）。
+
+= A rectangular glass panel is $96$ cm wide and has a diagonal of $104$ cm.
+一片長方形玻璃板寬 $96$ cm，對角線長 $104$ cm。
+
+= Determine the height of the panel. Show work.
+求此玻璃板的高。寫出計算過程。
+
+= A van door opening is $100$ cm wide and $38$ cm high. Explain whether the panel fits through without tilting.
+一輛廂型車的門洞寬 $100$ cm、高 $38$ cm。說明此玻璃板能否不傾斜地通過。
+
+= Determine the area of the panel.
+求此玻璃板的面積。
+
+= A computer file is $4.8\times10^9$ bytes. A network sends $1.2\times10^7$ bytes each second.
+一個電腦檔案為 $4.8\times10^9$ 位元組。某網路每秒傳送 $1.2\times10^7$ 位元組。
+
+= Determine the time needed to send the file. Write it in scientific notation.
+求傳送此檔案所需時間。請以科學記號表示。
+
+= Convert the time to minutes, to one decimal place.
+將時間換算成分鐘，取到小數點後一位。
+
+= A second file is $6\times10^8$ bytes. Determine the total size of both files in scientific notation.
+第二個檔案為 $6\times10^8$ 位元組。求兩個檔案的總大小，並以科學記號表示。
+
+= Write $0.838383\ldots$ as a fraction in simplest form. Show work.
+將 $0.838383\ldots$ 寫成最簡分數。寫出計算過程。
+
+= Which of these numbers are irrational: $\sqrt{64}$, $\sqrt[3]{27}$, $\sqrt{10}$, $\pi+1$?
+這些數中哪些是無理數：$\sqrt{64}$、$\sqrt[3]{27}$、$\sqrt{10}$、$\pi+1$？
+
+= Order from least to greatest: $-\sqrt8$, $-3$, $-\dfrac{11}{4}$.
+由小到大排列：$-\sqrt8$、$-3$、$-\dfrac{11}{4}$。
+
+= Determine whether a triangle with sides $12$, $35$ and $37$ is a right triangle. Show work.
+判斷邊長為 $12$、$35$、$37$ 的三角形是否為直角三角形。寫出計算過程。
+
+= A right triangle has hypotenuse $17$ m and one leg $8$ m. Determine the other leg.
+直角三角形斜邊為 $17$ m，一股為 $8$ m。求另一股。
+
+= Calculate. Write the answer in scientific notation.
+計算。請將答案寫成科學記號。
+
+= A rectangular park is $90$ m long and $56$ m wide. A straight path joins two opposite corners.
+一座長方形公園長 $90$ m、寬 $56$ m。一條直線小徑連接兩個對角。
+
+= Determine the length of the path.
+求小徑的長度。
+
+= Sam walks along two edges instead. Determine how much farther Sam walks.
+Sam 改走兩條邊。求 Sam 多走了多少。
+
+= On a map grid where one unit is $100$ m, a school is at $(1,1)$, a library is at $(5,4)$ and a pool is at $(5,9)$.
+在方格地圖上，一格代表 $100$ m。學校在 $(1,1)$，圖書館在 $(5,4)$，游泳池在 $(5,9)$。
+
+= Determine the straight-line distance from the school to the library in metres.
+求學校到圖書館的直線距離，單位為公尺。
+
+= Determine the straight-line distance from the school to the pool, to the nearest metre.
+求學校到游泳池的直線距離，取到最接近的公尺。
+
+= A dust particle has mass $7.5\times10^{-10}$ kg. A sample has $4\times10^6$ such particles.
+一粒灰塵質量為 $7.5\times10^{-10}$ kg。一份樣本有 $4\times10^6$ 粒這種灰塵。
+
+= Determine the total mass in kilograms in scientific notation.
+求總質量（公斤），以科學記號表示。
+
+= Convert your answer to grams.
+將答案換算成公克。
+
+= A student wrote $3^2\cdot3^4=9^6$ and $2^{-3}=-8$.
+某學生寫了 $3^2\cdot3^4=9^6$ 與 $2^{-3}=-8$。
+
+= Identify each error.
+指出每個錯誤。
+
+= Write the correct values.
+寫出正確的值。
+
+= A spinner has $8$ equal sections numbered $1$ to $8$.
+一個轉盤有 $8$ 個等分扇形，編號 $1$ 到 $8$。
+
+= Determine $P(\text{a number greater than }6)$.
+求 $P(\text{a number greater than }6)$。
+
+= Determine $P(\text{a number less than }10)$.
+求 $P(\text{a number less than }10)$。
+
+= The probability that a bus arrives late is $0.08$.
+公車晚點的機率為 $0.08$。
+
+= Determine the probability that it is not late.
+求它不晚點的機率。
+
+= Describe how likely a late bus is. Explain.
+描述公車晚點的可能性高低。說明理由。
+
+= Place these events in order from least likely to most likely: A with probability $\dfrac35$, B with probability $45\%$, C with probability $0.7$.
+將這些事件由最不可能到最可能排序：A 機率為 $\dfrac35$，B 機率為 $45\%$，C 機率為 $0.7$。
+
+= A bottle cap is flipped $75$ times. It lands top side up $27$ times.
+將瓶蓋拋擲 $75$ 次。其中有 $27$ 次正面朝上。
+
+= Determine the experimental probability of top side up.
+求正面朝上的實驗機率。
+
+= Determine the experimental probability of not top side up.
+求非正面朝上的實驗機率。
+
+= A spinner is spun $60$ times. The results are shown.
+將轉盤轉 $60$ 次，結果如下。
+
+= Colour
+顏色
+
+= Blue
+藍
+
+= Yellow
+黃
+
+= Green
+綠
+
+= Count
+次數
+
+= Determine the experimental probability of each colour.
+求每種顏色的實驗機率。
+
+= Determine the experimental probability of red or green.
+求紅或綠的實驗機率。
+
+= Explain whether this proves that the four sections have different sizes.
+說明這能否證明四個扇形的大小不同。
+
+= Two students test a thumb-sized wooden block that lands on a flat face or an edge. Kai tosses it $20$ times and gets $13$ flat landings. Mei tosses it $200$ times and gets $152$ flat landings.
+兩位學生測試一個拇指大小的木塊，它會平放或以邊著地。Kai 丟了 $20$ 次，平放 $13$ 次。Mei 丟了 $200$ 次，平放 $152$ 次。
+
+= Determine each student's experimental probability of a flat landing.
+求每位學生平放的實驗機率。
+
+= State which result is likely more reliable, and explain.
+指出哪一個結果較可靠，並說明理由。
+
+= Combine both sets of data to find a new experimental probability.
+合併兩組資料，求新的實驗機率。
+
+= Students roll a number cube and toss a coin $90$ times. The pair "even number and tails" occurs $24$ times. Determine its experimental probability.
+學生擲一顆骰子並丟一次硬幣，共 $90$ 次。「偶數且反面」這個組合出現 $24$ 次。求其實驗機率。
+
+= A café records $50$ orders.
+某咖啡店記錄了 $50$ 筆訂單。
+
+= Cold
+冷飲
+
+= Coffee
+咖啡
+
+= Determine $P(\text{cold tea})$.
+求 $P(\text{cold tea})$。
+
+= Determine $P(\text{a hot drink})$.
+求 $P(\text{a hot drink})$。
+
+= A letter is picked at random from the word STATISTICS.
+從單字 STATISTICS 中隨機抽一個字母。
+
+= Determine $P(\text{S})$.
+求 $P(\text{S})$。
+
+= Determine $P(\text{a vowel})$.
+求 $P(\text{a vowel})$。
+
+= A drawer has $7$ black socks, $4$ grey socks and $1$ striped sock. One sock is taken at random.
+抽屜裡有 $7$ 隻黑襪、$4$ 隻灰襪和 $1$ 隻條紋襪。隨機拿出一隻襪子。
+
+= Determine $P(\text{grey})$.
+求 $P(\text{grey})$。
+
+= Determine $P(\text{not black})$.
+求 $P(\text{not black})$。
+
+= A factory tests $250$ light bulbs and finds $6$ defective.
+某工廠檢驗 $250$ 個燈泡，發現 $6$ 個有瑕疵。
+
+= Determine the experimental probability that a bulb is defective.
+求燈泡有瑕疵的實驗機率。
+
+= Predict the number of defective bulbs in a batch of $4000$.
+預測 $4000$ 個一批的燈泡中，有瑕疵的數量。
+
+= Predict how many bulbs in that batch work properly.
+預測該批中正常運作的燈泡數量。
+
+= A bag holds $24$ tiles. The probability of picking a blue tile is $\dfrac38$.
+袋中有 $24$ 片磁磚。抽到藍色磁磚的機率為 $\dfrac38$。
+
+= Determine the number of blue tiles.
+求藍色磁磚的數量。
+
+= $6$ more blue tiles are added. Determine the new probability of blue.
+再加入 $6$ 片藍色磁磚。求新的藍色機率。
+
+= Explain whether blue is now more likely than not.
+說明現在藍色是否比較可能出現（機率大於一半）。
+
+= A student chooses one of $4$ sports and one of $3$ days at random.
+某學生隨機選一項運動（共 $4$ 項）與一天（共 $3$ 天）。
+
+= Determine the number of possible outcomes.
+求可能的結果數。
+
+= Determine the probability of choosing one particular sport on one particular day.
+求在某一天選到某一項特定運動的機率。
+
+= A fair coin is tossed and a spinner with equal sections A, B and C is spun.
+丟一枚公正硬幣，並轉動一個 A、B、C 等分扇形的轉盤。
+
+= List the sample space.
+列出樣本空間。
+
+= Determine $P(\text{heads and not C})$.
+求 $P(\text{heads and not C})$。
+
+= A fair number cube is rolled $420$ times. Predict how many times a multiple of $3$ appears.
+將公正骰子擲 $420$ 次。預測出現 $3$ 的倍數的次數。
+
+= A basketball player makes $50\%$ of free throws. A student wants to simulate $2$ shots. Describe a suitable model using a coin.
+一位籃球員罰球命中率為 $50\%$。某學生想模擬投 $2$ 球。請用硬幣描述一個合適的模型。
+
+= Two spinners each have equal sections $1$, $2$ and $3$. Both are spun.
+兩個轉盤各有 $1$、$2$、$3$ 三個等分扇形。兩個都轉動。
+
+= Draw a table of the sums.
+畫出點數和的表格。
+
+= Determine $P(\text{sum is }4)$.
+求 $P(\text{sum is }4)$。
+
+= Determine which sum is most likely.
+求哪一個點數和最可能出現。
+
+= About $\dfrac14$ of the cans of a drink have a winning code. A student uses a spinner with $4$ equal sections to simulate buying $5$ cans, and repeats the trial $40$ times. In $31$ trials at least one can wins.
+一種飲料約有 $\dfrac14$ 的罐子中獎。某學生用一個有 $4$ 個等分扇形的轉盤模擬買 $5$ 罐，重複 $40$ 次。其中 $31$ 次試驗中至少有一罐中獎。
+
+= Explain what one section of the spinner should represent.
+說明轉盤的一個扇形應代表什麼。
+
+= Determine the estimated probability of at least one winning can in $5$ cans.
+估計 $5$ 罐中至少一罐中獎的機率。
+
+= Predict the number of groups with at least one winner among $200$ groups of $5$ cans.
+預測 $200$ 組、每組 $5$ 罐中，至少有一罐中獎的組數。
+
+= A card is chosen from cards numbered $1$ to $20$. Determine $P(\text{a multiple of }5)$.
+從編號 $1$ 到 $20$ 的卡片中抽一張。求 $P(\text{a multiple of }5)$。
+
+= The probability of winning a game is $\dfrac27$. Determine the probability of not winning.
+贏得一場遊戲的機率為 $\dfrac27$。求沒有贏的機率。
+
+= A goalkeeper saves $17$ of $25$ penalty kicks. Determine the experimental probability of a save as a percentage.
+守門員擋下 $25$ 球十二碼罰球中的 $17$ 球。求擋下的實驗機率，以百分率表示。
+
+= In $80$ days it rained on $28$ days. Predict the number of rainy days in $200$ days.
+$80$ 天中有 $28$ 天下雨。預測 $200$ 天中下雨的天數。
+
+= A fair spinner has $10$ equal sections, $3$ of them purple. Predict the number of purple results in $250$ spins.
+一個公正轉盤有 $10$ 個等分扇形，其中 $3$ 個為紫色。預測轉動 $250$ 次時出現紫色的次數。
+
+= Explain the difference between theoretical and experimental probability.
+說明理論機率與實驗機率的差別。
+
+= A meal has $5$ choices of sandwich and $4$ choices of fruit. Determine the number of possible meals.
+一份餐點有 $5$ 種三明治與 $4$ 種水果可選。求可能的餐點數。
+
+= One letter is chosen from A, B, C, D and one digit from $1$, $2$, $3$. Determine the probability of the pair B with an odd digit.
+從 A、B、C、D 中選一個字母，從 $1$、$2$、$3$ 中選一個數字。求組合為 B 與奇數的機率。
+
+= A survey asks $120$ students how they travel to school: walk $30$, bus $54$, bicycle $24$, car $12$.
+問卷調查 $120$ 位學生上學方式：步行 $30$ 人，公車 $54$ 人，腳踏車 $24$ 人，汽車 $12$ 人。
+
+= Determine the probability that a random student in the survey travels by bus.
+求隨機抽到的學生搭公車上學的機率。
+
+= Predict the number of cyclists in a school of $900$.
+預測 $900$ 人的學校中騎腳踏車的人數。
+
+= A bag has red and white marbles. In $150$ draws with replacement, red appears $90$ times. The bag has $20$ marbles.
+袋中有紅、白彈珠。放回抽樣 $150$ 次，紅色出現 $90$ 次。袋中有 $20$ 顆彈珠。
+
+= Determine the experimental probability of red.
+求紅色的實驗機率。
+
+= Predict the number of red marbles in the bag.
+預測袋中紅色彈珠的數量。
+
+= Explain why the prediction may be wrong.
+說明預測可能錯誤的原因。
+
+= A game uses two fair number cubes, and a player wins if both numbers are the same.
+一個遊戲用兩顆公正骰子，若兩數相同則玩家獲勝。
+
+= Determine the number of outcomes.
+求結果數。
+
+= Determine $P(\text{win})$.
+求 $P(\text{win})$。
+
+= Predict the number of wins in $90$ games.
+預測 $90$ 場遊戲中的獲勝次數。
+
+= A new baby is equally likely to be a boy or a girl. You want to estimate the probability that a family with $3$ children has exactly $2$ girls.
+新生兒是男孩或女孩的機會均等。你想估計有 $3$ 個小孩的家庭中恰有 $2$ 個女孩的機率。
+
+= Describe a simulation using coins.
+描述一個用硬幣的模擬方式。
+
+= Determine the theoretical probability.
+求理論機率。
+
+= Write each set by listing its elements.
+用列舉法寫出每個集合。
+
+= $B$ is the set of positive multiples of $4$ that are less than $22$. State $n(B)$ as well.
+$B$ 是小於 $22$ 的正 $4$ 的倍數所成的集合。也請寫出 $n(B)$。
+
+= Let $C=\{2,3,5,7,11\}$. Determine whether each statement is true or false. Explain.
+設 $C=\{2,3,5,7,11\}$。判斷每個敘述為真或假。說明理由。
+
+= Write each set in set-builder notation.
+用集合建構式寫出每個集合。
+
+= Write all the subsets of $D$.
+寫出 $D$ 的所有子集。
+
+= State the number of proper subsets of $D$.
+寫出 $D$ 的真子集個數。
+
+= The universal set is $U=\{x\in\mathbb Z\mid 1\le x\le 12\}$. $E$ is the set of even numbers in $U$ and $P$ is the set of prime numbers in $U$.
+全集為 $U=\{x\in\mathbb Z\mid 1\le x\le 12\}$。$E$ 是 $U$ 中的偶數所成的集合，$P$ 是 $U$ 中的質數所成的集合。
+
+= List the elements of $E$ and $P$.
+列出 $E$ 與 $P$ 的元素。
+
+= List the elements of $E'$ and $P'$.
+列出 $E'$ 與 $P'$ 的元素。
+
+= Determine whether $P\subseteq E'$. Justify your answer.
+判斷 $P\subseteq E'$ 是否成立。請說明理由。
+
+= Let $U$ be the set of the seven days of the week. A pool gives lessons on the days in $L=\{\text{Tue},\text{Thu},\text{Sat}\}$. It is open to the public every day except Monday; call this set $N$.
+令 $U$ 為一週七天所成的集合。游泳池在 $L=\{\text{Tue},\text{Thu},\text{Sat}\}$ 這些日子開設課程。除了星期一以外，每天都對外開放；此集合記為 $N$。
+
+= Determine whether $L\subseteq N$. Explain.
+判斷 $L\subseteq N$ 是否成立。說明理由。
+
+= Write $N'$ and describe it in words.
+寫出 $N'$，並用文字描述。
+
+= Determine $n(L')$.
+求 $n(L')$。
+
+= The Venn diagram shows sets $A$ and $B$.
+文氏圖表示集合 $A$ 與 $B$。
+
+= Write $A\cap B$.
+寫出 $A\cap B$。
+
+= Write $A\cup B$.
+寫出 $A\cup B$。
+
+= Write $(A\cup B)'$.
+寫出 $(A\cup B)'$。
+
+= The four regions of the diagram are labelled I, II, III and IV. State the region or regions that represent each set.
+圖中四個區域標示為 I、II、III、IV。請寫出每個集合所對應的區域。
+
+= Let $U=\{1,2,3,4,5,6,7,8,9,10\}$, $A=\{1,3,5,7,9\}$ and $B=\{3,6,9\}$. Draw a Venn diagram and write the elements in each region.
+設 $U=\{1,2,3,4,5,6,7,8,9,10\}$、$A=\{1,3,5,7,9\}$、$B=\{3,6,9\}$。畫出文氏圖，並寫出每個區域中的元素。
+
+= The numbers in the diagram show how many elements are in each region.
+圖中數字表示每個區域的元素個數。
+
+= Determine $n(P)$.
+求 $n(P)$。
+
+= Determine $n(P\cup Q)$.
+求 $n(P\cup Q)$。
+
+= Determine $n(Q')$.
+求 $n(Q')$。
+
+= In a class poll, $R$ is the set of students who like reading, $D$ drawing, and $M$ music. The numbers show how many students are in each region.
+班上一項調查中，$R$ 為喜歡閱讀的學生所成的集合，$D$ 為喜歡繪畫的，$M$ 為喜歡音樂的。圖中數字表示各區域的學生人數。
+
+= Determine the number of students who like exactly two of the three activities.
+求恰好喜歡三項活動中兩項的學生人數。
+
+= Determine $n(R\cap M)$.
+求 $n(R\cap M)$。
+
+= Determine the total number of students in the class.
+求全班學生總人數。
+
+= Each diagram shows one way that two sets can be related. Match each pair of sets with Diagram 1, 2 or 3. Justify each choice with an example.
+每個圖表示兩個集合的一種關係。將每一對集合配對到圖 1、2 或 3。每個配對請以例子說明理由。
+
+= multiples of $6$ and multiples of $3$
+$6$ 的倍數與 $3$ 的倍數
+
+= even integers and odd integers
+偶整數與奇整數
+
+= multiples of $4$ and multiples of $6$
+$4$ 的倍數與 $6$ 的倍數
+
+= List all of the sets $\mathbb N$, $\mathbb Z$, $\mathbb Q$, irrational numbers, that each number belongs to.
+列出每個數所屬的所有集合：$\mathbb N$、$\mathbb Z$、$\mathbb Q$、無理數。
+
+= A sports club has $32$ members. $18$ swim, $15$ run and $6$ do neither. Determine the number of members who both swim and run. Show work.
+某運動社團有 $32$ 位社員。$18$ 人游泳，$15$ 人跑步，$6$ 人兩者都不做。求同時游泳與跑步的社員人數。寫出計算過程。
+
+= Write $0.\overline{36}$ as a fraction in simplest form, and explain why it is a rational number.
+將 $0.\overline{36}$ 寫成最簡分數，並說明它為何是有理數。
+
+= Determine whether each result is rational or irrational. Justify.
+判斷每個結果是有理數還是無理數。說明理由。
+
+= A museum asked $60$ visitors which halls they entered: dinosaurs $D$, space $S$, ocean $O$. $30$ entered $D$, $28$ entered $S$, $22$ entered $O$, $12$ entered both $D$ and $S$, $10$ both $D$ and $O$, $9$ both $S$ and $O$, and $5$ entered all three.
+博物館詢問 $60$ 位遊客進過哪些展廳：恐龍館 $D$、太空館 $S$、海洋館 $O$。$30$ 人進過 $D$，$28$ 人進過 $S$，$22$ 人進過 $O$，$12$ 人同時進過 $D$ 與 $S$，$10$ 人同時進過 $D$ 與 $O$，$9$ 人同時進過 $S$ 與 $O$，$5$ 人三個展廳都進過。
+
+= Draw a Venn diagram showing the number in each region.
+畫出文氏圖，標示每個區域的人數。
+
+= Determine how many visitors entered exactly one hall.
+求恰好進過一個展廳的遊客人數。
+
+= Determine how many entered none of the three halls.
+求三個展廳都沒進過的遊客人數。
+
+= Let $A=\{x\in\mathbb R\mid -2\le x<3\}$ and $B=\{x\in\mathbb R\mid x>1\}$.
+設 $A=\{x\in\mathbb R\mid -2\le x<3\}$，$B=\{x\in\mathbb R\mid x>1\}$。
+
+= Write $A\cap B$ in set-builder notation.
+用集合建構式寫出 $A\cap B$。
+
+= Write $A\cup B$ in set-builder notation.
+用集合建構式寫出 $A\cup B$。
+
+= List the elements of $A\cap\mathbb Z$.
+列出 $A\cap\mathbb Z$ 的元素。
+
+= Is $\sqrt{10}\in A$? Explain.
+$\sqrt{10}\in A$ 嗎？請說明理由。
+
+= Evaluate without a calculator. Show work.
+不用計算機求值。寫出計算過程。
+
+= Rewrite each expression in the other form, where $x>0$.
+將每個算式改寫成另一種形式，其中 $x>0$。
+
+= $\sqrt[4]{x^3}$ using a rational exponent
+用有理指數表示 $\sqrt[4]{x^3}$。
+
+= $5^{2/3}$ using a radical
+用根式表示 $5^{2/3}$。
+
+= $\dfrac{1}{\sqrt{x}}$ using a rational exponent
+用有理指數表示 $\dfrac{1}{\sqrt{x}}$。
+
+= Simplify $2\sqrt{27}-\sqrt{12}+\sqrt3$. Show work.
+化簡 $2\sqrt{27}-\sqrt{12}+\sqrt3$。寫出計算過程。
+
+= Rationalize the denominator and simplify. Show work.
+有理化分母並化簡。寫出計算過程。
+
+= A cube-shaped gift box has a volume of $1728\text{ cm}^3$.
+一個正方體禮盒的體積為 $1728\text{ cm}^3$。
+
+= Determine the length of one edge.
+求一條稜的長度。
+
+= Determine the surface area of the box.
+求此盒子的表面積。
+
+= A second cube has twice the volume. Write its edge length in simplest radical form.
+第二個正方體的體積是它的兩倍。請將其稜長寫成最簡根式形式。
+
+= State the number of significant figures in each measurement.
+寫出每個測量值的有效數字個數。
+
+= Round $48.3678$ to the accuracy given.
+將 $48.3678$ 取到指定的精確度。
+
+= $3$ significant figures
+取 $3$ 位有效數字。
+
+= $2$ decimal places
+取到小數點後 $2$ 位。
+
+= $1$ significant figure
+取 $1$ 位有效數字。
+
+= A rectangular card measures $12.4$ cm by $3.1$ cm. Determine its area and give the answer to an appropriate accuracy. Explain.
+一張長方形卡片長 $12.4$ cm、寬 $3.1$ cm。求其面積，並以適當的精確度表示答案。說明理由。
+
+= Three liquids are poured into one jug: $15.2$ mL, $3.46$ mL and $0.815$ mL. Determine the total volume to an appropriate accuracy. Explain.
+三種液體倒入同一個量杯：$15.2$ mL、$3.46$ mL、$0.815$ mL。求總體積，並以適當的精確度表示。說明理由。
+
+= A skater covers $200$ m (to the nearest metre) in $27.4$ s (to the nearest $0.1$ s).
+一位滑冰者在 $27.4$ s（精確到 $0.1$ s）內滑了 $200$ m（精確到公尺）。
+
+= Write the lower and upper bounds of the distance and the time.
+寫出距離與時間的下限與上限。
+
+= Determine the greatest possible average speed, to $3$ significant figures.
+求可能的最大平均速率，取 $3$ 位有效數字。
+
+= Determine the least possible average speed, to $3$ significant figures.
+求可能的最小平均速率，取 $3$ 位有效數字。
+
+= A standard mass of exactly $50.00$ g is weighed four times on two scales.
+一個標準砝碼質量恰為 $50.00$ g，用兩台秤各秤了四次。
+
+= Scale X (g)
+秤 X（g）
+
+= Scale Y (g)
+秤 Y（g）
+
+= Determine the mean and the range for each scale.
+求每台秤的平均數與全距。
+
+= Which scale is more precise? Which is more accurate on average? Justify.
+哪台秤較精密？平均而言哪台較準確？說明理由。
+
+= Simplify $4(2x-3)-3(x-5)$. Show work.
+化簡 $4(2x-3)-3(x-5)$。寫出計算過程。
+
+= The cost in dollars of renting a kayak for $h$ hours is $12+8h$.
+租用獨木舟 $h$ 小時的費用（元）為 $12+8h$。
+
+= Explain what $12$ and $8$ mean.
+說明 $12$ 與 $8$ 代表什麼意義。
+
+= Determine the cost of renting for $3.5$ hours.
+求租用 $3.5$ 小時的費用。
+
+= Solve $5x-7=2x+11$. Show work.
+解 $5x-7=2x+11$。寫出計算過程。
+
+= Solve $\dfrac{x+3}{4}-\dfrac{x-1}{6}=2$. Show work.
+解 $\dfrac{x+3}{4}-\dfrac{x-1}{6}=2$。寫出計算過程。
+
+= The sum of three consecutive even integers is $138$.
+三個連續偶整數的和為 $138$。
+
+= Define a variable and write an equation.
+設定變數並列出方程式。
+
+= Solve the equation and state the three integers.
+解方程式，並寫出這三個整數。
+
+= Leo has \$230 and spends \$14 each week. Nora has \$50 and saves \$16 each week.
+Leo 有 \$230，每週花 \$14。Nora 有 \$50，每週存 \$16。
+
+= Write an expression for each person's amount after $w$ weeks.
+寫出每人在 $w$ 週後金額的式子。
+
+= Determine when they have the same amount, and state that amount. Show work.
+求何時兩人金額相同，並寫出該金額。寫出計算過程。
+
+= The volume of a cylinder is $V=\pi r^2h$. Solve for $h$.
+圓柱體積為 $V=\pi r^2h$。解出 $h$。
+
+= The perimeter of a rectangle is $P=2(l+w)$. Express $w$ in terms of $P$ and $l$.
+長方形周長為 $P=2(l+w)$。以 $P$ 與 $l$ 表示 $w$。
+
+= Solve $y=\dfrac{3x-5}{4}$ for $x$. Show work.
+解 $y=\dfrac{3x-5}{4}$ 求 $x$。寫出計算過程。
+
+= The formula $F=\dfrac95C+32$ converts Celsius to Fahrenheit.
+公式 $F=\dfrac95C+32$ 將攝氏換算成華氏。
+
+= Solve the formula for $C$.
+將公式解出 $C$。
+
+= Determine $C$ when $F=86$.
+當 $F=86$ 時求 $C$。
+
+= Consider the equation $ax+b=cx+d$.
+考慮方程式 $ax+b=cx+d$。
+
+= Solve for $x$ in terms of $a$, $b$, $c$ and $d$.
+以 $a$、$b$、$c$、$d$ 表示 $x$。
+
+= State the condition needed for your formula.
+寫出你的公式所需的條件。
+
+= Describe the solutions when $a=c$ and $b\ne d$.
+說明 $a=c$ 且 $b\ne d$ 時的解的情形。
+
+= With simple interest, an amount $P$ grows to $A=P(1+rt)$ after $t$ years at yearly rate $r$.
+單利下，本金 $P$ 以年利率 $r$ 計 $t$ 年後變為 $A=P(1+rt)$。
+
+= Solve the formula for $t$. Show work.
+將公式解出 $t$。寫出計算過程。
+
+= Determine how long it takes \$800 to become \$896 at $4\%$ per year.
+求 \$800 以每年 $4\%$ 計息，要多久變成 \$896。
+
+= Solve $-3x+5\ge 20$ and describe the graph of the solution on a number line.
+解 $-3x+5\ge 20$，並在數線上表示解的圖形。
+
+= Solve $2(x-4)<5x+1$. Show work.
+解 $2(x-4)<5x+1$。寫出計算過程。
+
+= Solve $-1<2x+3\le 11$. Then list the integer solutions.
+解 $-1<2x+3\le 11$。再列出整數解。
+
+= Solve $3x-2<-8$ or $\dfrac x2+1\ge 4$. Show work.
+解 $3x-2<-8$ 或 $\dfrac x2+1\ge 4$。寫出計算過程。
+
+= A lift can carry at most $600$ kg. A worker of mass $75$ kg rides with crates of $28$ kg each.
+一部電梯最多可載 $600$ kg。一位質量 $75$ kg 的工人搭乘，並帶了每箱 $28$ kg 的箱子。
+
+= Write an inequality for the number of crates $n$.
+寫出箱子數 $n$ 的不等式。
+
+= Determine the greatest number of crates that can be taken in one trip. Show work.
+求一次最多可搬運的箱子數。寫出計算過程。
+
+= The water in a fish tank must be at least $24$ and at most $28$ degrees Celsius. Use $C=\dfrac59(F-32)$.
+魚缸的水溫必須至少 $24$ 度、至多 $28$ 度（攝氏）。使用 $C=\dfrac59(F-32)$。
+
+= Write a compound inequality in terms of $F$.
+以 $F$ 寫出複合不等式。
+
+= A Fahrenheit thermometer reads $84$. Is the water suitable? Explain.
+華氏溫度計讀數為 $84$。水溫合適嗎？說明理由。
+
+= List the elements of $\{x\in\mathbb Z\mid x^2<10\}$.
+列出 $\{x\in\mathbb Z\mid x^2<10\}$ 的元素。
+
+= $U=\{1,2,\ldots,10\}$, $A=\{2,4,6,8,10\}$ and $B=\{3,6,9\}$. Write $A\cap B$ and $(A\cup B)'$.
+$U=\{1,2,\ldots,10\}$、$A=\{2,4,6,8,10\}$、$B=\{3,6,9\}$。寫出 $A\cap B$ 與 $(A\cup B)'$。
+
+= Simplify $\sqrt{45}+\sqrt{80}-\sqrt{20}$.
+化簡 $\sqrt{45}+\sqrt{80}-\sqrt{20}$。
+
+= Evaluate $81^{3/4}+32^{-2/5}$.
+求 $81^{3/4}+32^{-2/5}$ 的值。
+
+= Solve $3(2x-1)-4=2(x+5)+3$.
+解 $3(2x-1)-4=2(x+5)+3$。
+
+= Solve $m=\dfrac{a+3b}{2}$ for $b$.
+解 $m=\dfrac{a+3b}{2}$ 求 $b$。
+
+= Solve $7-2x>13$ or $4x-1\ge 15$.
+解 $7-2x>13$ 或 $4x-1\ge 15$。
+
+= Solve $-4\le 3-\dfrac x2<5$.
+解 $-4\le 3-\dfrac x2<5$。
+
+= The four regions of the diagram are labelled I to IV. Write each of the following using $A$, $B$, $\cap$, $\cup$ and complement notation.
+圖中四個區域標示為 I 到 IV。請用 $A$、$B$、$\cap$、$\cup$ 與補集符號寫出下列各項。
+
+= region III only
+只有 III 區域。
+
+= regions I, III and IV together
+I、III 與 IV 區域合起來。
+
+= Explain why $\sqrt2\times\sqrt{18}$ is rational but $\sqrt2+\sqrt{18}$ is irrational.
+說明為何 $\sqrt2\times\sqrt{18}$ 是有理數，而 $\sqrt2+\sqrt{18}$ 是無理數。
+
+= A student solved $-2(x-3)>10$ as follows: $-2x+6>10$, $-2x>4$, $x>-2$. Identify the error, correct it, and check your answer with one value.
+某學生這樣解 $-2(x-3)>10$：$-2x+6>10$、$-2x>4$、$x>-2$。請指出錯誤、改正，並用一個值檢驗答案。
+
+= A student claims that $\sqrt{a^2+b^2}=a+b$ for all positive $a$ and $b$. Use a numerical example to show that this is false, and explain what your example shows.
+某學生主張對所有正數 $a$ 與 $b$，$\sqrt{a^2+b^2}=a+b$。請用一個數值例子說明此說法為假，並說明此例子顯示的意義。
+
+= In a survey of $80$ commuters, $45$ take the bus, $30$ ride a bicycle and $17$ use neither.
+在 $80$ 位通勤者的調查中，$45$ 人搭公車，$30$ 人騎腳踏車，$17$ 人兩者都不用。
+
+= Determine how many use both.
+求兩者都用的人數。
+
+= Determine how many take the bus only.
+求只搭公車的人數。
+
+= A newspaper says that more than half of the commuters use exactly one of these two. Is this correct? Justify.
+某報紙說，超過一半的通勤者恰好只用這兩種方式之一。這說法正確嗎？請說明。
+
+= A painter plans a rectangular mural whose length is $1.5$ m less than twice its width. The frame around it is $21$ m long.
+一位畫家計畫畫一幅長方形壁畫，其長比寬的兩倍少 $1.5$ m。畫框周長為 $21$ m。
+
+= Write and solve an equation to determine the width and length.
+寫出並解方程式，求壁畫的寬與長。
+
+= One tin of paint covers $8\text{ m}^2$. Determine the number of tins needed. Explain your rounding.
+一罐油漆可塗 $8\text{ m}^2$。求所需罐數。說明你的進位方式。
+
+= A food truck sells wraps for \$7.50 each. Each wrap costs \$3.20 to make, and the truck pays a daily parking fee of \$86.
+一輛餐車每個捲餅賣 \$7.50。每個捲餅成本 \$3.20，餐車每天需付 \$86 的停車費。
+
+= Write an inequality for the number of wraps $n$ needed for a daily profit of at least \$200.
+寫出要達到每日利潤至少 \$200 所需捲餅數 $n$ 的不等式。
+
+= Solve it and interpret the answer.
+解此不等式，並說明答案的意義。
+
+= The truck can make at most $60$ wraps a day. Is the target possible? Explain.
+餐車每天最多能做 $60$ 個捲餅。此目標可能達成嗎？說明理由。
+
+= A circular table top has radius $0.65$ m, measured to the nearest $0.01$ m.
+一張圓形桌面半徑為 $0.65$ m，測量精確到 $0.01$ m。
+
+= Determine its area to an appropriate accuracy.
+求其面積，並以適當的精確度表示。
+
+= Edging is to go around the table. Determine the greatest possible circumference, to $3$ significant figures.
+桌子四周要加包邊。求最大可能周長，取 $3$ 位有效數字。
+
+= Is a $4.1$ m strip of edging certainly long enough? Justify.
+長 $4.1$ m 的包邊條一定夠長嗎？請說明理由。
+
+= The table shows whether students in two grades ate breakfast today.
+表格顯示兩個年級的學生今天是否吃了早餐。
+
+= Grade
+年級
+
+= Breakfast
+早餐
+
+= No breakfast
+未吃早餐
+
+= Total
+合計
+
+= Grade 7
+7年級
+
+= Grade 8
+8年級
+
+= Determine the values of $a$, $b$ and $c$.
+求 $a$、$b$ 與 $c$ 的值。
+
+= Write the joint frequency for Grade 8 students who did not eat breakfast.
+寫出8年級未吃早餐學生的聯合次數。
+
+= The table shows the lunch choices of $50$ students.
+表格顯示 $50$ 位學生的午餐選擇。
+
+= Lunch
+午餐
+
+= Brings a bottle
+有帶水瓶
+
+= No bottle
+沒帶水瓶
+
+= Packed
+自備餐
+
+= Bought
+買餐

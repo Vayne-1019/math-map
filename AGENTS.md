@@ -55,7 +55,7 @@
 | `school/study.html` | 學習站：G7–G9 逐章重點、每週小考、單元考、延伸到 AMC。進度總覽只列標題，點了連到這裡 |
 | `school/progress.js` | 週次共用函式：進度總覽用它推考試範圍，章節旁標 `W1` 這類學校週次。不另做每週進度表 |
 | `school/calculus.html` | 微積分進度整合：康橋、台北美國學校、AP、IB 對照。資料在 `school/hub/calc.js`，整理稿在 `docs/微積分進度整合.md` |
-| `school/study/src/<G7\|G8\|G9>/*.txt` | 學習站來源，一章一檔、一單元一檔，格式見 `docs/學習站編寫規範.md`；`school/study/*.js` 是建置產物 |
+| `school/study/src/<G7\|G8\|G9>/*.txt` | 學習站來源，一章一檔、一單元一檔，格式見 `docs/學習站編寫規範.md`；`school/study/*.js` 是建置產物。`src/zh/*.txt` 是題目的中文對照，改英文題目時要一起改 |
 | `school/hub/usa.js` | 美國當地學制：學區校曆、各年級常見數學課、資料來源 |
 | `school/hub/contests.js` | 考試日曆，以及 AMC 8／10／12 頁的考試日期、計分、報名（`amc` 欄位）；每年公布新日期時只改這裡。`layer` 圖層（amc／intl／tw）、`diff` 難度、`how` 台灣怎麼報名、`est` 往年時間、`uni` 申請大學看哪些競賽（要附官方出處） |
 | `theme.js` | 全站共用的深淺色切換按鈕，每頁 `<head>` 都要載入。新頁面的顏色用變數寫，深色、淺色都要看過；發布到 Claude 頁面時也要附上 |
