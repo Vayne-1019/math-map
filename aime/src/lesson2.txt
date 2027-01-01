@@ -1,39 +1,33 @@
 @ bijection2 | 組合：一一對應
 {{bijection|想法}}
 {{bijection|子集 ↔ 0/1 字串}}
-[[60]]
 {{bijection|正整數解 ↔ 隔板}}
-[[61]]
 {{bijection|格子路徑 ↔ 字串}}
-[[62]]
 {{bijection|不減 ↔ 嚴格遞增}}
-[[1]]
 {{bijection|選到的 ↔ 沒選的隔出的空隙}}
-[[2]]
 {{bijection|擺法 ↔ 決定它的少數選擇}}
-[[3]]
 {{bijection|不相鄰的子集總數}}
-[[4]]
 {{bijection|交點 ↔ 兩端各選 2 點}}
-[[5]]
 <li><b>選 ↔ 不選</b>：$\mathrm C^{n}_{k}=\mathrm C^{n}_{n-k}$。<b>范德蒙</b>：$\displaystyle\sum_i\mathrm C^{m}_{i}\mathrm C^{n}_{k-i}=\mathrm C^{m+n}_{k}$。<div class="pf"><b>證明</b>　選 $k$ 個 ↔ 留下 $n-k$ 個。<br>從 $m$ 男 $n$ 女選 $k$ 人，依男生人數 $i$ 分類，就是左式。</div></li>
-[[63]]
-練習 64 65 66 67 68 69
+[[1]]
+[[2]]
+[[3]]
+[[4]]
+[[5]]
 
 @ trigcomplex2 | 三角函數與複數
 {{trig|面積}}
 {{trig|倍角}}
 {{trig|已知面積與兩邊}}
+{{trig|複數開根號}}
+{{trig|虛根成對}}
+{{trig|$z=m+ni$ 時，$z+\bar z=2m$，$z\ba}}
 [[6]]
 [[7]]
 [[8]]
 [[9]]
-{{trig|複數開根號}}
 [[10]]
-{{trig|虛根成對}}
-{{trig|$z=m+ni$ 時，$z+\bar z=2m$，$z\ba}}
 [[11]]
-練習 70 71 72
 
 @ centers2 | 三角形的五心
 {{centers|重心}}
@@ -47,7 +41,6 @@
 {{centers|歐拉公式}}
 [[12]]
 [[13]]
-練習 73 74 75 76 77 78 79
 
 @ circle2 | 圓與圓冪
 {{circle|圓周角}}
@@ -57,10 +50,8 @@
 {{circle|切割線}}
 {{circle|內切圓半徑}}
 {{circle|沒有明顯的相似或圓的性質時，直接設座標算。}}
-[[14]]
 <li><b>根軸</b>：對兩個不同心的圓，圓冪相等的點形成一條直線。<div class="pf"><b>證明</b>　$P=(x,y)$ 對圓心 $(p,q)$、半徑 $R$ 的圓冪是 $(x-p)^2+(y-q)^2-R^2$。兩個圓的式子相等時 $x^2,y^2$ 消掉，剩下 $x,y$ 的一次方程式。</div></li>
-[[80]]
-練習 81 82 83 84
+[[14]]
 
 @ algebra2 | 代數與數列
 {{algebra|根與係數}}
@@ -69,10 +60,9 @@
 {{algebra|二次方程的兩根}}
 {{algebra|解方程組}}
 {{algebra|數列}}
+<li><b>係數和</b>：$P(1)$ 是係數和，$P(-1)$ 是偶次項係數和減奇次項係數和。<div class="pf"><b>證明</b>　$P(x)=\sum a_ix^i$，代 $x=1$ 得 $\sum a_i$；代 $x=-1$ 得 $\sum(-1)^ia_i$。</div></li>
 [[15]]
 [[16]]
-<li><b>係數和</b>：$P(1)$ 是係數和，$P(-1)$ 是偶次項係數和減奇次項係數和。<div class="pf"><b>證明</b>　$P(x)=\sum a_ix^i$，代 $x=1$ 得 $\sum a_i$；代 $x=-1$ 得 $\sum(-1)^ia_i$。</div></li>
-練習 85 86 87 88 89 90 91 92 93 94
 
 @ numbers2 | 數論：次方的循環
 {{numbers|次方的餘數會循環，例如}}
@@ -84,31 +74,47 @@
 {{numbers|模數是兩個互質數的乘積時，分開各算一個週期，再取}}
 [[17]]
 [[18]]
+
+=== 補充
+
+@ bijection2x | 組合：一一對應
+練習 60 61 62 63 64 65 66 67 68 69
+
+@ trigcomplex2x | 三角函數與複數
+練習 70 71 72
+
+@ centers2x | 三角形的五心
+練習 73 74 75 76 77 78 79
+
+@ circle2x | 圓與圓冪
+練習 80 81 82 83 84
+
+@ algebra2x | 代數與數列
+練習 85 86 87 88 89 90 91 92 93 94
+
+@ numbers2x | 數論：次方的循環
 練習 95 96 97 98
 
-@ strategy | 考試策略
-<li>先掃一遍，標出有想法的題目；一題卡 10 分鐘就跳。</li>
-<li>最後 20 分鐘檢查：是不是 0–999 的整數、題目要的是 $m+n$ 還是 $m$。不倒扣，每題都要填。</li>
-
-@ counting | 補充：排列組合、排容
+@ counting | 排列組合、排容
 <li>分類相加，分步相乘。「至少一個」用全部減掉「一個都沒有」。</li>
 <li><b>組合</b>：$\mathrm C^{n}_{k}=\dfrac{n!}{k!\,(n-k)!}$。<div class="pf"><b>證明</b>　從 $n$ 個依序取 $k$ 個有 $n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}$ 種。每一組 $k$ 個東西被算了 $k!$ 次（各種順序），除掉即可。</div></li>
 <li><b>有相同物的排列</b>：$n$ 個中有 $a,b,c$ 個相同，共 $\dfrac{n!}{a!\,b!\,c!}$ 種。<div class="pf"><b>證明</b>　先當成全部不同，有 $n!$ 種。相同的互換後看起來一樣，每一種被重複算了 $a!\,b!\,c!$ 次。</div></li>
 <li><b>排容</b>：$|A\cup B\cup C|=\sum|A|-\sum|A\cap B|+|A\cap B\cap C|$。<div class="pf"><b>證明</b>　看一個元素被算幾次。只在 1 個集合：$1$。恰在 2 個：$2-1=1$。在 3 個：$3-3+1=1$。每個元素都剛好算 1 次。</div></li>
-[[99]]
-練習 100 101 102 103 104
+練習 99 100 101 102 103 104
 
-@ probability | 補充：機率
+@ probability | 機率
 <li><b>條件機率</b>：$P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$。<div class="pf"><b>證明</b>　已知 $A$ 發生，全部情形就只剩 $A$，其中符合 $B$ 的是 $A\cap B$。每種情形機率相等時，就是 $\dfrac{|A\cap B|}{|A|}$，上下同除以總數即得。</div></li>
 <li><b>期望值</b>：$E[X]=\sum(\text{值}\times\text{機率})$。</li>
 <li><b>期望值可以拆開加</b>：$E[X+Y]=E[X]+E[Y]$，不需要獨立。<div class="pf"><b>證明</b>　對每種結果 $w$ 加總：$\sum_w\big(X(w)+Y(w)\big)P(w)=\sum_wX(w)P(w)+\sum_wY(w)P(w)$。過程中沒有用到獨立。</div></li>
-[[105]]
-練習 106 107 108 109
+練習 105 106 107 108 109
 
-@ triangle | 補充：三角形
+@ triangle | 三角形
 <li>等腰三角形設未知角，用外角 $=$ 兩內對角和一路推。</li>
 <li><b>相似</b>：兩角相等就相似，邊長比 $k$ 時面積比 $k^2$。<div class="pf"><b>證明</b>　面積 $=\frac12ab\sin C$，角不變，$a,b$ 都乘 $k$，面積乘 $k^2$。</div></li>
 <li><b>角平分線定理</b>：$AD$ 平分 $\angle A$，則 $\dfrac{BD}{DC}=\dfrac{AB}{AC}$。<div class="pf"><b>證明</b>　$\triangle ABD$ 與 $\triangle ACD$ 的面積比算兩次。同高：比是 $BD:DC$。用夾角 $\frac A2$：$\frac12AB\cdot AD\sin\frac A2:\frac12AC\cdot AD\sin\frac A2=AB:AC$。</div></li>
 <li><b>海龍公式</b>：$K=\sqrt{s(s-a)(s-b)(s-c)}$，$s=\frac{a+b+c}2$。<div class="pf"><b>證明</b>　$K=\frac12ab\sin C$，所以 $16K^2=4a^2b^2(1-\cos^2C)$。用餘弦定理 $2ab\cos C=a^2+b^2-c^2$：<br>$16K^2=(2ab)^2-(a^2+b^2-c^2)^2=\big[(a+b)^2-c^2\big]\big[c^2-(a-b)^2\big]$<br>$=(a+b+c)(a+b-c)(c+a-b)(c-a+b)=2s\cdot2(s-c)\cdot2(s-b)\cdot2(s-a)$。</div></li>
 練習 110 111 112 113 114
 
+@ strategy | 考試策略
+<li>先掃一遍，標出有想法的題目；一題卡 10 分鐘就跳。</li>
+<li>最後 20 分鐘檢查：是不是 0–999 的整數、題目要的是 $m+n$ 還是 $m$。不倒扣，每題都要填。</li>

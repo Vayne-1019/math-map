@@ -3,7 +3,8 @@
   aime/src/<單元>.html   觀念與證明；[[12]] 表示第 12 題接在這裡
   aime/src/problems.py   題目、提示、分步詳解
   aime/src/figs.py       附圖（座標由題目條件算出並檢查）
-  aime/src/lesson<N>.txt 第 N 堂課：@ 代號 | 小節名稱；<li>觀念</li>；{{單元|觀念開頭幾個字}} 引用單元的觀念；[[題號]]；練習 題號 題號
+  aime/src/lesson<N>.txt 第 N 堂課：@ 代號 | 小節名稱；<li>觀念</li>；{{單元|觀念開頭幾個字}} 引用單元的觀念；[[題號]]；練習 題號 題號；
+                         單獨一行「=== 補充」之前照講義排（先重點、後題目，題號連續），之後是補充，放在頁面最下面
   aime/src/bank/*.txt    第 19 題起的題目，一小節一檔，格式見 read_bank()；要加題就加在這裡，再到 lesson<N>.txt 放題號
   aime/src/bankfigs/*.py 這些題目的附圖：F['名稱']=svg(...)，可直接用 figs.py 的 V、svg、circ
   aime/src/vocab.txt     數學單字表
@@ -247,8 +248,9 @@ def lessons(bank):
         assert len(hit) == 1, ("單元裡找不到、或不只一則這樣開頭的觀念", m[0], len(hit))
         return "<li>" + hit[0] + "</li>"
     for path in sorted(glob.glob(os.path.join(SRC, "lesson*.txt"))):
-        secs = []
-        for raw in re.split(r"(?m)^@ ", open(path, encoding="utf-8").read())[1:]:
+        main, mark, extra = open(path, encoding="utf-8").read().partition("\n=== 補充\n")
+        secs, n_main = [], len(re.findall(r"(?m)^@ ", main))
+        for raw in re.split(r"(?m)^@ ", main + "\n" + extra)[1:]:
             head, _, body = raw.partition("\n")
             key, name = [x.strip() for x in head.split(" | ")]
             ex = re.search(r"(?m)^練習 (.+)$", body)
@@ -258,8 +260,13 @@ def lessons(bank):
             for bit in re.split(r"(\[\[\d+\]\])", body):
                 m = re.fullmatch(r"\[\[(\d+)\]\]", bit)
                 parts += [item(m[1])] if m else [concept(x) for x in top_items(bit)]
+            if mark and len(secs) < n_main:  # 照講義排：重點在上、講義題目在下
+                assert [("no" in p or "ref" in p) for p in parts] == sorted(("no" in p or "ref" in p) for p in parts) and not ex, ("講義小節要先重點、後題目", key)
             secs.append({"key": key, "name": name, "parts": parts, "ex": [item(n) for n in ex[1].split()] if ex else []})
-        out.append({"no": int(re.search(r"lesson(\d+)", path)[1]), "secs": secs})
+        les = {"no": int(re.search(r"lesson(\d+)", path)[1]), "secs": secs}
+        if mark:
+            les["main"] = n_main  # 前 n_main 節是講義，其餘是補充
+        out.append(les)
     assert len(seen) == len(set(seen)) and not set(bank) - set(seen), ("課堂題目重複或漏放", sorted(set(bank) - set(seen)))
     return out
 

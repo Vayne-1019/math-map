@@ -262,7 +262,8 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .aime svg.fig { float: right; max-width: 42%; margin: 0 0 6px 12px; } .aime svg.fig text { font: italic 14px Georgia, serif; fill: var(--fg); } .aime svg.fig text.s { fill: var(--dG); } .aime details > div { display: flow-root; }
 .lestoc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 18px; } .ch-sec > .lesh { scroll-margin-top: 70px; background: none; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; padding: 18px 0 4px; }
 .lesex > summary { cursor: pointer; font-weight: 700; padding: 8px 0; } .lesvoc table { width: 100%; border-collapse: collapse; } .lesvoc td { border-bottom: 1px solid var(--line); padding: 4px 8px 4px 0; vertical-align: top; width: 33%; }
-.aimeles h3 { margin: 16px 0 4px; }
+.aimeles h3 { margin: 16px 0 4px; } .aimeles h4 { margin: 14px 0 2px; font-size: 15px; color: var(--muted); }
+.ch-sec > .lespt { margin: 14px 0 6px; font-size: 17px; } .item.lesup { scroll-margin-top: 70px; margin: 44px 0 0; padding: 10px 0 0; background: none; border: 0; border-top: 3px solid var(--accent); border-radius: 0; }
 @media (max-width: 600px) { .aime svg.fig { float: none; display: block; max-width: 100%; margin: 0 auto 6px; } }
 .qlist { display: flex; flex-direction: column; gap: 10px; }
 /* 「顯然 ▼」：點開看拆解 */
@@ -1518,14 +1519,16 @@ const AIME_SRC = 'aime/course.js', aimeReady = () => need(AIME_SRC, () => !!wind
 const aimeQs = u => u.parts.filter(p => p.no);
 const CNUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const secQs = s => s.parts.filter(p => p.no || p.ref).length + s.ex.length, lessonQs = l => l.secs.reduce((n, s) => n + secQs(s), 0);
+const mainQs = l => l.secs.slice(0, l.main).reduce((n, s) => n + secQs(s), 0);  // l.main：前幾節是講義，其餘是補充
+const lesList = (l, secs) => `<ol class="course">${secs.map((s, i) => `<li><span class="no">${i + 1}</span><span><a href="#aime-lesson${l.no}_${s.key}">${s.name}</a></span><span class="prog full">${secQs(s) ? secQs(s) + ' 題' : ''}</span></li>`).join('')}</ol>`;
 const aimeRef = p => p.ref ? window.AIME_COURSE.flatMap(u => u.parts).find(x => x.no === p.ref) : p;  // 單元裡已有的題目不存兩份
 function viewAime() {
   const head = `<div><h1>AIME</h1><p class="lead">考過 AMC 10／12 門檻的人才能考。先看 6 個單元，每個單元先講觀念與證明，再做歷屆題；下面是兩堂課的上課內容與練習。</p></div>` + amcInfo('aime');
   if (!aimeReady()) return head + waitMsg(AIME_SRC);
   const C = window.AIME_COURSE;
   const sec = d => { const us = C.filter(u => u.domain === d); return us.length ? `<section class="domain" style="--dc:var(--d${d})"><h2><span class="letter">${d}</span>${DNAME[d]}</h2><ol class="course">${us.map(u => `<li><span class="no">單元 ${C.indexOf(u) + 1}</span><span><a href="#aime-${u.key}" style="font-weight:700">${u.name}</a></span><span class="prog full">${aimeQs(u).length} 題</span></li>`).join('')}</ol></section>` : ''; };
-  const les = `<section class="domain aimeles" style="--dc:var(--accent)"><h2>上課內容</h2>${window.AIME_LESSONS.map(l => `<h3><a href="#aime-lesson${l.no}">第${CNUM[l.no]}堂課</a> <span class="note">${lessonQs(l)} 題</span></h3>
-    <ol class="course">${l.secs.map((s, i) => `<li><span class="no">${i + 1}</span><span><a href="#aime-lesson${l.no}_${s.key}">${s.name}</a></span><span class="prog full">${secQs(s) ? secQs(s) + ' 題' : ''}</span></li>`).join('')}</ol>`).join('')}</section>`;
+  const les = `<section class="domain aimeles" style="--dc:var(--accent)"><h2>上課內容</h2>${window.AIME_LESSONS.map(l => `<h3><a href="#aime-lesson${l.no}">第${CNUM[l.no]}堂課</a> <span class="note">${l.main ? `講義 ${mainQs(l)} 題，補充 ${lessonQs(l) - mainQs(l)} 題` : `${lessonQs(l)} 題`}</span></h3>
+    ${lesList(l, l.secs.slice(0, l.main))}${l.main ? `<h4>第${CNUM[l.no]}堂課的補充</h4>${lesList(l, l.secs.slice(l.main))}` : ''}`).join('')}</section>`;
   return head + ['A', 'N', 'C', 'G'].map(sec).join('') + les + `<section class="panel prose"><h3>出處與著作權</h3><p class="note">題目選自 2016–2025 年 AIME，為中譯，每題都標年份與題號，著作權屬 MAA；講解與詳解由本站撰寫。</p></section>`;
 }
 function aimeItem(p, lab) {
@@ -1557,20 +1560,23 @@ function viewAimeLesson(no, to) {
   if (to) jumpTo = 'aime-' + to.replace(/^p(?=\d)/, '');
   let n = 0;
   const open = s => to && s.ex.some(p => 'p' + p.no === to);
-  const secs = l.secs.map((s, i) => `<section class="ch-sec aime"><h2 class="item lesh" data-lab="aime-${s.key}">${i + 1}. ${s.name}</h2>
-    ${s.parts.map(p => p.no || p.ref ? aimeItem(aimeRef(p), `例題 ${++n}`) : aimeItem(p)).join('')}
-    ${s.ex.length ? `<details class="lesex"${open(s) ? ' open' : ''}><summary>練習（${s.ex.length} 題）</summary><div>${s.ex.map((p, j) => aimeItem(aimeRef(p), `練習 ${j + 1}`)).join('')}</div></details>` : ''}</section>`).join('');
+  const isQ = p => p.no || p.ref;
+  const sec = (s, i, main) => `<section class="ch-sec aime"><h2 class="item lesh" data-lab="aime-${s.key}">${i + 1}. ${s.name}</h2>
+    ${s.parts.map((p, j) => (main && !j ? '<h3 class="lespt">重點</h3>' : main && isQ(p) && !isQ(s.parts[j - 1]) ? '<h3 class="lespt">講義題目</h3>' : '') + (isQ(p) ? aimeItem(aimeRef(p), `${main ? '講義第' : '例題'} ${++n}${main ? ' 題' : ''}`) : aimeItem(p))).join('')}
+    ${s.ex.length ? `<details class="lesex"${open(s) ? ' open' : ''}><summary>練習（${s.ex.length} 題）</summary><div>${s.ex.map((p, j) => aimeItem(aimeRef(p), `練習 ${j + 1}`)).join('')}</div></details>` : ''}</section>`;
+  const secs = l.secs.slice(0, l.main).map((s, i) => sec(s, i, !!l.main)).join('') + (l.main ? `<h2 class="item lesup" data-lab="aime-more">補充</h2>${l.secs.slice(l.main).map((s, i) => sec(s, i)).join('')}` : '');
+  const toc = x => `<nav class="lestoc">${x.map((s, i) => `<a href="#aime-lesson${no}_${s.key}">${i + 1}. ${s.name}</a>`).join('')}</nav>`;
   const voc = `<details class="lesex"><summary>數學單字表（英文題目常見）</summary><div class="lesvoc">${window.AIME_VOCAB.map(([g, w]) => `<h3>${g}</h3><table><tbody>${w.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2] || ''}</td></tr>`).join('')}</tbody></table>`).join('')}</div></details>`;
   const link = (x, a, b) => x ? `<a href="#aime-lesson${x.no}">${a}第${CNUM[x.no]}堂課${b}</a>` : '';
-  return `<div class="crumb"><a href="#aime">AIME</a><span>›</span><span>上課內容</span></div><div><h1>第${CNUM[no]}堂課</h1><p class="lead">${lessonQs(l)} 題。例題先自己想，再看提示和詳解；每節最後有練習。</p></div>
-  <nav class="lestoc">${l.secs.map((s, i) => `<a href="#aime-lesson${no}_${s.key}">${i + 1}. ${s.name}</a>`).join('')}</nav>${voc}${secs}
+  return `<div class="crumb"><a href="#aime">AIME</a><span>›</span><span>上課內容</span></div><div><h1>第${CNUM[no]}堂課</h1><p class="lead">${l.main ? `課前講義 ${mainQs(l)} 題，題號和講義相同。每節先看重點，再做題，題目下面有提示和詳解。` : `${lessonQs(l)} 題。例題先自己想，再看提示和詳解；每節最後有練習。`}</p></div>
+  ${toc(l.secs.slice(0, l.main))}${l.main ? `<p class="lesmore"><a href="#aime-lesson${no}_more">補充（${lessonQs(l) - mainQs(l)} 題，在頁面最下面）</a></p>` : ''}${voc}${secs}
   <nav class="pager"><span>${link(L[L.indexOf(l) - 1], '← ', '')}</span><span>${link(L[L.indexOf(l) + 1], '', ' →')}</span></nav>`;
 }
 
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "76f240e91e", "school/hub/contests.js": "d5f8490bd5"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "f3fdda2ddb", "school/hub/contests.js": "d5f8490bd5"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
