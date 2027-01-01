@@ -55,6 +55,10 @@ mjx-container.w{display:block;overflow-x:auto;overflow-y:hidden}
 @media(max-width:860px){.tiles.big{gap:10px}.tiles.big .tile{padding:12px 14px;min-height:120px}.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side .list{display:none}.side.open .list{display:block}.err li{grid-template-columns:1fr}.ques{grid-template-columns:42px minmax(0,1fr);gap:0 10px}}
 @media(min-width:861px){#more{display:none}}
 @media print{:root{color-scheme:light}header.top,.side,.tools,.pn,.crumb,.disc{display:none!important}.wrap{display:block}main{padding:0;max-width:none}body{background:#fff;font-size:11.5pt}.paper{border:0;padding:0}.ques{break-inside:avoid;padding-bottom:70px}.show .ques{padding-bottom:10px}}
+.prh{font-size:1.05rem;margin:20px 0 4px;color:var(--c)}.pr{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;padding:10px 0;border-top:1px solid var(--line)}.pr p,.qa p{margin:4px 0}.pr summary{color:var(--c);font-weight:700;cursor:pointer}
+.wl{border-bottom:1px solid var(--mut);height:34px}.kp .hd{border:0;padding:0;margin-bottom:12px;flex-wrap:nowrap}.kp .hd h1{margin-bottom:6px}.kp .sc{border:1.5px solid var(--ink);flex:0 0 112px;height:56px;padding:4px 8px;font-weight:700}
+.kp .ques{grid-template-columns:62px minmax(0,1fr);border:0;padding:10px 0}.kp .ques .p{border:1.5px solid var(--ink);height:36px;line-height:28px;font-weight:700}.kp p{margin:6px 0}.kp p.sub{margin-top:10px}.show .wl{display:none}
+@media print{.kp .ques,.show .kp .ques{padding:1mm 0;break-inside:avoid}.kp{font:10pt/1.3 Arial,"Microsoft JhengHei",sans-serif}.kp .hd h1{font:700 13pt Arial,sans-serif}.kp p{margin:0 0 1mm}.kp p.sub{margin-top:1.2mm}.kp .wl{height:6.5mm;border-color:#000}@page{size:A4;margin:8mm 12mm}}
 .pick{display:grid;gap:6px;margin-bottom:14px}.pick div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.pick a{text-align:center;padding:7px 4px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:700}.pick a:hover{text-decoration:none}.pick a.on{background:var(--c);color:var(--bg)}
 .top .pick{max-width:460px}.w{margin-left:auto;padding-left:8px;color:var(--mut);font-weight:400;font-size:.84rem;white-space:nowrap}
 .side summary{display:grid;grid-template-columns:14px 50px minmax(0,1fr) auto;align-items:baseline;list-style:none}.side summary::-webkit-details-marker{display:none}.side summary::before{content:"▸";color:var(--mut)}.side details[open]>summary::before{content:"▾"}.side a.m{display:flex;align-items:baseline;margin-left:14px;padding-right:0}.side .hn summary{grid-template-columns:14px 0 minmax(0,1fr) auto}
@@ -64,12 +68,12 @@ mjx-container.w{display:block;overflow-x:auto;overflow-y:hidden}
 <body data-page="study">
 <main id="main"></main>
 <script src="nav.js?v=82987b4c0a"></script>
-<script src="hub/grades.js?v=0a700fa989"></script>
+<script src="hub/grades.js?v=2b3d2f04c7"></script>
 <script src="hub/courses.js?v=67dccfa401"></script>
-<script src="progress.js?v=1282b95678"></script>
-<script src="study/G7.js?v=e96c020a2f"></script>
-<script src="study/G8.js?v=47adb17d5a"></script>
-<script src="study/G9.js?v=d8a22c38e1"></script>
+<script src="progress.js?v=e594cc27c5"></script>
+<script src="study/G7.js?v=1c7c690722"></script>
+<script src="study/G8.js?v=1755906e28"></script>
+<script src="study/G9.js?v=f7f7348344"></script>
 <script>
 {
 const $=s=>document.querySelector(s),S=window.STUDY||{},G=window.GRADES,NM={G7:'G7 Pre-Algebra',G8:'G8 Algebra 1',G9:'G9 Geometry'};
@@ -77,7 +81,7 @@ const CR={A:'Criterion A: Knowing and understanding',B:'Criterion B: Investigati
 // G7 學校公開課程只有一套，加深的四章是本站自編；G8、G9 的 Honors 依學校課程地圖
 const X7=[{code:'H1',t:'有理數加深：循環小數與巧算'},{code:'H2',t:'比例加深：連比、濃度與工作'},{code:'H3',t:'方程式加深：兩邊都有未知數、絕對值'},{code:'H4',t:'面積加深：等高三角形與縮放'}];
 const HX=g=>g==='G7'?X7:window.HONORS[g]?.extra||[],HN=g=>g==='G7'?'Honors 加深':'Honors 多上的';
-const {ALIAS,weeks,wtag}=window.PROGRESS;
+const {cur,ALIAS,weeks,wtag}=window.PROGRESS;
 // 班別：g 是年級，k 是代號；單元 = {n,t,w,codes,txt,u}
 const REG=g=>units(g).map(u=>({n:u.n,t:u.t,w:u.w,codes:u.mods.map(m=>m[0]),txt:[],u,href:`#${g}-${u.id}`}));
 const HON=g=>g==='G7'?X7.map((e,i)=>({n:'加深 '+(i+1),t:e.t.split('：')[1],w:null,codes:[e.code],txt:[],href:`#G7-${e.code}`})):window.HONORS[g].units.map((u,i)=>{const m=u[0].match(/^(Unit [\d–]+)?\s*(?:M\d+ )?(.*)$/),codes=[...new Set(u[3].map(x=>ALIAS[x]||x).filter(x=>S[g]?.mods[x]))];return {n:'',t:m[2],w:[u[1],u[2]],codes,txt:u[3].filter(x=>!ALIAS[x]&&!/^M\d/.test(x)),href:`#${g}H-${i+1}`}});
@@ -92,25 +96,28 @@ const setTrack=k=>{track=k;try{localStorage.setItem(KEY,k)}catch(e){}};
 const isH=g=>track===g+'H';
 const pick=(g,h)=>`<nav class="pick ${g.toLowerCase()}" aria-label="年級和班別"><div>${Object.keys(NM).map(k=>`<a href="#${k}${h?'H':''}"${k===g?' class="on" aria-current="true"':''}>${k}</a>`).join('')}</div><div><a href="#${g}"${h?'':' class="on" aria-current="true"'}>Pre-Honors</a><a href="#${g}H"${h?' class="on" aria-current="true"':''}>Honors</a></div></nav>`;
 const nowLn=()=>CAL.week>=1&&CAL.week<41?`<p class="mut sm">W＝學校第幾週。這週是 <b>W${Math.floor(CAL.week)}</b>（${CAL.range(Math.floor(CAL.week),Math.floor(CAL.week))}）</p>`:'';
-function side(g,on){const h=isH(g),W=weeks(g,h),a=(c,t,w,o)=>`<a class="m${o?' on':''}${nowIn(w)?' nw':''}" href="${c}"${o?' aria-current="page"':''}><span>${t}</span><span class="w">${wtag(w)}</span></a>`;
+function side(g,on){const h=isH(g),W=weeks(g,h),a=(c,t,w,o,s)=>`<a class="m${o?' on':''}${!s&&nowIn(w)?' nw':''}" href="${c}"${o?' aria-current="page"':''}><span>${t}</span><span class="w">${wtag(w)}</span></a>`;
   const L=h?HON(g):REG(g);
   return `<aside class="side ${g.toLowerCase()}">${pick(g,h)}<button class="btn alt" id="more" type="button">章節目錄</button><div class="list${h?' hn':''}">${L.map((u,i)=>{
     if(!u.w)return a(u.href,u.t,null,u.codes.includes(on));
     const T=!h&&S[g]?.units[u.u.id]?.test,key=h?'H'+(i+1):u.u.id;
-    return `<details${on===key||u.codes.includes(on)?' open':''}><summary${nowIn(u.w)?' class="nw"':''}><span>${u.n.replace('Unit ','U')}</span><span>${u.t}</span><span class="w">${wtag(u.w)}</span></summary>${u.codes.map(c=>a(`#${g}-${c}`,zh(g,c),W[c],on===c)).join('')}${T?a(`#${g}-${u.u.id}`,'小考與單元考',[T.w,T.w],on===u.u.id):''}</details>`}).join('')}</div></aside>`}
-const cards=(g,u,filter)=>{const d=S[g]?.units[u.id];if(!d)return '';const now=Math.floor(CAL.week);
+    return `<details${on===key||u.codes.includes(on)?' open':''}><summary${nowU(u)?' class="nw"':''}><span>${u.n.replace('Unit ','U')}</span><span>${u.t}</span><span class="w">${wtag(u.w)}</span></summary>${u.codes.map(c=>a(`#${g}-${c}`,zh(g,c),W[c],on===c,u.u?.skip)).join('')}${T?a(`#${g}-${u.u.id}`,'小考與單元考',[T.w,T.w],on===u.u.id,u.u.skip):''}</details>`}).join('')}</div></aside>`}
+const cards=(g,u,filter)=>{const d=S[g]?.units[u.id];if(!d)return '';const now=u.skip?0:Math.floor(CAL.week);
   const qs=d.quiz.filter(q=>!filter||q.mods.includes(filter));
-  return `<div class="papers">${qs.map(q=>`<a href="${paperHref(g,u,q)}"${q.w===now?' class="now"':''}><b>小考 ${q.n}</b><br>${q.mods.map(m=>zh(g,m)).join('、')}<br><span class="mut sm">${CAL.range(q.w,q.w)}${q.w===now?'　本週':''}</span></a>`).join('')}${d.test?`<a class="test" href="${paperHref(g,u)}"><b>單元考</b><br>${u.t}<br><span class="mut sm">${CAL.range(d.test.w,d.test.w)}</span></a>`:''}</div>`};
+  return `<div class="papers">${filter?lead(g,filter):u.mods.map(m=>lead(g,m[0])).join('')}${qs.map(q=>`<a href="${paperHref(g,u,q)}"${q.w===now?' class="now"':''}><b>小考 ${q.n}</b><br>${q.mods.map(m=>zh(g,m)).join('、')}<br><span class="mut sm">${CAL.range(q.w,q.w)}${q.w===now?'　本週':''}</span></a>`).join('')}${d.test?`<a class="test" href="${paperHref(g,u)}"><b>單元考</b><br>${u.t}<br><span class="mut sm">${CAL.range(d.test.w,d.test.w)}</span></a>`:''}</div>`};
 const disc='<p class="mut sm disc">本站自編的英文模擬題，不是學校考卷。</p>';
+const ask=x=>`<div class="qa">${x[0]}<details><summary>參考答案</summary>${x[1]}</details></div>`;
+const lead=(g,c)=>S[g]?.mods[c]?.paper?`<a class="test" href="#${g}-${c}-paper"><b>練習卷</b><br>${zh(g,c)}<br><span class="mut sm">100 分，可列印書寫</span></a>`:'';
 function mod(g,c){const d=S[g]?.mods[c],u=uOf(g,c),o=order(g),i=o.indexOf(c);
   if(!d)return `<h1>${zh(g,c)}</h1><p>這一章還在編寫。</p>`;
   const nx=k=>k?`<a href="#${g}-${k}">${zh(g,k)}</a>`:'';
   return `<p class="mut crumb">${NM[g]}　${[u&&!isH(g)?u.n+' '+u.t:'Honors',wtag(weeks(g,isH(g))[c])].filter(Boolean).join('　')}</p><h1>${d.zh}</h1><p class="mut">${d.en}</p><p class="lead">${d.sum}</p>
-  <div class="jump">${d.les.map(l=>`<a href="#" data-j="l${l.n}">${l.n} ${l.zh}</a>`).join('')}<a href="#" data-j="err">容易錯的地方</a>${u&&S[g].units[u.id]?'<a href="#" data-j="quiz">小考與單元考</a>':''}${d.ext.length?'<a href="#" data-j="ext">延伸到 AMC</a>':''}</div>
+  <div class="jump">${d.les.map(l=>`<a href="#" data-j="l${l.n}">${l.n} ${l.zh}</a>`).join('')}<a href="#" data-j="err">容易錯的地方</a>${d.fill.length?'<a href="#" data-j="sum">自己整理</a>':''}${u&&S[g].units[u.id]?`<a href="#" data-j="quiz">${d.paper?'練習卷與小考':'小考與單元考'}</a>`:''}${d.ext.length?'<a href="#" data-j="ext">延伸到 AMC</a>':''}</div>
   <div class="voc">${d.voc.map(v=>`<span><b>${v[0]}</b> ${v[1]}</span>`).join('')}</div>
-  ${d.les.map(l=>`<section class="les" id="l${l.n}"><h2>${l.n} ${l.zh}<small>${l.en}</small></h2><ul>${l.pts.map(p=>p.startsWith('<svg')?`</ul>${p}<ul>`:`<li>${p}</li>`).join('')}</ul>${l.eg.map(e=>`<div class="eg"><div class="q">${e.q}</div><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>`).join('')}</section>`).join('')}
+  ${d.les.map(l=>`<section class="les" id="l${l.n}"><h2>${l.n} ${l.zh}<small>${l.en}</small></h2><ul>${l.pts.map(p=>p.startsWith('<svg')?`</ul>${p}<ul>`:`<li>${p}</li>`).join('')}</ul>${l.eg.map(e=>`<div class="eg"><div class="q">${e.q}</div><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>`).join('')}${l.pr.length?`<h3 class="prh">換你練習</h3>${l.pr.map((q,i)=>`<div class="pr"><b>${i+1}</b><div>${q.q}<details><summary>對答案</summary>${q.a}</details></div></div>`).join('')}`:''}</section>`).join('')}
+  ${d.fill.length?`<h2 id="sum">自己整理一次</h2><p class="mut">先寫在筆記本上，再打開對照。</p>${d.fill.map(ask).join('')}`:''}${d.ask.length?`<h2>想一想，說出理由</h2>${d.ask.map(ask).join('')}`:''}
   <h2 id="err">容易錯的地方</h2><ul class="err">${d.err.map(e=>`<li><span>${e[0]}</span><span>${e[1]}</span></li>`).join('')}</ul>
-  ${u&&S[g].units[u.id]?`<h2 id="quiz">小考與單元考</h2>${cards(g,u,c)}${disc}`:''}
+  ${u&&S[g].units[u.id]?`<h2 id="quiz">${d.paper?'練習卷與小考':'小考與單元考'}</h2>${cards(g,u,c)}${disc}`:''}
   ${d.ext.length?`<h2 id="ext">延伸到 AMC</h2>${d.ext.map(q=>`<div class="qa">${q.q}<details><summary>答案與想法</summary>${q.a}</details></div>`).join('')}`:''}
   <div class="pn"><span>${i>0?'← '+nx(o[i-1]):''}</span><span>${i<o.length-1?nx(o[i+1])+' →':''}</span></div>`}
 const unitPage=(g,u)=>`<p class="crumb"><a href="#${g}">← ${NM[g]}</a></p><h1>${u.t}</h1><p class="mut">${u.n}　${wtag(u.w)}（${CAL.range(...u.w)}）</p><div class="tiles">${u.mods.map(m=>`<a class="tile" href="#${g}-${m[0]}"><strong>${zh(g,m[0])}</strong><span>${wtag(weeks(g)[m[0]])}</span></a>`).join('')}</div><h2>小考與單元考</h2>${cards(g,u)}${disc}`;
@@ -120,9 +127,15 @@ function paper(g,u,k){const d=S[g].units[u.id],q=k==='test'?null:d.quiz.find(x=>
   <article class="paper"><div class="hd"><div><h1>${g} ${q?`${u.n.replace(/^U/,'Unit ').replace('Unit nit','Unit')} Quiz ${q.n}`:d.test.name+' Test'}</h1><span class="mut">Scope: ${p.scope}</span></div><div>Name: ____________________<br>Score: ______ / ${tot}</div></div>
   ${p.qs.map((x,i)=>{let h='';if(x.c&&x.c!==c){c=x.c;h=`<h2 class="crit">${CR[c]}　(${p.qs.filter(y=>y.c===c).reduce((s,y)=>s+y.p,0)} points)</h2>`}return `${h}<div class="ques"><div class="p">/${x.p}</div><div><b>${i+1}.</b> ${x.q.replace(/^<p>/,'<span>').replace('</p>','</span>')}<div class="ans">${x.a}</div></div></div>`}).join('')}</article>
   <p>複習重點：${(q?q.mods:u.mods.map(m=>m[0])).map(m=>`<a href="#${g}-${m}">${zh(g,m)}</a>`).join('、')}</p>${disc}`}
+// 仿康橋版面的練習卷：配分框、書寫橫線
+function kpaper(g,c){const d=S[g].mods[c],p=d.paper;
+  return `<p class="crumb"><a href="#${g}-${c}">← ${d.zh}</a></p><div class="tools"><button class="btn" id="ans" type="button">看答案</button><button class="btn alt" onclick="print()" type="button">列印</button></div>
+  <article class="paper kp"><div class="hd"><div><h1>${g} Practice Test　Module ${c.slice(1)}: ${p.name}</h1><span>Class: ______　Name: ______________　Time: ______</span></div><div class="sc">Score:</div></div>
+  ${p.qs.map((x,i)=>`<div class="ques"><div class="p">/${x.p}</div><div>${x.q.replace('<p>',`<p>${i+1}. `)}<div class="ans">${x.a}</div></div></div>`).join('')}</article>${disc}`}
+const nowU=u=>u.u?cur(u.u,CAL.week):nowIn(u.w);
 const nowIn=w=>w&&CAL.week>=w[0]&&CAL.week<w[1]+1;
 function course(k){const [,g,c,b]=TR.find(t=>t[0]===k),h=k.endsWith('H'),U=h?HON(g):REG(g);
-  return `<div class="top ${g.toLowerCase()}">${pick(g,h)}<h1>${g} ${c}　${b}</h1>${k==='G7H'?'<p>學校 G7 沒有分班。這四章是加深，給想升 G8 Honors 的學生。</p>':(h?'<p>Honors 上得比較快，也比較深。</p>':'')+nowLn()}<div class="tiles">${U.map(u=>`<a class="tile${nowIn(u.w)?' now':''}" href="${u.href}">${u.n?`<b>${u.n}</b>`:''}<strong>${u.t}</strong><span>${u.w?wtag(u.w)+'　'+CAL.range(...u.w):''}</span>${nowIn(u.w)?'<span>現在上這裡</span>':''}</a>`).join('')}</div></div>`}
+  return `<div class="top ${g.toLowerCase()}">${pick(g,h)}<h1>${g} ${c}　${b}</h1>${k==='G7H'?'<p>學校 G7 沒有分班。這四章是加深，給想升 G8 Honors 的學生。</p>':(h?'<p>Honors 上得比較快，也比較深。</p>':'')+nowLn()}<div class="tiles">${U.map(u=>`<a class="tile${nowU(u)?' now':''}" href="${u.href}">${u.n?`<b>${u.n}</b>`:''}<strong>${u.t}</strong><span>${u.w?wtag(u.w)+'　'+CAL.range(...u.w):''}</span>${nowU(u)?'<span>現在上這裡</span>':''}</a>`).join('')}</div></div>`}
 function honUnit(g,i){const u=HON(g)[i-1];if(!u)return '<h1>找不到這個單元</h1>';
   const qs=units(g).flatMap(x=>(S[g].units[x.id]?.quiz||[]).filter(q=>q.mods.every(m=>u.codes.includes(m))).map(q=>[x,q]));
   return `<div><h1>${u.t}</h1><p class="mut">${wtag(u.w)}（${CAL.range(...u.w)}）</p>${u.codes.length?`<div class="tiles">${u.codes.map(c=>`<a class="tile" href="#${g}-${c}"><strong>${zh(g,c)}</strong><span>${wtag(weeks(g,true)[c])}</span></a>`).join('')}</div>`:''}${u.txt.length?`<p>學校還會上：${u.txt.join('、')}</p>`:''}${qs.length?`<h2>模擬小考</h2><div class="papers">${qs.map(([x,q])=>`<a href="${paperHref(g,x,q)}"><b>小考 ${q.n}</b><br>${q.mods.map(m=>zh(g,m)).join('、')}</a>`).join('')}</div>${disc}`:''}</div>`}
@@ -132,10 +145,10 @@ function show(){
   const hu=h.match(/^(G[89])H-(\d+)$/);
   const old=h.match(/^week-(G[789])/);if(old){location.replace('#'+old[1]);return}
   if(h===''||/^week-/.test(h)){location.replace('#'+(TR.some(x=>x[0]===track)?track:'G7'));return}
-  if(TR.some(x=>x[0]===h)){setTrack(h);html=course(h);t=TR.find(x=>x[0]===h).slice(1).join(' ')}else if(hu){const g=hu[1];setTrack(g+'H');html=`<div class="wrap">${side(g,'H'+hu[2])}<div class="${g.toLowerCase()}">${honUnit(g,+hu[2])}</div></div>`;t=HON(hu[1])[hu[2]-1]?.t||t}else if(!m){location.replace('#G7');return}else{const g=m[1],u=m[2]&&units(g).find(x=>x.id===m[2]),c=m[4]||'';
+  if(TR.some(x=>x[0]===h)){setTrack(h);html=course(h);t=TR.find(x=>x[0]===h).slice(1).join(' ')}else if(hu){const g=hu[1];setTrack(g+'H');html=`<div class="wrap">${side(g,'H'+hu[2])}<div class="${g.toLowerCase()}">${honUnit(g,+hu[2])}</div></div>`;t=HON(hu[1])[hu[2]-1]?.t||t}else if(!m){location.replace('#G7');return}else{const g=m[1],u=m[2]&&units(g).find(x=>x.id===m[2]),c=(m[4]||'').replace(/-paper$/,'');
     // 章節只屬於其中一個班時，自動切到那個班
     if(u||!isH(g)&&!uOf(g,c)){setTrack(u?g:g+'H')}else if(isH(g)&&!HON(g).some(x=>x.codes.includes(c)))setTrack(g);else if(!isH(g))setTrack(g);
-    html=`<div class="wrap">${side(g,u?u.id:c)}<div class="${g.toLowerCase()}">${u?(m[3]?paper(g,u,m[3]):unitPage(g,u)):mod(g,c)}</div></div>`;t=c?zh(g,c):h}
+    html=`<div class="wrap">${side(g,u?u.id:c)}<div class="${g.toLowerCase()}">${u?(m[3]?paper(g,u,m[3]):unitPage(g,u)):/-paper$/.test(m[4])&&S[g].mods[c]?.paper?kpaper(g,c):mod(g,c)}</div></div>`;t=c?zh(g,c):h}
   $('#main').innerHTML=html;document.title=t+'｜數學教學網頁';setTab('study');scrollTo(0,0);
   const s=$('.side'),on=$('.side a.on.m');if(on&&s)s.scrollTop=on.offsetTop-s.clientHeight/2;
   fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(x=>{if(x.offsetParent&&x.getBoundingClientRect().width>x.closest('.sub>span,p,li,td,th,h2,h3,div').clientWidth)x.classList.add('w')});

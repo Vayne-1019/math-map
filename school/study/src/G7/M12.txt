@@ -3,39 +3,129 @@
 @voc
 percent | 百分率
 part | 部分量
-whole | 基準量
+whole | 基準量（全部）
 equivalent | 相等的
 benchmark percent | 基準百分率
 @les 12.1 | Understand, Express, and Compare Percent Ratios | 百分比的理解、表示與比較
-- $n\%$ 就是 $\dfrac{n}{100}$，是分母固定為 $100$ 的比。
-- 互換：小數乘 $100$ 得百分率（$0.35=35\%$）；百分率除以 $100$ 得小數。
-- 比較分數、小數和百分率時，先換成同一種。
+- $n\%$ 就是 $\dfrac{n}{100}$，是分母固定為 $100$ 的比。$7\%$ 是每 $100$ 份占 $7$ 份。
+- 小數換百分率：乘 $100$，$0.35=35\%$。百分率換小數：除以 $100$，$7\%=0.07$，$12.5\%=0.125$。
+- 分數換百分率：先看分母能不能變成 $100$，$\dfrac{3}{20}=\dfrac{15}{100}=15\%$。不行就用除的，$\dfrac58=5\div8=0.625=62.5\%$。
+- 百分率可以超過 $100\%$：$150\%=1.5$，就是全部再多一半。
+- 比較大小時，先全部換成同一種。
 %fig win 0 10 -1 2 noaxes ; poly 0 0 10 0 10 1 0 1 ; poly 0 0 7 0 7 1 0 1 fill ; txt 0 -0.5 "0%" ; txt 7 -0.5 "70%" ; txt 10 -0.5 "100%"
 ? 把 $\dfrac{7}{10}$、$0.68$、$72\%$ 由小到大排列。
-= $\dfrac7{10}=70\%$，$0.68=68\%$
+= 都換成百分率：$\dfrac7{10}=70\%$，$0.68=68\%$
 = $68\%<70\%<72\%$
 = $0.68<\dfrac7{10}<72\%$
 ~ R(68,100) < R(7,10) < R(72,100)
+? 甲隊比 $20$ 場贏 $13$ 場，乙隊比 $25$ 場贏 $16$ 場。哪一隊的勝率高？
+= 場數不同，不能只比贏幾場，要換成每 $100$ 場
+= 甲：$\dfrac{13}{20}=\dfrac{65}{100}=65\%$
+= 乙：$\dfrac{16}{25}=\dfrac{64}{100}=64\%$
+= 甲隊高
+~ R(13,20) == R(65,100) and R(16,25) == R(64,100)
+& Write each number as a percent.
+(a) $0.08$
+(b) $\dfrac{9}{25}$
+(c) $1.2$
+! (a) $8\%$
+! (b) $\dfrac{9}{25}=\dfrac{36}{100}=36\%$
+! (c) $120\%$
+~ R(9,25) == R(36,100) and R(12,10)*100 == 120
+& Write $37.5\%$ as a decimal and as a fraction in simplest form.
+! $0.375=\dfrac{375}{1000}=\dfrac38$
+~ R(375,1000) == R(3,8)
+& Order from least to greatest: $\dfrac{3}{5}$, $0.58$, $59\%$. Show work.
+! $\dfrac35=60\%$ and $0.58=58\%$. The order is $0.58$, $59\%$, $\dfrac35$.
+~ R(58,100) < R(59,100) < R(3,5)
+& Kim answered $17$ of $20$ questions correctly. Leo answered $21$ of $25$ correctly. Determine who has the higher percent. Explain.
+! Kim: $85\%$. Leo: $84\%$. Kim has the higher percent because $85\%>84\%$.
+~ R(17,20) == R(85,100) and R(21,25) == R(84,100)
 @les 12.2 | Use Strategies to Find a Percent of a Quantity | 求一個量的百分之幾
-- 「$a$ 的 $p\%$」就是 $a\times\dfrac{p}{100}$。
+- of 在這裡是「乘」：$35\%$ of $240$ 就是 $0.35\times240$。
 - 心算用基準百分率：$10\%$ 是除以 $10$，$5\%$ 是 $10\%$ 的一半，$1\%$ 是除以 $100$。
+- $25\%$ 是 $\dfrac14$，$50\%$ 是 $\dfrac12$，$75\%$ 是 $\dfrac34$，用分數常常更快。
+- 先估一下：$48\%$ 接近一半，答案就應該接近全部的一半。
 ? 菜園種下 $240$ 顆種子，有 $35\%$ 發芽。發芽幾顆？
-= $10\%$ 是 $24$，$30\%$ 是 $72$
-= $5\%$ 是 $12$
-= $35\%$ 是 $72+12=84$ 顆
+= 方法一：$10\%$ 是 $24$，所以 $30\%$ 是 $72$，$5\%$ 是 $12$，合起來 $84$
+= 方法二：$0.35\times240=84$
+= 發芽 $84$ 顆
 ~ 240*R(35,100) == 84
+? 圖書館有 $500$ 本書，$18\%$ 是漫畫。不是漫畫的有幾本？
+= 不是漫畫的占 $100\%-18\%=82\%$
+= $0.82\times500=410$ 本
+~ 500*R(82,100) == 410
+& Determine each value.
+(a) $10\%$ of $70$
+(b) $5\%$ of $70$
+(c) $15\%$ of $70$
+! (a) $7$
+! (b) $3.5$, half of $7$
+! (c) $7+3.5=10.5$
+~ 70*R(15,100) == R(105,10)
+& Determine $64\%$ of $150$. Show work.
+! $0.64\times150=96$
+~ R(64,100)*150 == 96
+& Determine $130\%$ of $90$. Explain why the answer is greater than $90$.
+! $1.3\times90=117$. It is greater than $90$ because $130\%$ is more than the whole ($100\%$).
+~ R(13,10)*90 == 117
+& A school has $320$ students. $45\%$ take the bus and the rest do not.
+(a) Determine how many students take the bus.
+(b) Determine how many do not.
+! (a) $0.45\times320=144$
+! (b) $320-144=176$, which is $55\%$ of $320$.
+~ R(45,100)*320 == 144 and R(55,100)*320 == 176
 @les 12.3 | Solve a Variety of Percent Problems | 百分比綜合問題
-- 核心式子：**部分 $=$ 百分率 $\times$ 基準量**。三個量知道兩個，就能求第三個。
-- 「的」前面的量通常是基準量。先認出基準量，再列式。
+- 核心式子只有一個：**部分 $=$ 百分率 $\times$ 全部**。三個量知道兩個，就能求第三個。
+- 求部分用乘；求百分率是 部分 $\div$ 全部；求全部是 部分 $\div$ 百分率。
+- 看英文找全部：**of 後面**的就是全部。$26$ is what percent of $40$，全部是 $40$。
+- of what number 表示全部不知道，設成 $n$ 列式。
 - 可以畫百分率長條圖，上面標數量、下面標百分率。
-? 籃球隊員投了 $40$ 次罰球進 $26$ 次，命中率是多少？另一位命中率 $75\%$，進了 $27$ 球，投了幾次？
-= 第一位：$\dfrac{26}{40}=0.65=65\%$
-= 第二位：$0.75\times n=27$，$n=27\div0.75=36$ 次
-~ R(26,40) == R(65,100) and solve(Eq(R(75,100)*n,27),n) == [36]
+%fig win 0 10 -1 2.4 noaxes ; poly 0 0 10 0 10 1 0 1 ; poly 0 0 7.5 0 7.5 1 0 1 fill ; txt 7.5 1.5 "27" ; txt 10 1.5 "n" ; txt 0 -0.5 "0%" ; txt 7.5 -0.5 "75%" ; txt 10 -0.5 "100%"
+? 一位球員罰球投 $40$ 次進 $26$ 次，命中率是多少？
+= 全部是投的 $40$ 次，部分是進的 $26$ 次
+= $26\div40=0.65=65\%$
+~ R(26,40) == R(65,100)
+? 另一位球員命中率 $75\%$，進了 $27$ 球。投了幾次？
+= 不知道的是全部，設投了 $n$ 次：$0.75n=27$
+= $n=27\div0.75=36$ 次
+= 檢查：$0.75\times36=27$，對
+~ solve(Eq(R(75,100)*n,27),n) == [36]
+& Solve each problem.
+(a) What is $32\%$ of $75$?
+(b) $18$ is what percent of $48$?
+(c) $63$ is $45\%$ of what number?
+! (a) $0.32\times75=24$
+! (b) $18\div48=0.375=37.5\%$
+! (c) $0.45n=63$, so $n=63\div0.45=140$
+~ R(32,100)*75 == 24 and R(18,48) == R(375,1000) and solve(Eq(R(45,100)*n,63),n) == [140]
+& A tank is $60\%$ full and holds $54$ liters of water. Determine how much it holds when full. Show work.
+! Let $n$ be the full amount: $0.60n=54$, so $n=54\div0.60=90$ liters.
+~ solve(Eq(R(60,100)*n,54),n) == [90]
+& A music club has $28$ members. $7$ of them play the drums. Determine the percent who do **not** play the drums.
+! $28-7=21$, $21\div28=0.75$, so $75\%$.
+~ R(21,28) == R(75,100)
+& A charity has collected \$960, which is $80\%$ of its goal.
+(a) Determine the goal.
+(b) Determine how much more money is needed.
+! (a) $0.80n=960$, so $n=1200$. The goal is \$1,200.
+! (b) $1200-960=240$, so \$240.
+~ solve(Eq(R(80,100)*n,960),n) == [1200]
+@sum
+- $7\%$、$70\%$、$0.7\%$ 寫成小數各是多少？ => $0.07$、$0.7$、$0.007$
+- 三種百分率問題，各用乘還是除？ => 求部分：全部 $\times$ 百分率。求百分率：部分 $\div$ 全部。求全部：部分 $\div$ 百分率。
+- 英文題目裡，怎麼找出全部？ => 看 **of 後面**的數。of what number 表示全部不知道，設成 $n$。
+- 不用計算機，怎麼算 $15\%$？ => 先算 $10\%$，再加上它的一半。
+@ask
+- 甲班有 $12$ 人戴眼鏡，乙班有 $10$ 人。甲班戴眼鏡的比例一定比較高嗎？ => 不一定，要看全班人數。甲班 $40$ 人時是 $30\%$，乙班 $25$ 人時是 $40\%$，反而乙班高。
+- 第一場投 $50$ 次中 $60\%$，第二場投 $10$ 次中 $20\%$。兩場合起來是 $40\%$ 嗎？ => 不是。一共進 $30+2=32$ 球，投 $60$ 次，約 $53\%$。兩場投的次數不同，不能直接平均。
+- 部分有可能比全部大嗎？ => 百分率超過 $100\%$ 時會。例如今年的人數是去年的 $120\%$，去年是基準，今年就比較大。
+- $27$ 是 $75\%$，為什麼用除的而不是用乘的？ => $27$ 是部分，全部要比 $27$ 大。$27\times0.75$ 會變小，不合理；$27\div0.75=36$ 才對。
 @err
 - $7\%$ 寫成 $0.7$ => $7\%=0.07$
 - 求基準量時用乘法：$27\times75\%$ => 要除：$27\div0.75$
 - 把部分量當成基準量 => 「$26$ 是 $40$ 的百分之幾」要算 $26\div40$
+- 看到 $27$ 寫在前面就拿它當分母 => 先找 of 後面的數，那才是全部
 - 百分率直接加減不同基準的量 => 基準量不同的百分率不能直接相加
 @ext
 #0 $A$ 比 $B$ 多 $25\%$，那麼 $B$ 比 $A$ 少百分之幾？
@@ -47,3 +137,77 @@ benchmark percent | 基準百分率
 #0 濃度 $20\%$ 的鹽水 $300$ g，要加幾 g 的水才會變成 $12\%$？
 ! 鹽一直是 $300\times20\%=60$ g。$60\div0.12=500$ g，要加 $200$ g。
 ~ solve(Eq(R(12,100)*(300+w),300*R(20,100)),w) == [200]
+@paper Understand and Apply Percent
+#15 Fractions, decimals and percents.
+(a) **Write** $\dfrac{7}{8}$ as a decimal and as a percent. **Show work.**
+%line 2
+(b) **Write** the numbers in order from least to greatest: $0.6$, $\dfrac{5}{8}$, $61\%$. **Show work.**
+%line 2
+(c) Ana made $18$ of $24$ free throws. Ben made $21$ of $30$. **Determine** who made the greater percent. **Explain.**
+%line 2
+! (a) $7\div8=0.875=87.5\%$
+! (b) $0.6=60\%$ and $\dfrac58=62.5\%$. The order is $0.6$, $61\%$, $\dfrac58$.
+! (c) Ana: $18\div24=75\%$. Ben: $21\div30=70\%$. Ana made the greater percent because $75\%>70\%$.
+~ R(7,8) == R(875,1000) and R(6,10) < R(61,100) < R(5,8)
+~ R(18,24) == R(75,100) and R(21,30) == R(70,100)
+#20 A survey asked $160$ students how they get to school. $45\%$ of them walk, $\dfrac14$ of them take the bus, and the rest go by car.
+(a) **Determine** the number of students who walk. **Show work.**
+%line 1
+(b) **Determine** the number of students who take the bus.
+%line 1
+(c) **Determine** the percent of students who go by car. **Show work.**
+%line 2
+(d) **Write** the ratio of students who walk to students who go by car in simplest form.
+%line 1
+! (a) $0.45\times160=72$ students
+! (b) $160\div4=40$ students
+! (c) $160-72-40=48$, $48\div160=0.30$, so $30\%$.
+! (d) $72:48=3:2$
+~ R(45,100)*160 == 72 and R(160-72-40,160) == R(30,100) and R(72,48) == R(3,2)
+#15 Percent of a quantity.
+(a) **Determine** $35\%$ of $220$. **Show work.**
+%line 1
+(b) **Determine** $6\%$ of $450$. **Show work.**
+%line 1
+(c) **Determine** $125\%$ of $64$. **Explain** why the answer is greater than $64$.
+%line 2
+! (a) $0.35\times220=77$
+! (b) $0.06\times450=27$
+! (c) $1.25\times64=80$. It is greater than $64$ because $125\%$ is more than $100\%$.
+~ R(35,100)*220 == 77 and R(6,100)*450 == 27 and R(125,100)*64 == 80
+#20 Find the whole.
+(a) $54$ is $45\%$ of what number? **Show work.**
+%line 2
+(b) Mei answered $36$ questions correctly, which is $80\%$ of the questions on a test. **Determine** the number of questions on the test. **Show work.**
+%line 2
+(c) A water tank holds $w$ liters when full. Today it is $45\%$ full. **Write** an equation for the amount of water $p$ in the tank.
+%line 1
+(d) Is $p$ proportional to $w$? **Explain.**
+%line 2
+! (a) $0.45n=54$, so $n=54\div0.45=120$.
+! (b) $0.80n=36$, so $n=36\div0.80=45$ questions.
+! (c) $p=0.45w$
+! (d) Yes. The equation has the form $y=kx$ with $k=0.45$, so the graph is a line through the origin.
+~ solve(Eq(R(45,100)*n,54),n) == [120] and solve(Eq(R(80,100)*n,36),n) == [45]
+#15 In Game $1$, a team made $33$ of $60$ shots. In Game $2$, the team made $18$ of $40$ shots.
+(a) **Determine** the percent of shots made in Game $1$.
+%line 1
+(b) **Determine** the percent of shots made in Game $2$.
+%line 1
+(c) Lee says the team made $50\%$ of its shots in the two games together. Is Lee correct? **Explain.**
+%line 3
+! (a) $33\div60=55\%$
+! (b) $18\div40=45\%$
+! (c) No. The team made $33+18=51$ of $60+40=100$ shots, which is $51\%$. Lee found the average of $55\%$ and $45\%$, but the numbers of shots are different.
+~ R(33,60) == R(55,100) and R(18,40) == R(45,100) and R(33+18,60+40) == R(51,100)
+#15 Review.
+(a) A phone with $30\%$ of its battery left can run for $1.5$ more hours. At the same rate, **determine** how long a full battery lasts. **Show work.**
+%line 2
+(b) Circle **all** expressions that show $8\%$ of $n$:
+$$0.08n\qquad 0.8n\qquad \dfrac{8}{100}n\qquad \dfrac{n}{8}$$
+(c) A class has $12$ girls and $18$ boys. **Determine** the percent of the class who are girls. **Show work.**
+%line 2
+! (a) $0.30n=1.5$, so $n=1.5\div0.30=5$ hours.
+! (b) $0.08n$ and $\dfrac{8}{100}n$.
+! (c) $12+18=30$, $12\div30=0.40$, so $40\%$.
+~ solve(Eq(R(30,100)*n,R(3,2)),n) == [5] and R(12,12+18) == R(40,100)

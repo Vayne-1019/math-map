@@ -143,8 +143,10 @@ def inline(s, where):
     parts = re.split(r"((?<!\\)\$.*?(?<!\\)\$)", s)
     for i, p in enumerate(parts):
         p = html.escape(p, quote=False)
-        parts[i] = p if i % 2 else re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", p)
-    return "".join(parts)
+        parts[i] = p
+    math_ = parts[1::2]   # 粗體可以跨過數學：先把數學換成記號，套完粗體再放回去
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", "\0".join(parts[::2]))
+    return re.sub("\0", lambda _: math_.pop(0), s)
 
 
 def block(lines, where):
@@ -158,6 +160,7 @@ def block(lines, where):
         if l.startswith("%table"): tbl.append(l[6:].strip()); continue
         flush()
         if l.startswith("%fig"): out.append(figure(l[4:].strip(), where))
+        elif l.startswith("%line"): out.append('<div class="wl"></div>' * int(l[5:]))   # 書寫橫線
         elif m := re.match(r"\(([a-z]+)\)\s*(.*)", l): out.append(f'<p class="sub"><i>({m[1]})</i><span>{inline(m[2], where)}</span></p>')
         elif l.strip(): out.append(f"<p>{inline(l, where)}</p>")
     flush()
@@ -215,15 +218,17 @@ def module(path):
     w = os.path.relpath(path, SRC); head, secs = sections(path)
     t = [x.strip() for x in head[0].lstrip("# ").split("|")]
     if len(t) != 3: err(w, "第一行要是：# 代碼 | 英文名 | 中文名")
-    d = {"code": t[0], "en": t[1], "zh": t[2], "sum": inline(" ".join(l[1:].strip() for l in head if l.startswith(">")), w), "voc": [], "les": [], "err": [], "ext": []}
+    d = {"code": t[0], "en": t[1], "zh": t[2], "sum": inline(" ".join(l[1:].strip() for l in head if l.startswith(">")), w), "voc": [], "les": [], "fill": [], "ask": [], "err": [], "ext": [], "paper": None}
     if t[0] != os.path.basename(path)[:-4]: err(w, "代碼和檔名不同")
     for name, ls in secs:
         if name == "voc": d["voc"] = [[c.strip() for c in l.split("|")] for l in ls if l.strip()]
         elif name.startswith("les"):
             p = [x.strip() for x in name[3:].split("|")]
             if len(p) != 3: err(w, f"@les 要有 編號 | 英文 | 中文：{name}"); continue
-            L = {"n": p[0], "en": p[1], "zh": p[2], "pts": [], "eg": []}
-            for l in ls:
+            L = {"n": p[0], "en": p[1], "zh": p[2], "pts": [], "eg": [], "pr": []}
+            cut = next((i for i, l in enumerate(ls) if l.startswith("& ")), len(ls))   # & 開頭是練習題
+            L["pr"] = questions([re.sub(r"^& ", "#0 ", l) for l in ls[cut:]], f"{w} {p[0]} 練習")
+            for l in ls[:cut]:
                 if l.startswith("- "): L["pts"].append(inline(l[2:], w))
                 elif l.startswith("? "): L["eg"].append({"q": [l[2:]], "s": []})
                 elif l.startswith("= "): L["eg"][-1]["s"].append(inline(l[2:], w))
@@ -241,6 +246,14 @@ def module(path):
                 if l.startswith("- "):
                     q = l[2:].split("=>"); d["err"].append([inline(x.strip(), w) for x in q])
                     if len(q) != 2: err(w, f"易錯要寫 錯法 => 正確：{l[:40]}")
+        elif name in ("sum", "ask"):   # 自己整理／想一想：題目 => 參考答案
+            for l in ls:
+                if l.startswith("- "):
+                    q = l[2:].split("=>"); d["fill" if name == "sum" else name].append([inline(x.strip(), w) for x in q])
+                    if len(q) != 2: err(w, f"@{name} 要寫 題目 => 參考答案：{l[:40]}")
+        elif name.startswith("paper"):
+            d["paper"] = {"name": name[5:].strip(), "qs": questions(ls, w + " 練習卷")}
+            if sum(q["p"] for q in d["paper"]["qs"]) != 100: err(w, "練習卷總分要是 100")
         elif name.startswith("ext"):
             d["ext"] = questions(ls, w + " 延伸")
         else: err(w, f"不認得的段落 @{name}")

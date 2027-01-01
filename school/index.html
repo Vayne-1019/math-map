@@ -71,16 +71,16 @@ details.d{border-top:1px solid var(--line)}details.d>summary{padding:12px 0;font
 <main id="main"></main>
 <div id="view" role="dialog" aria-label="教材閱讀"><div><button type="button" class="btn" id="back">返回</button><b id="vt"></b></div><iframe id="vf" title="教材內容"></iframe></div>
 <script src="nav.js?v=82987b4c0a"></script>
-<script src="hub/grades.js?v=0a700fa989"></script>
+<script src="hub/grades.js?v=2b3d2f04c7"></script>
 <script src="hub/courses.js?v=67dccfa401"></script>
-<script src="progress.js?v=1282b95678"></script>
+<script src="progress.js?v=e594cc27c5"></script>
 <script src="hub/tas.js?v=325c6c5017"></script>
 <script src="hub/tw.js?v=1a0a22e9f4"></script>
 <script src="hub/schools.js?v=049dc8867c"></script>
 <script src="hub/contest.js?v=769331b710"></script>
 <script src="hub/usa.js?v=fc3415b8da"></script>
 <script src="hub/contests.js?v=d5f8490bd5"></script>
-<script src="study/index.js?v=2d125212e5"></script>
+<script src="study/index.js?v=81095992f1"></script>
 <script>
 {
 const $=s=>document.querySelector(s),G=window.GRADES,CO=window.COURSES,H=window.HONORS,X=window.CONTEST;
@@ -88,7 +88,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 // 括號短註和章節範圍不從中間斷行
 const nb=s=>esc(s).replace(/[^\s（）、；，]{1,12}（[^）]{1,6}）|（[^）]{1,8}）|(?:[七八九]下 )?\d+-\d+～(?:[七八九]下 )?\d+-\d+|第 [\d–、]+ [章週]/g,m=>`<span class="nb">${m}</span>`);
 const {week,monday,md,range}=CAL,W=Math.floor(week),isNow=w=>week>=w[0]&&week<w[1]+1,cls=g=>g.toLowerCase();
-const {lessonsAt,lessonLinks,honU,topicsAt,weeks,wtag}=window.PROGRESS,xw=w=>w?`<span class="xw">${wtag(w)}</span>`:'';
+const {cur,lessonsAt,lessonLinks,honU,topicsAt,weeks,wtag}=window.PROGRESS,xw=w=>w?`<span class="xw">${wtag(w)}</span>`:'';
 const study=(g,c)=>`study.html#${g}-${c}`,modsOf=g=>G[g].units.flatMap(u=>u.mods),has=(g,c)=>modsOf(g).some(m=>m[0]===c)||(H[g]?.extra||[]).some(e=>e.code===c);
 const sem=w=>w<=21?`上學期第 ${w} 週`:`下學期第 ${w-21} 週`;
 const sub=(on,c='g7')=>`<div class="sub ${c}">${[['intl','全年進度'],['G7','康橋 G7'],['G8','康橋 G8'],['G9','康橋 G9'],['G10','G10'],['G11','G11'],['G12','G12'],['AP','AP 微積分'],['calculus.html','微積分對照'],['us','美國學制']].map(([h,t])=>`<a href="${h.includes('.')?'':'#'}${h}"${h===on?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</div>`;
@@ -99,9 +99,9 @@ const dd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 let TIP=[];
 function timeline(){TIP=[];
   const USA=window.USA,box=(l,w,t,on,tip,c='')=>`<button class="tbar ${c}${on?' on':''}${w<2?' nr':w>=4?' wd':''}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" data-tip="${TIP.push(tip)-1}" aria-label="${esc(tip.t)}，${esc(tip.d)}">${t}</button>`;
-  const kc=U=>U.map((u,i)=>{const n=U[i+1],l=pos(monday(u.w[0])),r=n&&n.w[0]<=u.w[1]?pos(monday(n.w[0])):pos(new Date(+CAL.friday(u.w[1])+DAY));return box(l,r-l,u.n,isNow(u.w),u)}).join('');
-  const gr=g=>['康橋',G[g].course,kc(G[g].units.map(u=>({n:u.n.replace('Unit ','U'),w:u.w,t:u.n+' '+u.t,d:range(...u.w),li:u.mods.map(m=>`<a href="${study(g,m[0])}">${m[2]}</a>`),go:['小考與單元考',`study.html#${g}-${u.id}`]})))];
-  const co=(h,i)=>{const x=CO[h].list[i];return ['康橋',x.n,kc(x.units.map(u=>({n:(u[0].match(/^(U|Ch )[\d–/]+/)||['複習'])[0].replace('Ch ','Ch'),w:[u[1],u[2]],t:u[0],d:range(u[1],u[2]),li:u[3].map(esc)})))]};
+  const kc=U=>U.map((u,i)=>{const n=U[i+1],l=pos(monday(u.w[0])),r=n&&n.w[0]<=u.w[1]?pos(monday(n.w[0])):pos(new Date(+CAL.friday(u.w[1])+DAY));return box(l,r-l,u.n,u.cur,u)}).join('');
+  const gr=g=>['康橋',G[g].course,kc(G[g].units.map(u=>({n:u.n.replace('Unit ','U'),w:u.w,cur:cur(u,week),t:u.n+' '+u.t,d:range(...u.w),li:u.mods.map(m=>`<a href="${study(g,m[0])}">${m[2]}</a>`),go:['小考與單元考',`study.html#${g}-${u.id}`]})))];
+  const co=(h,i)=>{const x=CO[h].list[i];return ['康橋',x.n,kc(x.units.map(u=>({n:(u[0].match(/^(U|Ch )[\d–/]+/)||['複習'])[0].replace('Ch ','Ch'),w:[u[1],u[2]],cur:isNow([u[1],u[2]]),t:u[0],d:range(u[1],u[2]),li:u[3].map(esc)})))]};
   // 美國各年級：照紐約市校曆切開，假期畫斜線
   const us=g=>{const m=USA.math[g],T=USA.cal[0].t.filter(t=>t[2]!=='感恩節'),off=(t,x)=>box(pos(dd(t[0])),x-pos(dd(t[0])),x-pos(dd(t[0]))>=5?t[2]:'',false,{t:'美國'+t[2],d:`${md(dd(t[0]))} – ${md(dd(t[1]))}（紐約市）`,li:[]},'off');let h='';
     T.forEach((t,i)=>{const e=pos(new Date(+dd(t[1])+DAY)),n=T[i+1];h+=off(t,e);if(n){const w=pos(dd(n[0]))-e;h+=box(e,w,w>=20?m.c:'',false,{t:`${g}：${m.c}`,d:`進度快的學生：${m.f}`,li:m.li.map(esc),go:['看美國學制','#us']})}});return ['美國當地',m.c,h,'us']};
@@ -124,19 +124,19 @@ function showTip(b){clearTimeout(tipT);const t=$('#tip'),d=TIP[b.dataset.tip];if
   t.innerHTML=`<b>${esc(d.t)}</b><span class="mut sm">${esc(d.d)}</span>${d.li.length?`<ul>${d.li.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${d.go?`<a class="sm" href="${d.go[1]}"${/^http/.test(d.go[1])?' target="_blank" rel="noopener"':''}>${d.go[0]}</a>`:''}`;t.hidden=false;
   const r=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+'px';t.style.top=(r.bottom+h+10>innerHeight&&r.top-h-6>60?r.top-h-6:r.bottom+6)+'px'}
 const nextU=g=>G[g].units.find(u=>u.w[0]>week);
-function thisWeek(g){const us=G[g].units.filter(u=>isNow(u.w)),q=us.flatMap(u=>window.STUDY_INDEX?.[g]?.[u.id]?.filter(x=>x[1]===W).map(x=>[u,x])||[]);
+function thisWeek(g){const us=G[g].units.filter(u=>cur(u,week)),q=us.flatMap(u=>window.STUDY_INDEX?.[g]?.[u.id]?.filter(x=>x[1]===W).map(x=>[u,x])||[]);
   return `<section class="card wkc ${cls(g)}"><h3>${g} ${G[g].course}</h3>${us.length?us.map(u=>`<p class="big">${u.t}</p>${lessonLinks(g,u,W,'')}`).join('<hr>'):`<p>${W===21&&week>W?'寒假':'這週複習'}</p>`}
   ${q.length?`<hr>${q.map(([u,x])=>`<a href="study.html#${g}-${u.id}-${x[0]}">${x[0]==='test'?u.n+' 單元考（模擬）':'本週小考（模擬）：'+x[2]}</a>`).join('')}`:''}${nextU(g)?`<p class="mut sm">接下來：${nextU(g).t}，${md(monday(nextU(g).w[0]))} 起</p>`:''}</section>`}
 const intl=()=>`${sub('intl')}<h1>現在學校上到哪裡</h1><p class="mut">${week>=1&&week<41?`這週是 W${W}（${range(W,W)}）。`:''}依公開課表估計，可能差一兩週。</p><div class="three">${Object.keys(G).map(thisWeek).join('')}</div><h2>全年進度</h2>${timeline()}`;
 // 學期考試：秀岡校區 115-1 官方行事曆（國際部、中學部相同），一學期期中、期末兩次。weeks 是考前上完的週次
-const EXAM={G7:[['期中考','11/9 – 11/13',[1,10]],['期末考','1/14 – 1/20',[11,19]]],G8:[['期中考','10/27 – 10/30',[1,8]],['期末考','1/14 – 1/20',[9,19]]],G9:[['期中考','11/9 – 11/13',[1,10]],['期末考','1/14 – 1/20',[11,19]]]};
+const EXAM={G7:[['期中考','11/9 – 11/13',[1,10]],['期末考','1/14 – 1/20',[11,20]]],G8:[['期中考','10/27 – 10/30',[1,8]],['期末考','1/14 – 1/20',[9,19]]],G9:[['期中考','11/9 – 11/13',[1,10]],['期末考','1/14 – 1/20',[11,19]]]};
 const clip=(r,a,b)=>r&&[Math.max(r[0],a),Math.min(r[1],b)];
-const regTopics=(g,[a,b])=>{const o=new Map;for(let w=a;w<=b;w++)for(const u of G[g].units)if(w>=u.w[0]&&w<=u.w[1])for(const [c] of lessonsAt(u,w))o.set(c,`${xw(clip(weeks(g)[c],a,b))}<a href="${study(g,c)}">${u.mods.find(m=>m[0]===c)[2]}</a>`);return [...o.values()]};
+const regTopics=(g,[a,b])=>{const o=new Map;for(let w=a;w<=b;w++)for(const u of G[g].units)if(!u.skip&&w>=u.w[0]&&w<=u.w[1])for(const [c] of lessonsAt(u,w))o.set(c,`${xw(clip(weeks(g)[c],a,b))}<a href="${study(g,c)}">${u.mods.find(m=>m[0]===c)[2]}</a>`);return [...o.values()]};
 const honTopics=(g,[a,b])=>{const o=new Map,U=honU(g),add=(w,k)=>{for(const u of U)if(w>=u.w[0]&&w<=u.w[1])u.at(w).split('、<').map((x,i)=>i?'<'+x:x).forEach(x=>k(x))};for(let w=a;w<=b;w++)add(w,x=>o.set(x,null));for(let w=1;w<=40;w++)add(w,x=>{if(o.has(x)){const r=o.get(x);o.set(x,r?[r[0],w]:[w,w])}});return [...o].map(([x,r])=>xw(clip(r,a,b))+x)};
-const exams=(g,top)=>`<div class="exs">${EXAM[g].map(([n,d,w])=>`<section class="card"><h2>${n}</h2><p class="exd">${d}</p><ul>${top(g,w).map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div>
+const exams=(g,top)=>`<div class="exs">${EXAM[g].map(([n,d,w,no])=>`<section class="card"><h2>${n}</h2><p class="exd">${d}</p><ul>${top(g,w).map(x=>`<li>${x}</li>`).join('')}</ul>${no?`<p class="mut sm">${no}</p>`:''}</section>`).join('')}</div>
   <details class="d"><summary>下學期上什麼</summary><ul class="nx">${top(g,[22,40]).map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
 const nowLine=L=>L.length?`<p class="nowln"><b>現在上到</b>${L.join('；').replace(/<span class="xw">.*?<\/span>/g,'')}<span class="xw">這週 W${W}（${range(W,W)}）</span></p>`:'';
-function grade(g){const body=top=>`${nowLine(isNow([W,W])?[...(top===regTopics?G[g].units.filter(u=>isNow(u.w)&&!lessonsAt(u,W).length).map(u=>`${u.t}（複習與單元考）`):[]),...top(g,[W,W])]:[])}${isNow([W,W])?`<p class="go">${G[g].units.filter(u=>isNow(u.w)).map(u=>`<a class="btn alt" href="study.html#${g}-${u.id}">${u.t}：重點與模擬考</a>`).join('')}</p>`:''}${exams(g,top)}`;
+function grade(g){const body=top=>`${nowLine(isNow([W,W])?[...(top===regTopics?G[g].units.filter(u=>cur(u,week)&&!lessonsAt(u,W).length).map(u=>`${u.t}（複習與單元考）`):[]),...top(g,[W,W])]:[])}${isNow([W,W])?`<p class="go">${G[g].units.filter(u=>cur(u,week)).map(u=>`<a class="btn alt" href="study.html#${g}-${u.id}">${u.t}：重點與模擬考</a>`).join('')}</p>`:''}${exams(g,top)}`;
   return `${sub(g,cls(g))}<div class="${cls(g)}"><h1>康橋 ${g}：這學期考什麼</h1>
   ${H[g]?`<div class="seg" role="group" aria-label="班別"><button data-k="r" aria-pressed="true">Pre-Honors</button><button data-k="h" aria-pressed="false">Honors</button></div><div data-kv="r">${body(regTopics)}</div><div data-kv="h" hidden>${body(honTopics)}</div>`:`${body(regTopics)}<p>想升 G8 Honors：<a href="study.html#G7H">四章加深</a></p>`}
   <p class="mut sm">範圍依公開課表估計，以學校公告為準。</p></div>`}

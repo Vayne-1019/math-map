@@ -2,57 +2,194 @@
 > 把百分率用在漲跌、打折、稅、小費、佣金和利息上。學完能算出最後要付或拿到多少錢，也能反推原價。
 @voc
 percent increase / decrease | 增加／減少百分率
+percent error | 誤差百分率
+cost | 進價
 markup | 加價
-discount | 折扣
+retail price | 定價
+discount / markdown | 折扣
+sale price | 特價
 sales tax | 消費稅
 gratuity / tip | 小費
 commission | 佣金
-simple interest | 單利
 principal | 本金
+simple interest | 單利
 @les 13.1 | Percent Change | 變化百分率
-- 變化百分率 $=\dfrac{\text{新的}-\text{原來的}}{\text{原來的}}\times100\%$。分母永遠是**原來的**量。
-- 增加 $p\%$ 後變成原來的 $(100+p)\%$；減少 $p\%$ 後剩 $(100-p)\%$。
+- 先看小數字：\$10 漲到 \$12，多了 \$2。\$2 是原來 \$10 的 $20\%$，所以漲了 $20\%$。
+- 變化百分率 $=\dfrac{\text{變化量}}{\text{原來的量}}$。分母永遠是**原來的**量，也就是 from 後面的數。
+- 增加 $20\%$ 是 $100\%+20\%=120\%$，一步寫成**乘 $1.2$**；減少 $20\%$ 剩 $80\%$，寫成**乘 $0.8$**。
+- 誤差百分率（percent error）$=\dfrac{\text{估計和實際的差}}{\text{實際值}}$。分母是實際值，不是猜的數。
+- may vary by $2\%$ 是可以多 $2\%$，也可以少 $2\%$。先算出可以差多少，再減、再加。
 ? 游泳館會員由 $320$ 人增加到 $376$ 人，增加百分之幾？
-= 增加 $376-320=56$ 人
-= $\dfrac{56}{320}=0.175=17.5\%$
+= 先算多了幾人：$376-320=56$
+= 除以原來的 $320$，不是 $376$：$56\div320=0.175=17.5\%$
+= 句子：The number of members increased by $17.5\%$.
 ~ R(376-320,320) == R(175,1000)
+? 一條 $20$ 公尺的繩子，長度可以有 $3\%$ 的誤差。最短和最長各是多少？
+= 可以差：$20\times0.03=0.6$ 公尺
+= 最短 $20-0.6=19.4$，最長 $20+0.6=20.6$ 公尺
+~ 20*R(3,100) == R(6,10) and 20-R(6,10) == R(194,10)
+& Determine each percent change. State whether it is an increase or a decrease.
+(a) from $50$ to $62$
+(b) from $75$ to $60$
+! (a) $62-50=12$, $12\div50=0.24$. It is a $24\%$ increase.
+! (b) $75-60=15$, $15\div75=0.20$. It is a $20\%$ decrease.
+~ R(12,50) == R(24,100) and R(15,75) == R(20,100)
+& A plant grew from $16$ cm to $22$ cm. Determine the percent increase. Show work.
+! $22-16=6$, $6\div16=0.375$. The height increased by $37.5\%$.
+~ R(22-16,16) == R(375,1000)
+& A $250$-gram bag of nuts may vary in mass by $2\%$. Determine the least and greatest acceptable masses.
+! $250\times0.02=5$. The least is $245$ g and the greatest is $255$ g.
+~ 250*R(2,100) == 5
+& Maya estimated that a trip would take $69$ minutes. It actually took $60$ minutes. Determine the percent error. Show work.
+! $69-60=9$, $9\div60=0.15$. The percent error is $15\%$.
+~ R(69-60,60) == R(15,100)
 @les 13.2 | Markups and Discounts | 加價與折扣
-- 加價：售價 $=$ 成本 $\times(1+\text{加價率})$。折扣：售價 $=$ 原價 $\times(1-\text{折扣率})$。
-- 「打 $8$ 折」是付原價的 $80\%$，也就是 $20\%$ off。
-? 雨鞋成本 \$350，加價 $40\%$ 後定價，特賣時再打 $20\%$ off。特賣價多少？
+- 順序是：進價（cost）→ 加價（markup）→ 定價（retail price）→ 折扣（discount）→ 特價（sale price）。
+- 每走一步，基準都換成**上一步的結果**：加價看進價，折扣看定價。
+- 加 $40\%$ 的算式：$r=c+0.4c=1.4c$。這是 $y=kx$，所以定價和進價成正比。
+- 折扣金額是**省下**的錢；特價是**要付**的錢。題目問哪一個要看清楚。
+- 知道打折後的價錢，要反推原價時，設原價為 $x$，最後用**除**的。
+? 雨鞋進價 \$350，加價 $40\%$ 當定價，特賣時再打 $20\%$ off。特價多少？等於進價加 $20\%$ 嗎？
 = 定價：$350\times1.4=490$
-= 特賣價：$490\times0.8=392$
-= 要 \$392
-~ 350*R(14,10)*R(8,10) == 392
+= 特價付定價的 $80\%$：$490\times0.8=392$
+= 進價加 $20\%$ 是 $350\times1.2=420$，和 $392$ 不同
+= 原因：$40\%$ 是 \$350 的 $40\%$，$20\%$ 是 \$490 的 $20\%$，基準不同，不能相減
+~ 350*R(14,10)*R(8,10) == 392 and 350*R(12,10) == 420
+? 一件外套打 $30\%$ off 後是 \$840，原價多少？
+= 設原價 $x$。減 $30\%$ 剩 $70\%$：$0.7x=840$
+= $x=840\div0.7=1200$，原價 \$1,200
+= 檢查：$1200\times0.7=840$，對
+~ solve(Eq(R(7,10)*x,840),x) == [1200]
+& A store buys a lamp for \$80 and marks it up $25\%$.
+(a) Determine the amount of the markup.
+(b) Determine the retail price.
+! (a) $80\times0.25=20$, so \$20.
+! (b) $80+20=100$, so \$100.
+~ 80*R(25,100) == 20 and 80*R(125,100) == 100
+& Write an equation for the retail price $r$ of an item that costs the store $c$ dollars and is marked up $55\%$.
+! $r=c+0.55c=1.55c$
+~ simplify(c+R(55,100)*c-R(155,100)*c) == 0
+& A shop buys a game for \$20 and marks it up $75\%$. Later it is on sale for $40\%$ off the retail price.
+(a) Determine the sale price.
+(b) Is this the same as marking up the cost by $35\%$? Explain.
+! (a) Retail price: $20\times1.75=35$. Sale price: $35\times0.60=21$, so \$21.
+! (b) No. A $35\%$ markup gives $20\times1.35=27$, so \$27. The two percents are taken from different amounts.
+~ 20*R(175,100)*R(60,100) == 21 and 20*R(135,100) == 27
+& A bike costs \$136 after a $15\%$ discount. Determine the original price. Show work.
+! Let $x$ be the original price: $0.85x=136$, so $x=136\div0.85=160$. The original price was \$160.
+~ solve(Eq(R(85,100)*x,136),x) == [160]
 @les 13.3 | Taxes and Gratuities | 稅與小費
 - 稅和小費都是在金額上**再加**一個百分率。
-- 要看清楚百分率是算在稅前還是稅後的金額上。
-? 餐點 \$600，稅 $5\%$，小費按稅前金額的 $10\%$ 給。一共付多少？
+- the tip is not taxed 是說稅只算餐費，小費不用再加稅。這時兩個都用**餐費**算。
+- 基準相同時，百分率可以相加：稅 $5\%$、小費 $10\%$，一共是餐費的 $115\%$。
+- 含稅 $5\%$ 的總價是稅前的 $105\%$。要反推稅前價格，**除以 $1.05$**，不是乘 $0.95$。
+? 餐點 \$600，稅 $5\%$，小費 $10\%$，小費不課稅。一共付多少？
 = 稅：$600\times0.05=30$
 = 小費：$600\times0.10=60$
-= 共 $600+30+60=690$ 元
-~ 600+600*R(5,100)+600*R(10,100) == 690
+= 共 $600+30+60=690$，也就是 $600\times1.15$
+~ 600+600*R(5,100)+600*R(10,100) == 690 and 600*R(115,100) == 690
+? 一張帳單含 $5\%$ 的稅共 \$252，稅前是多少？
+= 設稅前 $x$：$1.05x=252$
+= $x=252\div1.05=240$，稅前 \$240
+= 用 $252\times0.95=239.4$ 會錯，因為那是 \$252 的 $5\%$
+~ solve(Eq(R(105,100)*x,252),x) == [240]
+& A lunch costs \$30. The sales tax is $8\%$. Determine the tax and the total cost.
+! Tax: $30\times0.08=2.40$. Total: \$32.40.
+~ 30*R(8,100) == R(24,10)
+& A dinner costs \$64.00. A family leaves a $15\%$ tip and pays $5\%$ sales tax. The tip is not taxed.
+(a) Determine the tip.
+(b) Determine the sales tax.
+(c) Determine the total cost.
+! (a) $64\times0.15=9.60$, so \$9.60.
+! (b) $64\times0.05=3.20$, so \$3.20.
+! (c) $64+9.60+3.20=76.80$, so \$76.80.
+~ 64*R(15,100) == R(96,10) and 64*R(120,100) == R(768,10)
+& A bill is \$50.40 including $12\%$ tax. Determine the price before tax. Show work.
+! Let $x$ be the price before tax: $1.12x=50.40$, so $x=50.40\div1.12=45$. The price before tax is \$45.
+~ solve(Eq(R(112,100)*x,R(504,10)),x) == [45]
+& A haircut costs \$25. Zoe pays \$29.50 in total, including a tip and no tax. Determine the tip as a percent of the price.
+! $29.50-25=4.50$, $4.50\div25=0.18$. The tip is $18\%$.
+~ R(295-250,250) == R(18,100)
 @les 13.4 | Commissions and Fees | 佣金與手續費
-- 佣金 $=$ 銷售額 $\times$ 佣金率。總收入常是**底薪 $+$ 佣金**。
-- 手續費可能是固定金額，也可能是百分率，兩種都有就分開算再相加。
-? 房屋仲介賣出 \$8,000,000 的房子，佣金 $1.5\%$。佣金是多少？
-= $8000000\times0.015=120000$
-= 佣金 \$120,000
-~ 8000000*R(15,1000) == 120000
+- 佣金 $=$ 銷售額 $\times$ 佣金率。佣金率只乘**銷售額**，不乘底薪。
+- 總收入 $=$ 底薪 $+$ 佣金 $+$ 件數 $\times$ 每件費用。三個部分分開算，最後才相加。
+- 有底薪時，$y=0.04s+1500$。當 $s=0$ 時 $y=1500$，圖形不通過原點，所以收入和銷售額**不成正比**。
+- 已知收入要反推銷售額：先減掉底薪，剩下的才是佣金，再除以佣金率。
+? 某店員底薪 \$1,500，佣金 $4\%$，每送一件貨多 \$5。這個月銷售額 \$20,000，送貨 $30$ 件。收入多少？
+= 佣金：$20000\times0.04=800$
+= 送貨：$30\times5=150$
+= 收入：$1500+800+150=2450$，共 \$2,450
+~ 1500+20000*R(4,100)+30*5 == 2450
+? 承上題，沒有送貨的月份收入 \$2,700，銷售額多少？
+= 佣金：$2700-1500=1200$
+= $0.04s=1200$，$s=1200\div0.04=30000$，銷售額 \$30,000
+~ solve(Eq(R(4,100)*s+1500,2700),s) == [30000]
+& An agent sells a house for \$400,000 and earns a $2.5\%$ commission. Determine the commission.
+! $400000\times0.025=10000$, so \$10,000.
+~ 400000*R(25,1000) == 10000
+& Ben earns a \$1,900 salary each month, a $3\%$ commission on sales, and \$8 for each repair plan sold. In March the sales were \$24,000 and Ben sold $15$ plans. Determine the income. Show work.
+! Commission: $24000\times0.03=720$. Plans: $15\times8=120$. Income: $1900+720+120=2740$, so \$2,740.
+~ 1900+24000*R(3,100)+15*8 == 2740
+& Use Ben's pay from question $2$ for a month with no repair plans.
+(a) Write an equation for the income $y$ on sales of $s$ dollars.
+(b) Is the relationship proportional? Explain.
+(c) Determine the sales needed for an income of \$2,800.
+! (a) $y=0.03s+1900$
+! (b) No. When $s=0$, $y=1900$, so the line does not pass through the origin.
+! (c) $2800-1900=900$, $900\div0.03=30000$, so \$30,000.
+~ solve(Eq(R(3,100)*s+1900,2800),s) == [30000]
 @les 13.5 | Simple Interest | 單利
-- 單利公式 $I=Prt$：$P$ 本金、$r$ 年利率（寫成小數）、$t$ **年數**。
-- 利息只用原本的本金算。到期拿回的總額是 $P+I$。
-- 時間給月份時要換成年：$9$ 個月 $=\dfrac{9}{12}$ 年。
+- 先看一年：本金 \$1,000、年利率 $3\%$，一年利息是 $1000\times0.03=30$。兩年是 $60$，三年是 $90$，每年一樣多。
+- 所以 $I=Prt$：$P$ 本金、$r$ 年利率（寫成小數）、$t$ **年數**。
+- 月份先換成年：$3$ 個月是 $0.25$ 年，$6$ 個月是 $0.5$ 年，$9$ 個月是 $0.75$ 年。
+- interest 只問利息；total amount 或 balance 要再加本金，是 $P+I$。
+- 反推年數：先用總額減本金得到利息，再除以一年的利息。
 ? \$20,000 以年利率 $2.4\%$ 單利存 $9$ 個月，利息多少？到期共多少？
 = $t=\dfrac{9}{12}=0.75$
 = $I=20000\times0.024\times0.75=360$
-= 共 $20000+360=20360$ 元
+= 共 $20000+360=20360$，也就是 \$20,360
 ~ 20000*R(24,1000)*R(9,12) == 360
+? 借 \$5,000，年利率 $4\%$，最後一共還 \$5,800。借了幾年？
+= 利息：$5800-5000=800$
+= 一年利息：$5000\times0.04=200$
+= $800\div200=4$ 年
+~ solve(Eq(5000*R(4,100)*t,800),t) == [4]
+& Determine the simple interest on \$700 at $6\%$ per year for $3$ years.
+! $I=700\times0.06\times3=126$, so \$126.
+~ 700*R(6,100)*3 == 126
+& Lin deposits \$1,600 at $5\%$ simple interest per year for $2$ years $6$ months.
+(a) Determine the interest. Show work.
+(b) Determine the total amount in the account.
+! (a) $t=2.5$, $I=1600\times0.05\times2.5=200$, so \$200.
+! (b) $1600+200=1800$, so \$1,800.
+~ 1600*R(5,100)*R(5,2) == 200
+& Omar borrows \$3,000 at $7\%$ simple interest and pays back \$4,260 in total. Determine the number of years. Show work.
+! Interest: $4260-3000=1260$. One year: $3000\times0.07=210$. $1260\div210=6$ years.
+~ solve(Eq(3000*R(7,100)*t,1260),t) == [6]
+& \$2,500 earns \$300 in simple interest in $4$ years. Determine the annual interest rate.
+! One year: $300\div4=75$. $75\div2500=0.03$, so the rate is $3\%$.
+~ solve(Eq(2500*r*4,300),r) == [R(3,100)]
+@sum
+- 變化百分率的分母是什麼？誤差百分率呢？ => 變化百分率除以**原來的量**，誤差百分率除以**實際值**。
+- 增加 $15\%$ 要乘多少？減少 $15\%$ 呢？ => 乘 $1.15$；乘 $0.85$。
+- 進價 $c$ 加價 $30\%$，定價 $r$ 的式子怎麼寫？ => $r=c+0.3c=1.3c$
+- 知道打折後或含稅後的價錢，怎麼求原來的？ => 設原來是 $x$，列出「乘以多少」的式子，再用**除**的。例如 $0.8x=64$，$x=80$。
+- 收入分成哪三部分？ => 底薪、銷售額 $\times$ 佣金率、件數 $\times$ 每件費用。
+- 單利公式是什麼？$2$ 年 $3$ 個月的 $t$ 是多少？ => $I=Prt$，$t=2.25$。
+@ask
+- 一件 \$100 的衣服先漲 $20\%$，再降 $20\%$。會回到 \$100 嗎？為什麼？ => 不會。漲完是 \$120，降的是 \$120 的 $20\%$，也就是 \$24，剩 \$96。兩次的基準不同。
+- 稅 $5\%$ 和小費 $15\%$ 可以合起來算 $20\%$，為什麼加價 $40\%$、再打 $20\%$ off 不能算成加 $20\%$？ => 稅和小費都用餐費當基準。加價用進價、折扣用定價，基準不同。
+- 含 $5\%$ 稅的總價，為什麼不能乘 $0.95$ 求稅前？ => $5\%$ 是**稅前**價格的 $5\%$。乘 $0.95$ 減掉的是總價的 $5\%$，減太多了。
+- 定價和進價成正比，收入和銷售額卻可能不成正比，差在哪裡？ => 定價 $r=1.4c$ 通過原點。有底薪的收入 $y=0.04s+1500$，銷售額是 $0$ 時收入不是 $0$，不通過原點。
+- $d-0.06$ 和 $d-0.06d$ 哪一個是減少 $6\%$？ => $d-0.06d$，等於 $0.94d$。$d-0.06$ 只減了 $0.06$，不管 $d$ 多大都一樣。
 @err
 - 變化百分率除以新的量 => 除以原來的量
 - 先加 $20\%$ 再減 $20\%$ 以為回到原價 => 兩次的基準不同：$1.2\times0.8=0.96$
-- $I=Prt$ 直接代 $r=3$、$t=9$（月） => $r=0.03$，$t=\dfrac{9}{12}$
+- $6\%$ 寫成 $0.6$，$2.5\%$ 寫成 $0.25$ => $6\%=0.06$，$2.5\%=0.025$
 - 折扣算出來的是省下的錢，當成付的錢 => 付的錢 $=$ 原價 $-$ 省下的錢
+- 打 $15\%$ off 後 \$51，原價算成 $51\times1.15$ => $51\div0.85=60$
+- $I=Prt$ 直接代 $r=3$、$t=9$（月） => $r=0.03$，$t=\dfrac{9}{12}$
+- 題目寫 Explain，只回答 Yes 或 No => 要寫出數字或理由，例如 because the line does not pass through the origin
 @ext
 #0 商品先漲價 $20\%$，再降價 $20\%$。最後和原價比是漲還是跌？百分之幾？
 ! $1.2\times0.8=0.96$，跌了 $4\%$。兩次的 $20\%$ 基準不同。
@@ -64,3 +201,77 @@ principal | 本金
 ! 單利本利和 $10000+2000=12000$；複利 $10000\times1.1^2=12100$。
 ! 多 $100$ 元，是第一年利息 $1000$ 元再生出的利息。
 ~ 10000*R(11,10)**2 - (10000+10000*R(1,10)*2) == 100
+@paper Percent
+#15 Prices and measurements change.
+(a) The price of a swim pass rose from \$24.00 to \$27.00. **Determine** the percent increase. **Show work.**
+%line 2
+(b) The mass of a crate went down from $75$ kg to $63$ kg. **Determine** the percent decrease. **Show work.**
+%line 2
+(c) A $40$-pound bag of rice may vary in weight by $1.5\%$. **Determine** the least and greatest acceptable weights. **Show work.**
+%line 2
+! (a) $27-24=3$, $3\div24=0.125$, so the price increased by $12.5\%$.
+! (b) $75-63=12$, $12\div75=0.16$, so the mass decreased by $16\%$.
+! (c) $40\times0.015=0.6$. Least $40-0.6=39.4$ lb; greatest $40+0.6=40.6$ lb.
+~ R(3,24) == R(125,1000) and R(12,75) == R(16,100) and 40*R(15,1000) == R(6,10)
+#20 A store buys a backpack for \$30 and marks it up $60\%$.
+(a) **Determine** the amount of the markup.
+%line 1
+(b) **Determine** the retail price.
+%line 1
+(c) **Write** an equation for the retail price $r$ of an item that costs the store $c$ dollars.
+%line 1
+(d) Later the backpack is on sale for $25\%$ off the retail price. **Determine** the sale price.
+%line 1
+(e) Is this the same as marking up the cost by $35\%$? **Explain.**
+%line 2
+! (a) $30\times0.60=18$, so \$18.
+! (b) $30+18=48$, so \$48.
+! (c) $r=c+0.60c=1.60c$
+! (d) $48\times(1-0.25)=48\times0.75=36$, so \$36.
+! (e) No. A $35\%$ markup gives $30\times1.35=40.50$, so \$40.50. The sale price is \$36, so they are not the same.
+~ 30*R(160,100) == 48 and 48*R(75,100) == 36 and 30*R(135,100) == R(405,10)
+#20 A family's lunch costs \$45.00. They leave a $20\%$ tip and pay $6\%$ sales tax. The tip is not taxed.
+(a) **Determine** the tip. **Show work.**
+%line 1
+(b) **Determine** the sales tax. **Show work.**
+%line 1
+(c) **Determine** the total cost.
+%line 1
+(d) Another bill is \$81.90 including $5\%$ sales tax and no tip. **Determine** the price before tax. **Show work.**
+%line 2
+! (a) $45\times0.20=9$, so \$9.00.
+! (b) $45\times0.06=2.70$, so \$2.70.
+! (c) $45+9+2.70=56.70$, so \$56.70.
+! (d) Let $x$ be the price before tax: $1.05x=81.90$, so $x=81.90\div1.05=78$. The price before tax is \$78.
+~ 45*R(126,100) == R(567,10) and solve(Eq(R(105,100)*x,R(819,10)),x) == [78]
+#15 Ray sells phones. Each month Ray earns a \$1,600 salary, a $3.5\%$ commission on sales, and \$5 for each phone case sold.
+(a) In May the sales were \$28,000 and Ray sold $40$ cases. **Determine** the income. **Show work.**
+%line 3
+(b) In a month with no cases sold, **write** an equation for the income $y$ on sales of $s$ dollars. Is the relationship proportional? **Explain.**
+%line 3
+! (a) Commission: $28000\times0.035=980$. Cases: $40\times5=200$. Income: $1600+980+200=2780$. The income in May is \$2,780.
+! (b) $y=0.035s+1600$. No. When $s=0$, $y=1600$, so the line does not pass through the origin.
+~ 1600+28000*R(35,1000)+40*5 == 2780
+#15 Simple interest.
+(a) Ella deposits \$3,600 at a simple interest rate of $2.5\%$ per year. **Determine** the interest after $1$ year $9$ months. **Show work.**
+%line 2
+(b) **Determine** the total amount in the account then.
+%line 1
+(c) Tom borrows \$5,000 at $6\%$ simple interest and pays back \$6,500 in total. **Determine** the number of years. **Show work.**
+%line 2
+! (a) $1$ year $9$ months is $1.75$ years. $I=3600\times0.025\times1.75=157.50$, so \$157.50.
+! (b) $3600+157.50=3757.50$, so \$3,757.50.
+! (c) Interest: $6500-5000=1500$. One year: $5000\times0.06=300$. $1500\div300=5$ years.
+~ 3600*R(25,1000)*R(7,4) == R(1575,10) and solve(Eq(5000*R(6,100)*t,1500),t) == [5]
+#15 Review.
+(a) Ivy estimated there were $42$ books on a shelf. There were actually $50$. **Determine** the percent error. **Show work.**
+%line 2
+(b) Circle **all** expressions that show $n$ increased by $9\%$:
+$$1.09n\qquad n+0.09\qquad n+0.09n\qquad 0.91n$$
+(c) A jacket costs \$76.50 after a $15\%$ discount. **Determine** the original price. **Show work.**
+%line 2
+! (a) $50-42=8$, $8\div50=0.16$. The percent error is $16\%$.
+! (b) $1.09n$ and $n+0.09n$.
+! (c) Let $x$ be the original price: $0.85x=76.50$, so $x=76.50\div0.85=90$. The original price was \$90.
+~ R(50-42,50) == R(16,100) and simplify(n+R(9,100)*n-R(109,100)*n) == 0
+~ solve(Eq(R(85,100)*x,R(765,10)),x) == [90]

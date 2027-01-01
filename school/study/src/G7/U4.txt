@@ -1,4 +1,4 @@
-@quiz 1 | 18 | 14.1-15.1 | M14 M15
+@quiz 1 | 19 | 14.1-15.1 | M14 M15
 #15 The points $P(-5,2)$, $Q(3,-4)$ and $R(-1,-6)$ are on a city map.
 (a) State the quadrant of each point.
 (b) A bus stop is the reflection of $P$ across the $x$-axis. Write its coordinates.
@@ -41,7 +41,7 @@
 ! (c) $42\times4=168$, so \$168.
 ~ R(1,2)*(abs(8-0)+abs(8-2))*6 == 42 and 42*4 == 168
 
-@quiz 2 | 19 | 15.2-16.3 | M15 M16
+@quiz 2 | 20 | 15.2-16.3 | M15 M16
 #15 A boat's sail is a triangle with base $3.2$ m and height $4.5$ m. Determine its area.
 ! $\dfrac12\times3.2\times4.5=7.2$ m$^2$
 ~ R(1,2)*R(32,10)*R(45,10) == R(72,10)
