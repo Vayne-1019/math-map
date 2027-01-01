@@ -1,0 +1,263 @@
+@@ 73 | 2017 AIME I #4 | 頂點正下方是外心 | 畢氏定理, 立體空間 | 803
+一個三角錐的底面是三邊長 $20,20,24$ 的三角形。底面的三個頂點到第四個頂點（錐頂）的三條稜長都是 $25$。這個三角錐的體積可寫成 $m\sqrt n$，其中 $m,n$ 是正整數，且 $n$ 不被任何質數的平方整除。求 $m+n$。
+? 三條側稜一樣長，錐頂正下方的那一點，到底面三個頂點的距離有什麼關係？
+? 底面是等腰三角形，這一點會落在哪一條線上？怎麼算它到頂點的距離？
+? 知道這個距離和側稜長，高怎麼求？
+# 找出錐頂正下方是哪一點
+體積是「底面積乘高除以 $3$」，所以要知道高落在哪裡。設底面是 $\triangle ABC$（$BC=24$），錐頂是 $D$，$D$ 正下方的點是 $O$。
+
+$\triangle DOA$、$\triangle DOB$、$\triangle DOC$ 都是直角三角形，斜邊都是 $25$，又共用高 $DO$，所以
+
+$$OA=OB=OC=\sqrt{25^2-DO^2}$$
+
+到三個頂點一樣遠的點是<b>外心</b>。
+
+圖 n73
+
+# 算底面積
+$A$ 到 $BC$ 中點 $M$ 的線段就是高。$BM=12$、$AB=20$，所以
+
+$$AM=\sqrt{20^2-12^2}=16,\qquad [ABC]=\tfrac12\cdot24\cdot16=192$$
+
+# 算外接圓半徑
+外心 $O$ 在 $AM$ 上。設 $OA=OB=r$，則 $OM=16-r$。在直角 $\triangle OMB$ 中：
+
+$$\begin{aligned}r^2&=12^2+(16-r)^2\\r^2&=144+256-32r+r^2\\r&=\tfrac{25}2\end{aligned}$$
+
+# 算高和體積
+在直角 $\triangle DOA$ 中，斜邊 $25$ 是股 $\frac{25}2$ 的兩倍，所以
+
+$$DO=\sqrt{25^2-\left(\tfrac{25}2\right)^2}=\frac{25\sqrt3}2$$
+
+$$\begin{aligned}\text{體積}&=\frac13\cdot192\cdot\frac{25\sqrt3}2\\&=800\sqrt3\end{aligned}$$
+
+$m=800$、$n=3$，所以 $m+n=803$。
+
+@@ 74 | 2016 AIME I #6 | 弧中點到內心等距 | 圓周角, 相似 | 13
+$I$ 是 $\triangle ABC$ 的內心（三條內角平分線的交點）。$\angle ACB$ 的平分線交 $\overline{AB}$ 於 $L$。直線 $CL$ 交 $\triangle ABC$ 的外接圓於 $C$ 和另一點 $D$。若 $LI=2$、$LD=3$，則 $IC=\frac pq$，其中 $p,q$ 是互質的正整數。求 $p+q$。
+? $CD$ 平分 $\angle C$，那 $D$ 在弧 $AB$ 的什麼位置？$\angle DAB$ 是幾度？
+? 比較 $\angle DAI$ 和 $\angle DIA$。
+? 哪兩個三角形相似，可以同時用到 $DL$ 和 $DC$？
+# 看清楚 $D$ 是什麼點
+用 $A,B,C$ 代表三角形的三個內角。$CD$ 平分 $\angle C$，所以 $D$ 是弧 $AB$ 的中點。$\angle DAB$ 和 $\angle DCB$ 對同一段弧 $DB$，因此
+
+$$\angle DAB=\angle DCB=\tfrac C2$$
+
+圖 n74
+
+# 證明 $DA=DI$
+算出 $\triangle DAI$ 的兩個角。$AI$ 平分 $\angle A$，所以
+
+$$\angle DAI=\angle DAB+\angle BAI=\tfrac C2+\tfrac A2$$
+
+$\angle DIA$ 是 $\triangle AIC$ 在 $I$ 的外角，等於另外兩個內角的和：
+
+$$\angle DIA=\angle IAC+\angle ICA=\tfrac A2+\tfrac C2$$
+
+兩角相等，所以 $DA=DI$。點的順序是 $D,L,I,C$，因此 $DA=DI=DL+LI=3+2=5$。
+
+# 用相似算 $DC$
+$\triangle DAL$ 和 $\triangle DCA$ 共用 $\angle D$，而且 $\angle DAL=\angle DCA=\frac C2$，所以兩個三角形相似。
+
+$$\frac{DA}{DC}=\frac{DL}{DA}\quad\Rightarrow\quad DA^2=DL\cdot DC$$
+
+代入得 $25=3\cdot DC$，$DC=\frac{25}3$。
+
+# 求 $IC$
+$$IC=DC-DI=\frac{25}3-5=\frac{10}3$$
+
+$10$ 和 $3$ 互質，所以 $p+q=13$。
+
+@@ 75 | 2018 AIME II #9 | 重心圍成縮小三分之一 | 座標 | 184
+有一個 $23\times27$ 的長方形，在四個角各切掉一個邊長 $6,8,10$ 的直角三角形（長 $6$ 的股沿著長度 $23$ 的短邊，長 $8$ 的股沿著長度 $27$ 的長邊），得到八邊形 $ABCDEFGH$。頂點依序繞一圈，$AB=CD=EF=GH=10$、$BC=DE=FG=HA=11$，且 $\overline{AH}$ 在長方形的短邊上。$J$ 是 $\overline{AH}$ 的中點，連 $\overline{JB},\overline{JC},\overline{JD},\overline{JE},\overline{JF},\overline{JG}$，把八邊形分成 $7$ 個三角形。求以這 $7$ 個三角形的重心為頂點的凸多邊形面積。
+
+圖 n75
+
+? 重心的座標怎麼用三個頂點算？
+? 七個重心都含有同一個點 $J$。把 $J$ 的部分當成「整個圖一起平移」，剩下的是什麼？
+? 圖形每個長度都變成 $\frac13$，面積變成幾分之幾？
+# 放座標
+把長方形左下角放在原點，$\overline{AH}$ 放在底邊。每個角沿橫向切掉 $6$、沿直向切掉 $8$，所以
+
+$$\begin{aligned}&H(6,0),\ A(17,0),\ B(23,8),\ C(23,19),\\&D(17,27),\ E(6,27),\ F(0,19),\ G(0,8)\end{aligned}$$
+
+$J$ 是 $\overline{AH}$ 中點，$J(11.5,0)$。
+
+# 看出重心的結構
+三角形的重心座標是三個頂點座標的平均。例如 $\triangle JAB$ 的重心是
+
+$$\frac{J+A+B}3=\frac J3+\frac13(A+B)$$
+
+每個重心都是「先算相鄰兩頂點的和 $W$，再縮成 $\frac13$，最後一起平移 $\frac J3$」。平移不改變面積，長度縮成 $\frac13$ 讓面積變成 $\frac19$。所以只要算七個 $W$ 點圍成的面積，再除以 $9$。
+
+圖 n75b
+
+# 算七個 $W$ 點
+依序是 $A+B$、$B+C$，一直到 $G+H$：
+
+$$(40,8),\ (46,27),\ (40,46),\ (23,54),\ (6,46),\ (0,27),\ (6,8)$$
+
+# 用大正方形扣四角
+這個多邊形的橫座標從 $0$ 到 $46$、縱座標從 $8$ 到 $54$，外框是邊長 $46$ 的正方形，面積 $2116$。扣掉框內、多邊形外的部分：
+
+<ul><li>左下和右下各是一個直角三角形：$\frac12\cdot6\cdot19=57$。</li><li>右上那塊，在 $x=40$ 切成兩部分：三角形 $\frac12\cdot17\cdot8=68$，梯形 $\frac12(8+27)\cdot6=105$，共 $173$。左上和它對稱，也是 $173$。</li></ul>
+
+$$2116-2\cdot57-2\cdot173=1656$$
+
+# 除以 9
+所求面積 $=\frac{1656}9=184$。
+
+@@ 76 | 2025 AIME II #5 | 中點圓配圓周角 | 圓周角, 相似 | 336
+$\triangle ABC$ 中 $\angle BAC=84^\circ$、$\angle ABC=60^\circ$、$\angle ACB=36^\circ$。$D,E,F$ 分別是 $\overline{BC},\overline{AC},\overline{AB}$ 的中點。$\triangle DEF$ 的外接圓另外又交線段 $\overline{BD}$、$\overline{AE}$、$\overline{AF}$ 於 $G,H,J$。圓上六點依 $G,D,E,H,J,F$ 的順序把圓分成六段劣弧（小於半圓的弧）。求 $\widehat{DE}+2\widehat{HJ}+3\widehat{FG}$ 的值（以度計）。
+
+圖 n76
+
+? $\triangle DEF$ 的三個角是幾度？
+? $G$ 和 $D$ 都在 $BC$ 上，$\angle FDG$ 等於原三角形的哪一個角？
+? 從圓外一點 $A$ 看，直線 $AJF$、$AHE$ 夾的角和哪兩段弧有關？
+# 求 $\triangle DEF$ 的角
+中點連線平行於第三邊，所以 $AFDE$ 是平行四邊形，$\angle EDF=\angle A=84^\circ$。用同樣的平行四邊形看另外兩個頂點，得 $\angle DEF=60^\circ$、$\angle EFD=36^\circ$。
+
+# 求弧 $DE$
+圓周角是所對弧的一半。弧 $DE$ 對著 $\angle EFD$，所以 $\widehat{DE}=2\cdot36^\circ=72^\circ$。
+
+同樣地算另外兩段大弧：$\widehat{EF}=2\cdot84^\circ=168^\circ$、$\widehat{FD}=2\cdot60^\circ=120^\circ$。
+
+# 求弧 $FG$
+$G,D$ 都在 $BC$ 上，且 $DF\parallel CA$，所以 $\angle FDG=\angle FDB=\angle C=36^\circ$。它是對著弧 $FG$ 的圓周角，因此 $\widehat{FG}=72^\circ$。
+
+# 求弧 $HJ$
+$A$ 在圓外，有兩條割線 $A\to J\to F$、$A\to H\to E$。割線夾角等於「（遠弧 $-$ 近弧）的一半」。近弧是 $\widehat{HJ}$；遠弧是 $F$ 經過 $G,D$ 到 $E$ 的那段，等於整圓扣掉弧 $EF$：$360^\circ-168^\circ=192^\circ$。
+
+$$\begin{aligned}84^\circ&=\tfrac12\left(192^\circ-\widehat{HJ}\right)\\\widehat{HJ}&=24^\circ\end{aligned}$$
+
+# 代入
+$$72+2\cdot24+3\cdot72=336$$
+
+@@ 77 | 2019 AIME I #11 | 旁切圓半徑列相切式 | 座標, 畢氏定理, 代數運算 | 20
+$\triangle ABC$ 的三邊長都是整數，且 $AB=AC$。圓 $\omega$ 的圓心是 $\triangle ABC$ 的內心。「旁切圓」是在三角形外部、與一邊以及另兩邊的延長線都相切的圓。已知與 $\overline{BC}$ 相切的旁切圓和 $\omega$ 內切，另外兩個旁切圓都和 $\omega$ 外切。求 $\triangle ABC$ 周長的最小可能值。
+? 形狀才重要。把底邊先設成 $2$，腰設成 $L$，內切圓和旁切圓半徑怎麼寫？
+? 兩圓內切、外切時，圓心距離和半徑分別是什麼關係？
+? 側邊旁切圓的圓心在 $A$ 的外角平分線上。等腰三角形的這條線和 $BC$ 是什麼關係？
+# 先把底邊設成 2
+答案只要整數邊長，而相切關係在放大縮小後不變。所以先設 $BC=2$、$AB=AC=L$，解出 $L$ 後再放大成整數。
+
+放座標 $B(-1,0)$、$C(1,0)$、$A(0,h)$，其中 $h^2=L^2-1$。面積是 $h$，半周長是 $s=L+1$。
+
+圖 n77
+
+# 寫出兩個半徑和內心
+內切圓半徑 $r=\dfrac{\text{面積}}{s}=\dfrac h{L+1}$，內心是 $I(0,r)$。
+
+$BC$ 旁的旁切圓半徑 $r_a=\dfrac{\text{面積}}{s-BC}=\dfrac h{L-1}$，圓心在 $BC$ 下方，是 $(0,-r_a)$。
+
+# 找側邊旁切圓
+看和 $AC$ 相切的旁切圓。它的圓心在 $A$ 的外角平分線上，因為 $AB=AC$，這條線平行 $BC$，就是 $y=h$。它也和直線 $BC$（$y=0$）相切，所以半徑是 $h$。
+
+直線 $AC$ 是 $hx+y=h$，$\sqrt{h^2+1}=L$。圓心 $(x,h)$ 到它的距離是 $\frac{hx}L$，這要等於 $h$，得 $x=L$。圓心是 $(L,h)$。另一邊的旁切圓和它左右對稱。
+
+# 列相切條件
+設 $\omega$ 半徑 $\rho$。下方旁切圓內切：圓心距 $=\rho-r_a$，而圓心距是 $r+r_a$，所以 $\rho=r+2r_a$。
+
+側邊旁切圓外切：圓心距 $=\rho+h$，即
+
+$$\sqrt{L^2+(h-r)^2}=h+r+2r_a$$
+
+平方後移項，用平方差公式：
+
+$$\begin{aligned}L^2&=(h+r+2r_a)^2-(h-r)^2\\&=(2r+2r_a)(2h+2r_a)\\&=4(r+r_a)(h+r_a)\end{aligned}$$
+
+# 解出 $L$
+由 $r,r_a$ 的式子得 $h+r_a=\dfrac{hL}{L-1}$、$r+r_a=\dfrac{2hL}{L^2-1}$。代入：
+
+$$\begin{aligned}L^2&=\frac{8h^2L^2}{(L-1)^2(L+1)}\\(L-1)^2(L+1)&=8h^2\\(L-1)^2(L+1)&=8(L-1)(L+1)\\L-1&=8\end{aligned}$$
+
+# 放大成整數
+$L=9$，三邊比是 $9:9:2$。$9$ 和 $2$ 互質，最小的整數三邊就是 $9,9,2$，周長 $20$。
+
+@@ 78 | 2018 AIME I #13 | 面積只看 sin θ | 三角函數, 正弦定理, 三角形面積sin公式, 餘弦定理 | 126
+$\triangle ABC$ 中 $AB=30$、$BC=32$、$AC=34$。點 $X$ 在 $\overline{BC}$ 內部（不是端點），$I_1,I_2$ 分別是 $\triangle ABX$、$\triangle ACX$ 的內心。當 $X$ 沿著 $\overline{BC}$ 移動時，求 $\triangle AI_1I_2$ 面積的最小值。
+? $\angle I_1AI_2$ 會隨 $X$ 改變嗎？
+? 設 $\theta=\angle AXB$。$\angle AI_1B$ 用 $\theta$ 怎麼寫？
+? 用正弦定理寫出 $AI_1$、$AI_2$，相乘之後還剩哪個會變的量？
+# 看哪些量固定
+$AI_1$ 平分 $\angle BAX$，$AI_2$ 平分 $\angle XAC$，所以
+
+$$\angle I_1AI_2=\tfrac12(\angle BAX+\angle XAC)=\tfrac A2$$
+
+角是固定的，只要研究 $AI_1\cdot AI_2$。
+
+圖 n78
+
+# 用正弦定理求 $AI_1$、$AI_2$
+設 $\theta=\angle AXB$，$c=AB$、$b=AC$。在 $\triangle ABX$ 中，內心和兩頂點的夾角是
+
+$$\angle AI_1B=180^\circ-\frac{\angle BAX+B}2=180^\circ-\frac{180^\circ-\theta}2=90^\circ+\frac\theta2$$
+
+在 $\triangle ABI_1$ 用正弦定理，$\sin(90^\circ+\frac\theta2)=\cos\frac\theta2$，得
+
+$$AI_1=\frac{c\sin\frac B2}{\cos\frac\theta2}$$
+
+右邊的三角形把 $\theta$ 換成 $\angle AXC=180^\circ-\theta$，$\cos\frac{180^\circ-\theta}2=\sin\frac\theta2$，得
+
+$$AI_2=\frac{b\sin\frac C2}{\sin\frac\theta2}$$
+
+# 寫出面積
+$$\begin{aligned}[AI_1I_2]&=\tfrac12AI_1\cdot AI_2\sin\tfrac A2\\&=\frac{bc\sin\frac A2\sin\frac B2\sin\frac C2}{2\sin\frac\theta2\cos\frac\theta2}\\&=\frac{bc\sin\frac A2\sin\frac B2\sin\frac C2}{\sin\theta}\end{aligned}$$
+
+只有 $\sin\theta$ 會變。$\sin\theta$ 最大是 $1$（$\theta=90^\circ$，$X$ 是 $A$ 的垂足，垂足確實在 $\overline{BC}$ 內部），這時面積最小。
+
+# 用餘弦定理算半角
+$$\cos A=\frac{30^2+34^2-32^2}{2\cdot30\cdot34}=\frac{43}{85},\quad\cos B=\frac25,\quad\cos C=\frac{10}{17}$$
+
+用半角公式 $\sin^2\frac A2=\frac{1-\cos A}2$，得三個半角正弦的平方是 $\frac{21}{85}$、$\frac3{10}$、$\frac7{34}$。相乘是 $\frac{441}{28900}$，開根號得
+
+$$\sin\tfrac A2\sin\tfrac B2\sin\tfrac C2=\frac{21}{170}$$
+
+# 求最小面積
+$$bc\cdot\frac{21}{170}=34\cdot30\cdot\frac{21}{170}=126$$
+
+@@ 79 | 2020 AIME I #15 | 鏡射圓與圓冪 | 圓冪, 正弦定理, 三角函數, 畢氏定理 | 58
+銳角 $\triangle ABC$ 的外接圓是 $\omega$，$H$ 是垂心（三條高的交點）。$\triangle HBC$ 的外接圓在 $H$ 的切線交 $\omega$ 於 $X,Y$ 兩點，且 $HA=3$、$HX=2$、$HY=6$。$\triangle ABC$ 的面積可寫成 $m\sqrt n$，其中 $m,n$ 是正整數，且 $n$ 不被任何質數的平方整除。求 $m+n$。
+? $\angle BHC$ 和 $\angle A$ 有什麼關係？那 $\triangle HBC$ 的外接圓和 $\omega$ 有什麼關係？
+? 切線垂直於半徑 $O'H$。$O'H$ 又平行於 $\omega$ 的哪一條半徑？
+? $H$ 在弦 $XY$ 上。過 $H$ 的另一條弦是什麼？
+# 認出第二個圓
+設高 $BE,CF$ 交於 $H$。四邊形 $AFHE$ 有兩個直角，所以 $\angle FHE=180^\circ-A$，對頂角 $\angle BHC$ 也是 $180^\circ-A$。
+
+圓 $HBC$ 的半徑是 $\dfrac{BC}{2\sin(180^\circ-A)}=\dfrac{BC}{2\sin A}$，和 $\omega$ 的半徑 $R$ 相同。兩圓同半徑又共用弦 $BC$，所以圓 $HBC$ 是 $\omega$ 對直線 $BC$ 的鏡射。它的圓心 $O'$ 是外心 $O$ 的鏡射，$OO'=2OM$，$M$ 是 $BC$ 中點。
+
+# 證明 $O'H\parallel OA$
+取 $B$ 的對徑點 $B'$。$B'C$、$AH$ 都垂直 $BC$；$B'A$、$CH$ 都垂直 $AB$。所以 $AHCB'$ 是平行四邊形，$AH=B'C=2OM$。
+
+於是 $AH=OO'$ 且兩者平行，$AOO'H$ 是平行四邊形，$O'H\parallel OA$。
+
+圖 n79
+
+# 用切線的垂直關係
+切線 $XY\perp O'H$，所以 $XY\perp OA$。設 $OA$ 和 $XY$ 交於 $N$。過圓心垂直弦的直線會平分弦，所以 $N$ 是 $XY$ 中點。
+
+$XY=2+6=8$，$XN=4$，$NH=4-2=2$。在直角 $\triangle ANH$ 中：
+
+$$AN=\sqrt{3^2-2^2}=\sqrt5$$
+
+# 求半徑
+$ON=R-\sqrt5$，在直角 $\triangle ONX$ 中：
+
+$$\begin{aligned}R^2&=(R-\sqrt5)^2+4^2\\2\sqrt5R&=21\\R&=\frac{21}{2\sqrt5}\end{aligned}$$
+
+# 求 $BC$
+$OM=R\cos A$，所以 $AH=2R\cos A$。代入 $AH=3$ 得 $\cos A=\dfrac3{2R}=\dfrac{\sqrt5}7$，因此 $\sin A=\sqrt{1-\frac5{49}}=\dfrac{2\sqrt{11}}7$。
+
+$$BC=2R\sin A=\frac{6\sqrt{55}}5$$
+
+# 用圓冪求高
+直線 $AH$ 再交 $\omega$ 於 $A'$。垂心對 $BC$ 的鏡射點在外接圓上，所以 $A'$ 就是 $H$ 的鏡射。兩條弦 $AA'$、$XY$ 交於 $H$：
+
+$$HA\cdot HA'=HX\cdot HY=12$$
+
+$HA'=4$，$H$ 到 $BC$ 的距離是它的一半 $2$，所以 $BC$ 上的高是 $3+2=5$。
+
+$$[ABC]=\frac12\cdot\frac{6\sqrt{55}}5\cdot5=3\sqrt{55}$$
+
+$m+n=3+55=58$。

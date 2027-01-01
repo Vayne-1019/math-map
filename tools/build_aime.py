@@ -3,11 +3,16 @@
   aime/src/<單元>.html   觀念與證明；[[12]] 表示第 12 題接在這裡
   aime/src/problems.py   題目、提示、分步詳解
   aime/src/figs.py       附圖（座標由題目條件算出並檢查）
+  aime/src/lesson<N>.txt 第 N 堂課：@ 代號 | 小節名稱；<li>觀念</li>；{{單元|觀念開頭幾個字}} 引用單元的觀念；[[題號]]；練習 題號 題號
+  aime/src/bank/*.txt    第 19 題起的題目，一小節一檔，格式見 read_bank()；要加題就加在這裡，再到 lesson<N>.txt 放題號
+  aime/src/bankfigs/*.py 這些題目的附圖：F['名稱']=svg(...)，可直接用 figs.py 的 V、svg、circ
+  aime/src/vocab.txt     數學單字表
 
 網站上由 math-map.html 的 viewAime／viewAimeUnit 顯示，版面和 AMC 10／12 相同；aime/index.html 只負責把舊網址轉過去。
 CSS、card()、page() 給本機的上課講義用（沿用 AIME 上課講義的版面），不要另做一套。
 用法：python -I tools/build_aime.py，再 python -I tools/stamp.py
 """
+import glob
 import json
 import os
 import re
@@ -179,13 +184,108 @@ def course():
     return out
 
 
+def read_figs():
+    import figs
+    out = {}
+    for path in sorted(glob.glob(os.path.join(SRC, "bankfigs", "*.py"))):
+        env = {k: v for k, v in vars(figs).items() if not k.startswith("__")}
+        env.update(F={}, CHK=[])
+        exec(compile(open(path, encoding="utf-8").read(), path, "exec"), env)
+        assert all(env["CHK"]), ("附圖座標檢查沒過", path, env["CHK"])
+        assert not set(out) & set(env["F"]), ("附圖名稱重複", path)
+        out.update(env["F"])
+    return out
+
+
+def block(text, figs):
+    """空行分段；整段是 HTML 或 $$ 算式就照放，單獨一行「圖 名稱」換成附圖，其他包成 <p>。"""
+    out = ""
+    for b in re.split(r"\n\s*\n", text.strip()):
+        b = b.strip()
+        m = re.fullmatch(r"圖 (\S+)", b)
+        out += figs[m[1]] if m else b if re.match(r"<(p|ul|ol|table|div|figure|details)\b|\$\$", b) else f"<p>{b}</p>" if b else ""
+    return out
+
+
+def read_bank():
+    """aime/src/bank/*.txt → {題號: 題目}。一題的格式：
+    @@ 題號 | 出處 | 主題 | 用到的工具, 用逗號分開 | 答案
+    題目（空行分段；「圖 名稱」放附圖）
+    ? 提示（一行一個）
+    # 步驟標題
+    這一步的內容
+    """
+    figs, out = read_figs(), {}
+    for path in sorted(glob.glob(os.path.join(SRC, "bank", "*.txt"))):
+        for raw in re.split(r"(?m)^@@ ", open(path, encoding="utf-8").read())[1:]:
+            head, _, body = raw.partition("\n")
+            no, src, topic, tools, ans = [x.strip() for x in head.split(" | ")]
+            no = int(no)
+            assert no not in out and no not in problems.PR, ("題號重複", no, path)
+            q, *steps = re.split(r"(?m)^# ", body)
+            ask = re.findall(r"(?m)^\? (.+)$", q)
+            q = re.sub(r"(?m)^\? .+$", "", q)
+            assert steps and 0 <= int(ans) <= 999, ("缺詳解或答案", no)
+            sol = "".join(f'<p class="st">第 {i} 步　{t}</p>{block(b, figs)}' for i, (t, _, b) in enumerate((x.partition("\n") for x in steps), 1))
+            out[no] = {"no": no, "src": src, "topic": topic, "tools": [x.strip() for x in tools.split(",")],
+                       "q": block(q, figs), "ask": ask, "ans": f"{int(ans):03d}", "sol": sol}
+    return out
+
+
+def lessons(bank):
+    """每堂課的小節。18 題單元題只放題號，網頁再去單元裡拿，不存兩份。"""
+    ideas = {k: [x for b in re.split(r"\[\[\d+\]\]", open(os.path.join(SRC, k + ".html"), encoding="utf-8").read()) for x in top_items(b)] for k, _, _ in UNITS}
+    out, seen = [], []
+
+    def item(n):
+        n = int(n)
+        seen.append(n)
+        return {"ref": n} if n in problems.PR else bank[n]
+
+    def idea(m):
+        hit = [x for x in ideas[m[1]] if re.sub(r"<[^>]+>", "", x.replace("<br>", "")).startswith(m[2].strip())]
+        assert len(hit) == 1, ("單元裡找不到、或不只一則這樣開頭的觀念", m[0], len(hit))
+        return "<li>" + hit[0] + "</li>"
+    for path in sorted(glob.glob(os.path.join(SRC, "lesson*.txt"))):
+        secs = []
+        for raw in re.split(r"(?m)^@ ", open(path, encoding="utf-8").read())[1:]:
+            head, _, body = raw.partition("\n")
+            key, name = [x.strip() for x in head.split(" | ")]
+            ex = re.search(r"(?m)^練習 (.+)$", body)
+            body = re.sub(r"(?m)^練習 .+$", "", body)
+            body = re.sub(r"\{\{(\w+)\|(.+?)\}\}", idea, body)
+            parts = []
+            for bit in re.split(r"(\[\[\d+\]\])", body):
+                m = re.fullmatch(r"\[\[(\d+)\]\]", bit)
+                parts += [item(m[1])] if m else [concept(x) for x in top_items(bit)]
+            secs.append({"key": key, "name": name, "parts": parts, "ex": [item(n) for n in ex[1].split()] if ex else []})
+        out.append({"no": int(re.search(r"lesson(\d+)", path)[1]), "secs": secs})
+    assert len(seen) == len(set(seen)) and not set(bank) - set(seen), ("課堂題目重複或漏放", sorted(set(bank) - set(seen)))
+    return out
+
+
+def vocab():
+    out = []
+    for line in open(os.path.join(SRC, "vocab.txt"), encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("# "):
+            out.append([line[2:], []])
+        elif line:
+            out[-1][1].append([x.strip() for x in line.split(" | ")])
+    return out
+
+
 def main():
     c = course()
+    bank = read_bank()
+    les = lessons(bank)
     with open(os.path.join(ROOT, "aime", "course.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("window.AIME_COURSE=" + json.dumps(c, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        f.write("window.AIME_LESSONS=" + json.dumps(les, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        f.write("window.AIME_VOCAB=" + json.dumps(vocab(), ensure_ascii=False, separators=(",", ":")) + ";\n")
     with open(os.path.join(ROOT, "aime", "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(REDIRECT)
-    print(f"aime/course.js  {len(problems.PR)} 題、{sum('body' in p for u in c for p in u['parts'])} 則觀念、{len(c)} 個單元")
+    print(f"aime/course.js  {len(problems.PR)} 題、{sum('body' in p for u in c for p in u['parts'])} 則觀念、{len(c)} 個單元；{len(les)} 堂課，另有 {len(bank)} 題")
 
 
 if __name__ == "__main__":

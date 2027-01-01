@@ -1,0 +1,170 @@
+@@ 44 | 2019 AIME I #3 | 扣掉三個角，用 $\frac12ab\sin C$ | 三角形面積sin公式, 三角函數, 畢氏定理 | 120
+$\triangle PQR$ 中 $PR=15$、$QR=20$、$PQ=25$。點 $A,B$ 在 $\overline{PQ}$ 上，$C,D$ 在 $\overline{QR}$ 上，$E,F$ 在 $\overline{PR}$ 上，使 $PA=QB=QC=RD=RE=PF=5$。求六邊形 $ABCDEF$ 的面積。
+
+圖 n44
+? $15$、$20$、$25$ 這三個數有什麼特別？
+? 六邊形和大三角形比起來，少了哪幾塊？
+? 知道兩邊和夾角，三角形面積怎麼算？
+# 認出直角三角形（先把大三角形的面積算出來）
+$$15^2+20^2=225+400=625=25^2$$
+
+由畢氏定理的逆定理，直角在 $R$。兩股是 $15$ 和 $20$，所以
+
+$$[PQR]=\tfrac12\cdot15\cdot20=150$$
+# 把六邊形看成「大三角形剪掉三個角」
+三個頂點 $P,Q,R$ 附近各有一個小三角形：$PAF$、$QCB$、$RED$。它們互不重疊，而且每一個從頂點出發的兩邊長都是 $5$。
+
+每個小三角形的面積是 $\tfrac12\cdot5\cdot5\cdot\sin(\text{夾角})$，所以只要知道三個角的 $\sin$。
+# 算三個角落的面積
+直角三角形中，$\sin$ 是「對邊除以斜邊」：$\sin P=\frac{20}{25}=\frac45$，$\sin Q=\frac{15}{25}=\frac35$，$\sin R=\sin90^\circ=1$。
+
+$$\begin{aligned}[PAF]&=\tfrac12\cdot25\cdot\tfrac45=10\\ [QCB]&=\tfrac12\cdot25\cdot\tfrac35=\tfrac{15}2\\ [RED]&=\tfrac12\cdot25\cdot1=\tfrac{25}2\end{aligned}$$
+# 相減
+$$[ABCDEF]=150-10-\tfrac{15}2-\tfrac{25}2=120$$
+
+@@ 45 | 2018 AIME I #4 | 三邊已知，先求 $\cos A$ | 餘弦定理, 三角函數 | 289
+$\triangle ABC$ 中 $AB=AC=10$、$BC=12$。點 $D$ 嚴格位於 $\overline{AB}$ 上 $A,B$ 之間，點 $E$ 嚴格位於 $\overline{AC}$ 上 $A,C$ 之間，使 $AD=DE=EC$。已知 $AD=\frac pq$（$p,q$ 是互質的正整數），求 $p+q$。
+
+圖 n45
+? 三角形三邊都知道，哪一個角的 $\cos$ 最有用？
+? 設 $AD=x$，$AE$ 是多少？$\triangle ADE$ 是什麼形狀？
+# 先求 $\cos A$（$D$、$E$ 都在角 $A$ 的兩邊上）
+三邊都知道，用餘弦定理：
+
+$$\begin{aligned}12^2&=10^2+10^2-2\cdot10\cdot10\cos A\\ 200\cos A&=56\\ \cos A&=\tfrac7{25}\end{aligned}$$
+# 設未知數
+設 $AD=DE=EC=x$。因為 $EC=x$ 而 $AC=10$，所以 $AE=10-x$。
+
+$\triangle ADE$ 中 $DA=DE=x$，是以 $AE$ 為底的等腰三角形。
+# 從 $D$ 向底邊作垂線
+等腰三角形頂點到底邊的垂線，垂足 $H$ 是底邊中點，所以 $AH=\frac{10-x}2$。
+
+圖 n45b
+
+另一方面，在直角三角形 $ADH$ 中，$AH=AD\cos A=\frac{7x}{25}$。
+# 解方程式
+同一段 $AH$ 用兩種寫法表示：
+
+$$\begin{aligned}\frac{10-x}2&=\frac{7x}{25}\\ 25(10-x)&=14x\\ 250&=39x\\ x&=\tfrac{250}{39}\end{aligned}$$
+
+$0\lt x\lt10$，$D$、$E$ 確實在邊的內部。$250$ 和 $39$ 互質，所以 $p+q=250+39=289$。
+
+@@ 46 | 2016 AIME II #10 | 弦長比＝$\sin$ 比 | 相似, 正弦定理, 三角形面積sin公式 | 43
+$\triangle ABC$ 內接於圓 $\omega$。點 $P,Q$ 在邊 $\overline{AB}$ 上，且 $AP\lt AQ$。射線 $CP$、$CQ$ 分別再交 $\omega$ 於另一點 $S$、$T$。若 $AP=4$、$PQ=3$、$QB=6$、$BT=5$、$AS=7$，且 $ST=\frac mn$（$m,n$ 是互質的正整數），求 $m+n$。
+
+圖 n46
+? 弦 $AS$、$ST$、$TB$ 分別對到頂點 $C$ 的哪一個角？
+? 圖裡有兩弦相交，哪兩個三角形相似？
+? $\triangle ACP$ 和 $\triangle PCQ$ 的面積比，可以用哪兩種方法寫？
+# 把弦長換成角（要求的是弦 $ST$，已知的是弦 $AS$）
+設 $\angle ACP=\alpha$、$\angle PCQ=\beta$、$\angle QCB=\gamma$。這三個圓周角依序對到弦 $AS$、$ST$、$TB$。
+
+正弦定理說：弦長 $=2R\sin(\text{所對的圓周角})$，$R$ 是圓的半徑。所以
+
+$$AS:ST:TB=\sin\alpha:\sin\beta:\sin\gamma$$
+
+只要求出 $\sin\alpha:\sin\beta$，就能由 $AS=7$ 得到 $ST$。
+# 用相似三角形找邊長比
+看 $\triangle APS$ 和 $\triangle CPB$：$\angle APS=\angle CPB$（對頂角），$\angle PAS=\angle PCB$（都對弧 $BS$）。所以兩個三角形相似，$A$ 對 $C$、$S$ 對 $B$：
+
+$$\frac{AS}{CB}=\frac{AP}{CP}\quad\Longrightarrow\quad\frac{CP}{CB}=\frac{AP}{AS}=\frac47$$
+
+同樣的理由，$\triangle BQT$ 和 $\triangle CQA$ 相似（對頂角，以及 $\angle QBT=\angle QCA$ 都對弧 $AT$），$B$ 對 $C$、$T$ 對 $A$：
+
+$$\frac{BT}{CA}=\frac{BQ}{CQ}\quad\Longrightarrow\quad\frac{CA}{CQ}=\frac{BT}{BQ}=\frac56$$
+# 面積比算兩次
+$\triangle ACP$ 和 $\triangle PCQ$ 的底在同一直線 $AB$ 上、高相同，面積比是 $AP:PQ=4:3$。
+
+用 $\tfrac12\cdot$兩邊$\cdot\sin$夾角 也可以算，公共邊 $CP$ 會約掉：
+
+$$\begin{aligned}\frac43&=\frac{\tfrac12\,CA\cdot CP\sin\alpha}{\tfrac12\,CP\cdot CQ\sin\beta}\\ &=\frac{CA}{CQ}\cdot\frac{\sin\alpha}{\sin\beta}\\ &=\frac56\cdot\frac{\sin\alpha}{\sin\beta}\end{aligned}$$
+
+所以 $\frac{\sin\alpha}{\sin\beta}=\frac43\cdot\frac65=\frac85$。
+# 求 $ST$
+$$ST=AS\cdot\frac{\sin\beta}{\sin\alpha}=7\cdot\frac58=\frac{35}8$$
+
+用另一組比 $PQ:QB$ 和 $CP:CB=4:7$ 也能算出 $ST=\frac{35}8$，結果一致。所以 $m+n=35+8=43$。
+
+@@ 47 | 2016 AIME I #4 | 找兩面的公共稜 | 立體空間, 三角函數 | 108
+一個高 $h$ 的正六角柱，上下底面都是邊長 $12$ 的正六邊形。柱的一個頂點 $A$ 和與它相鄰的三個頂點，構成一個三角錐。這個三角錐有一個面落在柱的底面上，另有一個面不含 $A$；這兩個面所成的二面角是 $60^\circ$。求 $h^2$。
+
+圖 n47
+? 和 $A$ 相鄰的三個頂點在哪裡？
+? 兩個面的交線是哪一條線段？
+? 二面角要在交線上找兩條都和它垂直的線，交線的中點好不好用？
+# 認出三角錐
+設 $A$ 是下底面的頂點。它的三個鄰點是下底面上的 $B$、$C$，和正上方的 $A'$（$AA'=h$）。
+
+落在底面上的面是 $ABC$，不含 $A$ 的面是 $A'BC$。兩面的交線是 $BC$。
+# 在交線上作兩條垂線（這樣才能量二面角）
+取 $BC$ 中點 $K$。
+
+<ul><li>$AB=AC$，所以 $AK\perp BC$。</li><li>$\triangle A'AB$ 和 $\triangle A'AC$ 是全等的直角三角形，所以 $A'B=A'C$，$A'K\perp BC$。</li></ul>
+
+因此二面角就是 $\angle A'KA=60^\circ$。
+
+圖 n47b
+# 求 $AK$
+正六邊形的內角是 $120^\circ$，所以 $\angle BAC=120^\circ$，$AK$ 把它平分成兩個 $60^\circ$。
+
+$$AK=AB\cos60^\circ=12\cdot\tfrac12=6$$
+# 求高
+$AA'$ 垂直底面，所以 $\triangle A'AK$ 在 $A$ 是直角：
+
+$$h=AK\tan60^\circ=6\sqrt3,\qquad h^2=108$$
+
+@@ 48 | 2022 AIME II #7 | 對稱軸上找相似 | 相似, 三角函數, 畢氏定理 | 192
+半徑 $6$ 的圓和半徑 $24$ 的圓外切。這兩個圓的三條公切線圍成一個三角形，求它的面積。
+
+圖 n48
+? 兩條外公切線會交在哪一條直線上？
+? 圓心到切點的半徑和切線垂直，能找到哪一組相似三角形？
+? 第三條公切線和連心線的夾角是幾度？
+# 找兩條外公切線的交點
+整個圖形對連心線對稱，所以兩條外公切線交在連心線上，設交點為 $E$。小圓圓心 $O_1$、大圓圓心 $O_2$，兩圓外切，$O_1O_2=6+24=30$。
+
+圓心向切線作半徑，得到兩個直角三角形，它們共用角 $E$，所以相似：
+
+$$\begin{aligned}\frac{EO_1}{EO_1+30}&=\frac6{24}=\frac14\\ 4\,EO_1&=EO_1+30\\ EO_1&=10\end{aligned}$$
+
+圖 n48b
+# 求切線的傾斜程度
+設外公切線和連心線的夾角是 $\theta$。在小的直角三角形中，斜邊 $EO_1=10$，對邊是半徑 $6$：
+
+$$\sin\theta=\frac6{10},\qquad\text{鄰邊}=\sqrt{10^2-6^2}=8,\qquad\tan\theta=\frac34$$
+# 第三條公切線
+第三條是內公切線，通過兩圓的切點，而且垂直連心線。它和 $E$ 的距離是 $EO_1+6=16$。
+
+所以三角形以 $E$ 為頂點，高是 $16$，底邊的一半是 $16\tan\theta=12$。
+# 算面積
+$$\text{面積}=\tfrac12\cdot24\cdot16=192$$
+
+@@ 49 | 2017 AIME I #8 | 直角→四點共圓 | 圓周角, 三角函數, 座標 | 41
+從區間 $(0,75)$ 中獨立、均勻地隨機選兩個實數 $a$、$b$。平面上有兩點 $O,P$，$OP=200$。點 $Q$、$R$ 在直線 $OP$ 的同一側，$\angle POQ=a^\circ$、$\angle POR=b^\circ$，且 $\angle OQP$、$\angle ORP$ 都是直角。已知 $QR\le100$ 的機率是 $\frac mn$（$m,n$ 是互質的正整數），求 $m+n$。
+
+圖 n49
+? $\angle OQP=90^\circ$，$Q$ 會在什麼圖形上？
+? 弦 $QR$ 的長和它所對的圓心角有什麼關係？
+? 兩個隨機數的條件，可以畫在哪一個平面圖形上算機率？
+# 把 $Q$、$R$ 放到同一個圓上
+$\angle OQP=\angle ORP=90^\circ$，直角所對的邊是直徑，所以 $Q$、$R$ 都在以 $OP$ 為直徑的圓上。圓心 $M$ 是 $OP$ 中點，半徑是 $100$。
+
+圖 n49b
+# 用 $a$、$b$ 表示 $QR$
+圓心角是圓周角的兩倍：$\angle PMQ=2a^\circ$、$\angle PMR=2b^\circ$。$Q$、$R$ 在同一側，所以 $\angle QMR=2|a-b|^\circ$。
+
+半徑 $100$ 的圓中，弦長 $=2\cdot100\cdot\sin(\text{圓心角的一半})$：
+
+$$QR=200\sin|a-b|^\circ$$
+
+例如 $a=50$、$b=20$ 時，$QR=200\sin30^\circ=100$，剛好在邊界上。
+# 換成 $a$、$b$ 的條件
+$QR\le100$ 就是 $\sin|a-b|^\circ\le\frac12$。因為 $0\le|a-b|\lt75$，在這個範圍內等於 $|a-b|\le30$。
+# 用面積算機率
+把 $(a,b)$ 看成邊長 $75$ 的正方形中的一點。不合條件的是 $|a-b|\gt30$：兩個角落的等腰直角三角形，股長都是 $75-30=45$。
+
+圖 n49c
+
+$$\begin{aligned}\text{機率}&=1-\frac{2\cdot\frac12\cdot45^2}{75^2}\\ &=1-\frac9{25}\\ &=\frac{16}{25}\end{aligned}$$
+
+所以 $m+n=16+25=41$。

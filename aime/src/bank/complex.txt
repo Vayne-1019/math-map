@@ -1,0 +1,141 @@
+@@ 54 | 2022 AIME I #4 | $w,z,i$ 的角度是 $30^\circ,120^\circ,90^\circ$ | 複數, 同餘, 排列組合 | 834
+令 $w=\dfrac{\sqrt3+i}{2}$、$z=\dfrac{-1+i\sqrt3}{2}$，其中 $i=\sqrt{-1}$。求滿足 $i\cdot w^r=z^s$ 的有序數對 $(r,s)$ 個數，其中 $r,s$ 都是不超過 $100$ 的正整數。
+? $w,z,i$ 的長度各是多少？角度各是多少？
+? 長度 $1$ 的複數相乘，角度會怎樣？兩個角度什麼時候代表同一個點？
+# 看成旋轉
+$w,z,i$ 的長度都是 $1$，角度分別是 $30^\circ$、$120^\circ$、$90^\circ$。
+
+長度 $1$ 的複數相乘，就是角度相加。所以左邊的角度是 $90+30r$ 度，右邊是 $120s$ 度。
+# 寫成同餘式
+兩個角度相差 $360^\circ$ 的整數倍時是同一點：
+
+$$90+30r\equiv120s\pmod{360}$$
+
+全部（含模數）除以 $30$：
+
+$$3+r\equiv4s\pmod{12}$$
+# 依 $s$ 分類
+$4s$ 除以 $12$ 的餘數只看 $s$ 除以 $3$ 的餘數。再由 $r\equiv4s-3$：
+
+<table><tr><th>$s$ 除以 $3$ 餘</th><th>$4s$ 除以 $12$ 餘</th><th>$r$ 除以 $12$ 餘</th><th>$s$ 的個數</th><th>$r$ 的個數</th></tr><tr><td>$1$</td><td>$4$</td><td>$1$</td><td>$34$</td><td>$9$</td></tr><tr><td>$2$</td><td>$8$</td><td>$5$</td><td>$33$</td><td>$8$</td></tr><tr><td>$0$</td><td>$0$</td><td>$9$</td><td>$33$</td><td>$8$</td></tr></table>
+
+例如 $r\equiv1$ 是 $1,13,\dots,97$，有 $9$ 個；$r\equiv5$ 是 $5,17,\dots,89$，有 $8$ 個。
+# 相加
+$$34\cdot9+33\cdot8+33\cdot8=834$$
+
+@@ 55 | 2018 AIME I #6 | 虛部為零就是兩個 $\sin$ 相等 | 複數, 三角函數 | 440
+令 $N$ 是滿足 $|z|=1$ 且 $z^{6!}-z^{5!}$ 為實數的複數 $z$ 個數。求 $N$ 除以 $1000$ 的餘數。
+? $|z|=1$ 的複數可以怎麼表示？它的 $n$ 次方是什麼？
+? $\sin\alpha=\sin\beta$ 時，$\alpha,\beta$ 有哪兩種關係？
+# 改成三角方程
+設 $z=\cos\theta+i\sin\theta$，$0^\circ\le\theta\lt360^\circ$。由棣美弗定理，$z^n=\cos n\theta+i\sin n\theta$。
+
+$6!=720$、$5!=120$。差是實數就是虛部為零：
+
+$$\sin720\theta=\sin120\theta$$
+# 先看小例子
+把次方換成 $2$ 和 $1$：$\sin2\theta=\sin\theta$。兩角相等（差 $360^\circ$ 的倍數）給 $\theta=0^\circ$。兩角互補給 $3\theta=180^\circ+360^\circ k$，即 $\theta=60^\circ,180^\circ,300^\circ$。共 $4$ 個。
+
+原題用同樣的兩類來數。
+# 兩角相等
+$720\theta=120\theta+360^\circ k$，即 $600\theta=360^\circ k$。$\theta=\dfrac{360^\circ k}{600}$，有 $600$ 個。
+# 兩角互補
+$720\theta=180^\circ-120\theta+360^\circ k$，即 $840\theta=180^\circ(2k+1)$。$\theta=\dfrac{360^\circ(2k+1)}{1680}$，分子的 $2k+1$ 取 $1,3,\dots,1679$，有 $840$ 個。
+# 檢查重複
+如果同一個 $\theta$ 兩類都算到，則對某些整數 $j,k$ 有
+
+$$\begin{aligned}\frac{360j}{600}&=\frac{360(2k+1)}{1680}\\ 14j&=5(2k+1)\end{aligned}$$
+
+左邊是偶數，右邊是奇數，不可能。所以 $N=600+840=1440$，除以 $1000$ 餘 $440$。
+
+@@ 56 | 2024 AIME I #7 | $\frac1z=\frac{\bar z}{16}$，再疊合 | 複數, 三角函數, 向量 | 540
+設複數 $z$ 滿足 $|z|=4$。求 $(75+117i)z+\dfrac{96+144i}{z}$ 的實部的最大值。
+? $|z|=4$ 時，$\dfrac1z$ 和 $\bar z$ 有什麼關係？
+? $A\cos\theta+B\sin\theta$ 最大是多少？
+# 用角度表示 $z$
+設 $z=4(\cos\theta+i\sin\theta)$。因為 $z\bar z=16$，
+
+$$\frac1z=\frac{\bar z}{16}=\frac14(\cos\theta-i\sin\theta)$$
+# 分別取實部
+實部只來自「實乘實」和「虛乘虛」（$i^2=-1$）。
+
+$$\begin{aligned}\text{第一項}&:\ 4(75\cos\theta-117\sin\theta)=300\cos\theta-468\sin\theta\\ \text{第二項}&:\ \frac14(96\cos\theta+144\sin\theta)=24\cos\theta+36\sin\theta\end{aligned}$$
+
+相加得 $324\cos\theta-432\sin\theta$。
+# 疊合求最大值
+$A\cos\theta+B\sin\theta$ 是向量 $(A,B)$ 和單位向量 $(\cos\theta,\sin\theta)$ 的內積。兩向量同方向時最大，值是 $\sqrt{A^2+B^2}$。
+
+這裡 $324=108\cdot3$、$432=108\cdot4$，所以最大值是
+
+$$108\sqrt{3^2+4^2}=540$$
+
+@@ 57 | 2023 AIME II #8 | $\omega^7=1$，第 $k$ 項與第 $7-k$ 項配對 | 單位根, 複數 | 24
+令 $\omega=\cos\dfrac{2\pi}7+i\sin\dfrac{2\pi}7$，其中 $i=\sqrt{-1}$。求 $\displaystyle\prod_{k=0}^6(\omega^{3k}+\omega^k+1)$。
+? $\omega^7$ 是多少？$1+\omega+\cdots+\omega^6$ 呢？
+? 第 $k$ 個和第 $7-k$ 個因式有什麼關係？乘起來看看。
+# 準備兩個性質
+$\omega$ 是轉 $\dfrac17$ 圈，所以 $\omega^7=1$。又 $\omega\ne1$，由等比級數
+
+$$1+\omega+\cdots+\omega^6=\frac{\omega^7-1}{\omega-1}=0$$
+
+所以 $\omega+\omega^2+\cdots+\omega^6=-1$。
+# 先算 $k=0$
+$k=0$ 的因式是 $1+1+1=3$。剩下 $k=1$ 到 $6$。
+# 配對相乘
+$\omega^{7-k}=\omega^{-k}$，所以第 $k$ 個和第 $7-k$ 個因式的乘積是 $(\omega^{3k}+\omega^k+1)(\omega^{-3k}+\omega^{-k}+1)$。逐項乘開共 $9$ 項，其中三項是 $1$：
+
+$$3+(\omega^k+\omega^{-k})+(\omega^{2k}+\omega^{-2k})+(\omega^{3k}+\omega^{-3k})$$
+# 發現每一對都是 $2$
+以 $k=1$ 為例，指數 $\pm1,\pm2,\pm3$ 除以 $7$ 餘 $1,6,2,5,3,4$，剛好各出現一次。$k=2,3$ 時也是這六個餘數各一次，只是順序不同。
+
+所以括號部分的和是 $-1$，每一對的乘積是 $3-1=2$。
+# 全部乘起來
+配對是 $(1,6),(2,5),(3,4)$ 共三對：
+
+$$3\cdot2^3=24$$
+
+@@ 58 | 2020 AIME I #8 | 每天的位移是等比級數 | 複數, 數列求和 | 103
+一隻蟲白天走路、晚上睡覺。第一天從點 $O$ 出發，面向東走 $5$ 單位。每天晚上牠逆時針轉 $60^\circ$，隔天朝新的方向走，距離是前一天的一半。蟲的位置會無限接近某一點 $P$。把 $OP^2$ 寫成最簡分數 $\dfrac mn$，求 $m+n$。
+? 「轉 $60^\circ$ 而且長度減半」用複數怎麼表示？
+? 把每天的位移全部加起來，是哪一種級數？
+# 把每天的位移寫成複數
+令 $O$ 是原點、東方是實軸。第一天的位移是 $5$。
+
+令 $\omega=\cos60^\circ+i\sin60^\circ$。乘 $\omega$ 就是逆時針轉 $60^\circ$。所以前三天的位移是 $5$、$5\cdot\dfrac\omega2$、$5\left(\dfrac\omega2\right)^2$，第 $k$ 天是 $5\left(\dfrac\omega2\right)^{k-1}$。
+# 求無窮等比級數的和
+公比的長度是 $\dfrac12\lt1$，級數收斂：
+
+$$P=\frac{5}{1-\dfrac\omega2}$$
+# 算分母的長度
+$\dfrac\omega2=\dfrac14+\dfrac{\sqrt3}4i$，所以 $1-\dfrac\omega2=\dfrac34-\dfrac{\sqrt3}4i$。
+
+$$\left|1-\frac\omega2\right|^2=\frac9{16}+\frac3{16}=\frac34$$
+# 求 $OP^2$
+商的長度等於長度相除：
+
+$$OP^2=\frac{25}{\dfrac34}=\frac{100}3$$
+
+$m+n=100+3=103$。
+
+@@ 59 | 2019 AIME II #8 | 虛部逼出 $a=b=2019$ | 複數, 單位根 | 53
+多項式 $f(z)=az^{2018}+bz^{2017}+cz^{2016}$ 的係數都是不超過 $2019$ 的實數，且 $f\left(\dfrac{1+\sqrt3\,i}2\right)=2015+2019\sqrt3\,i$。求 $f(1)$ 除以 $1000$ 的餘數。
+? $\dfrac{1+\sqrt3 i}2$ 的幾次方會回到 $1$？
+? 比較虛部後得到 $a+b$。再配合「不超過 $2019$」能知道什麼？
+# 化簡高次方
+令 $\omega=\dfrac{1+\sqrt3 i}2=\cos60^\circ+i\sin60^\circ$。轉六次回到原位，$\omega^6=1$。
+
+$2016=6\cdot336$，所以 $\omega^{2016}=1$、$\omega^{2017}=\omega$、$\omega^{2018}=\omega^2$。
+# 寫出實部和虛部
+$\omega^2$ 的角度是 $120^\circ$，$\omega^2=-\dfrac12+\dfrac{\sqrt3}2i$。
+
+$$\begin{aligned}f(\omega)&=a\omega^2+b\omega+c\\&=\left(-\frac a2+\frac b2+c\right)+\frac{\sqrt3}2(a+b)\,i\end{aligned}$$
+# 用虛部決定 $a,b$
+$\dfrac{\sqrt3}2(a+b)=2019\sqrt3$，所以 $a+b=4038=2019+2019$。
+
+$a,b$ 都不超過 $2019$，和要達到兩倍的 $2019$，只能 $a=b=2019$。
+# 用實部決定 $c$
+$a=b$ 使 $-\dfrac a2+\dfrac b2=0$，所以 $c=2015$。
+# 算 $f(1)$
+$$f(1)=a+b+c=2019+2019+2015=6053$$
+
+除以 $1000$ 餘 $53$。

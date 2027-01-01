@@ -1,0 +1,52 @@
+# 幾何：點、線的關係
+collinear | 共線 | 幾個點在同一條直線上
+concurrent | 共點 | 幾條線交於同一點；交點叫 point of concurrency
+concyclic / cyclic quadrilateral | 共圓／圓內接四邊形 | 幾個點在同一個圓上
+coplanar | 共平面 | 在同一個平面上
+foot of the perpendicular | 垂足 | foot 在這裡不是「腳」
+perpendicular bisector | 中垂線 | 垂直平分線
+equidistant | 等距離 | 到幾個點的距離相等
+# 幾何：三角形
+isosceles | 等腰 | 
+scalene | 三邊不等長 | 
+acute / right / obtuse | 銳角／直角／鈍角 | right 在這裡是「直角」
+hypotenuse / leg | 斜邊／股 | leg 是直角三角形的兩股
+altitude | 高 | 也可以說 height
+median | 中線 | 統計題裡則是「中位數」
+angle bisector | 角平分線 | bisect＝平分
+centroid | 重心 | 三條中線共點
+incenter | 內心 | 三條角平分線共點，內切圓圓心
+circumcenter | 外心 | 三條中垂線共點，外接圓圓心
+orthocenter | 垂心 | 三條高共點
+congruent | 全等 | 長度或角度的 congruent＝相等
+# 幾何：圓
+chord | 弦 | 
+arc | 弧 | minor arc 劣弧、major arc 優弧
+tangent | 相切；切線 | 也是三角函數的 tan
+secant | 割線 | 
+inscribed in | 內接於 | A inscribed in B＝A 在 B 裡面
+circumscribed about | 外接（外切）於 | 在外面包住
+incircle / inradius | 內切圓／內切圓半徑 | 
+circumcircle / circumradius | 外接圓／外接圓半徑 | 
+internally / externally tangent | 內切／外切 | 兩圓的位置關係
+concentric | 同心 | 圓心相同
+circumference | 圓周長 | 
+sector | 扇形 | 
+# 幾何：多邊形與立體
+vertex (vertices) | 頂點 | 括號內是複數形
+quadrilateral | 四邊形 | 
+parallelogram / rhombus / trapezoid | 平行四邊形／菱形／梯形 | 
+regular / equiangular | 正（邊角皆相等）／等角 | regular hexagon＝正六邊形
+convex | 凸的 | 
+tetrahedron / pyramid / prism | 四面體／角錐／角柱 | 
+cross section | 截面 | 
+# 代數、數論
+relatively prime | 互質 | 最大公因數是 1
+divides / divisible by / divisor | 整除／被…整除／因數 | a divides b＝a 整除 b，也就是 b 是 a 的倍數
+base | 進位的底；幾何裡是「底邊」 | base b＝b 進位
+complex number | 複數 | 
+ordered pair / triple | 有序數對／三元組 | (1,2) 和 (2,1) 算兩個
+arithmetic / geometric sequence | 等差／等比數列 | 
+quotient | 商 | 
+# 組合、機率
+expected | 期望的 | expected value＝期望值

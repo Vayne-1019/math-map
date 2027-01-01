@@ -1,0 +1,134 @@
+@@ 110 | 2020 AIME I #1 | 等長邊追角度 | 代數運算 | 547
+$\triangle ABC$ 中 $AB=AC$。點 $D$ 在邊 $\overline{AC}$ 上（在 $A,C$ 之間，不是端點），點 $E$ 在邊 $\overline{AB}$ 上（在 $A,B$ 之間，不是端點），使得 $AE=ED=DB=BC$。$\angle ABC$ 的度數可寫成 $\frac mn$，其中 $m,n$ 是互質的正整數。求 $m+n$。
+? 設 $\angle A=\theta$。第一個等腰三角形是哪一個？
+? 一路用「等邊對等角」和外角，能寫出哪些角？
+? $D$ 在直線 $AC$ 上，$D$ 周圍的三個角加起來是多少？
+# 從最小的角開始
+設 $\angle A=\theta$、$\angle ABC=\angle C=x$。題目有四條等長線段，每兩條相鄰的就給一個等腰三角形。
+
+$AE=ED$，所以 $\angle EDA=\theta$。$\angle DEB$ 是 $\triangle AED$ 的外角，所以 $\angle DEB=2\theta$。
+
+圖 n110
+
+# 繼續往下追
+$ED=DB$，所以 $\angle DBE=\angle DEB=2\theta$，於是 $\angle EDB=180^\circ-4\theta$。
+
+$DB=BC$，所以 $\angle BDC=\angle C=x$。
+
+# 列兩條方程式
+$D$ 在 $\overline{AC}$ 上，$D$ 點的三個角合成平角：
+
+$$\theta+(180^\circ-4\theta)+x=180^\circ\quad\Rightarrow\quad x=3\theta$$
+
+再由 $\triangle ABC$ 內角和：$\theta+2x=180^\circ$。
+
+# 解出角度
+代入 $x=3\theta$ 得 $7\theta=180^\circ$，所以
+
+$$\angle ABC=x=\frac{540}7\text{ 度}$$
+
+$540$ 和 $7$ 互質，$m+n=547$。
+
+@@ 111 | 2024 AIME II #5 | 三個角落都相似 | 相似 | 80
+$ABCDEF$ 是凸六邊形，六邊長都相等，且三組對邊分別平行。把 $\overline{AB}$、$\overline{CD}$、$\overline{EF}$ 延長，三條直線圍成一個三邊長 $200,240,300$ 的三角形。求六邊形的邊長。
+? 大三角形扣掉六邊形後，剩下幾塊？每塊是什麼形狀？
+? 角落小三角形和大三角形的相似比是多少？哪一條對應邊長正好是 $s$？
+? 大三角形的一條邊被分成哪三段？
+# 看角落
+設六邊形邊長為 $s$。大三角形扣掉六邊形，剩三個角落的小三角形。每個小三角形的第三邊是 $BC$、$DE$ 或 $FA$，長 $s$。因為對邊平行（例如 $BC\parallel EF$），這條第三邊平行於大三角形的一邊，所以小三角形和大三角形相似。
+
+最簡單的例子：邊長 $3$ 的正三角形切掉三個邊長 $1$ 的角，剩下邊長 $1$ 的正六邊形。
+
+# 寫出三個相似比
+平行於長 $200$ 那邊的小三角形，對應邊是 $s$ 和 $200$，相似比 $\frac s{200}$。另外兩個角落的相似比是 $\frac s{240}$、$\frac s{300}$。
+
+圖 n111
+
+# 把一條邊分成三段
+看長 $200$ 的邊。它由三段組成：一個角落（相似比 $\frac s{240}$）的邊、六邊形的邊 $s$、另一個角落（相似比 $\frac s{300}$）的邊。
+
+$$200=200\cdot\frac s{240}+s+200\cdot\frac s{300}$$
+
+兩邊除以 $200$：
+
+$$\frac s{200}+\frac s{240}+\frac s{300}=1$$
+
+# 解方程式
+通分，分母取 $1200$：
+
+$$\begin{aligned}\frac{6s+5s+4s}{1200}&=1\\15s&=1200\\s&=80\end{aligned}$$
+
+@@ 112 | 2019 AIME I #6 | 兩次相似接起來 | 相似 | 90
+凸四邊形 $KLMN$ 中，邊 $\overline{MN}$ 垂直對角線 $\overline{KM}$，邊 $\overline{KL}$ 垂直對角線 $\overline{LN}$，且 $MN=65$、$KL=28$。過 $L$ 且垂直邊 $\overline{KN}$ 的直線交對角線 $\overline{KM}$ 於 $O$，$KO=8$。求 $MO$。
+? 垂線的垂足叫 $P$。含有 $KO$ 的直角三角形和哪個三角形相似？
+? $\angle KLN=90^\circ$，$LP$ 是斜邊上的高。$KL^2$ 等於什麼？
+? 兩個式子裡有沒有相同的乘積？
+# 用 $KO$ 找相似
+設過 $L$ 的垂線交 $KN$ 於 $P$。$\triangle KPO$ 和 $\triangle KMN$ 共用 $\angle K$，又 $\angle KPO=\angle KMN=90^\circ$，所以相似：
+
+$$\frac{KP}{KM}=\frac{KO}{KN}\quad\Rightarrow\quad KP\cdot KN=KO\cdot KM$$
+
+圖 n112
+
+# 用 $KL$ 找相似
+$\triangle KPL$ 和 $\triangle KLN$ 共用 $\angle K$，又 $\angle KPL=\angle KLN=90^\circ$，所以相似：
+
+$$\frac{KP}{KL}=\frac{KL}{KN}\quad\Rightarrow\quad KL^2=KP\cdot KN$$
+
+# 把兩式接起來
+兩式都有 $KP\cdot KN$，所以 $KL^2=KO\cdot KM$：
+
+$$28^2=8\cdot KM\quad\Rightarrow\quad KM=\frac{784}8=98$$
+
+# 求 $MO$
+$O$ 在 $\overline{KM}$ 上，$MO=KM-KO=98-8=90$。$MN=65$ 保證了圖形畫得出來，計算時用不到。
+
+@@ 113 | 2019 AIME II #7 | 只要算出一條邊 | 相似, 代數運算 | 715
+$\triangle ABC$ 中 $AB=120$、$BC=220$、$AC=180$。直線 $\ell_A,\ell_B,\ell_C$ 分別平行 $\overline{BC},\overline{AC},\overline{AB}$，而且它們落在 $\triangle ABC$ 內部的線段長分別是 $55,45,15$。這三條直線圍成一個三角形，求它的周長。
+? 新三角形和 $\triangle ABC$ 有什麼關係？
+? 長 $55$ 的線段是 $BC$ 的幾分之幾？另外兩條呢？$\ell_B$、$\ell_C$ 和 $BC$ 交在哪裡？
+? 新三角形在 $\ell_A$ 上的那一邊，能不能用幾段已知長度拼出來？
+# 只需要一個相似比
+新三角形的三邊分別平行 $\triangle ABC$ 的三邊，所以兩者相似。只要算出新三角形在 $\ell_A$ 上那一邊有多長。
+
+$\ell_A$ 平行 $BC$，在靠 $A$ 處切出相似的小三角形，比例 $\frac{55}{220}=\frac14$。$\ell_B$ 在靠 $B$ 處切出比例 $\frac{45}{180}=\frac14$ 的小三角形，$\ell_C$ 在靠 $C$ 處切出比例 $\frac{15}{120}=\frac18$ 的小三角形。
+
+圖 n113
+
+# 量水平方向的距離
+把 $BC$ 放水平。$\ell_B$ 交 $BC$ 的點距 $B$ 是 $\frac14\cdot220=55$。因為 $\ell_B\parallel AC$，沿任何一條水平線，$\ell_B$ 到直線 $AC$ 的距離都是 $220-55=165$。
+
+同樣的道理，$\ell_C$ 交 $BC$ 的點距 $C$ 是 $\frac18\cdot220=27.5$，沿任何一條水平線，直線 $AB$ 到 $\ell_C$ 的距離都是 $220-27.5=192.5$。
+
+# 拼出 $\ell_A$ 上的邊
+設 $\ell_A$ 交 $AB$、$AC$ 於 $U,V$（$UV=55$），交 $\ell_B$、$\ell_C$ 於 $Z,Y$。由上一步，$ZV=165$、$UY=192.5$。兩段重疊的部分正是 $UV$：
+
+$$\begin{aligned}ZY&=ZV+UY-UV\\&=165+192.5-55\\&=302.5\end{aligned}$$
+
+# 算周長
+相似比是 $\dfrac{302.5}{220}=\dfrac{11}8$。原三角形周長 $120+220+180=520$，所以新三角形周長是
+
+$$\frac{11}8\cdot520=715$$
+
+@@ 114 | 2018 AIME II #7 | 面積比是邊長比平方 | 相似, 代數運算 | 20
+$\triangle ABC$ 中 $AB=9$、$BC=5\sqrt3$、$AC=12$。點 $A=P_0,P_1,\dots,P_{2450}=B$ 依序排在線段 $\overline{AB}$ 上，點 $A=Q_0,Q_1,\dots,Q_{2450}=C$ 依序排在 $\overline{AC}$ 上，且每一條 $\overline{P_kQ_k}$（$k=1,\dots,2449$）都平行 $\overline{BC}$。這些線段把三角形切成 $2450$ 塊面積相等的區域（$2449$ 個梯形和 $1$ 個三角形）。求線段 $\overline{P_kQ_k}$（$k=1,\dots,2450$）中，長度是有理數的有幾條。
+? 從 $A$ 到第 $k$ 條線段之間的三角形，面積占全體多少？
+? 相似三角形的面積比和邊長比有什麼關係？
+? $\sqrt{6k}$ 什麼時候是有理數？
+# 先看 4 塊
+如果只切成 $4$ 塊，$\triangle AP_1Q_1$ 面積是全體的 $\frac14$。它和 $\triangle ABC$ 相似，面積比是邊長比的平方，所以 $P_1Q_1=\sqrt{\frac14}\cdot BC$。同樣的理由，$P_kQ_k=\sqrt{\frac k4}\cdot BC$。
+
+圖 n114
+
+# 寫出一般式
+切成 $2450$ 塊時，$\triangle AP_kQ_k$ 由前 $k$ 塊組成，面積是全體的 $\frac k{2450}$。
+
+$$\begin{aligned}P_kQ_k&=5\sqrt3\cdot\sqrt{\frac k{2450}}\\&=5\sqrt3\cdot\frac{\sqrt k}{35\sqrt2}\\&=\frac{\sqrt{6k}}{14}\end{aligned}$$
+
+# 判斷何時是有理數
+需要 $6k$ 是完全平方數，設 $6k=t^2$。$t^2$ 被 $2$ 和 $3$ 整除，所以 $t$ 也是，$t=6m$。代回得 $k=6m^2$。
+
+# 數個數
+$$6m^2\le2450\quad\Rightarrow\quad m^2\le408.3\ldots$$
+
+$20^2=400$、$21^2=441$，所以 $m=1,2,\dots,20$，共 $20$ 條。

@@ -1,0 +1,138 @@
+@@ 23 | 2024 AIME I #2 | 次方拿到前面，再用 $\log_x y\cdot\log_y x=1$ | 對數, 代數運算 | 25
+存在兩個皆大於 $1$ 的實數 $x,y$，使 $\log_x(y^x)=\log_y(x^{4y})=10$。求 $xy$。
+? 對數裡面的次方可以搬到哪裡？
+? $\log_2 8$ 和 $\log_8 2$ 有什麼關係？
+? 題目只問 $xy$，需要分別解出 $x$、$y$ 嗎？
+# 把次方搬到對數前面
+對數律 $\log_b(M^k)=k\log_bM$，所以兩個條件變成
+
+$$x\log_x y=10,\qquad 4y\log_y x=10$$
+
+# 找兩個對數的關係
+先看數字：$\log_2 8=3$，$\log_8 2=\frac13$，兩者互為倒數。一般地，用換底公式：
+
+$$\log_x y\cdot\log_y x=\frac{\log y}{\log x}\cdot\frac{\log x}{\log y}=1$$
+
+$x,y$ 都大於 $1$，所以 $\log x,\log y$ 不是 $0$，可以約分。
+# 兩式相乘
+相乘後兩個對數正好消掉：
+
+$$\begin{aligned}(x\log_x y)(4y\log_y x)&=10\cdot10\\4xy\,(\log_x y\cdot\log_y x)&=100\\4xy&=100\\xy&=25\end{aligned}$$
+
+@@ 24 | 2024 AIME II #4 | 令 $a=\log_2 x$ 等，變成一次聯立 | 對數, 代數運算 | 33
+正實數 $x,y,z$ 滿足 $\log_2\frac{x}{yz}=\frac12$、$\log_2\frac{y}{xz}=\frac13$、$\log_2\frac{z}{xy}=\frac14$。$\left|\log_2(x^4y^3z^2)\right|=\frac mn$（$m,n$ 為互質的正整數），求 $m+n$。
+? 對數裡的乘、除、次方，拆開後分別變成什麼？
+? 把 $\log_2x,\log_2y,\log_2z$ 當成三個未知數，你得到什麼樣的方程組？
+? 三個式子很對稱，全部加起來會怎樣？
+# 換成新的未知數
+對數把乘變加、除變減。令 $a=\log_2x$、$b=\log_2y$、$c=\log_2z$，例如 $\log_2\frac{x}{yz}=a-b-c$。三個條件變成一次方程組：
+
+$$\begin{aligned}a-b-c&=\tfrac12\\-a+b-c&=\tfrac13\\-a-b+c&=\tfrac14\end{aligned}$$
+
+# 三式相加
+左邊每個字母都是一正兩負，合起來各剩 $-1$ 個：
+
+$$-(a+b+c)=\frac12+\frac13+\frac14=\frac{13}{12}$$
+
+所以 $a+b+c=-\frac{13}{12}$。
+# 逐一解出 $a,b,c$
+第一式加上 $a+b+c$，$b,c$ 消掉，剩 $2a$。另外兩式做法相同，分別剩 $2b$、$2c$：
+
+$$\begin{aligned}2a&=\tfrac12-\tfrac{13}{12}=-\tfrac7{12},&a&=-\tfrac7{24}\\2b&=\tfrac13-\tfrac{13}{12}=-\tfrac34,&b&=-\tfrac38\\2c&=\tfrac14-\tfrac{13}{12}=-\tfrac56,&c&=-\tfrac5{12}\end{aligned}$$
+
+# 代回要求的式子
+$\log_2(x^4y^3z^2)=4a+3b+2c$：
+
+$$\begin{aligned}4a+3b+2c&=-\tfrac76-\tfrac98-\tfrac56\\&=-2-\tfrac98\\&=-\tfrac{25}8\end{aligned}$$
+
+取絕對值得 $\frac{25}8$，所以 $m+n=25+8=33$。
+
+@@ 25 | 2020 AIME II #3 | 換成同一個底再比較 | 對數, 代數運算 | 103
+滿足 $\log_{2^x}3^{20}=\log_{2^{x+3}}3^{2020}$ 的實數 $x$ 可寫成 $\frac mn$（$m,n$ 為互質的正整數），求 $m+n$。
+? 兩邊的底不一樣，有什麼公式可以換成同一個底？
+? $\log_{2^3}3^6$ 可以化成 $\log_2 3$ 的幾倍？
+# 認識底和真數都有次方的對數
+換底公式：$\log_bM=\dfrac{\log M}{\log b}$。先看數字例子：
+
+$$\log_{2^3}3^6=\frac{\log 3^6}{\log 2^3}=\frac{6\log3}{3\log2}=2\log_2 3$$
+
+也就是「真數的次方 ÷ 底的次方」再乘 $\log_2 3$。
+# 改寫兩邊
+$$\log_{2^x}3^{20}=\frac{20}{x}\log_23,\qquad\log_{2^{x+3}}3^{2020}=\frac{2020}{x+3}\log_23$$
+
+底不能是 $1$，所以 $x\ne0$、$x\ne-3$。
+# 解方程式
+$\log_23\ne0$，兩邊約掉：
+
+$$\begin{aligned}\frac{20}{x}&=\frac{2020}{x+3}\\20x+60&=2020x\\2000x&=60\\x&=\frac3{100}\end{aligned}$$
+
+$3$ 和 $100$ 互質，$m+n=103$。
+
+@@ 26 | 2020 AIME I #2 | 全部用 $\log_2 x$ 表示 | 對數, 代數運算 | 17
+存在唯一的正實數 $x$，使 $\log_8(2x)$、$\log_4x$、$\log_2x$ 依序成公比為正的等比數列。$x=\frac mn$（$m,n$ 為互質的正整數），求 $m+n$。
+? 底 $8$、$4$、$2$ 都是 $2$ 的次方，能不能統一成底 $2$？
+? 三個數成等比，中間項和兩端有什麼關係？
+? 解出來後，「公比為正」要怎麼檢查？
+# 統一換成底 2
+令 $L=\log_2x$。換底公式給
+
+$$\begin{aligned}\log_8(2x)&=\frac{\log_2(2x)}{\log_28}=\frac{1+L}{3}\\\log_4x&=\frac{\log_2x}{\log_24}=\frac L2\end{aligned}$$
+
+第三個數就是 $L$。
+# 用等比的條件列式
+等比數列中，中間項的平方等於兩端相乘：
+
+$$\left(\frac L2\right)^2=\frac{1+L}{3}\cdot L$$
+
+# 解出 $L$
+$L=0$ 時後兩項是 $0$，談不上等比，所以 $L\ne0$，兩邊可以除以 $L$：
+
+$$\begin{aligned}\frac L4&=\frac{1+L}3\\3L&=4+4L\\L&=-4\end{aligned}$$
+
+# 檢查並求 $x$
+三項是 $-1,-2,-4$，公比 $2$ 是正的，符合。$x=2^{-4}=\frac1{16}$，所以 $m+n=17$。
+
+@@ 27 | 2023 AIME I #2 | 兩個條件都用 $\log_b n$ 表示 | 對數, 代數運算 | 881
+正實數 $b\ne1$ 與正實數 $n$ 滿足 $\sqrt{\log_b n}=\log_b\sqrt n$ 且 $b\cdot\log_b n=\log_b(bn)$。$n=\frac jk$（$j,k$ 為互質的正整數），求 $j+k$。
+? 兩個式子裡重複出現的是哪一個量？
+? $\sqrt n$ 是 $n$ 的幾次方？$\log_b(bn)$ 能拆成什麼？
+? 解出的每個值，都能同時滿足第二式嗎？
+# 設共同的量
+兩式都只和 $\log_bn$ 有關，令 $t=\log_bn$。因為 $\sqrt n=n^{1/2}$，$\log_b\sqrt n=\frac t2$；又 $\log_b(bn)=\log_bb+\log_bn=1+t$。兩個條件變成
+
+$$\sqrt t=\frac t2,\qquad bt=1+t$$
+
+# 解第一式
+兩邊平方：
+
+$$t=\frac{t^2}4\ \Rightarrow\ t(t-4)=0$$
+
+所以 $t=0$ 或 $t=4$，兩個代回 $\sqrt t=\frac t2$ 都成立。
+# 用第二式篩選
+$t=0$ 時第二式變成 $0=1$，不成立。所以 $t=4$：
+
+$$4b=5\ \Rightarrow\ b=\frac54$$
+
+# 求 $n$
+$\log_bn=4$ 就是 $n=b^4$：
+
+$$n=\left(\frac54\right)^4=\frac{625}{256}$$
+
+$625=5^4$、$256=4^4$ 互質，$j+k=625+256=881$。
+
+@@ 28 | 2022 AIME II #4 | 設共同值，兩個指數式相除 | 對數, 代數運算 | 112
+存在正實數 $x$（$x\ne\frac1{20}$ 且 $x\ne\frac12$）使 $\log_{20x}(22x)=\log_{2x}(202x)$。$\log_{20x}(22x)$ 的值可寫成 $\log_{10}\frac mn$（$m,n$ 為互質的正整數），求 $m+n$。
+? 兩邊相等，把這個共同值叫做 $k$，改寫成指數式是什麼？
+? $(20x)^k$ 和 $(2x)^k$ 相除，$x$ 會怎樣？
+# 改寫成指數式
+$\log_bM=k$ 的意思是 $b^k=M$。設共同值為 $k$：
+
+$$(20x)^k=22x,\qquad(2x)^k=202x$$
+
+# 兩式相除
+次方相同，可以先除底數，$x$ 在兩邊都約掉（$x\gt0$）：
+
+$$\begin{aligned}\frac{(20x)^k}{(2x)^k}&=\frac{22x}{202x}\\\left(\frac{20x}{2x}\right)^k&=\frac{22}{202}\\10^k&=\frac{11}{101}\end{aligned}$$
+
+# 讀出答案
+$10^k=\frac{11}{101}$，所以 $k=\log_{10}\frac{11}{101}$。$11$ 和 $101$ 是不同的質數，因此互質，$m+n=11+101=112$。

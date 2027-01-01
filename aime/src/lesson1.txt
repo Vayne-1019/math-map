@@ -1,0 +1,74 @@
+@ seq | 數列
+<li><b>等差</b>：$a_n=a_1+(n-1)d$，和 $S_n=\dfrac{n(a_1+a_n)}2$。<div class="pf"><b>證明</b>　把 $S_n$ 正著寫、倒著寫各一次相加，每一對的和都是 $a_1+a_n$，共 $n$ 對，所以 $2S_n=n(a_1+a_n)$。</div></li>
+<li><b>等比</b>：$a_n=a_1r^{n-1}$，$r\ne1$ 時 $S_n=\dfrac{a_1(1-r^n)}{1-r}$；$|r|\lt1$ 時無窮和 $S=\dfrac{a_1}{1-r}$。<div class="pf"><b>證明</b>　$S_n-rS_n$ 中間全部消掉，只剩 $a_1-a_1r^n$，除以 $1-r$。$|r|\lt1$ 時 $n$ 越大 $r^n$ 越接近 0。</div></li>
+<li>三數成等差 $\iff 2b=a+c$；成等比 $\iff b^2=ac$（各數不為 0）。</li>
+[[19]]
+練習 20 21 22
+
+@ log | 對數
+<li><b>定義</b>：$\log_a b=x \iff a^x=b$（$a\gt0,\ a\ne1,\ b\gt0$）。</li>
+<li><b>運算律</b>：$\log_a(xy)=\log_a x+\log_a y$；$\log_a x^k=k\log_a x$。<div class="pf"><b>證明</b>　設 $\log_a x=m$、$\log_a y=n$，即 $x=a^m$、$y=a^n$。則 $xy=a^{m+n}$，所以 $\log_a(xy)=m+n$；$x^k=a^{mk}$，所以 $\log_a x^k=mk$。</div></li>
+<li><b>換底</b>：$\log_a b=\dfrac{\log b}{\log a}$。<div class="pf"><b>證明</b>　設 $\log_a b=t$，即 $a^t=b$。兩邊取對數：$t\log a=\log b$，$t=\dfrac{\log b}{\log a}$。</div></li>
+<li>$\log_a b\cdot\log_b a=1$；$\log_{a^n}b^m=\dfrac mn\log_a b$。<div class="pf"><b>證明</b>　都用換底：$\dfrac{\log b}{\log a}\cdot\dfrac{\log a}{\log b}=1$；$\dfrac{m\log b}{n\log a}=\dfrac mn\log_a b$。</div></li>
+[[23]]
+[[24]]
+練習 25 26 27 28
+
+@ divisor | 因數與整除
+<li><b>因數個數</b>：$n=p^aq^b\cdots$ 有 $(a+1)(b+1)\cdots$ 個正因數。<div class="pf"><b>證明</b>　每個因數都是 $p^iq^j\cdots$，$0\le i\le a$、$0\le j\le b$。$i$ 有 $a+1$ 種選法，$j$ 有 $b+1$ 種，互相獨立，相乘。</div></li>
+<li><b>因數和</b>：$(1+p+\cdots+p^a)(1+q+\cdots+q^b)\cdots$。<div class="pf"><b>證明</b>　把乘積展開，每一項是從各括號各取一個相乘，正好是每個因數 $p^iq^j\cdots$ 出現一次。</div></li>
+<li><b>降次</b>：$f$ 是整係數多項式，則 $n+k\mid f(n) \iff n+k\mid f(-k)$，右邊是常數。<div class="pf"><b>證明</b>　$n-(-k)=n+k$，所以 $n\equiv-k\pmod{n+k}$，每個次方 $n^j\equiv(-k)^j$，合起來 $f(n)\equiv f(-k)\pmod{n+k}$。</div></li>
+[[29]]
+[[30]]
+練習 31 32 33
+
+@ base | 進位制與同餘
+<li><b>進位制</b>：$\underline a\,\underline b\,\underline c_{\,k}=ak^2+bk+c$，每位數字都是 $0$ 到 $k-1$。</li>
+<li><b>同餘</b>：$a\equiv b\pmod m$ 就是 $m\mid a-b$。可以直接相加、相減、相乘。<div class="pf"><b>證明</b>　設 $a=a'+ms$、$b=b'+mt$。則 $a+b=a'+b'+m(s+t)$，$ab=a'b'+m(a't+b's+mst)$，差都是 $m$ 的倍數。</div></li>
+[[34]]
+[[35]]
+<li><b>中國剩餘定理</b>：$m,n$ 互質時，$x\equiv a\pmod m$、$x\equiv b\pmod n$ 在 mod $mn$ 下恰有一解。<div class="pf"><b>證明</b>　符合第一式的是 $x=a+mt$，取 $t=0,1,\dots,n-1$。若其中兩個除以 $n$ 同餘，則 $n\mid m(t-t')$，因互質得 $n\mid t-t'$，不可能。所以這 $n$ 個數的餘數恰好是 $0$ 到 $n-1$ 各一次，正好一個等於 $b$。</div></li>
+[[36]]
+練習 37 38 39
+
+@ dioph | 整數解
+<li>方程式右邊是 0：因式分解，每個因式分別為 0，記得扣掉重複的解。</li>
+<li>右邊是常數：湊成兩個整數相乘 $=$ 常數，列出所有因數。
+<ul><li>$u^2-v^2=c \iff (u-v)(u+v)=c$，兩個因數同奇同偶（因為相差 $2v$）。</li></ul></li>
+[[40]]
+練習 41 42 43
+
+@ trig1 | 三角函數①：正弦、餘弦定理
+<li><b>定義</b>：直角三角形中 $\sin\theta=\frac{\text{對}}{\text{斜}}$、$\cos\theta=\frac{\text{鄰}}{\text{斜}}$、$\tan\theta=\frac{\sin\theta}{\cos\theta}$。推廣到任意角：單位圓上轉 $\theta$ 的點就是 $(\cos\theta,\sin\theta)$。弧度 $\pi=180^\circ$。</li>
+<li>$\sin^2\theta+\cos^2\theta=1$；$\sin(180^\circ-\theta)=\sin\theta$、$\cos(180^\circ-\theta)=-\cos\theta$。<div class="pf"><b>證明</b>　點 $(\cos\theta,\sin\theta)$ 到原點距離是 1。轉 $180^\circ-\theta$ 的點，是轉 $\theta$ 的點對 $y$ 軸的鏡射：$y$ 坐標不變，$x$ 坐標變號。</div></li>
+<li><b>面積</b> $=\frac12ab\sin C$。<div class="pf"><b>證明</b>　以 $a$ 為底，高是 $b\sin C$。$C$ 是鈍角時高為 $b\sin(180^\circ-C)$，仍是 $b\sin C$。</div></li>
+<li><b>餘弦定理</b>：$c^2=a^2+b^2-2ab\cos C$，也就是 $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$。<div class="pf"><svg class="fig" viewBox="0 0 230 200" width="230" height="200" role="img" aria-label="證明附圖"><line x1="100.0" y1="45.0" x2="185.0" y2="150.0" stroke="var(--ink)" stroke-width="1.4"/><line x1="185.0" y1="150.0" x2="35.0" y2="150.0" stroke="var(--ink)" stroke-width="1.4"/><line x1="35.0" y1="150.0" x2="100.0" y2="45.0" stroke="var(--ink)" stroke-width="1.4"/><line x1="100.0" y1="45.0" x2="100.0" y2="150.0" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="35.0" cy="150.0" r="2.4"/><text x="25.0" y="163.0" text-anchor="middle">C</text><circle cx="185.0" cy="150.0" r="2.4"/><text x="195.0" y="163.0" text-anchor="middle">B</text><circle cx="100.0" cy="45.0" r="2.4"/><text x="100.0" y="38.0" text-anchor="middle">A</text><circle cx="100.0" cy="150.0" r="2.4"/><text class="s" x="110.0" y="168.0" text-anchor="middle">a</text><text class="s" x="57.0" y="94.0" text-anchor="middle">b</text><text class="s" x="157.0" y="94.0" text-anchor="middle">c</text></svg><b>證明</b>　把 $C$ 放在原點、$B=(a,0)$，則 $A=(b\cos C,\,b\sin C)$。用距離公式：<br>$c^2=(b\cos C-a)^2+(b\sin C)^2=b^2(\cos^2C+\sin^2C)-2ab\cos C+a^2=a^2+b^2-2ab\cos C$。<br>$C$ 是銳角、直角、鈍角都成立；$C=90^\circ$ 就是畢氏定理。</div></li>
+<li><b>正弦定理</b>：$\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}=2R$，$R$ 是外接圓半徑。<div class="pf"><svg class="fig" viewBox="0 0 230 200" width="230" height="200" role="img" aria-label="證明附圖"><circle cx="115.0" cy="100.0" r="72" fill="none" stroke="var(--mut)"/><line x1="90.4" y1="32.3" x2="49.7" y2="130.4" stroke="var(--ink)" stroke-width="1.4"/><line x1="49.7" y1="130.4" x2="180.3" y2="130.4" stroke="var(--ink)" stroke-width="1.4"/><line x1="180.3" y1="130.4" x2="90.4" y2="32.3" stroke="var(--ink)" stroke-width="1.4"/><line x1="49.7" y1="130.4" x2="180.3" y2="69.6" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 4"/><line x1="180.3" y1="69.6" x2="180.3" y2="130.4" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="49.7" cy="130.4" r="2.4"/><text x="38.0" y="140.9" text-anchor="middle">B</text><circle cx="180.3" cy="130.4" r="2.4"/><text x="192.0" y="140.9" text-anchor="middle">C</text><circle cx="90.4" cy="32.3" r="2.4"/><text x="85.9" y="25.1" text-anchor="middle">A</text><circle cx="180.3" cy="69.6" r="2.4"/><text x="192.0" y="69.1" text-anchor="middle">D</text><circle cx="115.0" cy="100.0" r="2.4"/><text x="111.0" y="94.0" text-anchor="middle">O</text><text class="s" x="115.0" y="144.0" text-anchor="middle">a</text></svg><b>證明</b>　作直徑 $BD$，則 $\angle BCD=90^\circ$，$\sin D=\dfrac{BC}{BD}=\dfrac a{2R}$。<br>$A$ 是銳角時，$\angle A$ 與 $\angle D$ 對同一段弧，$A=D$。$A$ 是鈍角時，$A=180^\circ-D$，$\sin$ 值相同。$A$ 是直角時 $a=2R$，$\sin A=1$。<br>三種情況都有 $\sin A=\dfrac a{2R}$，即 $\dfrac a{\sin A}=2R$。這個論證沒有用到 $a$ 是哪一邊，換成 $b$、$c$ 照做，比值也都是 $2R$。</div></li>
+[[44]]
+[[45]]
+<li>弦長 $=2R\sin(\text{所對圓周角})$，所以同一個圓裡，弦長比 $=\sin$ 的比。這就是正弦定理換個說法。</li>
+[[46]]
+練習 47 48 49
+
+@ trig2 | 三角函數②：和差角、和差化積
+<li><b>和差角</b>：<br>$\cos(\alpha\mp\beta)=\cos\alpha\cos\beta\pm\sin\alpha\sin\beta$<br>$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$<div class="pf"><svg class="fig" viewBox="0 0 230 200" width="230" height="200" role="img" aria-label="證明附圖"><circle cx="115.0" cy="100.0" r="72" fill="none" stroke="var(--mut)"/><line x1="115.0" y1="100.0" x2="133.6" y2="30.5" stroke="var(--ink)" stroke-width="1.4"/><line x1="115.0" y1="100.0" x2="182.7" y2="75.4" stroke="var(--ink)" stroke-width="1.4"/><line x1="133.6" y1="30.5" x2="182.7" y2="75.4" stroke="var(--ink)" stroke-width="1.4"/><line x1="115.0" y1="100.0" x2="187.0" y2="100.0" stroke="var(--ink)" stroke-width="1.4"/><circle cx="115.0" cy="100.0" r="2.4"/><text x="105.0" y="113.0" text-anchor="middle">O</text><circle cx="133.6" cy="30.5" r="2.4"/><text x="137.0" y="22.9" text-anchor="middle">P</text><circle cx="182.7" cy="75.4" r="2.4"/><text x="194.9" y="75.9" text-anchor="middle">Q</text><circle cx="187.0" cy="100.0" r="2.4"/><text class="s" x="137.0" y="74.0" text-anchor="middle">α−β</text></svg><b>證明</b>　單位圓上取 $P=(\cos\alpha,\sin\alpha)$、$Q=(\cos\beta,\sin\beta)$，$PQ^2$ 算兩次。<br>距離公式：$PQ^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$。<br>餘弦定理：$PQ^2=1+1-2\cos(\alpha-\beta)$。<br>比較得 $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$。<br>把 $\beta$ 換成 $-\beta$，得 $\cos(\alpha+\beta)$。<br>用 $\sin x=\cos(90^\circ-x)$：$\sin(\alpha+\beta)=\cos\big((90^\circ-\alpha)-\beta\big)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$，再把 $\beta$ 換成 $-\beta$ 得 $\sin(\alpha-\beta)$。</div></li>
+<li><b>倍角</b>：$\sin2\alpha=2\sin\alpha\cos\alpha$；$\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$。<div class="pf"><b>證明</b>　和角公式令 $\beta=\alpha$，再用 $\sin^2\alpha+\cos^2\alpha=1$ 換掉其中一個。</div></li>
+<li><b>積化和差</b>：<br>$2\sin\alpha\cos\beta=\sin(\alpha+\beta)+\sin(\alpha-\beta)$<br>$2\cos\alpha\cos\beta=\cos(\alpha-\beta)+\cos(\alpha+\beta)$<br>$2\sin\alpha\sin\beta=\cos(\alpha-\beta)-\cos(\alpha+\beta)$<div class="pf"><b>證明</b>　第一式：$\sin(\alpha+\beta)$ 與 $\sin(\alpha-\beta)$ 的展開式相加，$\cos\alpha\sin\beta$ 消掉。後兩式是 $\cos(\alpha-\beta)$ 與 $\cos(\alpha+\beta)$ 相加、相減。</div></li>
+<li><b>和差化積</b>：<br>$\sin A+\sin B=2\sin\frac{A+B}2\cos\frac{A-B}2$　　$\sin A-\sin B=2\cos\frac{A+B}2\sin\frac{A-B}2$<br>$\cos A+\cos B=2\cos\frac{A+B}2\cos\frac{A-B}2$　　$\cos A-\cos B=-2\sin\frac{A+B}2\sin\frac{A-B}2$<div class="pf"><b>證明</b>　積化和差倒過來看。令 $\alpha=\frac{A+B}2$、$\beta=\frac{A-B}2$，則 $\alpha+\beta=A$、$\alpha-\beta=B$，代入上面三式得第一、三、四式；第一式把 $B$ 換成 $-B$ 得第二式。</div></li>
+[[50]]
+<li><b>疊合</b>：$A\cos\theta+B\sin\theta$ 的最大值是 $\sqrt{A^2+B^2}$。<div class="pf"><b>證明</b>　令 $r=\sqrt{A^2+B^2}$，點 $(A,B)$ 可寫成 $(r\cos\varphi,r\sin\varphi)$。則 $A\cos\theta+B\sin\theta=r(\cos\varphi\cos\theta+\sin\varphi\sin\theta)=r\cos(\theta-\varphi)\le r$，$\theta=\varphi$ 時相等。</div></li>
+練習 51 52 53
+
+@ complex | 複數
+<li>$i^2=-1$。$z=a+bi$ 對應平面上的點 $(a,b)$，$|z|=\sqrt{a^2+b^2}$ 是到原點的距離。</li>
+<li><b>極式</b>：長度 $r$、角度 $\theta$ 的複數是 $r(\cos\theta+i\sin\theta)$，$r=1$ 時就是單位圓上的點。</li>
+<li><b>相乘：長度相乘、角度相加</b>。<div class="pf"><b>證明</b>　長度提出來相乘，剩下的展開：<br>$(\cos\alpha+i\sin\alpha)(\cos\beta+i\sin\beta)$<br>$=(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)$<br>$=\cos(\alpha+\beta)+i\sin(\alpha+\beta)$，最後一步就是和角公式。</div></li>
+[[54]]
+<li><b>棣美弗定理</b>：$(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$。<div class="pf"><b>證明</b>　同一個數乘 $n$ 次，角度 $\theta$ 加 $n$ 次。</div></li>
+[[55]]
+<li><b>倒數</b>：$z\bar z=|z|^2$，所以 $\dfrac1z=\dfrac{\bar z}{|z|^2}$。<div class="pf"><b>證明</b>　$(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2$。</div></li>
+[[56]]
+<li><b>單位根的和</b>：$\omega^n=1$ 且 $\omega\ne1$，則 $1+\omega+\cdots+\omega^{n-1}=0$。<div class="pf"><b>證明</b>　$0=\omega^n-1=(\omega-1)(1+\omega+\cdots+\omega^{n-1})$，$\omega\ne1$，所以後面的括號是 0。</div></li>
+[[57]]
+練習 58 59
+

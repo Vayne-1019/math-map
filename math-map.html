@@ -74,6 +74,7 @@ main { max-width: 1160px; margin: 0 auto; padding-block: 24px 64px;
 .key { background: var(--accent-weak); border-radius: 6px; padding: 8px 12px; margin: .6em 0; }
 .key b { color: var(--accent); }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+mjx-assistive-mml { max-width: 100% !important; }  /* 給螢幕閱讀器的隱藏算式，不要撐寬頁面 */
 mjx-container[display="true"], mjx-container.mwide { min-width: 0 !important; }
 /* 獨立數學式一律靠左、固定縮排：連續幾行推導的起點才會對齊 */
 mjx-container[jax="SVG"][display="true"] { text-align: left !important; margin-left: 1.25em !important; }
@@ -259,6 +260,9 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .aime { --ink: var(--fg); --mut: var(--muted); --red: var(--dG); --green: var(--dC); --cell: #e9e3d6; } :root[data-theme="dark"] .aime { --cell: #8b8678; }
 .aime svg { max-width: 100%; height: auto; } .aime figure { margin: 12px 0; text-align: center; } .aime figcaption { font-size: .86rem; color: var(--muted); }
 .aime svg.fig { float: right; max-width: 42%; margin: 0 0 6px 12px; } .aime svg.fig text { font: italic 14px Georgia, serif; fill: var(--fg); } .aime svg.fig text.s { fill: var(--dG); } .aime details > div { display: flow-root; }
+.lestoc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 18px; } .ch-sec > .lesh { scroll-margin-top: 70px; background: none; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; padding: 18px 0 4px; }
+.lesex > summary { cursor: pointer; font-weight: 700; padding: 8px 0; } .lesvoc table { width: 100%; border-collapse: collapse; } .lesvoc td { border-bottom: 1px solid var(--line); padding: 4px 8px 4px 0; vertical-align: top; width: 33%; }
+.aimeles h3 { margin: 16px 0 4px; }
 @media (max-width: 600px) { .aime svg.fig { float: none; display: block; max-width: 100%; margin: 0 auto 6px; } }
 .qlist { display: flex; flex-direction: column; gap: 10px; }
 /* 「顯然 ▼」：點開看拆解 */
@@ -1512,22 +1516,30 @@ function viewAmcChapter(no) {
 /* ===================== AIME 專題（aime/course.js，版面和 AMC 10／12 相同） ===================== */
 const AIME_SRC = 'aime/course.js', aimeReady = () => need(AIME_SRC, () => !!window.AIME_COURSE);
 const aimeQs = u => u.parts.filter(p => p.no);
+const CNUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const secQs = s => s.parts.filter(p => p.no || p.ref).length + s.ex.length, lessonQs = l => l.secs.reduce((n, s) => n + secQs(s), 0);
+const aimeRef = p => p.ref ? window.AIME_COURSE.flatMap(u => u.parts).find(x => x.no === p.ref) : p;  // 單元裡已有的題目不存兩份
 function viewAime() {
-  const head = `<div><h1>AIME</h1><p class="lead">考過 AMC 10／12 門檻的人才能考。這裡先放 6 個單元，每個單元先講觀念與證明，再做歷屆題。</p></div>` + amcInfo('aime');
+  const head = `<div><h1>AIME</h1><p class="lead">考過 AMC 10／12 門檻的人才能考。先看 6 個單元，每個單元先講觀念與證明，再做歷屆題；下面是兩堂課的上課內容與練習。</p></div>` + amcInfo('aime');
   if (!aimeReady()) return head + waitMsg(AIME_SRC);
   const C = window.AIME_COURSE;
   const sec = d => { const us = C.filter(u => u.domain === d); return us.length ? `<section class="domain" style="--dc:var(--d${d})"><h2><span class="letter">${d}</span>${DNAME[d]}</h2><ol class="course">${us.map(u => `<li><span class="no">單元 ${C.indexOf(u) + 1}</span><span><a href="#aime-${u.key}" style="font-weight:700">${u.name}</a></span><span class="prog full">${aimeQs(u).length} 題</span></li>`).join('')}</ol></section>` : ''; };
-  return head + ['A', 'N', 'C', 'G'].map(sec).join('') + `<section class="panel prose"><h3>出處與著作權</h3><p class="note">題目選自 2016–2025 年 AIME，為中譯，每題都標年份與題號，著作權屬 MAA；講解與詳解由本站撰寫。</p></section>`;
+  const les = `<section class="domain aimeles" style="--dc:var(--accent)"><h2>上課內容</h2>${window.AIME_LESSONS.map(l => `<h3><a href="#aime-lesson${l.no}">第${CNUM[l.no]}堂課</a> <span class="note">${lessonQs(l)} 題</span></h3>
+    <ol class="course">${l.secs.map((s, i) => `<li><span class="no">${i + 1}</span><span><a href="#aime-lesson${l.no}_${s.key}">${s.name}</a></span><span class="prog full">${secQs(s) ? secQs(s) + ' 題' : ''}</span></li>`).join('')}</ol>`).join('')}</section>`;
+  return head + ['A', 'N', 'C', 'G'].map(sec).join('') + les + `<section class="panel prose"><h3>出處與著作權</h3><p class="note">題目選自 2016–2025 年 AIME，為中譯，每題都標年份與題號，著作權屬 MAA；講解與詳解由本站撰寫。</p></section>`;
 }
-function aimeItem(p) {
+function aimeItem(p, lab) {
   if (!p.no) return `<div class="item thm">${p.title ? `<div class="ih"><b>${p.title}</b></div>` : ''}<div class="body">${p.body}</div></div>`;
-  return `<div class="item" data-lab="aime-${p.no}"><div class="ih"><b>第 ${p.no} 題</b><span class="srcchip">${esc(p.src)}</span><span class="lab">${p.topic}</span></div>
-    <div class="body">${p.q}</div><details><summary>提示</summary><div><ol>${p.ask.map(a => `<li>${a}</li>`).join('')}</ol><p class="note">用到：${p.tools.join('、')}</p></div></details>
+  return `<div class="item" data-lab="aime-${p.no}"><div class="ih"><b>${typeof lab === 'string' ? lab : `第 ${p.no} 題`}</b><span class="srcchip">${esc(p.src)}</span><span class="lab">${p.topic}</span></div>
+    <div class="body">${p.q}</div><details><summary>提示</summary><div>${p.ask.length ? `<ol>${p.ask.map(a => `<li>${a}</li>`).join('')}</ol>` : ''}<p class="note">用到：${p.tools.join('、')}</p></div></details>
     <details><summary>詳解</summary><div class="steps"><p class="ansline">答案：${p.ans}</p>${p.sol}</div></details></div>`;
 }
 function viewAimeUnit(key) {
   const crumb = d => `<div class="crumb"><a href="#aime">AIME</a>${d ? `<span>›</span><span>${d} ${DNAME[d]}</span>` : ''}</div>`;
   if (!aimeReady()) return crumb('') + waitMsg(AIME_SRC);
+  const ls = /^lesson(\d+)(?:_(\w+))?$/.exec(key), old = /^p(\d+)$/.exec(key);
+  if (ls) return viewAimeLesson(+ls[1], ls[2]);
+  if (old && +old[1] > 18) { const l = window.AIME_LESSONS.find(l => l.secs.some(s => [...s.parts, ...s.ex].some(p => p.no === +old[1]))); return l ? viewAimeLesson(l.no, 'p' + old[1]) : viewNotFound(); }
   const C = window.AIME_COURSE, q = /^p(\d+)$/.exec(key);  // #aime-p12：直接到第 12 題
   const i = C.findIndex(u => q ? u.parts.some(p => p.no === +q[1]) : u.key === key), u = C[i];
   if (!u) return viewNotFound();
@@ -1538,10 +1550,27 @@ function viewAimeUnit(key) {
   <nav class="pager"><span>${C[i - 1] ? '← ' + link(C[i - 1]) : ''}</span><span>${C[i + 1] ? link(C[i + 1]) + ' →' : ''}</span></nav>`;
 }
 
+/* 一堂課：上面列小節，觀念後面接例題，練習收在小節最後。to 是小節代號，或 p<題號> */
+function viewAimeLesson(no, to) {
+  const L = window.AIME_LESSONS, l = L.find(x => x.no === no);
+  if (!l) return viewNotFound();
+  if (to) jumpTo = 'aime-' + to.replace(/^p(?=\d)/, '');
+  let n = 0;
+  const open = s => to && s.ex.some(p => 'p' + p.no === to);
+  const secs = l.secs.map((s, i) => `<section class="ch-sec aime"><h2 class="item lesh" data-lab="aime-${s.key}">${i + 1}. ${s.name}</h2>
+    ${s.parts.map(p => p.no || p.ref ? aimeItem(aimeRef(p), `例題 ${++n}`) : aimeItem(p)).join('')}
+    ${s.ex.length ? `<details class="lesex"${open(s) ? ' open' : ''}><summary>練習（${s.ex.length} 題）</summary><div>${s.ex.map((p, j) => aimeItem(aimeRef(p), `練習 ${j + 1}`)).join('')}</div></details>` : ''}</section>`).join('');
+  const voc = `<details class="lesex"><summary>數學單字表（英文題目常見）</summary><div class="lesvoc">${window.AIME_VOCAB.map(([g, w]) => `<h3>${g}</h3><table><tbody>${w.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2] || ''}</td></tr>`).join('')}</tbody></table>`).join('')}</div></details>`;
+  const link = (x, a, b) => x ? `<a href="#aime-lesson${x.no}">${a}第${CNUM[x.no]}堂課${b}</a>` : '';
+  return `<div class="crumb"><a href="#aime">AIME</a><span>›</span><span>上課內容</span></div><div><h1>第${CNUM[no]}堂課</h1><p class="lead">${lessonQs(l)} 題。例題先自己想，再看提示和詳解；每節最後有練習。</p></div>
+  <nav class="lestoc">${l.secs.map((s, i) => `<a href="#aime-lesson${no}_${s.key}">${i + 1}. ${s.name}</a>`).join('')}</nav>${voc}${secs}
+  <nav class="pager"><span>${link(L[L.indexOf(l) - 1], '← ', '')}</span><span>${link(L[L.indexOf(l) + 1], '', ' →')}</span></nav>`;
+}
+
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "8b8e433d89", "school/hub/contests.js": "d5f8490bd5"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "76f240e91e", "school/hub/contests.js": "d5f8490bd5"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
