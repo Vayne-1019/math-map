@@ -1,0 +1,281 @@
+=== meta
+title: 平時考第 1～3 次
+author: 代數、AI、數論、圖論、分析、幾何
+pages: —
+units: A-7-2, A-7-5, N-2-3, C-5-1, G-8-1
+status: 完成
+
+=== text
+<p>每次平時考有兩題。詳解都寫成一步一步：先說<b>這一步要做什麼</b>，再算。建議先自己想，再點開。</p>
+
+=== 例 1 | 用數學歸納法夾住數列
+src: 第 1 次平時考・代數（2026/10/17）
+zh: 數列 $\{a_n\}$ 滿足 $a_1=1$，而且對所有正整數 $n$，$a_n^2\,a_{n+1}^3=2^n$。證明：對所有正整數 $n$，
+$$2^{\,n-\frac32}\lt a_n^5<2^n.$$
+hint: 先算 $a_2$、$a_3$ 看看。再把 $a_{n+1}^5$ 用 $a_n^5$ 表示。
+sol: <b>先算前幾項，看題目在說什麼。</b>
+<br>$n=1$ 代入條件：$1^2\cdot a_2^3=2$，所以 $a_2=2^{\frac13}$。
+<br>$n=2$ 代入條件：$a_2^2\,a_3^3=2^2$，所以 $a_3^3=2^{2-\frac23}=2^{\frac43}$，$a_3=2^{\frac49}$。
+<br>換成題目要的 $a_n^5$：
+$$\begin{aligned}
+a_1^5&=2^0, & 2^{-0.5}&<2^0<2^1\\
+a_2^5&=2^{\frac53}, & 2^{0.5}&<2^{1.66\cdots}<2^2\\
+a_3^5&=2^{\frac{20}9}, & 2^{1.5}&<2^{2.22\cdots}<2^3
+\end{aligned}$$
+每一項都是 $2$ 的某次方。題目要證的是：$a_n^5$ 的指數夾在 $n-1.5$ 和 $n$ 之間。
+<br><b>解法一（數學歸納法）</b>
+<br><b>第 1 步：確認 $n=1$。</b>$a_1^5=1$，而 $2^{-\frac32+1}=2^{-\frac12}<1<2$，成立。
+<br><b>第 2 步：把 $a_{k+1}^5$ 用 $a_k^5$ 表示。</b>歸納法要從「第 $k$ 項成立」推到「第 $k+1$ 項成立」，所以需要兩項的關係。由條件 $a_{k+1}^3=\dfrac{2^k}{a_k^2}$。右邊是正數，所以每一項都是正數，可以放心取分數次方。題目要的是 $5$ 次方，兩邊取 $\frac53$ 次方：
+$$\begin{aligned}
+a_{k+1}^5&=\left(a_{k+1}^3\right)^{\frac53}\\
+&=\left(\frac{2^k}{a_k^2}\right)^{\frac53}\\
+&=\frac{2^{\frac{5k}3}}{a_k^{\frac{10}3}}\\
+&=\frac{2^{\frac{5k}3}}{\left(a_k^5\right)^{\frac23}}.
+\end{aligned}$$
+最後一行把 $a_k^{\frac{10}3}$ 寫成 $\left(a_k^5\right)^{\frac23}$，這樣才用得到歸納假設。
+<br><b>第 3 步：注意大小會反過來。</b>$a_k^5$ 在分母。$a_k^5$ 越大，$a_{k+1}^5$ 越小。所以：
+<br>・要證 $a_{k+1}^5$ 的<b>上界</b>，用 $a_k^5$ 的<b>下界</b>；
+<br>・要證 $a_{k+1}^5$ 的<b>下界</b>，用 $a_k^5$ 的<b>上界</b>。
+<br><b>第 4 步：證上界。</b>假設第 $k$ 項成立，所以 $a_k^5>2^{k-\frac32}$。兩邊取 $\frac23$ 次方：$\left(a_k^5\right)^{\frac23}>2^{\frac{2k}3-1}$。分母變大，分數變小：
+$$\begin{aligned}
+a_{k+1}^5&<\frac{2^{\frac{5k}3}}{2^{\frac{2k}3-1}}\\
+&=2^{\frac{5k}3-\frac{2k}3+1}\\
+&=2^{k+1}.
+\end{aligned}$$
+這正是第 $k+1$ 項的上界。
+<br><b>第 5 步：證下界。</b>由 $a_k^5<2^k$，得 $\left(a_k^5\right)^{\frac23}<2^{\frac{2k}3}$，所以
+$$\begin{aligned}
+a_{k+1}^5&>\frac{2^{\frac{5k}3}}{2^{\frac{2k}3}}\\
+&=2^k\\
+&>2^{k-\frac12}=2^{(k+1)-\frac32}.
+\end{aligned}$$
+這正是第 $k+1$ 項的下界。由數學歸納法，對所有正整數 $n$ 都成立。
+<br><b>解法二（直接把一般項求出來）</b>
+<br><b>第 1 步：取對數，把乘法變加法。</b>令 $b_n=\log_2a_n$，也就是 $a_n=2^{b_n}$。條件變成
+$$2b_n+3b_{n+1}=n,\qquad b_1=0.$$
+<b>第 2 步：先找一個簡單的解。</b>右邊是 $n$ 的一次式，所以猜 $b_n=sn+t$。代入：
+$$\begin{aligned}
+2(sn+t)+3\bigl(s(n+1)+t\bigr)&=n\\
+5s\,n+(3s+5t)&=n.
+\end{aligned}$$
+比較係數：$5s=1$、$3s+5t=0$，所以 $s=\frac15$、$t=-\frac3{25}$。
+<br><b>第 3 步：看真正的 $b_n$ 和它差多少。</b>令 $c_n=b_n-\left(\frac n5-\frac3{25}\right)$。兩個式子相減，$n$ 消掉，剩下 $2c_n+3c_{n+1}=0$，即 $c_{n+1}=-\frac23c_n$，是等比數列。首項 $c_1=0-\frac15+\frac3{25}=-\frac2{25}$，所以
+$$b_n=\frac n5-\frac3{25}-\frac2{25}\left(-\frac23\right)^{n-1}.$$
+<b>第 4 步：看指數落在哪裡。</b>$a_n^5=2^{5b_n}$，其中
+$$5b_n=n-\frac35-\frac25\left(-\frac23\right)^{n-1}.$$
+$\left(-\frac23\right)^{n-1}$ 最大是 $1$（$n=1$），最小是 $-\frac23$（$n=2$），所以
+$$n-1\le5b_n\le n-\frac13.$$
+這比題目要證的 $n-\frac32<5b_n\lt n$ 更緊，因此得證。
+
+=== 例 2 | 什麼是機器學習
+src: 第 1 次平時考・AI
+zh: 下列何者最能描述機器學習（machine learning）的基本概念？
+<br>(A) 電腦必須依照人類事先寫好的分類規則執行任務。
+<br>(B) 電腦從資料裡學到模式，再用學到的模式預測新資料。
+<br>(C) 資料不多時，把模型弄得越複雜，預測越準。
+<br>(D) 模型在訓練資料上的表現調到最好，就代表它的預測能力很好。
+sol: 用「分辨垃圾信」來想。
+<br><b>(A) 錯。</b>人先寫好「信裡有『中獎』就是垃圾信」，電腦照做，這是一般的程式。機器學習是給電腦很多封標好「是／不是垃圾信」的信，讓它自己找出規則。
+<br><b>(B) 對。</b>從舊信學到模式，再判斷沒看過的新信。重點有兩個：<b>從資料學</b>、<b>用在新資料上</b>。
+<br><b>(C) 錯。</b>只有 $5$ 封信時，複雜的模型可以把這 $5$ 封整封背下來，遇到第 $6$ 封卻判斷不了。資料少時，簡單的模型通常比較好。
+<br><b>(D) 錯。</b>這就像把考古題的答案背熟，考古題滿分，換一題就不會。這叫做<b>過度擬合</b>（overfitting）。要用模型沒看過的資料來測，才知道它真正的預測能力。
+ans: (B)
+
+=== 例 3 | 中國剩餘定理
+src: 第 2 次平時考・數論（2026/10/31）
+zh: 找出所有滿足 $1000\le a\le1500$ 的整數 $a$，使得
+$$\begin{cases}a\equiv5\pmod{11}\\a\equiv7\pmod{19}\end{cases}$$
+hint: 先不管範圍，找出任何一個符合的 $a$。之後每隔 $11\times19$ 就有一個。
+sol: <b>先翻譯題目。</b>$a$ 除以 $11$ 餘 $5$，除以 $19$ 餘 $7$。做法是先找<b>一個</b>符合的數，再找出全部，最後挑出範圍內的。
+<br><b>解法一（一個一個試）</b>
+<br><b>第 1 步：列出除以 $19$ 餘 $7$ 的數</b>，再看它除以 $11$ 餘多少。每次加 $19$，因為 $19=11+8$，餘數就加 $8$（超過 $11$ 就減 $11$）：
+$$\begin{array}{c|ccccc}
+a&7&26&45&64&83\\\hline
+\text{除以 }11&7&4&1&9&6
+\end{array}$$
+$$\begin{array}{c|cccc}
+a&102&121&140&159\\\hline
+\text{除以 }11&3&0&8&5
+\end{array}$$
+試到 $159$ 時餘數是 $5$，找到了。
+<br><b>第 2 步：找出全部。</b>如果 $a$ 也符合，那麼 $a$ 和 $159$ 除以 $11$ 的餘數相同、除以 $19$ 的餘數也相同，所以 $a-159$ 同時是 $11$ 和 $19$ 的倍數。$11$ 和 $19$ 互質，因此 $a-159$ 是 $11\times19=209$ 的倍數：
+$$a=159+209k\qquad(k\text{ 是整數}).$$
+反過來，這樣的 $a$ 也都符合。
+<br><b>第 3 步：挑出範圍內的。</b>
+$$\begin{aligned}
+1000&\le159+209k\le1500\\
+841&\le209k\le1341\\
+4.02\cdots&\le k\le6.41\cdots
+\end{aligned}$$
+$k$ 是整數，所以 $k=5$ 或 $6$：
+$$\begin{aligned}
+k=5:\quad&a=159+1045=1204\\
+k=6:\quad&a=159+1254=1413
+\end{aligned}$$
+<b>第 4 步：驗算。</b>$1204=11\times109+5=19\times63+7$，$1413=11\times128+5=19\times74+7$，都對。
+<br><b>解法二（用輾轉相除法造出一個解）</b>
+<br>數字很大時沒辦法一個一個試，就用這個方法。
+<br><b>第 1 步：想要什麼樣的積木？</b>如果有兩個數
+<br>・$P$：除以 $11$ 餘 $1$，除以 $19$ 餘 $0$；
+<br>・$Q$：除以 $11$ 餘 $0$，除以 $19$ 餘 $1$；
+<br>那麼 $5P+7Q$ 除以 $11$ 餘 $5\cdot1+7\cdot0=5$，除以 $19$ 餘 $5\cdot0+7\cdot1=7$，正好是我們要的。
+<br><b>第 2 步：用輾轉相除法找積木。</b>先一路除到餘數是 $1$：
+$$\begin{aligned}
+19&=1\times11+8\\
+11&=1\times8+3\\
+8&=2\times3+2\\
+3&=1\times2+1
+\end{aligned}$$
+再從最後一行倒著代回去，把 $1$ 寫成 $11$ 和 $19$ 的組合：
+$$\begin{aligned}
+1&=3-2\\
+&=3-(8-2\times3)=3\times3-8\\
+&=3\times(11-8)-8=3\times11-4\times8\\
+&=3\times11-4\times(19-11)\\
+&=7\times11-4\times19.
+\end{aligned}$$
+也就是 $77-76=1$。取 $P=-76$、$Q=77$。⟦檢查一下｜$P=-76=-4\times19$，是 $19$ 的倍數；又 $-76=1-77$，所以除以 $11$ 餘 $1$。$Q=77=7\times11$，是 $11$ 的倍數；又 $77=1+76$，所以除以 $19$ 餘 $1$。⟧
+<br><b>第 3 步：組合起來。</b>
+$$\begin{aligned}
+5P+7Q&=5\times(-76)+7\times77\\
+&=-380+539\\
+&=159.
+\end{aligned}$$
+和解法一找到的一樣。接下來的第 2、3 步也相同。
+ans: $1204$、$1413$
+
+=== 例 4 | 度數與握手定理
+src: 第 2 次平時考・圖論
+zh: 看下面的圖。(1) 求各頂點的度數。(2) 用握手定理算出邊數。
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 320 175" width="320" role="img" aria-label="六個頂點 A 到 F 的圖"><g stroke="currentColor" stroke-width="1.5"><line x1="50" y1="60" x2="160" y2="35"/><line x1="160" y1="35" x2="270" y2="60"/><line x1="160" y1="35" x2="160" y2="120"/><line x1="50" y1="60" x2="50" y2="145"/><line x1="50" y1="145" x2="160" y2="120"/><line x1="160" y1="120" x2="270" y2="60"/><line x1="270" y1="60" x2="270" y2="145"/></g><g fill="currentColor"><circle cx="50" cy="60" r="4.5"/><circle cx="160" cy="35" r="4.5"/><circle cx="270" cy="60" r="4.5"/><circle cx="160" cy="120" r="4.5"/><circle cx="50" cy="145" r="4.5"/><circle cx="270" cy="145" r="4.5"/></g><g fill="currentColor" font-size="15" text-anchor="middle"><text x="50" y="48">A</text><text x="160" y="23">B</text><text x="270" y="48">C</text><text x="160" y="142">D</text><text x="50" y="167">E</text><text x="270" y="167">F</text></g></svg></figure>
+sol: <b>(1) 度數就是「這個頂點接了幾條邊」。</b>一個一個看它連到誰：
+$$\begin{array}{c|l|c}
+\text{頂點}&\text{連到}&\text{度數}\\\hline
+A&B,E&2\\
+B&A,C,D&3\\
+C&B,D,F&3\\
+D&B,C,E&3\\
+E&A,D&2\\
+F&C&1
+\end{array}$$
+<b>(2) 握手定理：度數加起來，等於邊數的兩倍。</b>⟦為什麼是兩倍｜每條邊有兩個端點。例如邊 $AB$，在算 $A$ 的度數時數了一次，算 $B$ 的度數時又數了一次。所以把所有度數加起來，每條邊剛好被數了 $2$ 次。⟧設邊數是 $e$：
+$$\begin{aligned}
+2e&=2+3+3+3+2+1\\
+&=14\\
+e&=7.
+\end{aligned}$$
+<b>驗算：</b>直接數，$AB$、$AE$、$BC$、$BD$、$CD$、$CF$、$DE$，共 $7$ 條，符合。
+ans: (1) $A,B,C,D,E,F$ 的度數是 $2,3,3,3,2,1$；(2) $7$ 條邊
+
+=== 例 5 | 分子分母都趨近 $0$ 的極限
+src: 第 3 次平時考・分析（2026/11/07）
+zh: 求 $\displaystyle\lim_{x\to1}\frac{x^4-1}{x-1}$。
+hint: 直接代 $x=1$ 會得到 $\frac00$。先因式分解。
+sol: <b>第 1 步：先直接代代看。</b>$x=1$ 時分子是 $0$、分母也是 $0$。$\frac00$ 沒有意義，所以不能直接代，但這不表示極限不存在。
+<br><b>第 2 步：用靠近 $1$ 的數試試看。</b>
+$$\begin{array}{c|cccc}
+x&0.9&0.99&1.01&1.1\\\hline
+\dfrac{x^4-1}{x-1}&3.439&3.940\cdots&4.060\cdots&4.641
+\end{array}$$
+從左右兩邊靠近，看起來都往 $4$ 靠。接下來證明它。
+<br><b>第 3 步：因式分解，找出讓分母變 $0$ 的因式。</b>從小的開始看：
+$$\begin{aligned}
+x^2-1&=(x-1)(x+1)\\
+x^3-1&=(x-1)(x^2+x+1)\\
+x^4-1&=(x-1)(x^3+x^2+x+1)
+\end{aligned}$$
+<b>第 4 步：約分。</b>極限問的是「$x$ <b>靠近</b> $1$ 時」的情形，$x$ 不會等於 $1$，所以 $x-1\ne0$，可以約掉：
+$$\begin{aligned}
+\lim_{x\to1}\frac{x^4-1}{x-1}&=\lim_{x\to1}\frac{(x-1)(x^3+x^2+x+1)}{x-1}\\
+&=\lim_{x\to1}(x^3+x^2+x+1)\\
+&=1+1+1+1\\
+&=4.
+\end{aligned}$$
+約分之後是多項式，沒有分母的問題，才可以直接代 $x=1$。
+<br><b>推廣：</b>$x^n-1=(x-1)(x^{n-1}+\cdots+x+1)$，括號裡有 $n$ 項，每項在 $x=1$ 都是 $1$，所以 $\displaystyle\lim_{x\to1}\frac{x^n-1}{x-1}=n$。這就是 $y=x^n$ 在 $x=1$ 的切線斜率。
+ans: $4$
+
+=== 例 6 | 證明兩直線垂直
+src: 第 3 次平時考・幾何（改編自 JBMO 2015 第 3 題）
+zh: $\triangle ABC$ 中，$M$ 是 $BC$ 的中點。直線 $\ell_1$、$\ell_2$ 分別過 $B$、$C$ 且垂直 $BC$。過 $M$ 作 $AB$ 的垂線交 $\ell_1$ 於 $F$，過 $M$ 作 $AC$ 的垂線交 $\ell_2$ 於 $E$。證明：$AM\perp EF$。
+<figure class="bkfig"><pre class="geo">
+A = (135, 40)
+B = (70, 200)
+C = (250, 200)
+M = mid(B, C)
+P = foot(M, A, B)
+Q = foot(M, A, C)
+u = rotate(C, B, 90)
+v = rotate(B, C, 90)
+F = inter(M, P, B, u)
+E = inter(M, Q, C, v)
+H = inter(A, M, E, F)
+hide u
+hide v
+hide P
+hide Q
+hide H
+draw poly A B C
+draw seg B F
+draw seg C E
+draw seg M F
+draw seg M E
+draw seg A M dash
+draw seg E F accent
+right M P A
+right M Q A
+right M B F
+right M C E
+label A n
+label B sw
+label C se
+label M s
+label F w
+label E e
+</pre><figcaption>橘色是 $EF$，虛線是 $AM$，要證明它們垂直</figcaption></figure>
+hint: 圖裡有很多直角，而且 $M$ 是中點。把 $M$ 放在原點，$BC$ 放在 $x$ 軸。
+sol: <b>解法一（坐標）</b>
+<br><b>第 1 步：選坐標。</b>$M$ 是中點，放在原點，$B$、$C$ 就左右對稱。把長度縮放到 $MB=MC=1$，不影響角度：
+$$M(0,0),\quad B(-1,0),\quad C(1,0),\quad A(a,b).$$
+$A$ 不在直線 $BC$ 上，所以 $b\ne0$。$\ell_1$ 是 $x=-1$，$\ell_2$ 是 $x=1$。
+<br><b>第 2 步：求 $F$。</b>$F$ 在 $\ell_1$ 上，設 $F(-1,f)$。條件是 $MF\perp AB$，也就是 $\overrightarrow{MF}\cdot\overrightarrow{BA}=0$：
+$$\begin{aligned}
+(-1,f)\cdot(a+1,b)&=0\\
+-(a+1)+fb&=0\\
+f&=\frac{a+1}b.
+\end{aligned}$$
+<b>第 3 步：求 $E$。</b>$E$ 在 $\ell_2$ 上，設 $E(1,e)$。條件是 $\overrightarrow{ME}\cdot\overrightarrow{CA}=0$：
+$$\begin{aligned}
+(1,e)\cdot(a-1,b)&=0\\
+(a-1)+eb&=0\\
+e&=\frac{1-a}b.
+\end{aligned}$$
+<b>第 4 步：驗證垂直。</b>
+$$\begin{aligned}
+\overrightarrow{FE}&=(1-(-1),\;e-f)\\
+&=\left(2,\;\frac{(1-a)-(a+1)}b\right)\\
+&=\left(2,\;-\frac{2a}b\right),\\
+\overrightarrow{FE}\cdot\overrightarrow{MA}&=2\cdot a+\left(-\frac{2a}b\right)\cdot b\\
+&=2a-2a\\
+&=0.
+\end{aligned}$$
+兩個向量都不是零向量（$\overrightarrow{FE}$ 的第一個分量是 $2$，$\overrightarrow{MA}$ 的第二個分量 $b\ne0$），所以 $AM\perp EF$。
+<br><b>解法二（平方差，不用坐標）</b>
+<br><b>第 1 步：準備一個工具。</b>$XY\perp ZW$ 的充要條件是 $XZ^2-XW^2=YZ^2-YW^2$。⟦為什麼｜把 $ZW$ 放在 $x$ 軸，$Z(0,0)$、$W(w,0)$，$X$ 的橫坐標是 $x$。則 $XZ^2-XW^2=x^2-(x-w)^2=2wx-w^2$，縱坐標抵消了，只和 $x$ 有關。所以兩邊相等，就是 $X$、$Y$ 的橫坐標相同，也就是 $XY$ 垂直 $x$ 軸。⟧
+<br>這樣「垂直」就變成「平方差相等」，可以加減。
+<br><b>第 2 步：寫出已知的兩個垂直。</b>
+$$\begin{aligned}
+MF\perp AB:\quad FA^2-FB^2&=MA^2-MB^2\\
+ME\perp AC:\quad EA^2-EC^2&=MA^2-MC^2
+\end{aligned}$$
+因為 $MB=MC$，兩式右邊相等，所以左邊也相等：
+$$\begin{aligned}
+EA^2-EC^2&=FA^2-FB^2\\
+EA^2-FA^2&=EC^2-FB^2.
+\end{aligned}$$
+<b>第 3 步：換成和 $M$ 有關的量。</b>$\angle MCE$、$\angle MBF$ 是直角，用畢氏定理：
+$$\begin{aligned}
+ME^2-MF^2&=(MC^2+EC^2)-(MB^2+FB^2)\\
+&=EC^2-FB^2.
+\end{aligned}$$
+<b>第 4 步：合起來。</b>$EA^2-FA^2=ME^2-MF^2$，也就是 $AE^2-AF^2=ME^2-MF^2$。由第 1 步的工具，$AM\perp EF$。

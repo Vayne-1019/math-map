@@ -48,6 +48,9 @@ def check_text(f, where, s, book):
         warn(f, f"{where}: $$ 不成對")
     if t.replace("$$", "").count("$") % 2:
         warn(f, f"{where}: $ 不成對")
+    for m in re.finditer(r"\$\$.*?\$\$|\$[^$]*\$", t, re.S):
+        if re.search(r"<[A-Za-z/!?]", m.group(0)):
+            warn(f, f"{where}: 算式裡 < 後面直接接字母，會被當成 HTML 標籤，改用 \\lt")
     for m in re.finditer(r"<svg.*?</svg>", s, re.S):
         svg = m.group(0)
         if "viewBox" not in svg:
@@ -84,7 +87,7 @@ def main(books):
                     warn(f, f"單元 {u} 不在大綱")
             for b in bl:
                 if b.get("same"):
-                    sm = re.match(r"(cz|gz|ys|tk)-L(\d+)\s+(\S+)\s*(\S+)$", b["same"])
+                    sm = re.match(r"(cz|gz|ys|tk|jd)-L(\d+)\s+(\S+)\s+(.+)$", b["same"])
                     tf = sm and f"data/books/{sm.group(1)}/L{int(sm.group(2)):02d}.txt"
                     if not sm or not os.path.exists(tf) or not any(x["kind"] == sm.group(3) and x.get("label") == sm.group(4) for x in parse(tf)):
                         warn(f, f"same: {b['same']} 找不到對應的題目")
@@ -112,4 +115,4 @@ def main(books):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main(sys.argv[1:] or ["cz", "gz", "ys", "tk"])
+    main(sys.argv[1:] or ["cz", "gz", "ys", "tk", "jd"])

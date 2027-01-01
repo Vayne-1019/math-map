@@ -1,0 +1,240 @@
+=== meta
+title: 平時考第 4～6 次
+author: 分析、幾何、數論、圖論、代數
+pages: —
+units: A-4-2, A-4-3, N-2-5, C-5-2, G-10-1
+status: 完成
+
+=== text
+<p>這一講有兩題和原卷不同，題目下面會註明。</p>
+
+=== 例 1 | 補哪個值才會連續
+src: 第 4 次平時考・分析（2026/11/21）
+zh: 函數 $f$ 在 $x\ne1$ 時是 $f(x)=\dfrac{x^3-x^2+x-1}{x-1}$，在 $x=1$ 時是 $f(1)=a$。$a$ 等於多少時，$f$ 在 $x=1$ 連續？
+hint: 連續的意思是：$x$ 靠近 $1$ 時 $f(x)$ 趨近的值，剛好等於 $f(1)$。
+sol: <b>第 1 步：連續是什麼意思？</b>畫圖時筆不用離開紙。在 $x=1$ 這一點，就是要求
+$$\lim_{x\to1}f(x)=f(1)=a.$$
+所以先求極限，再讓 $a$ 等於它。
+<br><b>第 2 步：化簡 $x\ne1$ 時的 $f(x)$。</b>分子四項，兩項兩項分組：
+$$\begin{aligned}
+x^3-x^2+x-1&=x^2(x-1)+(x-1)\\
+&=(x-1)(x^2+1).
+\end{aligned}$$
+$x\ne1$，所以可以約掉 $x-1$，得到 $f(x)=x^2+1$。
+<br><b>第 3 步：看圖形。</b>$f$ 的圖形就是拋物線 $y=x^2+1$，只在 $x=1$ 的地方挖了一個洞，洞的高度是 $1^2+1=2$。$f(1)=a$ 是另外放上去的一個點。
+<br><b>第 4 步：把洞補起來。</b>
+$$\begin{aligned}
+a&=\lim_{x\to1}f(x)\\
+&=\lim_{x\to1}(x^2+1)\\
+&=2.
+\end{aligned}$$
+如果 $a$ 是別的數，那個點就不在拋物線上，圖形在 $x=1$ 會斷開。
+ans: $a=2$
+
+=== 例 2 | 周長最小的內接三角形
+src: 第 4 次平時考・幾何
+zh: $\triangle ABC$ 是銳角三角形，$Z$ 是 $AB$ 邊上一點，$D$、$E$ 分別是 $AC$、$BC$ 邊上的點，三點都可以移動。證明：當 $\triangle ZDE$ 的<b>周長</b>最小時，$CZ\perp AB$。
+<figure class="bkfig"><pre class="geo">
+C = (150, 30)
+A = (50, 200)
+B = (265, 200)
+Z = along(A, B, 0.56)
+X = reflect(Z, A, C)
+Y = reflect(Z, B, C)
+D = inter(X, Y, A, C)
+E = inter(X, Y, B, C)
+hide X
+hide Y
+dot X
+dot Y
+draw poly A B C
+draw poly Z D E accent
+draw seg X D dash
+draw seg E Y dash
+draw seg C X dash
+draw seg C Y dash
+draw seg C Z dash
+label C n
+label A sw
+label B se
+label Z s
+label D nw
+label E ne
+text X w Z₁
+text Y e Z₂
+</pre><figcaption>$Z_1$、$Z_2$ 是 $Z$ 對 $AC$、$BC$ 的對稱點</figcaption></figure>
+<p class="note">原卷題目寫「面積」，但面積可以縮到任意接近 $0$，沒有最小值；原卷的解答證的是周長，所以這裡改成周長。</p>
+hint: 三個點都在動，太亂。先固定 $Z$，只動 $D$、$E$。用對稱把折線拉直。
+sol: <b>先想法子減少會動的點。</b>$Z$、$D$、$E$ 三點都在動。先把 $Z$ 固定，找出 $D$、$E$ 怎麼放最好；再讓 $Z$ 動。
+<br><b>第 1 步：固定 $Z$，用對稱把三段邊接成一條折線。</b>作 $Z$ 對 $AC$ 的對稱點 $Z_1$，對 $BC$ 的對稱點 $Z_2$。$D$ 在對稱軸 $AC$ 上，所以 $ZD=Z_1D$；同樣 $ZE=Z_2E$。於是
+$$\begin{aligned}
+\text{周長}&=ZD+DE+EZ\\
+&=Z_1D+DE+EZ_2\\
+&\ge Z_1Z_2.
+\end{aligned}$$
+右邊是從 $Z_1$ 走到 $Z_2$ 的折線，直線最短。$Z$ 固定時 $Z_1$、$Z_2$ 也固定，所以 $Z_1Z_2$ 是一個固定的長度。
+<br><b>第 2 步：算出 $Z_1Z_2$ 有多長。</b>對稱不改變長度和角度：
+<br>・$CZ_1=CZ=CZ_2$，所以 $\triangle CZ_1Z_2$ 是等腰三角形；
+<br>・$\angle Z_1CA=\angle ZCA$，$\angle Z_2CB=\angle ZCB$，所以 $\angle Z_1CZ_2=2\angle ACB$。
+<br>從 $C$ 作底邊 $Z_1Z_2$ 的高，把它分成兩個直角三角形，每個在 $C$ 的角是 $\angle ACB$、斜邊是 $CZ$，所以半個底邊是 $CZ\sin\angle ACB$：
+$$Z_1Z_2=2\,CZ\sin\angle ACB.$$
+<b>第 3 步：現在讓 $Z$ 動。</b>$\angle ACB$ 是固定的，所以 $CZ$ 越短，$Z_1Z_2$ 越短。$C$ 到直線 $AB$ 最短的距離是高。設高的垂足是 $H$，則
+$$\text{周長}\ge2\,CZ\sin\angle ACB\ge2\,CH\sin\angle ACB.$$
+<b>第 4 步：這個最小值真的做得到嗎？</b>做得到才能說它是最小值。取 $Z=H$（銳角三角形的垂足在 $AB$ 邊的內部），再取 $D$、$E$ 為線段 $Z_1Z_2$ 和 $AC$、$BC$ 的交點，第 1 步就是等號。⟦交點真的在邊上嗎｜先看 $AC$。$\angle Z_1CZ_2=2\angle ACB<180^\circ$，射線 $CA$ 在這個角的內部，所以一定和線段 $Z_1Z_2$ 相交，交點是 $D$。還要確認 $D$ 沒有超過 $A$，也就是 $\angle CZ_1D\le\angle CZ_1A$。<br>等腰三角形的底角 $\angle CZ_1D=90^\circ-\angle C$；由對稱，$\angle CZ_1A=\angle CZA=90^\circ$（因為 $Z=H$）。$90^\circ-\angle C<90^\circ$，成立。$E$ 在 $BC$ 上的理由相同。⟧
+<br><b>第 5 步：結論。</b>周長的最小值是 $2\,CH\sin\angle ACB$。要達到它，第 3 步的第二個不等號必須是等號，也就是 $CZ=CH$，所以 $Z=H$，即 $CZ\perp AB$。
+<br><b>用到的想法：</b>①　會動的點太多時，先固定一部分；②　三段線接成折線，用對稱拉直；③　找到下界之後，要確認做得到。
+
+=== 例 3 | $2^k$ 沒有原根
+src: 第 5 次平時考・數論（2026/12/12）
+zh: 已知對任意奇數 $a$ 和任意整數 $k\ge3$，都有
+$$a^{2^{k-2}}\equiv1\pmod{2^k}.$$
+證明：對所有整數 $k\ge3$，$2^k$ 沒有原根。
+hint: $\varphi(2^k)$ 是多少？和 $2^{k-2}$ 比一比。
+sol: <b>先複習兩個詞。</b>
+<br>・<b>階</b>：$a$ 要自乘<b>最少</b>幾次，除以 $n$ 才會餘 $1$？這個次數叫做 $a$ 模 $n$ 的階。
+<br>・<b>原根</b>：階等於 $\varphi(n)$ 的數。$\varphi(n)$ 是 $1$ 到 $n$ 中和 $n$ 互質的數的個數。
+<br><b>先看最小的情形 $k=3$，$2^3=8$。</b>和 $8$ 互質的是 $1,3,5,7$，共 $4$ 個，所以 $\varphi(8)=4$。原根的階要是 $4$。實際算平方：
+$$\begin{aligned}
+1^2&=1=0\times8+1\\
+3^2&=9=1\times8+1\\
+5^2&=25=3\times8+1\\
+7^2&=49=6\times8+1
+\end{aligned}$$
+自乘 $2$ 次就餘 $1$ 了，階最多是 $2$，到不了 $4$。所以 $8$ 沒有原根。一般的情形也是這樣：<b>太早回到 $1$</b>。
+<br><b>第 1 步：算 $\varphi(2^k)$。</b>和 $2^k$ 互質就是奇數，$1$ 到 $2^k$ 裡一半是奇數：
+$$\varphi(2^k)=\frac{2^k}2=2^{k-1}.$$
+<b>第 2 步：假設有原根，看會怎樣。</b>假設 $a$ 是 $2^k$ 的原根。$a$ 和 $2^k$ 互質，所以 $a$ 是奇數。由原根的定義，$a$ 的階是 $2^{k-1}$。意思是：比 $2^{k-1}$ 小的正整數次方，<b>都不會</b>餘 $1$。
+<br><b>第 3 步：找出矛盾。</b>題目已知 $a^{2^{k-2}}\equiv1\pmod{2^k}$，而
+$$2^{k-2}<2^{k-1}.$$
+所以 $a$ 在比較小的次方 $2^{k-2}$ 就餘 $1$ 了，和第 2 步矛盾。因此 $2^k$ 沒有原根。
+<br><b>補充：題目給的事實為什麼成立？</b>用數學歸納法。
+<br>$k=3$：就是上面算的，奇數的平方除以 $8$ 餘 $1$。
+<br>假設 $k$ 成立，也就是 $a^{2^{k-2}}=1+2^kt$（$t$ 是整數）。兩邊平方：
+$$\begin{aligned}
+a^{2^{k-1}}&=(1+2^kt)^2\\
+&=1+2\cdot2^kt+2^{2k}t^2\\
+&=1+2^{k+1}\left(t+2^{k-1}t^2\right).
+\end{aligned}$$
+所以除以 $2^{k+1}$ 餘 $1$，$k+1$ 也成立。
+
+=== 例 4 | 哪些是樹
+src: 第 5 次平時考・圖論
+zh: 下面四個圖，哪些是樹？說明理由。
+<figure class="bkfig"><svg data-static="1" viewBox="0 0 330 325" width="330" role="img" aria-label="四個圖 A、B、C、D"><g stroke="currentColor" stroke-width="1.5"><line x1="80" y1="30" x2="40" y2="75"/><line x1="40" y1="75" x2="120" y2="75"/><line x1="40" y1="75" x2="40" y2="125"/><line x1="40" y1="125" x2="120" y2="125"/><line x1="250" y1="30" x2="210" y2="75"/><line x1="250" y1="30" x2="290" y2="75"/><line x1="210" y1="75" x2="290" y2="75"/><line x1="210" y1="75" x2="210" y2="125"/><line x1="210" y1="125" x2="290" y2="125"/><line x1="80" y1="195" x2="40" y2="240"/><line x1="40" y1="240" x2="120" y2="240"/><line x1="40" y1="290" x2="120" y2="290"/><line x1="250" y1="195" x2="210" y2="240"/><line x1="250" y1="195" x2="290" y2="240"/><line x1="250" y1="195" x2="210" y2="290"/><line x1="250" y1="195" x2="290" y2="290"/></g><g fill="currentColor"><circle cx="80" cy="30" r="4.5"/><circle cx="40" cy="75" r="4.5"/><circle cx="120" cy="75" r="4.5"/><circle cx="40" cy="125" r="4.5"/><circle cx="120" cy="125" r="4.5"/><circle cx="250" cy="30" r="4.5"/><circle cx="210" cy="75" r="4.5"/><circle cx="290" cy="75" r="4.5"/><circle cx="210" cy="125" r="4.5"/><circle cx="290" cy="125" r="4.5"/><circle cx="80" cy="195" r="4.5"/><circle cx="40" cy="240" r="4.5"/><circle cx="120" cy="240" r="4.5"/><circle cx="40" cy="290" r="4.5"/><circle cx="120" cy="290" r="4.5"/><circle cx="250" cy="195" r="4.5"/><circle cx="210" cy="240" r="4.5"/><circle cx="290" cy="240" r="4.5"/><circle cx="210" cy="290" r="4.5"/><circle cx="290" cy="290" r="4.5"/></g><g fill="currentColor" font-size="15" text-anchor="middle"><text x="94" y="32">1</text><text x="27" y="80">2</text><text x="133" y="80">3</text><text x="27" y="130">4</text><text x="133" y="130">5</text><text x="264" y="32">1</text><text x="197" y="80">2</text><text x="303" y="80">3</text><text x="197" y="130">4</text><text x="303" y="130">5</text><text x="94" y="197">1</text><text x="27" y="245">2</text><text x="133" y="245">3</text><text x="27" y="295">4</text><text x="133" y="295">5</text><text x="264" y="197">1</text><text x="197" y="245">2</text><text x="303" y="245">3</text><text x="197" y="295">4</text><text x="303" y="295">5</text></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="80" y="152">圖 A</text><text x="250" y="152">圖 B</text><text x="80" y="317">圖 C</text><text x="250" y="317">圖 D</text></g></svg></figure>
+hint: 樹要符合兩件事：連在一起、沒有繞一圈的路。
+sol: <b>樹的定義有兩個條件，都要檢查：</b>
+<br>①　<b>連通</b>：從任何一點出發，沿著邊都走得到其他每一點。
+<br>②　<b>沒有圈</b>：不能繞一圈、不走重複的邊又回到起點。
+<br><b>圖 A：是樹。</b>從 $2$ 可以走到 $1$、$3$、$4$，再從 $4$ 走到 $5$，所以連通；也找不到圈。
+<br><b>圖 B：不是樹。</b>$1\to2\to3\to1$ 繞了一圈。
+<br><b>圖 C：不是樹。</b>$4$、$5$ 自成一塊，從 $1$ 走不到 $4$，所以不連通。
+<br><b>圖 D：是樹。</b>每一點都直接連到 $1$，所以連通；$2,3,4,5$ 彼此沒有邊，繞不出圈。
+<br><b>用邊數快速檢查：</b>$n$ 個頂點的樹恰好有 $n-1$ 條邊。這裡 $n=5$，樹要有 $4$ 條邊：
+$$\begin{array}{c|cccc}
+\text{圖}&A&B&C&D\\\hline
+\text{邊數}&4&5&3&4
+\end{array}$$
+$B$ 太多、$C$ 太少，立刻知道不是樹。$A$、$D$ 的邊數對了，還要再確認連通。⟦邊數對了還不夠嗎｜不夠。例如 $1,2,3,4$ 連成一個四邊形（$4$ 條邊），$5$ 單獨一點：邊數是 $4$，但是有圈，也不連通。⟧
+ans: A、D
+
+=== 例 5 | 吸數大法
+src: 第 6 次平時考・代數（2026/12/19）
+zh: 設 $a,b,c$ 是正實數。
+<br>(i) 證明：
+$$\begin{aligned}
+&\frac{a^2+b^2}{a+b}+\frac{b^2+c^2}{b+c}+\frac{c^2+a^2}{c+a}\\
+&\quad=\frac{2a^2}{a+b}+\frac{2b^2}{b+c}+\frac{2c^2}{c+a}\\
+&\quad\ge a+b+c.
+\end{aligned}$$
+(ii) 證明：
+$$\begin{aligned}
+&(ab+bc+ca)\left(\frac{a^2+b^2}{a+b}+\frac{b^2+c^2}{b+c}+\frac{c^2+a^2}{c+a}\right)\\
+&\quad\times\left(3+\frac ab+\frac bc+\frac ca\right)\ge2(a+b+c)^3.
+\end{aligned}$$
+hint: (i) 左右相減，用 $a^2-b^2=(a-b)(a+b)$。(ii) 把三個括號叫做 $A$、$2B$、$C$，從 $3=\frac AA+\frac BB+\frac CC$ 出發。
+sol: <b>(i) 第 1 步：證明等號。</b>左邊減右邊，一項一項減：
+$$\begin{aligned}
+\frac{a^2+b^2}{a+b}-\frac{2a^2}{a+b}&=\frac{b^2-a^2}{a+b}\\
+&=\frac{(b-a)(b+a)}{a+b}\\
+&=b-a.
+\end{aligned}$$
+另外兩項同樣得到 $c-b$、$a-c$。三個加起來：$(b-a)+(c-b)+(a-c)=0$，所以左右相等。
+<br><b>(i) 第 2 步：證明不等號。</b>先看一項。由 $(a-b)^2\ge0$ 得 $a^2+b^2\ge2ab$，兩邊加上 $a^2+b^2$：
+$$\begin{aligned}
+2(a^2+b^2)&\ge(a+b)^2\\
+\frac{a^2+b^2}{a+b}&\ge\frac{a+b}2.
+\end{aligned}$$
+三項相加：
+$$\begin{aligned}
+\text{左邊}&\ge\frac{a+b}2+\frac{b+c}2+\frac{c+a}2\\
+&=a+b+c.
+\end{aligned}$$
+<b>(ii) 第 1 步：為什麼不能直接用 (i)？</b>由 (i)，中間的括號 $\ge a+b+c$。如果另外兩個括號相乘 $\ge2(a+b+c)^2$，就做完了。但這不一定對：取 $a=1,b=7,c=2$，
+$$\begin{aligned}
+&(ab+bc+ca)\left(3+\frac ab+\frac bc+\frac ca\right)\\
+&\quad=23\times\left(3+\frac17+\frac72+2\right)\approx198.8,\\
+&2(a+b+c)^2=200.
+\end{aligned}$$
+少了一點點，所以要把三個括號<b>一起</b>處理。
+<br><b>(ii) 第 2 步：取名字，簡化題目。</b>令
+$$\begin{aligned}
+A&=ab+bc+ca,\\
+B&=\frac{a^2}{a+b}+\frac{b^2}{b+c}+\frac{c^2}{c+a},\\
+C&=3+\frac ab+\frac bc+\frac ca\\
+&=\frac{a+b}b+\frac{b+c}c+\frac{c+a}a.
+\end{aligned}$$
+$C$ 的最後一步是把 $3$ 拆成三個 $1$，例如 $1+\frac ab=\frac{a+b}b$。由 (i)，中間的括號等於 $2B$。所以要證的是 $A\cdot2B\cdot C\ge2(a+b+c)^3$，也就是
+$$ABC\ge(a+b+c)^3.$$
+<b>(ii) 第 3 步：吸數大法。</b>$A$、$B$、$C$ 各有三項。從一個看起來沒用的等式開始：
+$$3=\frac AA+\frac BB+\frac CC.$$
+把每個分子拆成三項，再<b>各拿一項</b>配成一組，共三組：
+$$\begin{aligned}
+3&=\left(\frac{ab}A+\frac{a^2}{(a+b)B}+\frac{a+b}{bC}\right)\\
+&+\left(\frac{bc}A+\frac{b^2}{(b+c)B}+\frac{b+c}{cC}\right)\\
+&+\left(\frac{ca}A+\frac{c^2}{(c+a)B}+\frac{c+a}{aC}\right).
+\end{aligned}$$
+<b>(ii) 第 4 步：每組用算幾不等式。</b>三個正數 $x,y,z$ 滿足 $x+y+z\ge3\sqrt[3]{xyz}$。第一組相乘，分母互相消掉：
+$$\begin{aligned}
+\frac{ab}A\cdot\frac{a^2}{(a+b)B}\cdot\frac{a+b}{bC}&=\frac{ab\cdot a^2\cdot(a+b)}{b(a+b)\,ABC}\\
+&=\frac{a^3}{ABC}.
+\end{aligned}$$
+剛好是 $a^3$，可以開三次方。這就是為什麼要這樣配組。所以第一組 $\ge\dfrac{3a}{\sqrt[3]{ABC}}$。第二組相乘得 $\dfrac{b^3}{ABC}$，第三組得 $\dfrac{c^3}{ABC}$，所以分別 $\ge\dfrac{3b}{\sqrt[3]{ABC}}$、$\dfrac{3c}{\sqrt[3]{ABC}}$。
+<br><b>(ii) 第 5 步：加起來。</b>
+$$\begin{aligned}
+3&\ge\frac{3a+3b+3c}{\sqrt[3]{ABC}}\\
+\sqrt[3]{ABC}&\ge a+b+c\\
+ABC&\ge(a+b+c)^3.
+\end{aligned}$$
+得證。
+<br><b>驗算等號：</b>$a=b=c=1$ 時，左邊 $=3\times3\times6=54$，右邊 $=2\times27=54$，等號成立。
+
+=== 例 6 | 隱函數微分
+src: 第 6 次平時考・分析
+zh: 已知 $y\sin x=1+\cos(xy)$，求 $\dfrac{dy}{dx}$。
+<p class="note">原卷解答的正負號有誤，這裡已更正，並在最後用數值檢查。</p>
+hint: 把 $y$ 看成 $x$ 的函數，兩邊同時對 $x$ 微分。遇到 $y$ 就會多出 $y'$。
+sol: <b>先看簡單的例子。</b>$y$ 是 $x$ 的函數，所以對 $x$ 微分時：
+<br>・$y^2$ 微分是 $2y\cdot y'$（連鎖律）；
+<br>・$xy$ 微分是 $1\cdot y+x\cdot y'=y+xy'$（乘法規則）。
+<br>這題就是把這兩件事用在比較長的式子上。
+<br><b>第 1 步：微分左邊 $y\sin x$。</b>用乘法規則：
+$$(y\sin x)'=y'\sin x+y\cos x.$$
+<b>第 2 步：微分右邊 $1+\cos(xy)$。</b>常數 $1$ 微分是 $0$。$\cos$ 微分是 $-\sin$，再乘上裡面 $xy$ 的微分：
+$$\bigl(1+\cos(xy)\bigr)'=-\sin(xy)\cdot(y+xy').$$
+這裡有一個<b>負號</b>，最容易漏掉。
+<br><b>第 3 步：兩邊相等，把有 $y'$ 的移到左邊。</b>
+$$\begin{aligned}
+y'\sin x+y\cos x&=-\sin(xy)(y+xy')\\
+y'\sin x+y\cos x&=-y\sin(xy)-x\sin(xy)\,y'\\
+y'\sin x+x\sin(xy)\,y'&=-y\cos x-y\sin(xy)\\
+y'\bigl(\sin x+x\sin(xy)\bigr)&=-y\bigl(\cos x+\sin(xy)\bigr).
+\end{aligned}$$
+<b>第 4 步：除過去。</b>在分母不是 $0$ 的地方，
+$$\frac{dy}{dx}=-\frac{y\bigl(\cos x+\sin(xy)\bigr)}{\sin x+x\sin(xy)}.$$
+<b>第 5 步：找一點檢查正負號。</b>$x=\frac\pi2$、$y=1$ 時，左邊 $=1\cdot1=1$，右邊 $=1+\cos\frac\pi2=1$，所以點 $\left(\frac\pi2,1\right)$ 在曲線上。代入公式：
+$$\begin{aligned}
+\frac{dy}{dx}&=-\frac{1\cdot(0+1)}{1+\frac\pi2}\\
+&\approx-0.389.
+\end{aligned}$$
+用電腦在這點附近取兩個很近的點算斜率，也是 $-0.389$，符合。
+ans: $\dfrac{dy}{dx}=-\dfrac{y(\cos x+\sin(xy))}{\sin x+x\sin(xy)}$
