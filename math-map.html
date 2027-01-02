@@ -266,6 +266,10 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .aimeles h3 { margin: 16px 0 4px; } .aimeles h4 { margin: 14px 0 2px; font-size: 15px; color: var(--muted); }
 .ch-sec > .lespt { margin: 14px 0 6px; font-size: 17px; } .item.lesup { scroll-margin-top: 70px; margin: 44px 0 0; padding: 10px 0 0; background: none; border: 0; border-top: 3px solid var(--accent); border-radius: 0; }
 @media (max-width: 600px) { .aime svg.fig { float: none; display: block; max-width: 100%; margin: 0 auto 6px; } }
+/* 題目會提到白格、灰格，所以附圖深色模式也用白底 */
+.a8 svg.qf { --g1: #c9ced8; --g2: #eceef3; --g3: #aab1bf; --grid: #d3d8e0; --fg: #172033; --surface: #fff; --accent: #2a55b8; --accent-weak: #e6ecfa; --muted: #8791a3; --dG: #b42318; background: #fff; border-radius: 6px; }
+.a8 .en { color: var(--muted); margin-top: 6px; } .a8 svg.qf text { text-anchor: middle; font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; fill: var(--fg); } .a8 svg.qf .i { font-family: Georgia, serif; font-style: italic; }
+.a8 .qfs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 4px; } .a8 .item ul, .a8 .item ol { margin: 6px 0; padding-left: 1.5em; } .a8 .item li { margin: 5px 0; } .a8 .wd { font-size: .88rem; color: var(--muted); margin: 8px 0 0; } .a8 .wd span { display: inline-block; margin-right: 1.1em; }
 .qlist { display: flex; flex-direction: column; gap: 10px; }
 /* 「顯然 ▼」：點開看拆解 */
 .ob .obt { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-bottom: 1px dashed var(--accent); }
@@ -405,7 +409,7 @@ svg [stroke="#c2562b"] { stroke: var(--dG); } svg [fill="#c2562b"] { fill: var(-
     <a href="#map" data-k="map">單元地圖</a>
     <a href="#books" data-k="books">書本/專題</a>
     <a href="#book-jd" data-k="jd">教大講義</a>
-    <span class="amcs">AMC <a href="school/index.html#contest" aria-label="AMC 8">8</a>／<a href="#amc" data-k="amc" aria-label="AMC 10">10</a>／<a href="#amc12" data-k="amc12" aria-label="AMC 12">12</a></span>
+    <span class="amcs">AMC <a href="#amc8" data-k="amc8" aria-label="AMC 8">8</a>／<a href="#amc" data-k="amc" aria-label="AMC 10">10</a>／<a href="#amc12" data-k="amc12" aria-label="AMC 12">12</a></span>
     <a href="#aime" data-k="aime">AIME</a>
     <a href="#exams" data-k="exams">依考卷</a>
     <a href="#board" data-k="board">畫板</a>
@@ -1049,7 +1053,7 @@ function viewHome() {
   ${resumeBox()}
   <div class="doors home">
     <section class="gate" style="--dc:var(--dA)"><svg class="art" viewBox="0 0 200 108" aria-hidden="true"><path class="thin" d="M100 8 152 45 132 98H68L48 45ZM100 8 132 98 48 45H152L68 98Z"/><path d="M100 8 152 45 132 98H68L48 45Z"/><circle class="fill" cx="100" cy="8" r="5"/><circle class="fill" cx="152" cy="45" r="5"/><circle class="fill" cx="132" cy="98" r="5"/><circle class="fill" cx="68" cy="98" r="5"/><circle class="fill" cx="48" cy="45" r="5"/></svg><h2><a href="#map">競賽數學</a></h2><p>代數、數論、組合、幾何，從 AMC 8 到 IMO。</p>
-      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="own/angle-c.html">一題多解：求角 C 的六種作法</a></li><li class="ln3"><a href="school/index.html#contest">AMC 8</a><a href="#amc">AMC 10</a><a href="#amc12">AMC 12</a><a href="#aime">AIME</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
+      <ul><li><a href="#map">單元地圖</a></li><li><a href="#books">競賽教程（逐講）</a></li><li><a href="own/angle-c.html">一題多解：求角 C 的六種作法</a></li><li class="ln3"><a href="#amc8">AMC 8</a><a href="#amc">AMC 10</a><a href="#amc12">AMC 12</a><a href="#aime">AIME</a></li><li><a href="#exams">依考卷找題</a></li><li><a href="school/index.html#calendar">考試日曆</a></li></ul></section>
     <section class="gate" style="--dc:var(--dG)"><svg class="art" viewBox="0 0 200 108" aria-hidden="true"><path class="thin" d="M20 84H180M100 4V102M60 80V88M80 80V88M120 80V88M140 80V88"/><path d="M52 6Q100 162 148 6"/><circle class="fill" cx="100" cy="84" r="5"/></svg><h2><a href="school/index.html#intl">國際學校</a></h2><p>學校現在上到哪裡，每章重點與模擬考。</p>
       <ul><li><a href="school/index.html#intl">全年進度總覽</a></li><li><a href="school/study.html">學習站：重點與模擬考</a></li><li><a href="school/index.html#G10">康橋 G10 到 G12</a></li><li><a href="school/index.html#AP">AP 微積分 AB／BC</a></li><li><a href="school/index.html#us">美國學制</a></li></ul></section>
     <section class="gate" style="--dc:var(--dC)"><svg class="art" viewBox="0 0 200 108" aria-hidden="true"><path class="thin" d="M80 68H116V104H80ZM80 68H53V41H80ZM80 41 116 68 143 32 107 5Z"/><path d="M80 41V68H116Z"/></svg><h2><a href="school/index.html#tw">國內學校</a></h2><p>國中六冊章節、段考範圍、各校進度。</p>
@@ -1515,6 +1519,44 @@ function viewAmcChapter(no) {
   <nav class="pager"><span>${prev ? '← ' + link(prev) : ''}</span><span>${next ? link(next) + ' →' : ''}</span></nav>`;
 }
 
+/* ===================== AMC 8 四領域（amc8/course.js，版面和 AIME 的上課內容相同） ===================== */
+const A8_SRC = 'amc8/course.js', a8Ready = () => need(A8_SRC, () => !!window.AMC8);
+const a8Qs = t => t.lec.length + t.prac.length + t.ext.length, a8All = x => x.topics.reduce((n, t) => n + a8Qs(t), 0);
+const a8Steps = st => `<ol>${st.map(x => `<li>${x}</li>`).join('')}</ol>`;
+function viewAmc8() {
+  const head = `<div><h1>AMC 8</h1><p class="lead">給八年級以下的學生，多半從 G6 到 G8 開始準備。下面分四個領域，每個觀念先看重點，再做歷屆題。</p></div>`;
+  if (!a8Ready()) return head + amcInfo('amc8') + waitMsg(A8_SRC);
+  return head + window.AMC8.domains.map(x => `<section class="domain" style="--dc:var(--d${x.d})"><h2><span class="letter">${x.d}</span><a href="#amc8-${x.d}">${x.name}</a></h2><p class="note">${x.topics.length} 個觀念，${a8All(x)} 題</p><ol class="course">${x.topics.map((t, i) => `<li><span class="no">${i + 1}</span><span><a href="#amc8-${x.d}_${i + 1}">${t.name}</a></span><span class="prog full">${a8Qs(t)} 題</span></li>`).join('')}</ol></section>`).join('')
+    + amcInfo('amc8') + `<section class="panel"><p><a href="school/index.html#contest">四個領域的出題比例，和學校哪裡會教</a></p></section>
+    <section class="panel prose"><h3>出處與著作權</h3><p class="note">題目取材自 2015–2026 年 AMC 8，每題都標年份與題號，試題著作權屬 MAA。這裡的中文、英文敘述、附圖和詳解由本站撰寫，不是官方原文。</p></section>`;
+}
+function amc8Item(no, lab) {
+  const q = window.AMC8.q[no], [y, n] = no.split('-');
+  return `<div class="item"><div class="ih"><b>${lab}</b><span class="srcchip">${y} AMC 8 #${n}</span></div>
+    <div class="body">${q.zh}<div class="en" lang="en">${q.en}</div>${q.fig ? `<div class="qfs">${q.fig}</div>` : ''}${q.w.length ? `<p class="wd">${q.w.map(w => `<span>${w[0]} ${w[1]}</span>`).join('')}</p>` : ''}</div>
+    <details><summary>提示</summary><div>${q.hint}</div></details>
+    <details><summary>詳解</summary><div class="steps"><p class="ansline">答案：${q.ans}</p>${a8Steps(q.st)}</div></details></div>`;
+}
+/* 一個領域一頁；to 是第幾個觀念 */
+function viewAmc8Domain(d, to) {
+  const crumb = `<div class="crumb"><a href="#amc8">AMC 8</a><span>›</span><span>${d} ${DNAME[d]}</span></div>`;
+  if (!a8Ready()) return crumb + waitMsg(A8_SRC);
+  const D = window.AMC8.domains, k = D.findIndex(x => x.d === d), x = D[k];
+  if (to > x.topics.length) return viewNotFound();
+  if (to) jumpTo = `amc8-${d}_${to}`;
+  let n = 0;
+  const fold = (name, l) => l.length ? `<details class="lesex"><summary>${name}（${l.length} 題）</summary><div>${l.map((q, j) => amc8Item(q, `${name} ${j + 1}`)).join('')}</div></details>` : '';
+  const sec = (t, i) => `<section class="ch-sec aime a8"><h2 class="item lesh" data-lab="amc8-${d}_${i + 1}">${i + 1}. ${t.name}</h2>
+    <h3 class="lespt">重點</h3><div class="item thm"><div class="body"><ul>${t.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>${t.why ? `<details><summary>為什麼</summary><div>${t.why}</div></details>` : ''}</div>
+    <div class="item"><div class="ih"><b>例題</b></div><div class="body">${t.ex.zh}<div class="en" lang="en">${t.ex.en}</div></div><details><summary>詳解</summary><div class="steps">${a8Steps(t.ex.st)}</div></details></div>
+    <h3 class="lespt">講義題目</h3>${t.lec.map(q => amc8Item(q, `第 ${++n} 題`)).join('')}${fold('練習', t.prac)}${fold('延伸', t.ext)}</section>`;
+  const voc = `<details class="lesex"><summary>數學單字表（英文題目常見）</summary><div class="lesvoc"><table><tbody>${x.words.map(w => `<tr><td>${w[0]}</td><td>${w[1]}</td><td>${w[2] || ''}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const link = y => `<a href="#amc8-${y.d}">${y.d} ${y.name}</a>`;
+  return `${crumb}<div><h1><span class="mono" style="color:var(--d${d})">${d}</span> ${x.name}</h1><p class="lead">${x.goal}</p><p class="note">${x.topics.length} 個觀念，${a8All(x)} 題，中英對照。題目下面有提示和詳解。</p></div>
+  <nav class="lestoc">${x.topics.map((t, i) => `<a href="#amc8-${d}_${i + 1}">${i + 1}. ${t.name}</a>`).join('')}</nav>${voc}${x.topics.map(sec).join('')}
+  <nav class="pager"><span>${D[k - 1] ? '← ' + link(D[k - 1]) : ''}</span><span>${D[k + 1] ? link(D[k + 1]) + ' →' : ''}</span></nav>`;
+}
+
 /* ===================== AIME 專題（aime/course.js，版面和 AMC 10／12 相同） ===================== */
 const AIME_SRC = 'aime/course.js', aimeReady = () => need(AIME_SRC, () => !!window.AIME_COURSE);
 const aimeQs = u => u.parts.filter(p => p.no);
@@ -1577,7 +1619,7 @@ function viewAimeLesson(no, to) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "b3f4d49153", "school/hub/contests.js": "d5f8490bd5"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "amc8/course.js": "9895343641", "aime/course.js": "b3f4d49153", "school/hub/contests.js": "d5f8490bd5"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
@@ -1899,6 +1941,8 @@ function route(keep) {
   else if (h === 'amc' || h === 'amc10') { html = viewAmcIndex(10); key = 'amc'; }
   else if (h === 'amc12') html = viewAmcIndex(12);
   else if (/^amc-\d+$/.test(h)) { html = viewAmcChapter(+h.slice(4)); key = ONLY12.includes(+h.slice(4)) ? 'amc12' : 'amc'; }
+  else if (h === 'amc8') html = viewAmc8();
+  else if (/^amc8-[ANCG](_[1-9]\d?)?$/.test(h)) { html = viewAmc8Domain(h[5], +h.slice(7)); key = 'amc8'; }
   else if (h === 'aime') html = viewAime();
   else if (/^aime-\w+$/.test(h)) { html = viewAimeUnit(h.slice(5)); key = 'aime'; }
   else if (h.startsWith('u-')) { html = viewUnit(h.slice(2)); key = 'map'; }

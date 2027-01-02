@@ -71,7 +71,7 @@ details.d{border-top:1px solid var(--line)}details.d>summary{padding:12px 0;font
 <body data-page="index">
 <main id="main"></main>
 <div id="view" role="dialog" aria-label="教材閱讀"><div><button type="button" class="btn" id="back">返回</button><b id="vt"></b></div><iframe id="vf" title="教材內容"></iframe></div>
-<script src="nav.js?v=82987b4c0a"></script>
+<script src="nav.js?v=baf65842ec"></script>
 <script src="hub/grades.js?v=614f8b0f7f"></script>
 <script src="hub/courses.js?v=ff8ccce0f6"></script>
 <script src="progress.js?v=6282416acf"></script>
@@ -225,6 +225,7 @@ function calendar(){const t=new Date();t.setHours(0,0,0,0);const y0=t.getFullYea
 const uni=()=>`<h2 id="uni">申請大學，哪些比賽有幫助</h2><div class="scroll"><table class="un"><thead><tr><th>想去</th><th>考什麼</th><th>學校怎麼看</th></tr></thead><tbody>${window.CONTESTS.uni.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}　${x[3].map(([n,u])=>`<a class="sm nb" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('　')}</td></tr>`).join('')}</tbody></table></div><p>成績和修課最重要，比賽是加分。</p>`;
 function contest(){const nm={A:'代數',C:'組合',G:'幾何',N:'數論'},a={A:[30,21,5],C:[10,16,12],G:[13,13,8],N:[7,10,5]},c=window.CONTESTS.items.find(i=>i.id==='amc8'),I=c.amc;
   return `<div class="ct"><h1>AMC 8</h1><p>給八年級以下的學生，多半從 G6 到 G8 開始準備。考完接 <a href="../math-map.html#amc">AMC 10</a>。</p>
+  <p><b>上課內容：</b>${[["A","代數與算術"],["N","數論"],["C","組合與機率"],["G","幾何"]].map(([k,t])=>`<a class="nb" href="../math-map.html#amc8-${k}">${t}</a>`).join("、")}</p>
   <section class="card inf"><dl><dt>考試</dt><dd>${I.rule}</dd><dt>計分</dt><dd><b>${I.score}</b></dd><dt>考試日期</dt><dd>${I.exam}</dd><dt>報名</dt><dd>${I.reg}</dd><dt>往年時間</dt><dd>${I.usual}</dd><dt>費用</dt><dd>${I.fee}</dd></dl><p class="sm"><a href="${c.src[0]}" target="_blank" rel="noopener">九九文教基金會公告</a></p></section>
   <h2>越後面越偏組合和幾何</h2><p>前 10 題單一觀念，11–20 題要兩步，21–25 題最難。下圖統計 2020、2022–2026 共 6 屆 150 題。</p><div class="mix">${['第 1–10 題','第 11–20 題','第 21–25 題'].map((n,i)=>{const s=['A','C','G','N'].map(k=>a[k][i]),t=s.reduce((x,y)=>x+y);return `<div><b class="sm">${n}</b><div class="b">${['A','C','G','N'].map((k,j)=>`<span style="flex:${s[j]};--a:${[22,48,36,12][j]}%">${nm[k]} ${Math.round(s[j]/t*100)}%</span>`).join('')}</div></div>`}).join('')}</div>
   <h2>四個領域要準備什麼</h2><div class="dom">${X.map.map(r=>`<section class="card"><h3>${r[1]}</h3><dl><dt>AMC 8 觀念</dt><dd>${esc(r[2])}</dd><dt>學校哪裡會教</dt><dd>${esc(r[3])}</dd><dt>要另外補的</dt><dd>${esc(r[4])}</dd><dt>可以先看的課程章節</dt><dd>${X.chapters[r[0]].map(([n,t])=>`<a class="nb" href="../math-map.html#amc-${n}">${esc(t)}</a>`).join('、')}</dd></dl></section>`).join('')}</div></div>`}

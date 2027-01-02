@@ -1,0 +1,154 @@
+%domain C 組合與機率
+目標 動筆前先問兩件事：順序有沒有差？可不可以重複？
+
+%topic 相乘還是相加
+重點 一步接一步（先選衣服<b>再</b>選褲子）：相乘。
+重點 分成不同情況（$A$ 情況<b>或</b> $B$ 情況）：相加。
+重點 有限制的那一格<b>先排</b>。
+原因 第一步有 $a$ 種，每一種後面都接 $b$ 種，畫成樹狀圖共 $a\times b$ 條。
+例題 十位和個位是不同奇數的兩位數有幾個？
+英文 How many two-digit numbers have two different odd digits?
+步驟 十位 $5$ 種，個位剩 $4$ 種
+步驟 $5 \times 4 = 20$
+講義 2024-17 2022-23
+練習 2017-20
+
+%topic 排列與組合
+重點 順序有差：排列，$n \times (n - 1)$ × ⋯
+重點 順序沒差：組合，再除以重複的次數。
+重點 $\mathrm C^{n}_{2} = n(n - 1) \div 2$，$\mathrm C^{n}_{3} = n(n - 1)(n - 2) \div 6$
+重點 有重複的東西：先當成都不同，再除以每種重複的階乘。BANANA 有 $720 \div (6 \times 2) = 60$ 種。
+原因 從 $n$ 個選 $k$ 個並排好順序有 $n(n-1)\cdots(n-k+1)$ 種。同一組 $k$ 個人被排了 $k!$ 次，所以組合要除以 $k!$。
+例題 $6$ 個學生中：(a) 選正副會長；(b) 選兩個幫手，各有幾種？
+英文 From $6$ students, choose (a) a president and a vice president, (b) two helpers.
+步驟 (a) 有順序：$6 \times 5 = 30$
+步驟 (b) 沒順序：$30 \div 2 = 15$
+講義 2020-7
+
+%topic 相鄰與不相鄰
+重點 相鄰：把兩個人<b>綁成一個</b>，記得乘回內部的 $2$ 種。
+重點 不相鄰：全部 − 相鄰。
+原因 「相鄰」和「不相鄰」合起來是全部。相鄰時把兩人看成一個，外面排 $(n-1)!$，兩人自己還能互換，乘 $2$。
+例題 $4$ 人排一排，其中兩人一定要相鄰，有幾種排法？
+英文 In how many ways can $4$ people stand in a row if two of them must be adjacent?
+步驟 綁起來剩 $3$ 個單位：$3! = 6$
+步驟 內部 $2$ 種：$6 \times 2 = 12$
+講義 2020-10 2022-14
+練習 2018-16
+延伸 2026-17
+
+%topic 有系統地列舉
+重點 數字不大時，直接列最快，但要<b>固定順序</b>（從最大的開始）。
+例題 用 $5$ 分和 $10$ 分硬幣湊 $25$ 分，有幾種方法？
+英文 In how many ways can you make $25$¢ using nickels ($5$¢) and dimes ($10$¢)?
+步驟 dime 有 $2$、$1$、$0$ 個
+步驟 $5$¢ 各補 $1$、$3$、$5$ 個，共 $3$ 種
+講義 2025-11 2020-22
+練習 2024-8 2024-14 2026-20
+延伸 2023-21
+
+%topic 格子走法
+重點 只能往右和往上：從所有步數選出哪幾步往右。
+重點 一定要經過某點：前段 × 後段。
+原因 每條路徑寫成一串 $R$ 和 $U$，例如 $RRURU$。決定哪幾個位置是 $U$，路徑就決定了。也可以每格寫上「左邊 $+$ 下面」。
+例題 往右 $3$ 步、往上 $2$ 步的最短路徑有幾條？
+英文 How many shortest paths go $3$ right and $2$ up?
+步驟 一共 $5$ 步，選 $2$ 步往上
+步驟 $\mathrm C^{5}_{2} = 10$
+講義 2017-15 2020-21
+練習 2024-13
+延伸 2025-25
+
+%topic 「至少一個」：反過來算
+重點 至少一個 = 全部 − 一個都沒有。
+重點 看到 at least 先想反面有幾種情況。
+原因 「至少一個」和「一個都沒有」剛好把全部情況分成兩半，不重疊也不遺漏。
+例題 擲三枚公正硬幣，至少一個正面的機率？
+英文 Three fair coins are tossed. What is the probability of at least one head?
+步驟 全部反面：$\frac{1}{8}$
+步驟 $1 - \frac{1}{8} = \frac{7}{8}$
+講義 2018-23 2024-25
+
+%topic 機率 = 要的 ÷ 全部
+重點 兩顆骰子全部是 $36$ 種，$(2, 6)$ 和 $(6, 2)$ 算<b>兩種</b>。
+重點 不放回時，第二次的分母和分子都會變。
+原因 公式只在<b>每種結果機會一樣</b>時能用。兩顆骰子分成紅、藍就看得出 $(2,6)$ 和 $(6,2)$ 是兩種結果，才會機會一樣。多步驟的題目，就把每一步的機率相乘。
+例題 袋裡 $4$ 紅 $2$ 藍，不放回抽兩顆，兩顆都紅的機率？
+英文 A bag has $4$ red and $2$ blue marbles. Two are drawn without replacement. Find the probability that both are red.
+步驟 第一次 $\frac{4}{6}$，第二次 $\frac{3}{5}$
+步驟 相乘 $= \frac{2}{5}$
+講義 2020-13 2022-25
+練習 2024-5 2022-12 2016-21 2026-21
+延伸 2023-23
+
+%topic 排容：重疊的扣一次
+重點 $A$ 或 $B = A + B$ − 兩者都有。
+重點 全部 = 至少一個 + 都沒有。
+原因 $A+B$ 把兩者都有的算了兩次，扣掉一次剛好。三個集合：先加三個，扣掉三個兩兩重疊，再加回三個都重疊的。
+例題 $1$ 到 $30$ 的整數中，$2$ 或 $3$ 的倍數有幾個？
+英文 How many integers from $1$ to $30$ are divisible by $2$ or $3$?
+步驟 $2$ 的倍數 $15$ 個，$3$ 的倍數 $10$ 個
+步驟 $6$ 的倍數 $5$ 個算了兩次
+步驟 $15 + 10 - 5 = 20$
+講義 2024-19 2017-24
+練習 2020-23
+
+%topic 分相同的東西（隔板）
+重點 每人至少 $1$ 個：$n$ 個東西有 $n - 1$ 個空隙，放隔板。
+原因 $n$ 個東西排一列，$n-1$ 個空隙選 $2$ 個放隔板，切成三段，每段至少 $1$ 個，三段的個數就是三個人拿到的。
+例題 $6$ 塊相同的餅乾分給 $3$ 個小孩，每人至少 $1$ 塊，有幾種分法？
+英文 In how many ways can $6$ identical cookies be given to $3$ children so that each gets at least one?
+步驟 $5$ 個空隙選 $2$ 個放隔板
+步驟 $\mathrm C^{5}_{2} = 10$
+講義 2019-25
+
+%topic 極端情況：保證、最多、最少
+重點 題目出現 guarantee，就先想最倒楣的情況，再$+ 1$。
+重點 求最多或最少：先推到極端，再檢查做不做得到。
+原因 如果每種顏色最多拿到 $1$ 隻，總數最多等於顏色數；再多拿 $1$ 隻，一定有顏色重複（鴿籠原理）。
+例題 抽屜有紅、藍、綠襪子，至少拿幾隻，保證有一雙同色？
+英文 A drawer has red, blue, and green socks. How many must you take to guarantee a matching pair?
+步驟 最倒楣：三色各一隻
+步驟 再拿 $1$ 隻，$3 + 1 = 4$
+講義 2020-8 2019-19
+練習 2023-6 2024-7 2025-15 2023-14
+延伸 2026-22
+
+%topic 邏輯推理：從最確定的線索開始
+重點 先找位置已經固定的人或數字，再處理「緊接在後」這種綁在一起的。
+重點 剩兩三種可能時，每種都試，矛盾就刪掉。
+例題 四人賽跑，Dan 最後，Bob 緊接在 Cal 之後，Ann 不是第一。誰贏？
+英文 Ann, Bob, Cal, and Dan ran a race. Dan was last. Bob finished right after Cal. Ann was not first. Who won?
+步驟 Dan 第 $4$，剩前三名
+步驟 Cal、Bob 連在一起：第 $1$、$2$ 名或第 $2$、$3$ 名
+步驟 第 $2$、$3$ 名的話 Ann 會是第一，不合
+步驟 所以 Cal 第一
+講義 2026-10 2020-20 2022-20
+練習 2020-6 2023-8 2020-16 2026-12 2018-19
+延伸 2015-23 2025-21
+
+%words
+equal probability | 機會相等 | 
+probability | 機率 | 
+at least | 至少 | 包含那個數
+at most | 至多 | 
+fewest / least | 最少 | 
+least | 最小、最少 | 
+greatest possible | 可能的最大值 | 
+exactly | 剛好 | 
+adjacent | 相鄰 | = next to
+distinct | 不同的 | 
+identical | 相同的 | 
+arrange | 排列 | 
+rearrange | 重新排列 | 
+at random | 隨機 | 
+independently | 互相獨立 | 
+equally likely | 機會一樣 | 
+distribute | 分配 | 
+overlap | 重疊 | 
+in a row | 排成一列 | 
+spinner | 轉盤 | 
+dice | 骰子（複數） | 單數是 die
+directly behind | 緊接在後面 | 
+order matters | 順序有差 | 
+win-loss record | 勝負紀錄 | 

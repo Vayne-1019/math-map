@@ -62,8 +62,9 @@
 | `school/hub/contests.js` | 考試日曆，以及 AMC 8／10／12 頁的考試日期、計分、報名（`amc` 欄位）；每年公布新日期時只改這裡。`layer` 圖層（amc／intl／tw）、`diff` 難度、`how` 台灣怎麼報名、`est` 往年時間、`uni` 申請大學看哪些競賽（要附官方出處） |
 | `theme.js` | 全站共用的深淺色切換按鈕，每頁 `<head>` 都要載入。新頁面的顏色用變數寫，深色、淺色都要看過；發布到 Claude 頁面時也要附上 |
 | `school/nav.js`、`school/site.css` | `school/` 兩頁共用的選單與樣式。選單和 `math-map.html` 相同，改一邊要同步改另一邊 |
-| `school/materials/` | AMC 8 講義，改寫自歷屆題目；使用者確認前只留本機，不要 commit |
+| `school/materials/` | AMC 8 講義原檔，只留本機，不要 commit；內容已經放上 `#amc8` |
 | `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |
+| `amc8/src/` | AMC 8 四領域（`#amc8`、`#amc8-A`／`N`／`C`／`G`）：`<領域>.txt` 是觀念、重點、例題、題號清單與單字表，`problems.txt` 是 201 題的中英敘述、附圖、詳解，格式見 `tools/build_amc8.py` 開頭；`amc8/course.js` 是建置產物。英文要自己改寫，不貼官方原文 |
 | `aime/src/` | AIME 專題來源：`<單元>.html` 觀念與證明、`problems.py` 題目與提示、`handout.txt` 第 1～18 題分步詳解（附圖在 `bankfigs/handout.py`）、`figs.py` 附圖；上課內容在 `lesson1.txt`、`lesson2.txt`（`#aime-lesson1`），第 19 題起的題目在 `bank/*.txt`、附圖在 `bankfigs/*.py`，加題只要在 `bank/` 加一段、把題號放進 `lesson<N>.txt`；網站上是 `math-map.html` 的 `#aime`，版面和 AMC 10／12 相同。`aime/course.js` 是建置產物，`aime/index.html` 只把舊網址轉過去 |
 | `data/books/<cz\|gz>/L<NN>.txt` | 書本入口：初中／高中教程逐講重寫 |
 | `data/books/jd/L<NN>.txt` | 教大講義專欄（`#book-jd`）：講義與平時考的題目，詳解重寫。老師的 PDF 在 `教大講義/`，只留本機 |
@@ -85,6 +86,7 @@ Python 一律加 `-I`。改了來源檔就重建對應產物，並和來源一�
 | `data/books/`、`data/units/` | `python -I tools/build_books.py`，再 `python -I tools/check_books.py` |
 | 附圖 | `python -I tools/check_figs.py <舊版 commit> [檔案 ...]` 比對前後差異 |
 | `data/amc_zh/` | `python -I tools/build_amc_course.py` |
+| `amc8/src/` | `python -I tools/build_amc8.py`，再 `python -I tools/stamp.py` |
 | `aime/src/` | `python -I tools/build_aime.py`，再 `python -I tools/stamp.py` |
 | `data/bank_zh/` | `python -I tools/build_bank_zh.py` |
 | `data/curriculum.txt` | `python -I tools/build_curriculum.py` |

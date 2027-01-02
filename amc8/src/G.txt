@@ -1,0 +1,158 @@
+%domain G 幾何
+目標 先把已知的長度全部標在圖上，再找直角、相似、同高的三角形。
+
+%topic 畢氏定理與常見組合
+重點 $3$-$4$-$5$、$5$-$12$-$13$、$8$-$15$-$17$，以及它們的倍數，要背起來。
+重點 $45^\circ$ 三角形 $1 : 1 : \sqrt{2}$；$30^\circ$-$60^\circ$ 三角形 $1 : \sqrt{3} : 2$。
+重點 先平方、相加減，<b>最後</b>才開根號。
+原因 <svg class="fig" viewBox="0 0 170 150" width="170" height="150" role="img" aria-label="證明附圖"><rect x="30" y="10" width="126" height="126" fill="none" stroke="var(--fg)" stroke-width="1.4"/><polygon points="76,10 156,56 110,136 30,90" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><text class="s" x="52" y="24" text-anchor="middle">a</text><text class="s" x="118" y="24" text-anchor="middle">b</text><text class="s" x="20" y="54" text-anchor="middle">b</text><text class="s" x="20" y="117" text-anchor="middle">a</text><text x="93" y="79" text-anchor="middle">c²</text></svg>邊長 $a+b$ 的正方形，裡面放四個直角三角形，中間剩邊長 $c$ 的正方形：$(a+b)^2=4\cdot\dfrac12ab+c^2$。左邊展開，$2ab$ 消掉，得 $a^2+b^2=c^2$。<br>正三角形邊長 $2$，切一半是 $1,\ 2$ 和高 $\sqrt{4-1}=\sqrt3$。
+例題 直角三角形兩股 $15$ 和 $20$，求斜邊。
+英文 The legs of a right triangle are $15$ and $20$. Find the hypotenuse.
+步驟 $15 = 5 \times 3$，$20 = 5 \times 4$
+步驟 是 $3$-$4$-$5$ 的 $5$ 倍，斜邊 $25$
+講義 2025-12 2017-18
+練習 2026-3 2026-13 2020-18
+延伸 2018-24
+
+%topic 角度與多邊形
+重點 $n$ 邊形內角和 $= (n - 2) \times 180^\circ$。
+重點 外角和永遠是 $360^\circ$，正多邊形用外角算最快。
+原因 從一個頂點連對角線，$n$ 邊形切成 $n-2$ 個三角形，每個 $180^\circ$。每個角的內角 $+$ 外角 $=180^\circ$，所以外角和 $=180n-180(n-2)=360^\circ$。
+例題 正多邊形每個內角 $150^\circ$，有幾邊？
+英文 Each interior angle of a regular polygon is $150^\circ$. How many sides does it have?
+步驟 外角 $= 180 - 150 = 30^\circ$
+步驟 $360 \div 30 = 12$ 邊
+講義 2015-21 2025-24
+練習 2016-23
+延伸 2026-25
+
+%topic 陰影面積：全部減空白
+重點 第一招：全部 − 空白。第二招：切開搬過去。
+重點 重疊的部分：兩塊相加 − 全部。
+原因 兩塊 $A$、$B$ 蓋滿全部時，重疊處被算了兩次：全部 $=A+B-$ 重疊，移項就是重疊 $=A+B-$ 全部。
+例題 $8 \times 8$ 的正方形挖掉半徑 $3$ 的圓，剩下多少面積？
+英文 A circle of radius $3$ is cut out of an $8 \times 8$ square. Find the remaining area.
+步驟 $64 - 9\pi$
+講義 2024-3 2024-24
+練習 2025-1 2022-1 2026-6 2015-25
+延伸 2017-25
+
+%topic 圓與扇形
+重點 周長 $2\pi r$，面積 $\pi r^{2}$。
+重點 扇形就是圓的一部分：$\frac{\theta }{360}$ 倍。
+原因 整圈是 $360^\circ$，圓心角 $\theta$ 占 $\dfrac\theta{360}$，弧長和面積都照這個比例。
+例題 半徑 $6$、圓心角 $90^\circ$ 的扇形面積是多少？
+英文 Find the area of a $90^\circ$ sector with radius $6$.
+步驟 $\frac{1}{4} \times \pi \times 36 = 9\pi$
+講義 2026-11 2024-22
+練習 2024-6 2023-12 2024-18
+延伸 2026-23
+
+%topic 同高的三角形：面積比 = 底邊比
+重點 同一個頂點、底在同一條線上，高就一樣。
+重點 中線把面積切成一半。
+原因 <svg class="fig" viewBox="0 0 190 130" width="190" height="130" role="img" aria-label="證明附圖"><line x1="70" y1="18" x2="15" y2="105" stroke="var(--fg)" stroke-width="1.4"/><line x1="70" y1="18" x2="175" y2="105" stroke="var(--fg)" stroke-width="1.4"/><line x1="15" y1="105" x2="175" y2="105" stroke="var(--fg)" stroke-width="1.4"/><line x1="70" y1="18" x2="60" y2="105" stroke="var(--fg)" stroke-width="1.4"/><line x1="70" y1="18" x2="70" y2="105" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="4 4"/><text x="70" y="13" text-anchor="middle">A</text><text x="10" y="121" text-anchor="middle">B</text><text x="180" y="121" text-anchor="middle">C</text><text x="56" y="121" text-anchor="middle">D</text><text class="s" x="82" y="75" text-anchor="middle">h</text></svg>$\triangle ABD=\dfrac12\cdot BD\cdot h$，$\triangle ADC=\dfrac12\cdot DC\cdot h$，同一個 $h$，相除就是 $BD:DC$。
+例題 $D$ 在 $BC$ 上，$BD : DC = 1 : 3$，$ABC$ 面積 $40$，求 $ABD$ 的面積。
+英文 In triangle $ABC$, D is on $BC$ with $BD : DC = 1 : 3$. The area of $ABC$ is $40$. Find the area of $ABD$.
+步驟 $ABD$ 占全部的 $\frac{1}{4}$
+步驟 $40 \times \frac{1}{4} = 10$
+講義 2017-16 2019-24
+
+%topic 相似：長度 $k$、面積 $k^{2}$、體積 $k^{3}$
+重點 有平行線就有相似三角形。
+重點 邊長比要用<b>整條邊</b>：$AD : AB$，不是 $AD : DB$。
+原因 <svg class="fig" viewBox="0 0 190 140" width="190" height="140" role="img" aria-label="證明附圖"><line x1="95" y1="16" x2="20" y2="118" stroke="var(--fg)" stroke-width="1.4"/><line x1="95" y1="16" x2="170" y2="118" stroke="var(--fg)" stroke-width="1.4"/><line x1="20" y1="118" x2="170" y2="118" stroke="var(--fg)" stroke-width="1.4"/><line x1="57" y1="67" x2="132" y2="67" stroke="var(--fg)" stroke-width="1.4"/><text x="95" y="12" text-anchor="middle">A</text><text x="48" y="68" text-anchor="middle">D</text><text x="144" y="68" text-anchor="middle">E</text><text x="13" y="134" text-anchor="middle">B</text><text x="177" y="134" text-anchor="middle">C</text></svg>$DE\parallel BC$，同位角相等，$\triangle ADE$ 和 $\triangle ABC$ 三個角都一樣，所以相似。邊長都乘 $k$，面積 $=\dfrac12(k\cdot\text{底})(k\cdot\text{高})$，多了 $k^2$；體積再多一個 $k$，就是 $k^3$。
+例題 兩個相似三角形邊長比 $2 : 3$，小的面積 $12$，求大的面積。
+英文 Two similar triangles have sides in the ratio $2 : 3$. The smaller has area $12$. Find the area of the larger.
+步驟 面積比 $4 : 9$
+步驟 $12 \div 4 \times 9 = 27$
+講義 2023-19 2016-25 2017-22
+練習 2025-18 2018-20 2020-24
+延伸 2018-22 2023-24
+
+%topic 座標與格子點面積
+重點 Pick 公式：內部點$+ \frac{\text{邊上點}}{2} - 1$。
+重點 忘記公式就用外框長方形減掉四個角。
+原因 三角形的底選<b>水平或垂直</b>的邊，高就是座標相減。直線題把 $x$ 代進去看 $y$ 落在哪裡。
+例題 格子點多邊形內部有 $5$ 點，邊上有 $8$ 點，求面積。
+英文 A lattice polygon has $5$ interior points and $8$ boundary points. Find its area.
+步驟 $5 + 4 - 1 = 8$
+講義 2024-11 2022-18
+練習 2025-5 2023-7
+延伸 2015-19
+
+%topic 塗色的正方體
+重點 $n \times n \times n$ 切成小方塊：
+重點 $3$ 面有色 $8$ 個、$2$ 面 $12(n - 2)$、$1$ 面 $6(n - 2)^{2}$、$0$ 面 $(n - 2)^{3}$。
+原因 角（$8$ 個）碰到三個面；每條稜去掉兩端剩 $n-2$ 個，共 $12$ 條；每個面去掉外圈剩 $(n-2)^2$ 個，共 $6$ 面；剩下的在裡面。
+例題 $3 \times 3 \times 3$ 的正方體表面塗色後切開，剛好一面有色的有幾塊？
+英文 A painted $3 \times 3 \times 3$ cube is cut into unit cubes. How many have exactly one painted face?
+步驟 $6 \times (3 - 2)^{2} = 6$
+講義 2020-9 2026-15
+練習 2024-20
+
+%topic 展開圖與攤平
+重點 把兩個面攤成一個長方形，最短路就是對角線。
+重點 攤法有三種，要比較。
+原因 攤平不會改變表面上的長度，平面上兩點直線最短。摺的時候，會黏在一起的兩條邊一定等長。
+例題 螞蟻沿著單位正方體的表面，從一角爬到對角，最短多長？
+英文 An ant goes from one corner of a unit cube to the opposite corner along the surface. Find the shortest distance.
+步驟 兩個面攤成 $1 \times 2$ 的長方形
+步驟 $\sqrt{1 + 4} = \sqrt{5}$
+講義 2025-8 2023-17
+練習 2022-24
+
+%topic 反射、旋轉與摺紙
+重點 對 $x$ 軸反射：$y$ 變號。對 $y$ 軸反射：$x$ 變號。
+重點 旋轉與反射不會改變長度和面積。
+重點 摺紙題從最後一步往回打開，每開一次就多一份對稱的圖。
+原因 對 $x$ 軸反射，左右不動、上下顛倒，所以只有 $y$ 變號。連續反射兩次（兩條軸相交），等於一次旋轉。
+例題 點 $(3, 1)$ 先對 $x$ 軸反射，再對 $y$ 軸反射，會到哪裡？
+英文 The point $(3, 1)$ is reflected over the $x$-axis and then over the $y$-axis. Where does it end up?
+步驟 對 $x$ 軸：$(3, -1)$
+步驟 對 $y$ 軸：$(-3, -1)$
+講義 2023-2 2025-10
+練習 2022-4
+
+%topic 三角形不等式
+重點 第三邊要大於兩邊的差、小於兩邊的和，等於也不行。
+原因 兩點之間直線最短，所以任一邊小於另外兩邊的和。把 $a\lt b+c$ 移項，就是 $a-b\lt c$。
+例題 三角形兩邊是 $4$ 和 $7$，第三邊有幾個可能的整數值？
+英文 Two sides are $4$ and $7$. How many integer lengths are possible for the third side?
+步驟 $3 &lt; x &lt; 11$
+步驟 $4$ 到 $10$，共 $7$ 個
+講義 2015-8
+
+%words
+equiangular | 等角的 | 邊不一定一樣長
+regular | 正（多邊形、多面體） | 不是「普通」
+hexagon | 六邊形 | 
+octahedron | 八面體 | 
+trapezoid | 梯形 | 
+isosceles | 等腰 | 
+equilateral | 正三角形的 | 三邊等長
+right triangle | 直角三角形 | right 是「直角」
+leg | 股 | 直角旁邊的兩邊
+perimeter | 周長 | 
+area | 面積 | 
+volume | 體積 | 
+vertex (vertices) | 頂點 | 
+midpoint | 中點 | 
+parallel | 平行 | 
+congruent | 全等 | 
+inscribed | 內接、內切 | 在裡面剛好碰到
+semicircle | 半圓 | 
+quarter circle | 四分之一圓 | 
+concentric | 同心 | 圓心相同
+central angle | 圓心角 | 
+radius (radii) | 半徑 | 
+diameter | 直徑 | 
+shaded / unshaded | 塗色的／空白的 | 
+cross section | 截面 | 
+prism | 柱體 | triangular prism 三角柱
+reflected over | 對…反射 | 
+rotated | 旋轉 | 
+clockwise | 順時針 | 
+intersect | 相交 | 
+unfolded | 打開、攤開 | 
+diagonal | 對角線、斜的一排 | 
