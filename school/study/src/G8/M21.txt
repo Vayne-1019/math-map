@@ -21,6 +21,52 @@ association | 關聯
 = 「走路的學生中」表示分母是走路的合計 $30$。
 = $\dfrac{18}{30}=60\%$
 ~ R(18,30) == R(3,5) and 18+12 == 30
+? 調查 $200$ 人。早起的有 $120$ 人，其中 $90$ 人有運動習慣；不早起的人中有 $20$ 人有運動習慣。做出雙向次數表。
+= 先填題目直接給的數：總數 $200$、早起合計 $120$、早起又運動 $90$、不早起但運動 $20$
+= 再用合計去減：不早起 $200-120=80$，早起不運動 $120-90=30$，不早起也不運動 $80-20=60$
+= $\begin{array}{c|cc|c}&\text{運動}&\text{不運動}&\text{合計}\\\hline\text{早起}&90&30&120\\\text{不早起}&20&60&80\\\hline\text{合計}&110&90&200\end{array}$
+= 檢查：最下列 $110+90=200$，和總數一樣
+~ 200-120 == 80 and 120-90 == 30 and 80-20 == 60 and 90+20+30+60 == 200
+? 把上一題的表改成相對次數表，再求「早起的人中，有運動習慣的比例」。
+= 每一格都除以**全部** $200$ 人：
+= $\begin{array}{c|cc|c}&\text{運動}&\text{不運動}&\text{合計}\\\hline\text{早起}&0.45&0.15&0.60\\\text{不早起}&0.10&0.30&0.40\\\hline\text{合計}&0.55&0.45&1.00\end{array}$
+= 「早起的人中」是條件，分母只看早起那一列：$\dfrac{90}{120}=75\%$
+= 用相對次數算也一樣：$\dfrac{0.45}{0.60}=75\%$
+~ R(90,200) == R(45,100) and R(90,120) == R(45,60) == R(3,4)
+& The table shows how $90$ students travel and whether they arrive early.
+%table Travel | Early | Not early | Total
+%table Bus | 21 | a | 54
+%table Bicycle | b | 12 | c
+%table Total | d | 45 | 90
+(a) Determine $a$, $b$, $c$ and $d$.
+(b) State which of the four values are marginal frequencies.
+! (a) $a=54-21=33$, $c=90-54=36$, $b=36-12=24$, $d=21+24=45$
+! (b) $c$ and $d$. They are in the Total column or the Total row.
+~ 54-21 == 33 and 90-54 == 36 and 36-12 == 24 and 21+24 == 45 and 33+12 == 45
+& In a club of $50$ students, $18$ sing and $12$ of the singers also dance. Name the type of relative frequency: joint, marginal or conditional.
+(a) $\dfrac{18}{50}$ of the club sings.
+(b) $\dfrac{12}{50}$ of the club sings and dances.
+(c) $\dfrac{12}{18}$ of the singers dance.
+! (a) Marginal: one category out of everyone.
+! (b) Joint: two categories together, out of everyone.
+! (c) Conditional: the denominator is only the singers.
+~ R(12,18) == R(2,3)
+& A survey asked $150$ people about tea and coffee. $85$ people drink coffee. $40$ of the coffee drinkers also drink tea. $25$ people drink neither.
+(a) Make a two-way frequency table.
+(b) Determine the percent of tea drinkers who also drink coffee.
+! (a) Coffee: $40$ tea, $45$ no tea, $85$ total. No coffee: $40$ tea, $25$ no tea, $65$ total. Totals: $80$, $70$, $150$.
+! (b) $\dfrac{40}{80}=50\%$
+~ 85-40 == 45 and 150-85 == 65 and 65-25 == 40 and R(40,80) == R(1,2)
+& The table shows relative frequencies for $300$ shoppers.
+%table Payment | Member | Not a member | Total
+%table Card | 0.35 | 0.25 | 0.60
+%table Cash | 0.10 | 0.30 | 0.40
+%table Total | 0.45 | 0.55 | 1.00
+(a) Determine the number of members who paid by card.
+(b) Of the shoppers who paid cash, determine the percent who are members.
+! (a) $0.35\times300=105$
+! (b) $\dfrac{0.10}{0.40}=25\%$
+~ R(35,100)*300 == 105 and R(10,40) == R(1,4)
 @les 21.2 | Recognize Possible Associations Between Categorical Variables | 類別變數的關聯
 - 比較各群的**條件相對次數**。各群比例差不多：看不出關聯。差很多：可能有關聯。
 - 要比比例，不能直接比次數，因為各群人數可能不同。
@@ -35,6 +81,39 @@ association | 關聯
 = 大人：$\dfrac{20}{80}=25\%$。小孩：$\dfrac{30}{120}=25\%$。
 = 比例相同，看不出關聯。小孩的左撇子人數比較多，只是因為小孩比較多。
 ~ R(20,80) == R(30,120)
+? $60$ 個八年級生中 $42$ 人帶便當，$90$ 個九年級生中 $36$ 人帶便當。年級和帶便當有關聯嗎？寫出完整的說明。
+= 分群的是年級，所以每個年級除以**自己**的人數
+= 八年級：$\dfrac{42}{60}=70\%$；九年級：$\dfrac{36}{90}=40\%$
+= 完整寫法：「八年級有 $70\%$ 帶便當，九年級只有 $40\%$，差很多，所以年級和帶便當**可能有關聯**。」
+= 三樣都要有：兩個比例、比較、結論
+~ R(42,60) == R(7,10) and R(36,90) == R(2,5)
+& The table shows whether $120$ students study with music and whether they finished their homework.
+%table Study habit | Finished | Not finished | Total
+%table Music | 32 | 48 | 80
+%table No music | 30 | 10 | 40
+(a) Determine the percent who finished in each group.
+(b) Determine whether there is a possible association. Explain.
+! (a) Music: $\dfrac{32}{80}=40\%$. No music: $\dfrac{30}{40}=75\%$.
+! (b) Yes. $75\%$ is much greater than $40\%$. (The counts $32$ and $30$ look almost equal, but the groups have different sizes.)
+~ R(32,80) == R(2,5) and R(30,40) == R(3,4)
+& There is no association between grade and owning a pet. In Grade 7, $18$ of $45$ students own a pet. Grade 8 has $70$ students. Determine how many Grade 8 students own a pet.
+! $\dfrac{18}{45}=40\%$. With no association, Grade 8 has the same percent: $0.4\times70=28$.
+~ R(18,45)*70 == 28
+& A newspaper writes: "Towns with more ice cream shops have more swimming accidents, so ice cream causes accidents."
+(a) Explain what is wrong with this conclusion.
+(b) Suggest another reason for the association.
+! (a) An association does not show that one thing causes the other.
+! (b) For example, hot weather or more visitors: both lead to more ice cream shops and more swimming.
+~ True
+@sum
+- 聯合次數、邊際次數各在表的哪裡？ => 聯合次數在中間的格子，邊際次數在合計那一列和那一欄。
+- 看到「Of the students who …」，分母是什麼？ => 只有那一群的合計，不是全部人數。這是條件相對次數。
+- 判斷有沒有關聯的步驟？ => 選一個變數分群、每群算自己的比例、比較比例、寫結論。
+- 沒有關聯時，各群的比例會怎樣？ => 差不多一樣。
+@ask
+- 為什麼不能直接比次數？ => 各群的人數可能不同。$30$ 人中的 $20$ 人，比 $100$ 人中的 $25$ 人比例高得多。
+- 「喜歡數學的人中女生的比例」和「女生中喜歡數學的比例」一樣嗎？ => 不一樣。分子相同，但分母一個是喜歡數學的人，一個是女生。
+- 有關聯為什麼不等於有因果？ => 可能有第三個原因同時影響兩件事，也可能因果方向相反。
 @err
 - 「走路的人中七年級占幾成」用全部人數當分母 => 分母是走路的合計
 - 直接比較次數就說有關聯 => 要比較各群的比例
@@ -54,3 +133,63 @@ association | 關聯
 ! 病人中陽性 $9$ 人，健康的 $990$ 人中陽性 $99$ 人。
 ! $\dfrac{9}{9+99}=\dfrac1{12}$
 ~ R(10*9,10)/(R(10*9,10)+R(990,10)) == R(1,12)
+@paper Categorical Data
+#15 The table shows $75$ students at a school fair.
+%table Grade | Played a game | Did not play | Total
+%table Grade 7 | 26 | a | 35
+%table Grade 8 | b | 18 | c
+%table Total | d | 27 | 75
+(a) **Determine** $a$, $b$, $c$ and $d$.
+%line 3
+(b) **Write** the joint frequency for Grade 8 students who played a game.
+%line 1
+! (a) $a=9$, $c=40$, $b=22$, $d=48$
+! (b) $22$
+~ 35-26 == 9 and 75-35 == 40 and 40-18 == 22 and 26+22 == 48 and 9+18 == 27
+#15 Of $80$ members of a gym, $48$ swim. $30$ of the swimmers also run. $14$ members do neither.
+(a) **Draw** a two-way frequency table.
+%space
+(b) **Determine** the percent of runners who also swim. **Show work.**
+%line 3
+! (a) Swim: $30$ run, $18$ do not, $48$ total. Do not swim: $18$ run, $14$ do not, $32$ total. Totals: $48$, $32$, $80$.
+! (b) $\dfrac{30}{48}=62.5\%$
+~ 48-30 == 18 and 80-48 == 32 and 32-14 == 18 and R(30,48) == R(625,1000)
+#15 In a class of $25$ students, $15$ wear glasses. $6$ of the students with glasses are left-handed.
+(a) **Determine** $\dfrac{6}{25}$ and $\dfrac{6}{15}$ as percents.
+%line 2
+(b) **Explain** what each percent means. Use the words joint and conditional.
+%line 4
+! (a) $24\%$ and $40\%$
+! (b) $24\%$ is joint: of all students, $24\%$ wear glasses and are left-handed. $40\%$ is conditional: of the students with glasses, $40\%$ are left-handed.
+~ R(6,25) == R(24,100) and R(6,15) == R(40,100)
+#15 The table shows results from two training plans.
+%table Plan | Improved | Did not improve | Total
+%table Plan A | 36 | 24 | 60
+%table Plan B | 27 | 9 | 36
+Lena says, "More people improved with Plan A, so Plan A is better." **Explain** her mistake and **justify** a correct conclusion.
+%line 6
+! She compared counts, but Plan A has more people.
+! Plan A: $\dfrac{36}{60}=60\%$. Plan B: $\dfrac{27}{36}=75\%$. A greater percent improved with Plan B.
+~ R(36,60) == R(3,5) and R(27,36) == R(3,4)
+#20 A cinema asked $240$ visitors. $100$ were under $18$, and $65$ of them bought popcorn. Of the other $140$ visitors, $49$ bought popcorn.
+(a) **Determine** the conditional relative frequency of buying popcorn in each group.
+%line 3
+(b) **Determine** whether there is a possible association between age and buying popcorn. **Justify.**
+%line 3
+(c) $60$ visitors under $18$ will come tomorrow. **Predict** how many will buy popcorn.
+%line 2
+! (a) Under $18$: $\dfrac{65}{100}=65\%$. Others: $\dfrac{49}{140}=35\%$.
+! (b) Yes. $65\%$ and $35\%$ are very different.
+! (c) $0.65\times60=39$
+~ R(49,140) == R(35,100) and R(65,100)*60 == 39
+#20 A school wants to know whether after-school tutoring is associated with passing a test. Of $50$ tutored students, $40$ passed. Of $150$ other students, $90$ passed.
+(a) **Compare** the two groups using percents.
+%line 3
+(b) **Determine** how many of the other students would have passed if there were no association.
+%line 3
+(c) The principal says, "Tutoring makes students pass." **Explain** whether the data prove this.
+%line 4
+! (a) Tutored: $\dfrac{40}{50}=80\%$. Others: $\dfrac{90}{150}=60\%$. Tutored students passed more often.
+! (b) The same rate, $80\%$: $0.8\times150=120$.
+! (c) No. The data show an association, not a cause. For example, students who choose tutoring may also study more at home.
+~ R(40,50) == R(4,5) and R(90,150) == R(3,5) and R(4,5)*150 == 120

@@ -21,6 +21,31 @@ approximate answer | 近似值
 = $45-5t^2=0$，所以 $t^2=9$
 = $t=\pm3$，時間取正的：$3$ 秒。
 ~ [r for r in solve(45-5*t**2,t) if r > 0] == [3]
+? 解 $2(x+1)^2-9=15$，答案用最簡根式。
+= 先把平方單獨留下：$2(x+1)^2=24$，$(x+1)^2=12$
+= 開平方，記得正負：$x+1=\pm\sqrt{12}$
+= 化簡根號：$\sqrt{12}=\sqrt{4\times3}=2\sqrt3$
+= $x=-1\pm2\sqrt3$
+~ solveset(2*(x+1)**2-9-15,x,S.Reals) == FiniteSet(-1+2*sqrt(3),-1-2*sqrt(3))
+& Solve. Simplify any radicals.
+(a) $x^2=81$
+(b) $x^2=45$
+(c) $5x^2-20=0$
+! (a) $x=\pm9$
+! (b) $x=\pm\sqrt{9\times5}=\pm3\sqrt5$
+! (c) $x^2=4$, $x=\pm2$
+~ solveset(x**2-45,x,S.Reals) == FiniteSet(3*sqrt(5),-3*sqrt(5)) and solveset(5*x**2-20,x,S.Reals) == FiniteSet(2,-2)
+& Solve.
+(a) $(x-4)^2=36$
+(b) $(x+2)^2=7$
+(c) $(x-1)^2+5=0$
+! (a) $x-4=\pm6$, $x=10$ or $x=-2$
+! (b) $x=-2\pm\sqrt7$
+! (c) $(x-1)^2=-5$. No real solution, because a square is never negative.
+~ solveset((x-4)**2-36,x,S.Reals) == FiniteSet(10,-2) and solveset((x+2)**2-7,x,S.Reals) == FiniteSet(-2+sqrt(7),-2-sqrt(7)) and solveset((x-1)**2+5,x,S.Reals) == S.EmptySet
+& A square garden has an area of $50$ m$^2$. Determine its side length as a radical and to the nearest tenth.
+! $s^2=50$, $s=5\sqrt2\approx7.1$ m. The negative root has no meaning for a length.
+~ sqrt(50) == 5*sqrt(2) and round(float(sqrt(50)),1) == 7.1
 @les 18.2 | Solve Quadratic Equations by Completing the Square | 配方法
 - 目標是把左邊變成 $(x+\text{數})^2$，就能開平方。
 - 先看小例子：$x^2+6x$ 加上 $9$ 變成 $(x+3)^2$。$9$ 是 $6$ 的一半再平方。
@@ -39,6 +64,34 @@ approximate answer | 近似值
 = $w+4=\pm8$，$w=4$ 或 $w=-12$
 = 寬是 $4$ 公尺。
 ~ [r for r in solve(w*(w+8)-48,w) if r > 0] == [4]
+? 解 $2x^2-12x+10=0$。
+= 首項係數不是 $1$，先除以 $2$：$x^2-6x+5=0$
+= 常數移到右邊：$x^2-6x=-5$
+= $-6$ 的一半是 $-3$，平方是 $9$，**兩邊都加** $9$：$x^2-6x+9=4$
+= $(x-3)^2=4$，$x-3=\pm2$
+= $x=5$ 或 $x=1$
+~ solveset(2*x**2-12*x+10,x,S.Reals) == FiniteSet(5,1)
+& Write the number that completes the square. Then write the square.
+(a) $x^2+10x+\square$
+(b) $x^2-8x+\square$
+(c) $x^2+3x+\square$
+! (a) $25$: $(x+5)^2$
+! (b) $16$: $(x-4)^2$
+! (c) $\dfrac94$: $\left(x+\dfrac32\right)^2$
+~ expand((x+5)**2) == x**2+10*x+25 and expand((x-4)**2) == x**2-8*x+16 and expand((x+R(3,2))**2) == x**2+3*x+R(9,4)
+& Solve by completing the square.
+(a) $x^2+4x=21$
+(b) $x^2-10x+7=0$
+! (a) $(x+2)^2=25$, $x=3$ or $x=-7$
+! (b) $x^2-10x+25=18$, $(x-5)^2=18$, $x=5\pm3\sqrt2$
+~ solveset(x**2+4*x-21,x,S.Reals) == FiniteSet(3,-7) and solveset(x**2-10*x+7,x,S.Reals) == FiniteSet(5+3*sqrt(2),5-3*sqrt(2))
+& Solve $3x^2+12x-6=0$ by completing the square. Show each step.
+! Divide by $3$: $x^2+4x-2=0$. Move the constant: $x^2+4x=2$. Add $4$: $(x+2)^2=6$.
+! $x=-2\pm\sqrt6$
+~ solveset(3*x**2+12*x-6,x,S.Reals) == FiniteSet(-2+sqrt(6),-2-sqrt(6))
+& A student solves $x^2+6x=7$ and writes $(x+3)^2=7$. Describe the error and solve correctly.
+! The student added $9$ only on the left. Correct: $(x+3)^2=16$, $x=1$ or $x=-7$.
+~ solveset(x**2+6*x-7,x,S.Reals) == FiniteSet(1,-7)
 @les 18.3 | Use the Quadratic Formula to Solve Equations | 公式解
 - 把配方法套用到 $ax^2+bx+c=0$ 做一次，就得到公式：
 - $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$
@@ -55,6 +108,32 @@ approximate answer | 近似值
 = 所以到不了 $90$ 公尺。
 ~ discriminant(t**2-8*t+18,t) == -8
 ~ solveset(-5*t**2+40*t-90,t,S.Reals) == S.EmptySet
+? 解 $x^2=6x-4$，答案用最簡根式。
+= 先整理成標準式：$x^2-6x+4=0$，$a=1$，$b=-6$，$c=4$
+= $D=(-6)^2-4(1)(4)=36-16=20$
+= $x=\dfrac{6\pm\sqrt{20}}{2}=\dfrac{6\pm2\sqrt5}{2}$
+= 兩項**都**除以 $2$：$x=3\pm\sqrt5$
+~ solveset(x**2-6*x+4,x,S.Reals) == FiniteSet(3+sqrt(5),3-sqrt(5))
+& Use the quadratic formula.
+(a) $x^2+5x+2=0$
+(b) $3x^2-2x-2=0$
+! (a) $D=25-8=17$, $x=\dfrac{-5\pm\sqrt{17}}{2}$
+! (b) $D=4+24=28$, $x=\dfrac{2\pm2\sqrt7}{6}=\dfrac{1\pm\sqrt7}{3}$
+~ solveset(x**2+5*x+2,x,S.Reals) == FiniteSet((-5+sqrt(17))/2,(-5-sqrt(17))/2) and all([simplify(3*r**2-2*r-2) == 0 for r in ((1+sqrt(7))/3,(1-sqrt(7))/3)])
+& Use the discriminant to determine the number of real solutions.
+(a) $x^2-6x+9=0$
+(b) $2x^2+x+3=0$
+(c) $x^2+4x-1=0$
+! (a) $36-36=0$: one
+! (b) $1-24=-23$: none
+! (c) $16+4=20$: two
+~ discriminant(x**2-6*x+9,x) == 0 and discriminant(2*x**2+x+3,x) == -23 and discriminant(x**2+4*x-1,x) == 20
+& A rocket has height $h=-5t^2+30t+2$ meters after $t$ seconds. Determine when it hits the ground. Round to the nearest tenth.
+! $5t^2-30t-2=0$, $D=900+40=940$, $t=\dfrac{30\pm\sqrt{940}}{10}$. The positive value is about $6.1$ seconds.
+~ discriminant(5*t**2-30*t-2,t) == 940 and round(float((30+sqrt(940))/10),1) == 6.1
+& Determine the values of $k$ for which $x^2+6x+k=0$ has two real solutions.
+! $36-4k>0$, so $k<9$.
+~ solve(36-4*k,k) == [9] and 36-4*8 > 0
 @les 18.4 | Choose a Method for Solving Quadratic Equations | 解法選擇
 - 沒有一次項，或已經是 $(x-p)^2=d$ 的樣子：**開平方**。
 - 看得出兩個整數因數：**因式分解**，最快。
@@ -68,6 +147,26 @@ approximate answer | 近似值
 ~ solveset(5*x**2-80,x,S.Reals) == FiniteSet(4,-4)
 ~ solveset(x**2+2*x-35,x,S.Reals) == FiniteSet(-7,5)
 ~ solveset(x**2+x-1,x,S.Reals) == FiniteSet((-1+sqrt(5))/2,(-1-sqrt(5))/2)
+& State the quickest method for each equation and solve it.
+(a) $x^2-9x+14=0$
+(b) $(x+3)^2=10$
+(c) $2x^2+7x+1=0$
+! (a) Factoring: $(x-2)(x-7)=0$, $x=2$ or $x=7$
+! (b) Square roots: $x=-3\pm\sqrt{10}$
+! (c) Quadratic formula: $D=49-8=41$, $x=\dfrac{-7\pm\sqrt{41}}{4}$
+~ solveset(x**2-9*x+14,x,S.Reals) == FiniteSet(2,7) and discriminant(2*x**2+7*x+1,x) == 41
+& Two students solve $x^2+8x+15=0$. One factors and one uses the formula. Show both solutions and state which is shorter.
+! Factoring: $(x+3)(x+5)=0$. Formula: $D=64-60=4$, $x=\dfrac{-8\pm2}{2}$. Both give $x=-3$ or $x=-5$. Factoring is shorter.
+~ solveset(x**2+8*x+15,x,S.Reals) == FiniteSet(-3,-5)
+@sum
+- 什麼樣的方程式可以直接開平方？ => 沒有一次項，或已經寫成 $(x-p)^2=d$。
+- 配方法的步驟？ => 首項係數變成 $1$、常數移到右邊、兩邊加上一次項係數一半的平方、開平方。
+- 寫出公式解。 => $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$
+- 判別式的三種情況？ => 大於 $0$ 兩個實數解，等於 $0$ 一個，小於 $0$ 沒有實數解。
+@ask
+- $x^2=16$ 有兩個解，$\sqrt{16}$ 卻只有一個值，為什麼？ => $\sqrt{16}$ 規定是正的 $4$。方程式問的是哪些數平方是 $16$，$4$ 和 $-4$ 都是。
+- 配方時為什麼加的是一半的平方？ => $(x+p)^2=x^2+2px+p^2$，一次項係數是 $2p$，所以 $p$ 是它的一半，要加 $p^2$。
+- 判別式小於 $0$ 時，圖形長什麼樣子？ => 拋物線完全不碰 $x$ 軸。
 @err
 - $x^2=49$ 只寫 $x=7$ => 兩個解：$x=\pm7$
 - 配方時只在左邊加 $9$ => 等號兩邊都要加
@@ -88,3 +187,64 @@ approximate answer | 近似值
 ! $x=\pm1,\ \pm2$
 ! 令 $t=x^2$，得 $t^2-5t+4=0$，$t=1$ 或 $4$，再各自開平方。
 ~ solveset(x**4-5*x**2+4,x,S.Reals) == FiniteSet(-2,-1,1,2)
+@paper Square Roots and the Quadratic Formula
+#15 **Solve** using square roots. Simplify any radicals.
+(a) $4x^2=100$
+%line 2
+(b) $(x-5)^2=18$
+%line 3
+(c) $x^2+12=3$
+%line 2
+! (a) $x^2=25$, $x=\pm5$
+! (b) $x=5\pm3\sqrt2$
+! (c) $x^2=-9$: no real solution
+~ solveset(4*x**2-100,x,S.Reals) == FiniteSet(5,-5) and solveset((x-5)**2-18,x,S.Reals) == FiniteSet(5+3*sqrt(2),5-3*sqrt(2)) and solveset(x**2+9,x,S.Reals) == S.EmptySet
+#15 **Solve** by completing the square. **Show** each step.
+(a) $x^2+8x-9=0$
+%line 4
+(b) $2x^2-16x+14=0$
+%line 4
+! (a) $x^2+8x+16=25$, $(x+4)^2=25$, $x=1$ or $x=-9$
+! (b) $x^2-8x=-7$, $(x-4)^2=9$, $x=7$ or $x=1$
+~ solveset(x**2+8*x-9,x,S.Reals) == FiniteSet(1,-9) and solveset(2*x**2-16*x+14,x,S.Reals) == FiniteSet(7,1)
+#15 **Use** the quadratic formula to solve $2x^2-5x+1=0$.
+(a) **Determine** the value of the discriminant.
+%line 2
+(b) **Write** the exact solutions.
+%line 2
+(c) **Write** the solutions to the nearest hundredth.
+%line 2
+! (a) $25-8=17$
+! (b) $x=\dfrac{5\pm\sqrt{17}}{4}$
+! (c) $2.28$ and $0.22$
+~ discriminant(2*x**2-5*x+1,x) == 17 and round(float((5+sqrt(17))/4),2) == 2.28 and round(float((5-sqrt(17))/4),2) == 0.22
+#15 For $x^2-4x-2=0$, a student writes $x=\dfrac{-4\pm\sqrt{16-8}}{2}$.
+(a) **Describe** the two errors.
+%line 3
+(b) **Solve** the equation correctly.
+%line 3
+! (a) $-b=-(-4)=4$, not $-4$. And $-4ac=-4(1)(-2)=+8$, not $-8$.
+! (b) $x=\dfrac{4\pm\sqrt{24}}{2}=2\pm\sqrt6$
+~ solveset(x**2-4*x-2,x,S.Reals) == FiniteSet(2+sqrt(6),2-sqrt(6))
+#20 Consider $x^2-10x+c=0$.
+(a) **Determine** the number of real solutions when $c=16$, $c=25$ and $c=30$.
+%line 4
+(b) **Determine** all values of $c$ that give no real solution.
+%line 3
+(c) **Explain** what your answer in (b) means for the graph of $y=x^2-10x+c$.
+%line 2
+! (a) $D=100-4c$: $36$ (two), $0$ (one), $-20$ (none)
+! (b) $100-4c<0$, $c>25$
+! (c) The whole parabola is above the $x$-axis and never meets it.
+~ [100-4*i for i in (16,25,30)] == [36,0,-20]
+#20 A rectangular photo is $4$ cm longer than it is wide. Its area is $70$ cm$^2$.
+(a) **Write** an equation for the width $w$ in standard form.
+%line 2
+(b) **Explain** why this equation cannot be solved easily by factoring.
+%line 3
+(c) **Solve** the equation. Give the width and the length to the nearest tenth.
+%line 4
+! (a) $w(w+4)=70$, $w^2+4w-70=0$
+! (b) No two integers have product $-70$ and sum $4$. ($D=296$ is not a perfect square.)
+! (c) $(w+2)^2=74$, $w=-2+\sqrt{74}\approx6.6$. Width $6.6$ cm, length $10.6$ cm.
+~ discriminant(w**2+4*w-70,w) == 296 and round(float(-2+sqrt(74)),1) == 6.6 and not [i for i in range(-70,71) if i != 0 and 70 % i == 0 and i-70//i == 4]

@@ -23,6 +23,47 @@ extraneous solution | 增根
 = 代入 $(3,0)$：$0=2a+4$，得 $a=-2$。
 = $y=-2|x-1|+4$
 ~ solve(Eq(a*abs(3-1)+4,0),a) == [-2]
+? 畫 $y=-2|x+1|+6$，標出頂點和截距。
+%fig win -6 4 -3 8; fn -2*abs(x+1)+6; pt -1 6 "(-1, 6)"; pt -4 0 "(-4, 0)"; pt 2 0 "(2, 0)"; pt 0 4 "(0, 4)"
+= 頂點：$x+1=0$ 時 $x=-1$，所以頂點 $(-1,6)$
+= $a=-2<0$，開口向下；往右走 $1$ 就下降 $2$
+= $y$ 截距：$x=0$ 時 $-2(1)+6=4$
+= $x$ 截距：$-2|x+1|+6=0$，$|x+1|=3$，$x=2$ 或 $x=-4$
+~ -2*abs(0+1)+6 == 4 and -2*abs(2+1)+6 == 0 and -2*abs(-4+1)+6 == 0
+? 把 $y=|x-2|$ 寫成分段定義函數。
+= 先看數字：$x=5$ 時 $|5-2|=3$，直接拿掉絕對值；$x=0$ 時 $|0-2|=2$，要變號
+= 分界點是 $x-2=0$，也就是 $x=2$
+= $x\ge2$ 時 $x-2\ge0$，$y=x-2$
+= $x<2$ 時 $x-2<0$，$y=-(x-2)=-x+2$
+= $y=\begin{cases}x-2,&x\ge2\\-x+2,&x<2\end{cases}$
+~ all([abs(i-2) == (i-2 if i >= 2 else -i+2) for i in range(-9,10)])
+& State the vertex, the axis of symmetry and the direction of opening.
+(a) $y=|x-5|+1$
+(b) $y=-3|x+2|$
+(c) $y=\dfrac12|x|-4$
+! (a) $(5,1)$, $x=5$, up
+! (b) $(-2,0)$, $x=-2$, down
+! (c) $(0,-4)$, $x=0$, up
+~ abs(5-5)+1 == 1 and -3*abs(-2+2) == 0 and R(1,2)*abs(0)-4 == -4
+& Graph $y=2|x-1|-4$. Label the vertex and all intercepts.
+! %fig win -4 6 -5 6; fn 2*abs(x-1)-4; pt 1 -4 "(1, -4)"; pt -1 0 "(-1, 0)"; pt 3 0 "(3, 0)"; pt 0 -2 "(0, -2)"
+! Vertex $(1,-4)$. $x$-intercepts: $|x-1|=2$ gives $3$ and $-1$. $y$-intercept: $2(1)-4=-2$.
+~ solveset(2*Abs(x-1)-4,x,S.Reals) == FiniteSet(-1,3) and 2*abs(0-1)-4 == -2
+& The graph shows an absolute value function. Write its equation.
+%fig win -2 6 -2 7; fn 2*abs(x-2)-1; pt 2 -1 "(2, -1)"; pt 4 3 "(4, 3)"
+! Vertex $(2,-1)$: $y=a|x-2|-1$. Use $(4,3)$: $2a-1=3$, $a=2$. $y=2|x-2|-1$
+~ solve(a*abs(4-2)-1-3,a) == [2]
+& Describe the transformations from $y=|x|$ to $y=-|x+3|+5$.
+! Reflect across the $x$-axis, then translate $3$ units left and $5$ units up.
+~ -abs(-3+3)+5 == 5
+& A cyclist rides past a bridge at a constant speed. After $t$ hours the distance from the bridge is $d=|60-15t|$ km.
+(a) Determine the distance at the start.
+(b) Determine when the cyclist is at the bridge.
+(c) Determine when the distance is $15$ km. Explain why there are two answers.
+! (a) $60$ km
+! (b) $60-15t=0$, $t=4$ hours
+! (c) $60-15t=15$ gives $t=3$; $60-15t=-15$ gives $t=5$. Once before the bridge and once after it.
+~ abs(60-15*4) == 0 and abs(60-15*3) == 15 and abs(60-15*5) == 15
 @les 8.3 | Solve Absolute Value Equations and Inequalities | 絕對值方程式與不等式
 - 先把絕對值**單獨留在一邊**，再拆。
 - $|u|=c$（$c>0$）拆成 $u=c$ 或 $u=-c$。$c<0$ 時無解，因為距離不會是負的。
@@ -38,6 +79,55 @@ extraneous solution | 增根
 = $1\le x\le7$
 = 意思是：和 $4$ 的距離不超過 $3$ 的所有數。
 ~ all([(abs(i-4) <= 3) == (1 <= i <= 7) for i in range(-5,15)])
+? 解 $|2x-1|>5$。
+= 「大於」是離得遠，在兩邊，用**或**：$2x-1>5$ 或 $2x-1<-5$
+= $2x>6$，$x>3$；或 $2x<-4$，$x<-2$
+= 答案：$x<-2$ 或 $x>3$
+= 檢查：$x=0$ 時 $|-1|=1$，不大於 $5$，果然不是解
+~ all([(abs(2*i-1) > 5) == (i < -2 or i > 3) for i in range(-10,11)])
+? 一包米標示 $500$ 公克，誤差不可以超過 $8$ 公克。用絕對值不等式表示合格的重量 $w$，並求範圍。
+= 誤差＝實際重量和 $500$ 的**距離**＝$|w-500|$
+= 不超過 $8$：$|w-500|\le8$
+= $-8\le w-500\le8$，所以 $492\le w\le508$
+= 合格的重量從 $492$ 到 $508$ 公克
+~ 500-8 == 492 and 500+8 == 508
+& Solve each equation.
+(a) $|x|=9$
+(b) $|x-7|=2$
+(c) $3|x+2|-6=9$
+! (a) $x=9$ or $x=-9$
+! (b) $x-7=2$ or $x-7=-2$, so $x=9$ or $x=5$
+! (c) $3|x+2|=15$, $|x+2|=5$, so $x=3$ or $x=-7$
+~ solveset(3*Abs(x+2)-15,x,S.Reals) == FiniteSet(3,-7) and abs(9-7) == 2 and abs(5-7) == 2
+& Determine the number of solutions. Explain.
+(a) $|x+1|=-4$
+(b) $|x-5|=0$
+(c) $|x|-3=2$
+! (a) None. A distance cannot be negative.
+! (b) One: $x=5$.
+! (c) Two: $|x|=5$, so $x=5$ or $x=-5$.
+~ solveset(Abs(x+1)+4,x,S.Reals) == S.EmptySet and solveset(Abs(x)-5,x,S.Reals) == FiniteSet(5,-5)
+& Solve each inequality and describe its graph on a number line.
+(a) $|x+2|<4$
+(b) $|2x-3|\ge7$
+! (a) $-4<x+2<4$, so $-6<x<2$. The part between $-6$ and $2$, with open circles.
+! (b) $2x-3\ge7$ or $2x-3\le-7$, so $x\ge5$ or $x\le-2$. Two rays going outward, with closed circles.
+~ all([(abs(i+2) < 4) == (-6 < i < 2) for i in range(-12,12)]) and all([(abs(2*i-3) >= 7) == (i >= 5 or i <= -2) for i in range(-12,12)])
+& A metal rod must be $10$ cm long. The error may be at most $0.2$ cm.
+(a) Write an absolute value inequality for the length $L$.
+(b) Determine whether a rod of $9.75$ cm is accepted.
+! (a) $|L-10|\le0.2$
+! (b) $|9.75-10|=0.25>0.2$. No.
+~ abs(R(975,100)-10) == R(1,4) and R(1,4) > R(1,5)
+@sum
+- $y=a|x-h|+k$ 的頂點和對稱軸？ => 頂點 $(h,k)$，對稱軸 $x=h$。
+- $a$ 的正負和大小各決定什麼？ => 正負決定開口向上或向下，$|a|$ 越大 V 越窄。
+- 解絕對值方程式的第一步？ => 把絕對值單獨留在一邊。
+- $|u|<c$ 和 $|u|>c$（$c>0$）各怎麼拆？ => $-c<u<c$；$u<-c$ 或 $u>c$。
+@ask
+- $|x|=-5$ 為什麼無解？ => 絕對值是到 $0$ 的距離，距離不會是負的。
+- $|x-3|$ 的圖形為什麼往右移，不是往左？ => 圖形的最低點在絕對值等於 $0$ 的地方，也就是 $x=3$，在右邊。
+- $|x-4|<-1$ 和 $|x-4|>-1$ 的解各是什麼？ => 前者無解；後者是所有實數，因為絕對值一定大於等於 $0$。
 @err
 - $|x+2|$ 的頂點寫成 $x=2$ => 括號裡等於零的地方才是頂點：$x=-2$
 - 沒先移項就拆絕對值 => 先把絕對值單獨放一邊
@@ -56,3 +146,64 @@ extraneous solution | 增根
 ! 交點的 $x$ 是 $-2$ 和 $6$，底是 $8$，高是 $4$。
 ! 面積 $16$
 ~ solveset(Abs(x-2)-4,x,S.Reals) == FiniteSet(-2,6) and R(1,2)*8*4 == 16
+@paper Absolute Value Functions
+#15 Consider $y=|x-2|-3$.
+(a) **Graph** the function. Label the vertex and the $x$-intercepts.
+%space win -4 8 -5 5
+(b) **State** the minimum value of the function.
+%line 1
+! %fig win -4 8 -5 5; fn abs(x-2)-3; pt 2 -3 "(2, -3)"; pt -1 0 "(-1, 0)"; pt 5 0 "(5, 0)"
+! (b) $-3$
+~ solveset(Abs(x-2)-3,x,S.Reals) == FiniteSet(-1,5)
+#15 **Solve** each equation. **Show work.**
+(a) $2|x-3|+1=9$
+%line 4
+(b) $|4x+2|=10$
+%line 4
+! (a) $|x-3|=4$, so $x=7$ or $x=-1$
+! (b) $4x+2=10$ or $4x+2=-10$, so $x=2$ or $x=-3$
+~ solveset(2*Abs(x-3)-8,x,S.Reals) == FiniteSet(7,-1) and abs(4*2+2) == 10 and abs(4*(-3)+2) == 10
+#15 **Solve** each inequality. **Show work.**
+(a) $|x+1|<5$
+%line 3
+(b) $3|x|-2\ge7$
+%line 4
+! (a) $-5<x+1<5$, so $-6<x<4$
+! (b) $|x|\ge3$, so $x\le-3$ or $x\ge3$
+~ all([(abs(i+1) < 5) == (-6 < i < 4) for i in range(-12,12)]) and all([(3*abs(i)-2 >= 7) == (i <= -3 or i >= 3) for i in range(-9,9)])
+#15 To solve $|x+3|>2$, a student writes $-2<x+3<2$.
+(a) **Explain** the error. Use the word distance.
+%line 3
+(b) **Solve** the inequality correctly and **check** one value.
+%line 4
+! (a) The distance must be greater than $2$, so the solutions are on the two outer sides, not between.
+! (b) $x+3>2$ or $x+3<-2$, so $x>-1$ or $x<-5$. Check $x=0$: $|3|=3>2$.
+~ all([(abs(i+3) > 2) == (i > -1 or i < -5) for i in range(-12,12)])
+#20 Investigate the number of integer solutions of $|x|\le n$.
+(a) **Determine** the number of integer solutions for $n=1$, $2$ and $3$.
+%line 3
+(b) **Write** a general rule in terms of $n$.
+%line 1
+(c) **Verify** your rule for $n=5$.
+%line 2
+(d) **Justify** why $|x-4|\le n$ has the same number of integer solutions.
+%line 3
+! (a) $3$, $5$, $7$
+! (b) $2n+1$
+! (c) $-5$ to $5$: $5$ negative, $0$, and $5$ positive integers, $11=2(5)+1$.
+! (d) The solutions are the integers within $n$ of $4$. The whole set moves $4$ units right, so the number does not change.
+~ [len([i for i in range(-30,31) if abs(i) <= j]) for j in (1,2,3,5)] == [3,5,7,11] and [len([i for i in range(-30,31) if abs(i-4) <= j]) for j in (1,2,3,5)] == [3,5,7,11]
+#20 A drone flies in a straight line over a tower. After $t$ seconds its horizontal distance from the tower is $d=|10t-60|$ meters.
+(a) **Determine** the distance at the start.
+%line 1
+(b) **Determine** when the drone is over the tower.
+%line 2
+(c) **Solve** $d=30$ and **explain** both solutions in context.
+%line 4
+(d) The camera works when the drone is at most $20$ meters from the tower. **Determine** how long the camera works.
+%line 4
+! (a) $60$ meters
+! (b) $10t-60=0$, $t=6$ seconds
+! (c) $t=3$: it is $30$ m before the tower. $t=9$: it is $30$ m past the tower.
+! (d) $|10t-60|\le20$, $40\le10t\le80$, $4\le t\le8$. It works for $4$ seconds.
+~ abs(10*3-60) == 30 and abs(10*9-60) == 30 and abs(10*4-60) == 20 and abs(10*8-60) == 20 and 8-4 == 4

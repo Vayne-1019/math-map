@@ -1,0 +1,292 @@
+# Review2 | Second Semester Review: Units 4, 5, 7–10 | 下學期總回顧：Unit 4、5、7–10
+> 先做 12 題診斷，看哪裡要補；再補弱的單元，最後寫兩份練習卷。
+@voc
+conditional relative frequency | 條件相對次數
+interquartile range (IQR) | 四分位距
+absolute value | 絕對值
+polynomial | 多項式
+zero-product property | 零積性質
+vertex | 頂點
+growth / decay factor | 成長／衰減倍率
+@les 診斷 | 12 questions, 25 minutes | 先找出要補的單元
+- 限時 $25$ 分鐘，寫算式和答案就好，不會的先跳過。
+- 對答案時，把錯的題目後面寫的「回顧幾」圈起來，先補那幾個單元。
+& Of $60$ boys, $24$ play chess. Of $40$ girls, $16$ play chess. Is there an association? Explain.
+! 兩群都是 $40\%$，看不出關聯。錯了補**回顧 1**。
+~ R(24,60) == R(16,40) == R(2,5)
+& Determine the median and the IQR of $4, 6, 9, 10, 13, 17, 20$.
+! 中位數 $10$，$IQR=17-6=11$。錯了補**回顧 1**。
+~ sorted([4,6,9,10,13,17,20])[3] == 10 and 17-6 == 11
+& Solve $|x-3|=8$.
+! $x=11$ 或 $x=-5$。錯了補**回顧 2**。
+~ solveset(Abs(x-3)-8,x,S.Reals) == FiniteSet(11,-5)
+& Solve $|x+2|\le5$.
+! $-7\le x\le3$。錯了補**回顧 2**。
+~ all([(abs(i+2) <= 5) == (-7 <= i <= 3) for i in range(-12,12)])
+& Simplify $(5x^2-3x)-(2x^2-7x+1)$.
+! $3x^2+4x-1$。錯了補**回顧 3**。
+~ expand((5*x**2-3*x)-(2*x**2-7*x+1)) == 3*x**2+4*x-1
+& Expand $(3x-5)^2$.
+! $9x^2-30x+25$。錯了補**回顧 3**。
+~ expand((3*x-5)**2) == 9*x**2-30*x+25
+& Solve $x^2-4x-32=0$ by factoring.
+! $(x-8)(x+4)=0$，$x=8$ 或 $x=-4$。錯了補**回顧 4**。
+~ solveset(x**2-4*x-32,x,S.Reals) == FiniteSet(8,-4)
+& Solve $x^2+6x+4=0$. Give exact answers.
+! $(x+3)^2=5$，$x=-3\pm\sqrt5$。錯了補**回顧 4**。
+~ solveset(x**2+6*x+4,x,S.Reals) == FiniteSet(-3+sqrt(5),-3-sqrt(5))
+& Determine the vertex of $y=x^2-8x+10$.
+! $x=4$，$y=16-32+10=-6$，頂點 $(4,-6)$。錯了補**回顧 5**。
+~ minimum(x**2-8*x+10,x) == -6
+& Determine the $x$-intercepts and the axis of symmetry of $y=-2(x+1)(x-7)$.
+! $-1$ 和 $7$；$x=\dfrac{-1+7}{2}=3$。錯了補**回顧 5**。
+~ R(-1+7,2) == 3
+& A price of \$200 rises by $10\%$ each year. Determine the price after $2$ years.
+! $200(1.1)^2=242$ 元。錯了補**回顧 6**。
+~ 200*R(11,10)**2 == 242
+& Is the pattern $48, 24, 12, 6$ linear or exponential? Write a rule starting at $x=0$.
+! 每次乘 $\dfrac12$，是指數：$y=48\left(\dfrac12\right)^x$。錯了補**回顧 6**。
+~ [48*R(1,2)**i for i in range(4)] == [48,24,12,6]
+@les 回顧 1 | Unit 10 Data Analysis | 資料分析
+- 看到「Of the …」先圈出那一群，分母就是那一群的合計。
+- 有沒有關聯：比各群的**比例**，不比次數。
+- 對稱用平均數和標準差；偏斜或有離群值用中位數和 $IQR$。
+- 比較兩組資料：中心一句、分散一句，都附數字。
+? $80$ 個走路上學的學生中 $12$ 人遲到，$50$ 個搭車的學生中 $15$ 人遲到。寫出完整的比較。
+= 走路：$\dfrac{12}{80}=15\%$；搭車：$\dfrac{15}{50}=30\%$
+= 搭車的遲到比例是走路的兩倍，所以上學方式和遲到可能有關聯
+= 但不能說「搭車造成遲到」，可能是搭車的人住得比較遠
+~ R(12,80) == R(15,100) and R(15,50) == R(30,100)
+& A data set is $5, 8, 9, 11, 12, 14, 15, 40$.
+(a) Determine $Q_1$, $Q_3$ and the IQR.
+(b) Show that $40$ is an outlier.
+! (a) $Q_1=8.5$, $Q_3=14.5$, $IQR=6$
+! (b) $14.5+1.5\times6=23.5$ and $40>23.5$.
+~ R(8+9,2) == R(17,2) and R(14+15,2) == R(29,2) and R(29,2)+R(3,2)*6 == R(47,2)
+@les 回顧 2 | Unit 4 Absolute Value Functions | 絕對值函數與不等式
+- $y=a|x-h|+k$：頂點 $(h,k)$，$a$ 決定方向和寬窄。
+- 先把絕對值單獨留下。等於：拆兩條。小於：夾在中間。大於：往兩邊。
+- 絕對值等於負數：無解。
+? 解 $2|x-5|-1\ge7$，並說明為什麼要用「或」。
+= 先單獨留下：$2|x-5|\ge8$，$|x-5|\ge4$
+= 和 $5$ 的距離至少 $4$：在右邊 $x\ge9$，或在左邊 $x\le1$
+= 一個數不可能同時大於等於 $9$ 又小於等於 $1$，所以用「或」
+~ all([(2*abs(i-5)-1 >= 7) == (i >= 9 or i <= 1) for i in range(-10,20)])
+& Consider $y=-|x-1|+4$.
+(a) Determine the vertex and the $x$-intercepts.
+(b) State the range.
+! (a) $(1,4)$; $|x-1|=4$ gives $5$ and $-3$
+! (b) $y\le4$
+~ solveset(-Abs(x-1)+4,x,S.Reals) == FiniteSet(5,-3)
+@les 回顧 3 | Unit 7 Polynomials | 多項式
+- 加減：只合併同類項，指數不變。減法每一項都變號。
+- 乘法：每一項乘每一項，同底指數相加。
+- 公式：$(a\pm b)^2=a^2\pm2ab+b^2$，$(a+b)(a-b)=a^2-b^2$。
+? 化簡 $(x+4)^2-(x-1)(x+6)$。
+= 前面：$x^2+8x+16$
+= 後面先乘好，**放在括號裡**：$(x^2+5x-6)$
+= 相減：$x^2+8x+16-x^2-5x+6=3x+22$
+= 檢查 $x=1$：$25-0=25$，$3+22=25$，對
+~ expand((x+4)**2-(x-1)*(x+6)) == 3*x+22
+& Simplify.
+(a) $(2x+3)(x-4)+5x$
+(b) $(3x^2)^2-x^3(4x-1)$
+! (a) $2x^2-5x-12+5x=2x^2-12$
+! (b) $9x^4-4x^4+x^3=5x^4+x^3$
+~ expand((2*x+3)*(x-4)+5*x) == 2*x**2-12 and expand((3*x**2)**2-x**3*(4*x-1)) == 5*x**4+x**3
+@les 回顧 4 | Unit 8 Quadratic Equations | 二次方程式
+- 先選方法：沒有一次項用開平方；找得到兩個整數用因式分解；其他用配方法或公式解。
+- 因式分解前，一邊一定要是 $0$。
+- 判別式 $b^2-4ac$：正的兩個解，$0$ 一個，負的沒有實數解。
+- 應用題最後要捨去不合理的解，並寫理由。
+? 直角三角形的一股比另一股長 $2$ cm，斜邊是 $10$ cm。求兩股。
+= 設短股 $x$，長股 $x+2$，畢氏定理：$x^2+(x+2)^2=100$
+= 展開：$2x^2+4x+4=100$，整理成 $x^2+2x-48=0$
+= $(x+8)(x-6)=0$，$x=-8$ 或 $x=6$
+= 長度是正的，所以兩股是 $6$ cm 和 $8$ cm。檢查：$36+64=100$
+~ [i for i in solve(x**2+(x+2)**2-100,x) if i > 0] == [6] and 6**2+8**2 == 100
+& Solve each equation. Choose a method.
+(a) $(x+5)^2=49$
+(b) $2x^2-x-6=0$
+(c) $x^2-3x-5=0$
+! (a) $x=2$ or $x=-12$
+! (b) $(2x+3)(x-2)=0$, $x=-\dfrac32$ or $x=2$
+! (c) $x=\dfrac{3\pm\sqrt{29}}{2}$
+~ solveset((x+5)**2-49,x,S.Reals) == FiniteSet(2,-12) and solveset(2*x**2-x-6,x,S.Reals) == FiniteSet(R(-3,2),2) and discriminant(x**2-3*x-5,x) == 29
+@les 回顧 5 | Unit 9 Quadratic Functions | 二次函數
+- 頂點式看頂點，一般式看 $y$ 截距，截距式看 $x$ 截距。
+- 一般式的對稱軸：$x=-\dfrac{b}{2a}$。截距式的對稱軸：兩截距的中點。
+- 求「最大、最高」就是找頂點。
+? 用三種寫法表示同一條拋物線：$x$ 截距是 $1$ 和 $5$，通過 $(0,5)$。
+= 截距式：$y=a(x-1)(x-5)$，代入 $(0,5)$：$5a=5$，$a=1$
+= 一般式：$y=x^2-6x+5$
+= 頂點：對稱軸 $x=3$，$y=(2)(-2)=-4$，所以頂點式 $y=(x-3)^2-4$
+~ expand((x-1)*(x-5)) == x**2-6*x+5 and expand((x-3)**2-4) == x**2-6*x+5
+& A ball has height $h=-5t^2+20t+1$ meters after $t$ seconds.
+(a) Determine the greatest height and when it is reached.
+(b) Write the function in vertex form.
+! (a) $t=-\dfrac{20}{2(-5)}=2$ seconds, $h=-20+40+1=21$ m
+! (b) $h=-5(t-2)^2+21$
+~ maximum(-5*t**2+20*t+1,t) == 21 and expand(-5*(t-2)**2+21) == -5*t**2+20*t+1
+@les 回顧 6 | Unit 5 Exponential Functions | 指數函數
+- $y=a\cdot b^x$：$a$ 是開始的值，$b$ 是每次乘的倍率。
+- 增加 $r$ 乘 $1+r$；減少 $r$ 乘 $1-r$。
+- 差固定是直線，第二階差固定是二次，比值固定是指數。
+? 判斷三組數列各是直線、二次還是指數：(1) $3,7,11,15$　(2) $3,6,12,24$　(3) $3,4,7,12$。
+= (1) 差都是 $4$：直線
+= (2) 比值都是 $2$：指數
+= (3) 差是 $1,3,5$，再減一次都是 $2$：二次
+~ [4*i+3 for i in range(4)] == [3,7,11,15] and [3*2**i for i in range(4)] == [3,6,12,24] and [i**2+3 for i in range(4)] == [3,4,7,12]
+& A car costs \$30,000 and loses $20\%$ of its value each year.
+(a) Write a function for the value after $t$ years.
+(b) Determine the value after $3$ years.
+! (a) $V=30000(0.8)^t$
+! (b) $30000(0.512)=15360$: \$15,360
+~ 30000*R(4,5)**3 == 15360
+@sum
+- 判斷兩個類別變數有沒有關聯，要算什麼？ => 每一群自己的條件相對次數，再比較。
+- 絕對值不等式什麼時候用「且」、什麼時候用「或」？ => 小於用「且」（中間一段），大於用「或」（兩邊）。
+- 解二次方程式的四種方法？ => 開平方、因式分解、配方法、公式解。
+- 二次函數的三種寫法？ => 頂點式、一般式、截距式。
+- 看表格怎麼分辨直線、二次、指數？ => 差固定、第二階差固定、比值固定。
+@err
+- 「走路的人中有幾成遲到」除以全部人數 => 除以走路的人數
+- $|x|<-2$ 寫成 $-2<x<2$ => 絕對值不會小於負數，無解
+- 減多項式只變第一項的號 => 括號裡每一項都要變號
+- $(x+6)^2=x^2+36$ => 少了中間項：$x^2+12x+36$
+- $x^2=5x$ 只寫 $x=5$ => 還有 $x=0$
+- 問最大面積卻回答 $x$ 的值 => $x$ 代回去，算出面積並附單位
+- 減少 $20\%$ 乘 $0.2$ => 乘剩下的 $0.8$
+@paper Units 10, 4 and 7
+#15 The table shows $120$ students.
+%table Club | Has a brother or sister | Only child | Total
+%table Music club | 27 | 18 | 45
+%table Sports club | 45 | 30 | 75
+(a) **Determine** the percent of only children in each club.
+%line 3
+(b) **Determine** whether there is a possible association. **Explain.**
+%line 3
+! (a) $\dfrac{18}{45}=40\%$ and $\dfrac{30}{75}=40\%$
+! (b) The percents are equal, so there is no apparent association.
+~ R(18,45) == R(30,75) == R(2,5)
+#20 The five-number summaries show the minutes two buses are late.
+%table Bus | Min | Q1 | Median | Q3 | Max
+%table Line 1 | 0 | 3 | 5 | 8 | 12
+%table Line 2 | 1 | 2 | 4 | 14 | 25
+(a) **Determine** the IQR of each line.
+%line 2
+(b) **Compare** the center and the spread in context.
+%line 4
+(c) Mia must not be more than $10$ minutes late. **Choose** a line and **justify**.
+%line 3
+! (a) Line 1: $5$. Line 2: $12$.
+! (b) Line 2 is typically $1$ minute less late (median $4$ compared with $5$). Line 2 varies much more (IQR $12$ compared with $5$).
+! (c) Line 1. At least $75\%$ of its buses are at most $8$ minutes late. For Line 2, at least $25\%$ are $14$ minutes late or more.
+~ 8-3 == 5 and 14-2 == 12
+#15 **Solve.** **Show work.**
+(a) $3|x-2|+4=19$
+%line 3
+(b) $|2x+5|<9$
+%line 3
+! (a) $|x-2|=5$, $x=7$ or $x=-3$
+! (b) $-9<2x+5<9$, $-7<x<2$
+~ solveset(3*Abs(x-2)-15,x,S.Reals) == FiniteSet(7,-3) and all([(abs(2*i+5) < 9) == (-7 < i < 2) for i in range(-12,12)])
+#15 The graph shows an absolute value function.
+%fig win -6 4 -2 7; fn -2*abs(x+1)+6; pt -1 6 "(-1, 6)"; pt 1 2 "(1, 2)"
+(a) **Write** its equation.
+%line 3
+(b) **Describe** the transformations from $y=|x|$.
+%line 3
+! (a) $y=a|x+1|+6$, $2a+6=2$, $a=-2$. $y=-2|x+1|+6$
+! (b) Reflect across the $x$-axis, stretch vertically by a factor of $2$, then translate $1$ left and $6$ up.
+~ solve(a*abs(1+1)+6-2,a) == [-2]
+#15 **Simplify.** **Show work.**
+(a) $(4x^2-x+3)-(x^2+5x-2)$
+%line 2
+(b) $(x+3)(2x^2-x+4)$
+%line 3
+(c) $(6x+1)(6x-1)$
+%line 2
+! (a) $3x^2-6x+5$
+! (b) $2x^3+5x^2+x+12$
+! (c) $36x^2-1$
+~ expand((4*x**2-x+3)-(x**2+5*x-2)) == 3*x**2-6*x+5 and expand((x+3)*(2*x**2-x+4)) == 2*x**3+5*x**2+x+12 and expand((6*x+1)*(6*x-1)) == 36*x**2-1
+#20 A square field has side $x$ m. A new field is $5$ m longer and $3$ m narrower.
+(a) **Write** the area of the new field in standard form.
+%line 3
+(b) **Write** the change in area.
+%line 2
+(c) **Determine** for which $x$ the two areas are equal.
+%line 2
+(d) **Explain** which field is larger when $x=10$.
+%line 2
+! (a) $(x+5)(x-3)=x^2+2x-15$
+! (b) $(x^2+2x-15)-x^2=2x-15$
+! (c) $2x-15=0$, $x=7.5$
+! (d) The new field: $2(10)-15=5$ m$^2$ larger.
+~ expand((x+5)*(x-3)) == x**2+2*x-15 and solve(2*x-15,x) == [R(15,2)] and 15*7-100 == 5
+@paper Units 8, 9 and 5
+#15 **Solve** each equation. Use a different method each time.
+(a) $x^2-3x-54=0$
+%line 3
+(b) $3(x+2)^2=48$
+%line 3
+(c) $x^2+2x-6=0$
+%line 3
+! (a) Factoring: $(x-9)(x+6)=0$, $x=9$ or $x=-6$
+! (b) Square roots: $(x+2)^2=16$, $x=2$ or $x=-6$
+! (c) Completing the square: $(x+1)^2=7$, $x=-1\pm\sqrt7$
+~ solveset(x**2-3*x-54,x,S.Reals) == FiniteSet(9,-6) and solveset(3*(x+2)**2-48,x,S.Reals) == FiniteSet(2,-6) and solveset(x**2+2*x-6,x,S.Reals) == FiniteSet(-1+sqrt(7),-1-sqrt(7))
+#15 Consider $2x^2+8x+k=0$.
+(a) **Determine** the value of $k$ that gives exactly one real solution.
+%line 3
+(b) **Solve** the equation for that value of $k$.
+%line 3
+! (a) $64-8k=0$, $k=8$
+! (b) $2(x+2)^2=0$, $x=-2$
+~ solve(discriminant(2*x**2+8*x+k,x),k) == [8] and solveset(2*x**2+8*x+8,x,S.Reals) == FiniteSet(-2)
+#15 Consider $y=x^2+2x-3$.
+(a) **Determine** the intercepts and the vertex.
+%line 3
+(b) **Graph** the function.
+%space win -5 3 -5 5
+! (a) $(x+3)(x-1)$: $x$-intercepts $-3$ and $1$; $y$-intercept $-3$; vertex $(-1,-4)$
+! %fig win -5 3 -5 5; fn x**2+2*x-3; pt -1 -4 "(-1, -4)"; pt -3 0 "(-3, 0)"; pt 1 0 "(1, 0)"; pt 0 -3
+~ expand((x+3)*(x-1)) == x**2+2*x-3 and minimum(x**2+2*x-3,x) == -4
+#20 A company sells $x$ hundred hats. Its profit is $P=-3x^2+24x-21$ thousand dollars.
+(a) **Determine** the number of hats that gives the greatest profit.
+%line 3
+(b) **State** the greatest profit in dollars.
+%line 2
+(c) **Solve** $P=0$ and **explain** what the solutions mean.
+%line 4
+! (a) $x=-\dfrac{24}{2(-3)}=4$: $400$ hats
+! (b) $-48+96-21=27$: \$27,000
+! (c) $-3(x-1)(x-7)=0$, $x=1$ or $x=7$. The company makes no profit at $100$ hats and at $700$ hats.
+~ maximum(-3*x**2+24*x-21,x) == 27 and solveset(-3*x**2+24*x-21,x,S.Reals) == FiniteSet(1,7)
+#15 A lake has $5000$ fish. The number falls by $10\%$ each year.
+(a) **Write** a function for the number of fish after $t$ years.
+%line 2
+(b) **Determine** the number after $3$ years.
+%line 2
+(c) **Explain** why the number does not fall by the same amount each year.
+%line 3
+! (a) $F=5000(0.9)^t$
+! (b) $5000(0.729)=3645$
+! (c) The $10\%$ is taken from a smaller number each year: $500$, then $450$, then $405$.
+~ 5000*R(9,10)**3 == 3645 and 4500*R(1,10) == 450 and 4050*R(1,10) == 405
+#20 Three patterns are shown.
+%table $n$ | $0$ | $1$ | $2$ | $3$
+%table $A$ | $2$ | $6$ | $18$ | $54$
+%table $B$ | $2$ | $7$ | $12$ | $17$
+%table $C$ | $2$ | $3$ | $6$ | $11$
+(a) **Determine** whether each pattern is linear, quadratic or exponential. **Justify.**
+%line 5
+(b) **Write** a rule for each pattern.
+%line 3
+(c) **Verify** the rule for $C$ with $n=4$ by continuing the pattern.
+%line 2
+! (a) $A$: the ratio is always $3$, exponential. $B$: the difference is always $5$, linear. $C$: differences $1,3,5$, second difference $2$, quadratic.
+! (b) $A=2\cdot3^n$, $B=5n+2$, $C=n^2+2$
+! (c) The next difference is $7$: $11+7=18$, and $4^2+2=18$.
+~ [2*3**i for i in range(4)] == [2,6,18,54] and [5*i+2 for i in range(4)] == [2,7,12,17] and [i**2+2 for i in range(5)] == [2,3,6,11,18]

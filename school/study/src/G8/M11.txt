@@ -19,6 +19,39 @@ half-life | 半衰期
 = $y=500(1.2)^3=500(1.728)=864$
 = $3$ 個月後有 $864$ 人。
 ~ 500*(1+R(1,5))**3 == 864
+? 表格裡的 $y$ 是直線還是指數？寫出式子。
+%table $x$ | $0$ | $1$ | $2$ | $3$
+%table $y$ | $4$ | $12$ | $36$ | $108$
+= 看相減：$8,24,72$，不固定，所以不是直線
+= 看相除：$12\div4=3$，$36\div12=3$，$108\div36=3$，**每次乘 $3$**，是指數
+= $x=0$ 時是 $4$，所以 $a=4$、$b=3$
+= $y=4\cdot3^x$
+~ [4*3**i for i in range(4)] == [4,12,36,108]
+& Determine whether each table is linear or exponential. Write the rule.
+%table $x$ | $0$ | $1$ | $2$ | $3$
+%table $f(x)$ | $5$ | $10$ | $15$ | $20$
+%table $g(x)$ | $5$ | $10$ | $20$ | $40$
+! $f$ adds $5$ each time: linear, $f(x)=5x+5$.
+! $g$ multiplies by $2$ each time: exponential, $g(x)=5\cdot2^x$.
+~ [5*i+5 for i in range(4)] == [5,10,15,20] and [5*2**i for i in range(4)] == [5,10,20,40]
+& State the initial value, the growth factor and the percent of growth.
+(a) $y=300(1.05)^t$
+(b) $y=40(2)^t$
+! (a) $300$, $1.05$, $5\%$
+! (b) $40$, $2$, $100\%$
+~ R(105,100)-1 == R(5,100) and 2-1 == 1
+& A town has $8000$ people. The population grows $10\%$ each year.
+(a) Write a function for the population after $t$ years.
+(b) Determine the population after $2$ years.
+(c) Explain why the answer is not $8000+1600$.
+! (a) $P=8000(1.1)^t$
+! (b) $8000(1.21)=9680$
+! (c) In the second year the $10\%$ is taken from $8800$, not from $8000$.
+~ 8000*R(11,10)**2 == 9680 and 8000*R(11,10) == 8800
+& Graph $y=2^x$ for $-2\le x\le3$. State the $y$-intercept and the asymptote.
+! %fig win -3 4 -1 9; fn 2**x -2 3; pt 0 1 "(0, 1)"; pt 1 2; pt 2 4; pt 3 8 "(3, 8)"; pt -1 0.5; pt -2 0.25
+! $y$-intercept $1$. Asymptote: the $x$-axis, $y=0$.
+~ [S(2)**i for i in range(-2,4)] == [R(1,4),R(1,2),1,2,4,8]
 @les 11.2 | Exponential Decay Functions | 指數衰減函數
 - $y=a\cdot b^x$ 且 $0<b<1$ 是衰減。
 - 每次減少百分之 $r$：$y=a(1-r)^t$。倍率是「**剩下**的比例」，減少 $25\%$ 就乘 $0.75$。
@@ -29,6 +62,33 @@ half-life | 半衰期
 = $y=80\left(\dfrac34\right)^3=80\cdot\dfrac{27}{64}=33.75$
 = 剩 $33.75$ 毫克。
 ~ 80*(1-R(1,4))**3 == R(135,4)
+? 一台 $20000$ 元的相機每年貶值 $10\%$。寫出式子，並求 $2$ 年後的價值。
+= 每年**剩下** $100\%-10\%=90\%$，倍率是 $0.9$
+= $V=20000(0.9)^t$
+= 第 $1$ 年後 $18000$，第 $2$ 年後 $18000\times0.9=16200$
+= 代公式：$20000(0.81)=16200$ 元，一樣
+~ 20000*R(9,10)**2 == 16200
+& Determine whether each function shows growth or decay. State the percent of change.
+(a) $y=50(0.7)^t$
+(b) $y=9(1.35)^t$
+(c) $y=\left(\dfrac45\right)^t$
+! (a) Decay, $30\%$
+! (b) Growth, $35\%$
+! (c) Decay, $20\%$
+~ 1-R(7,10) == R(30,100) and R(135,100)-1 == R(35,100) and 1-R(4,5) == R(20,100)
+& A phone battery has $4000$ units of charge. It loses half of its charge every day.
+(a) Write a function for the charge after $d$ days.
+(b) Determine after how many days the charge is $500$ units.
+! (a) $C=4000\left(\dfrac12\right)^d$
+! (b) $4000,2000,1000,500$: $3$ days
+~ 4000*R(1,2)**3 == 500
+& A student says, "A price of \$100 falls by $50\%$ and then by $50\%$ again, so it is free." Explain the error.
+! The second $50\%$ is taken from \$50. The price is $100(0.5)^2=25$ dollars.
+~ 100*R(1,2)**2 == 25
+& The graph shows $y=a\cdot b^x$. Determine $a$ and $b$.
+%fig win -1 5 -1 11; fn 9*(1/3)**x; pt 0 9 "(0, 9)"; pt 1 3 "(1, 3)"; pt 2 1 "(2, 1)"
+! At $x=0$, $y=9$, so $a=9$. From $9$ to $3$ the factor is $\dfrac13$, so $b=\dfrac13$.
+~ [9*R(1,3)**i for i in range(3)] == [9,3,1]
 @les 11.3 | Rewrite Exponential Models | 改寫指數模型
 - 利用指數律 $b^{mt}=(b^m)^t$，同一個量可以用不同時間單位描述。
 - 例如 $(1.44)^t=(1.2^2)^t=1.2^{2t}$：每年乘 $1.44$，等於每半年乘 $1.2$（增加 $20\%$）。
@@ -43,6 +103,24 @@ half-life | 半衰期
 = $y=96\left(\dfrac12\right)^{t/5}$
 = $t=15$：$y=96\left(\dfrac12\right)^3=12$ 公克。
 ~ 96*R(1,2)**(15//5) == 12
+& Rewrite each model and state the percent of change for the new time unit.
+(a) $y=100(1.21)^t$, with $t$ in years, for each half year
+(b) $y=60(0.5)^t$, with $t$ in days, for each $2$ days
+! (a) $1.21=1.1^2$, so $y=100(1.1)^{2t}$: growth of $10\%$ each half year
+! (b) $0.5^2=0.25$, so $y=60(0.25)^{t/2}$: decay of $75\%$ every $2$ days
+~ R(11,10)**2 == R(121,100) and R(1,2)**2 == R(1,4)
+& A sample of $160$ g has a half-life of $8$ days. Determine the amount after $24$ days.
+! $24\div8=3$ half-lives: $160\left(\dfrac12\right)^3=20$ g
+~ 160*R(1,2)**3 == 20
+@sum
+- $y=a\cdot b^x$ 中，$a$ 和 $b$ 各是什麼？ => $a$ 是 $x=0$ 時的值，$b$ 是每次乘的倍率。
+- 怎麼從 $b$ 看出成長或衰減？ => $b>1$ 成長，$0<b<1$ 衰減。
+- 增加 $r$ 和減少 $r$（$r$ 寫成小數），倍率各是多少？ => $1+r$ 和 $1-r$。
+- 表格怎麼分辨直線和指數？ => 差固定是直線，比值固定是指數（$x$ 要等距）。
+@ask
+- 為什麼 $b^0=1$？ => 照規律往回推，$2^3=8$、$2^2=4$、$2^1=2$，每次除以 $2$，所以 $2^0=1$。
+- 減 $20\%$ 再加 $20\%$，會回到原來嗎？ => 不會。$0.8\times1.2=0.96$，少了 $4\%$，因為第二次的 $20\%$ 是從比較小的數算的。
+- 指數成長一開始比直線小，以後呢？ => 遲早會超過。直線每次加一樣多，指數每次加的量越來越大。
 @err
 - 增加 $5\%$ 寫成 $b=0.05$ => 倍率是 $1+0.05=1.05$
 - 減少 $30\%$ 寫成 $b=0.3$ => 倍率是剩下的 $0.7$
@@ -62,3 +140,72 @@ half-life | 半衰期
 ! $4$ 年
 ! $0.8^3=0.512>0.5$，$0.8^4=0.4096<0.5$。
 ~ min(n for n in range(30) if R(4,5)**n < R(1,2)) == 4
+@paper Exponential Functions
+#15 For each function, **state** the initial value, the factor, and whether it shows growth or decay.
+(a) $y=250(1.08)^t$
+%line 2
+(b) $y=36\left(\dfrac23\right)^t$
+%line 2
+(c) **Determine** the percent of change in (a).
+%line 1
+! (a) $250$, $1.08$, growth
+! (b) $36$, $\dfrac23$, decay
+! (c) An increase of $8\%$
+~ R(108,100)-1 == R(8,100) and R(2,3) < 1
+#15 The table shows an exponential function.
+%table $x$ | $0$ | $1$ | $2$ | $3$ | $4$
+%table $y$ | $3$ | $6$ | $12$ |  | 
+(a) **Complete** the table.
+%line 1
+(b) **Write** the rule.
+%line 2
+(c) **Determine** the value of $x$ for which $y=192$.
+%line 3
+! (a) $24$ and $48$
+! (b) $y=3\cdot2^x$
+! (c) $2^x=64$, $x=6$
+~ [3*2**i for i in range(5)] == [3,6,12,24,48] and 3*2**6 == 192
+#15 Consider $y=8\left(\dfrac12\right)^x$.
+(a) **Graph** the function for $0\le x\le4$.
+%space win -1 6 -1 9
+(b) **Explain** why the graph never meets the $x$-axis.
+%line 2
+! %fig win -1 6 -1 9; fn 8*0.5**x 0 4; pt 0 8 "(0, 8)"; pt 1 4 "(1, 4)"; pt 2 2 "(2, 2)"; pt 3 1; pt 4 0.5
+! (b) Half of a positive number is always positive, so $y$ gets closer to $0$ but is never $0$.
+~ [8*R(1,2)**i for i in range(5)] == [8,4,2,1,R(1,2)]
+#15 A student writes the model for "a price of \$60 falls by $15\%$ each month" as $y=60(0.15)^t$.
+(a) **Describe** the error and **write** the correct model.
+%line 3
+(b) **Determine** the price after $2$ months.
+%line 3
+! (a) $0.15$ is the part that is lost. The part that remains is $0.85$: $y=60(0.85)^t$.
+! (b) $60(0.7225)=43.35$: \$43.35
+~ 60*R(85,100)**2 == R(4335,100)
+#20 A paper is folded in half again and again.
+(a) **Determine** the number of layers after $1$, $2$, $3$ and $4$ folds.
+%line 2
+(b) **Write** a general rule for the number of layers after $n$ folds.
+%line 1
+(c) **Verify** your rule for $n=5$.
+%line 2
+(d) Each side of the paper has area $64$ cm$^2$ before folding. **Write** a rule for the area of one side after $n$ folds, and **justify** it.
+%line 4
+! (a) $2$, $4$, $8$, $16$
+! (b) $L=2^n$
+! (c) $2^5=32$. Folding $16$ layers doubles them: $32$.
+! (d) $A=64\left(\dfrac12\right)^n$. Each fold halves the area.
+~ [2**i for i in (1,2,3,4,5)] == [2,4,8,16,32] and 64*R(1,2)**6 == 1
+#20 Job A pays \$100 in week $1$ and \$50 more each week. Job B pays \$25 in week $1$ and doubles the pay each week.
+(a) **Complete** a table of the pay for weeks $1$ to $6$.
+%line 4
+(b) **Write** a rule for each job for week $n$.
+%line 3
+(c) **Determine** the first week in which Job B pays more.
+%line 2
+(d) **Explain** which pattern is linear and which is exponential.
+%line 3
+! (a) A: $100,150,200,250,300,350$. B: $25,50,100,200,400,800$.
+! (b) $A=50n+50$ and $B=25\cdot2^{n-1}$
+! (c) Week $5$: $400>300$
+! (d) A adds \$50 each week, so it is linear. B multiplies by $2$ each week, so it is exponential.
+~ [50*i+50 for i in range(1,7)] == [100,150,200,250,300,350] and [25*2**(i-1) for i in range(1,7)] == [25,50,100,200,400,800]

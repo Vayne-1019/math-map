@@ -1,0 +1,1131 @@
+= The table shows how $90$ students travel and whether they arrive early.
+下表是 $90$ 個學生的上學方式，以及是否提早到校。
+
+= Travel
+上學方式
+
+= Early
+提早
+
+= Not early
+沒有提早
+
+= Bus
+公車
+
+= Bicycle
+腳踏車
+
+= Determine $a$, $b$, $c$ and $d$.
+求 $a$、$b$、$c$、$d$。
+
+= State which of the four values are marginal frequencies.
+說出這四個數中，哪些是邊際次數。
+
+= In a club of $50$ students, $18$ sing and $12$ of the singers also dance. Name the type of relative frequency: joint, marginal or conditional.
+某社團 $50$ 個學生中，$18$ 人會唱歌，會唱歌的人中有 $12$ 人也會跳舞。說出下列各是哪一種相對次數：聯合、邊際或條件。
+
+= $\dfrac{18}{50}$ of the club sings.
+社團中有 $\dfrac{18}{50}$ 會唱歌。
+
+= $\dfrac{12}{50}$ of the club sings and dances.
+社團中有 $\dfrac{12}{50}$ 又會唱歌又會跳舞。
+
+= $\dfrac{12}{18}$ of the singers dance.
+會唱歌的人中有 $\dfrac{12}{18}$ 會跳舞。
+
+= A survey asked $150$ people about tea and coffee. $85$ people drink coffee. $40$ of the coffee drinkers also drink tea. $25$ people drink neither.
+調查 $150$ 人喝不喝茶和咖啡。$85$ 人喝咖啡，其中 $40$ 人也喝茶。$25$ 人兩種都不喝。
+
+= Determine the percent of tea drinkers who also drink coffee.
+求喝茶的人中，也喝咖啡的百分比。
+
+= The table shows relative frequencies for $300$ shoppers.
+下表是 $300$ 位顧客的相對次數。
+
+= Payment
+付款方式
+
+= Member
+會員
+
+= Not a member
+非會員
+
+= Card
+刷卡
+
+= Cash
+現金
+
+= Determine the number of members who paid by card.
+求刷卡的會員人數。
+
+= Of the shoppers who paid cash, determine the percent who are members.
+求付現金的顧客中，會員的百分比。
+
+= The table shows whether $120$ students study with music and whether they finished their homework.
+下表是 $120$ 個學生讀書時聽不聽音樂，以及作業有沒有寫完。
+
+= Study habit
+讀書習慣
+
+= Finished
+寫完
+
+= Not finished
+沒寫完
+
+= Music
+聽音樂
+
+= No music
+不聽音樂
+
+= Determine the percent who finished in each group.
+求每一群中寫完的百分比。
+
+= There is no association between grade and owning a pet. In Grade 7, $18$ of $45$ students own a pet. Grade 8 has $70$ students. Determine how many Grade 8 students own a pet.
+年級和養寵物沒有關聯。Grade 7 的 $45$ 個學生中有 $18$ 人養寵物，Grade 8 有 $70$ 個學生。求 Grade 8 有幾人養寵物。
+
+= A newspaper writes: "Towns with more ice cream shops have more swimming accidents, so ice cream causes accidents."
+報紙寫道：「冰淇淋店較多的城鎮，游泳意外也較多，所以冰淇淋造成意外。」
+
+= Explain what is wrong with this conclusion.
+說明這個結論哪裡不對。
+
+= Suggest another reason for the association.
+提出另一個可能造成這個關聯的原因。
+
+= The table shows $75$ students at a school fair.
+下表是園遊會中的 $75$ 個學生。
+
+= Played a game
+玩了遊戲
+
+= Did not play
+沒有玩
+
+= **Determine** $a$, $b$, $c$ and $d$.
+求 $a$、$b$、$c$、$d$。
+
+= **Write** the joint frequency for Grade 8 students who played a game.
+寫出玩了遊戲的 Grade 8 學生的聯合次數。
+
+= Of $80$ members of a gym, $48$ swim. $30$ of the swimmers also run. $14$ members do neither.
+某健身房 $80$ 位會員中有 $48$ 人游泳，其中 $30$ 人也跑步。$14$ 人兩種都不做。
+
+= **Draw** a two-way frequency table.
+畫出雙向次數表。
+
+= **Determine** the percent of runners who also swim. **Show work.**
+求跑步的人中，也游泳的百分比。寫出過程。
+
+= In a class of $25$ students, $15$ wear glasses. $6$ of the students with glasses are left-handed.
+某班 $25$ 個學生中有 $15$ 人戴眼鏡，戴眼鏡的人中有 $6$ 人是左撇子。
+
+= **Determine** $\dfrac{6}{25}$ and $\dfrac{6}{15}$ as percents.
+把 $\dfrac{6}{25}$ 和 $\dfrac{6}{15}$ 化成百分率。
+
+= **Explain** what each percent means. Use the words joint and conditional.
+說明兩個百分率各代表什麼。要用到「聯合」和「條件」這兩個詞。
+
+= The table shows results from two training plans.
+下表是兩種訓練計畫的結果。
+
+= Plan
+計畫
+
+= Improved
+進步
+
+= Did not improve
+沒有進步
+
+= Plan A
+計畫 A
+
+= Plan B
+計畫 B
+
+= Lena says, "More people improved with Plan A, so Plan A is better." **Explain** her mistake and **justify** a correct conclusion.
+Lena 說：「用計畫 A 進步的人比較多，所以計畫 A 比較好。」說明她的錯誤，並用數字支持正確的結論。
+
+= A cinema asked $240$ visitors. $100$ were under $18$, and $65$ of them bought popcorn. Of the other $140$ visitors, $49$ bought popcorn.
+電影院調查 $240$ 位觀眾。$100$ 人未滿 $18$ 歲，其中 $65$ 人買爆米花。其他 $140$ 人中有 $49$ 人買爆米花。
+
+= **Determine** the conditional relative frequency of buying popcorn in each group.
+求每一群買爆米花的條件相對次數。
+
+= **Determine** whether there is a possible association between age and buying popcorn. **Justify.**
+判斷年齡和買爆米花是否可能有關聯，並用數字支持。
+
+= $60$ visitors under $18$ will come tomorrow. **Predict** how many will buy popcorn.
+明天會有 $60$ 位未滿 $18$ 歲的觀眾。預測有幾人會買爆米花。
+
+= A school wants to know whether after-school tutoring is associated with passing a test. Of $50$ tutored students, $40$ passed. Of $150$ other students, $90$ passed.
+學校想知道課後輔導和考試及格有沒有關聯。$50$ 個參加輔導的學生中 $40$ 人及格，其他 $150$ 個學生中 $90$ 人及格。
+
+= **Compare** the two groups using percents.
+用百分率比較這兩群。
+
+= **Determine** how many of the other students would have passed if there were no association.
+如果沒有關聯，其他學生應該有幾人及格？
+
+= The principal says, "Tutoring makes students pass." **Explain** whether the data prove this.
+校長說：「輔導讓學生及格。」說明這些資料能不能證明這件事。
+
+= Determine the mean, the median and the range of $11, 4, 7, 15, 8$.
+求 $11, 4, 7, 15, 8$ 的平均數、中位數和全距。
+
+= Determine the five-number summary and the IQR of $2, 5, 6, 9, 11, 14, 18, 21$.
+求 $2, 5, 6, 9, 11, 14, 18, 21$ 的最小值、第一四分位數、中位數、第三四分位數、最大值和四分位距。
+
+= Determine the standard deviation of $5, 7, 9, 11, 13$. Show each step. Round to the nearest tenth.
+求 $5, 7, 9, 11, 13$ 的標準差。寫出每一步，四捨五入到小數第一位。
+
+= The daily steps, in thousands, of a walker are $6, 7, 7, 8, 9, 9, 31$.
+某人每天的步數（單位：千步）是 $6, 7, 7, 8, 9, 9, 31$。
+
+= Explain which one describes a typical day better.
+說明哪一個比較能代表平常的一天。
+
+= Explain what happens to each if the $31$ is changed to $11$.
+說明如果把 $31$ 改成 $11$，兩個數各會怎麼變。
+
+= The box plots show the minutes two teams need to finish a puzzle.
+盒狀圖是兩隊完成拼圖所需的分鐘數。
+
+= Determine the median and the IQR of each team. Red: $Q_1=18$, $Q_3=24$. Blue: $Q_1=14$, $Q_3=32$, median $22$.
+求每一隊的中位數和四分位距。Red：$Q_1=18$、$Q_3=24$。Blue：$Q_1=14$、$Q_3=32$、中位數 $22$。
+
+= Write two sentences comparing the teams.
+寫兩句話比較這兩隊。
+
+= A data set has $Q_1=40$, median $46$ and $Q_3=50$. Determine which of $22$, $28$, $63$ and $70$ are outliers. Show work.
+一組資料的 $Q_1=40$、中位數 $46$、$Q_3=50$。判斷 $22$、$28$、$63$、$70$ 哪些是離群值。寫出過程。
+
+= Two machines fill bags of rice. Both have mean $1000$ g. Machine P has standard deviation $4$ g and Machine Q has standard deviation $15$ g. Determine which machine the factory should use. Justify.
+兩台機器裝米，平均數都是 $1000$ g。機器 P 的標準差是 $4$ g，機器 Q 的標準差是 $15$ g。工廠該用哪一台？用數字支持你的結論。
+
+= The ages of eight players are $14, 19, 12, 16, 25, 17, 13, 20$.
+八位球員的年齡是 $14, 19, 12, 16, 25, 17, 13, 20$。
+
+= **Determine** the mean.
+求平均數。
+
+= **Determine** the five-number summary. **Show work.**
+求五個數（最小值、第一四分位數、中位數、第三四分位數、最大值）。寫出過程。
+
+= Consider the values $3, 6, 8, 9, 14$.
+考慮這五個數：$3, 6, 8, 9, 14$。
+
+= **Determine** the standard deviation. **Show work.** Round to the nearest tenth.
+求標準差。寫出過程，四捨五入到小數第一位。
+
+= Each value is increased by $10$. **State** the new mean and the new standard deviation.
+每個數都加 $10$。寫出新的平均數和新的標準差。
+
+= The histogram shows the prices of meals at a market.
+長條圖是市集裡餐點的價格。
+
+= **Determine** the number of meals.
+求餐點的總數。
+
+= **Describe** the shape of the distribution.
+描述分布的形狀。
+
+= **State** the best measures of center and spread. **Explain.**
+寫出最適合的中心和分散統計量。說明理由。
+
+= For a set of test times, $Q_1=24$ and $Q_3=36$ minutes.
+一組考試時間的 $Q_1=24$、$Q_3=36$ 分鐘。
+
+= **Determine** whether $5$ minutes and $52$ minutes are outliers. **Show work.**
+判斷 $5$ 分鐘和 $52$ 分鐘是不是離群值。寫出過程。
+
+= **Explain** why the IQR is not changed when the greatest value becomes even greater.
+說明為什麼最大值變得更大時，四分位距不會改變。
+
+= The box plots show the daily number of customers at two cafés.
+盒狀圖是兩家咖啡店每天的客人數。
+
+= **State** the median and the IQR of each café.
+寫出每家店的中位數和四分位距。
+
+= **Compare** the center and the spread in context.
+依情境比較中心和分散程度。
+
+= The owner wants to order the same amount of milk every day. **Determine** for which café this is easier. **Justify.**
+老闆想每天訂一樣多的牛奶。對哪一家店比較容易做到？用數字支持。
+
+= Two runners recorded their times, in seconds, for five races.
+兩位跑者記錄了五場比賽的秒數。
+
+= Race
+場次
+
+= **Determine** the mean time of each runner.
+求每位跑者的平均秒數。
+
+= **Determine** the standard deviation for Ivy. Round to the nearest tenth.
+求 Ivy 的標準差，四捨五入到小數第一位。
+
+= The standard deviation for Tao is about $5.4$. To win, a runner needs a time below $57$ seconds. **Choose** a runner and **justify** your choice.
+Tao 的標準差約為 $5.4$。要贏，成績必須低於 $57$ 秒。選一位跑者，並用數字支持。
+
+= State the vertex, the axis of symmetry and the direction of opening.
+寫出頂點、對稱軸和開口方向。
+
+= Graph $y=2|x-1|-4$. Label the vertex and all intercepts.
+畫出 $y=2|x-1|-4$，標出頂點和所有截距。
+
+= The graph shows an absolute value function. Write its equation.
+圖中是一個絕對值函數。寫出它的式子。
+
+= Describe the transformations from $y=|x|$ to $y=-|x+3|+5$.
+描述從 $y=|x|$ 到 $y=-|x+3|+5$ 的變換。
+
+= A cyclist rides past a bridge at a constant speed. After $t$ hours the distance from the bridge is $d=|60-15t|$ km.
+一位自行車騎士以固定速率騎過一座橋。$t$ 小時後和橋的距離是 $d=|60-15t|$ km。
+
+= Determine the distance at the start.
+求一開始的距離。
+
+= Determine when the cyclist is at the bridge.
+求騎士什麼時候在橋上。
+
+= Determine when the distance is $15$ km. Explain why there are two answers.
+求什麼時候距離是 $15$ km，並說明為什麼有兩個答案。
+
+= Solve each inequality and describe its graph on a number line.
+解下列不等式，並描述它在數線上的圖形。
+
+= A metal rod must be $10$ cm long. The error may be at most $0.2$ cm.
+一根金屬棒的長度必須是 $10$ cm，誤差最多 $0.2$ cm。
+
+= Determine whether a rod of $9.75$ cm is accepted.
+判斷 $9.75$ cm 的金屬棒合不合格。
+
+= Consider $y=|x-2|-3$.
+考慮 $y=|x-2|-3$。
+
+= **Graph** the function. Label the vertex and the $x$-intercepts.
+畫出函數圖形，標出頂點和 $x$ 截距。
+
+= **State** the minimum value of the function.
+寫出函數的最小值。
+
+= **Solve** each equation. **Show work.**
+解下列方程式。寫出過程。
+
+= **Solve** each inequality. **Show work.**
+解下列不等式。寫出過程。
+
+= To solve $|x+3|>2$, a student writes $-2<x+3<2$.
+解 $|x+3|>2$ 時，有學生寫 $-2<x+3<2$。
+
+= **Explain** the error. Use the word distance.
+說明錯在哪裡，要用到「距離」這個詞。
+
+= **Solve** the inequality correctly and **check** one value.
+正確解出不等式，並代一個數檢查。
+
+= Investigate the number of integer solutions of $|x|\le n$.
+探究 $|x|\le n$ 有幾個整數解。
+
+= **Determine** the number of integer solutions for $n=1$, $2$ and $3$.
+求 $n=1$、$2$、$3$ 時整數解的個數。
+
+= **Write** a general rule in terms of $n$.
+用 $n$ 寫出一般式。
+
+= **Justify** why $|x-4|\le n$ has the same number of integer solutions.
+說明為什麼 $|x-4|\le n$ 的整數解個數也一樣。
+
+= A drone flies in a straight line over a tower. After $t$ seconds its horizontal distance from the tower is $d=|10t-60|$ meters.
+一架無人機直線飛過一座塔。$t$ 秒後，它和塔的水平距離是 $d=|10t-60|$ 公尺。
+
+= **Determine** the distance at the start.
+求一開始的距離。
+
+= **Determine** when the drone is over the tower.
+求無人機什麼時候在塔的正上方。
+
+= **Solve** $d=30$ and **explain** both solutions in context.
+解 $d=30$，並依情境說明兩個解的意思。
+
+= The camera works when the drone is at most $20$ meters from the tower. **Determine** how long the camera works.
+無人機和塔的距離在 $20$ 公尺以內時，攝影機才能拍攝。求攝影機可以拍多久。
+
+= Simplify. Do the outside exponent first.
+化簡。先處理括號外的指數。
+
+= A student writes $(2x^3)^2=2x^5$. Find both errors and write the correct answer.
+有學生寫 $(2x^3)^2=2x^5$。找出兩個錯誤，並寫出正確答案。
+
+= A rectangle has sides $5a^2b$ and $2ab^3$. A cube has edge $2x^2$.
+一個長方形的兩邊是 $5a^2b$ 和 $2ab^3$。一個正方體的邊長是 $2x^2$。
+
+= Write the area of the rectangle.
+寫出長方形的面積。
+
+= Write the volume of the cube.
+寫出正方體的體積。
+
+= Multiply.
+計算乘積。
+
+= Multiply and simplify. Show the four products first.
+展開並化簡。先寫出四個乘積。
+
+= Multiply $(x+4)(x^2-2x+3)$. Check your answer with $x=1$.
+展開 $(x+4)(x^2-2x+3)$，並代 $x=1$ 檢查。
+
+= A garden is $8$ m by $5$ m. Both sides are made $x$ m longer.
+一座花園長 $8$ m、寬 $5$ m。兩邊都加長 $x$ m。
+
+= Write the new area in standard form.
+用標準式寫出新的面積。
+
+= Determine how much the area increases when $x=2$.
+求 $x=2$ 時面積增加多少。
+
+= Use a special product to calculate without a calculator. Show work.
+用乘法公式計算，不用計算機。寫出過程。
+
+= Find each missing positive number.
+求空格中的正數。
+
+= A square photo has side $x$ cm. A frame $3$ cm wide goes around it.
+一張正方形照片邊長 $x$ cm，四周加上寬 $3$ cm 的相框。
+
+= Write the side length of the photo with the frame.
+寫出含相框的邊長。
+
+= Write the area of the frame only, in simplest form.
+寫出只有相框的面積，並化簡。
+
+= **Simplify.**
+化簡。
+
+= **Multiply** and simplify. **Show work.**
+展開並化簡。寫出過程。
+
+= **Expand** using a special product.
+用乘法公式展開。
+
+= A student writes $(x-5)^2=x^2-25$.
+有學生寫 $(x-5)^2=x^2-25$。
+
+= **Show** that this is wrong by substituting $x=1$.
+代入 $x=1$，說明這樣寫是錯的。
+
+= **Write** the correct expansion.
+寫出正確的展開式。
+
+= **Use** a special product to calculate $198\times202$. **Show work.**
+用乘法公式計算 $198\times202$。寫出過程。
+
+= The diagram shows a rectangle with a smaller rectangle cut out.
+圖中是一個長方形，中間挖掉一個小長方形。
+
+= **Write** the area of the large rectangle in standard form.
+用標準式寫出大長方形的面積。
+
+= **Write** the area of the part that remains. **Show work.**
+寫出剩下部分的面積。寫出過程。
+
+= **Determine** the remaining area when $x=4$.
+求 $x=4$ 時剩下的面積。
+
+= Consider products of the form $(x+a)(x+b)$.
+考慮 $(x+a)(x+b)$ 這種形式的乘積。
+
+= **Expand** $(x+2)(x+6)$ and $(x+2)(x-6)$.
+展開 $(x+2)(x+6)$ 和 $(x+2)(x-6)$。
+
+= **Write** $(x+a)(x+b)$ in the form $x^2+\square x+\square$.
+把 $(x+a)(x+b)$ 寫成 $x^2+\square x+\square$ 的形式。
+
+= **Determine** $a$ and $b$ if the product is $x^2+12x+35$ and $a<b$.
+如果乘積是 $x^2+12x+35$，而且 $a<b$，求 $a$ 和 $b$。
+
+= **Explain** when the middle term disappears.
+說明什麼時候中間項會消失。
+
+= Write in standard form. State the degree and the leading coefficient.
+寫成標準式，並寫出次數和首項係數。
+
+= Add.
+計算加法。
+
+= Subtract. Show how the signs change.
+計算減法。寫出符號怎麼變。
+
+= A triangle has perimeter $9x+4$. Two sides are $2x+1$ and $3x-2$. Determine the third side.
+三角形的周長是 $9x+4$，其中兩邊是 $2x+1$ 和 $3x-2$。求第三邊。
+
+= A student writes $(3x^2+2x)-(x^2-4x+1)=2x^2-2x+1$. Describe the error and correct it.
+有學生寫 $(3x^2+2x)-(x^2-4x+1)=2x^2-2x+1$。描述錯誤並改正。
+
+= A store sells $n$ lamps. The revenue is $30n$ dollars and the cost is $18n+240$ dollars.
+商店賣出 $n$ 盞燈。收入是 $30n$ 元，成本是 $18n+240$ 元。
+
+= Write the profit in simplest form.
+寫出利潤並化簡。
+
+= Determine the number of lamps for which the profit is $0$.
+求賣出幾盞時利潤是 $0$。
+
+= A floor is $3x+1$ meters long and $x+4$ meters wide. A square rug with side $x$ meters lies on it. Write the area of the floor that is not covered.
+地板長 $3x+1$ 公尺、寬 $x+4$ 公尺，上面放一塊邊長 $x$ 公尺的正方形地毯。寫出沒有被蓋住的地板面積。
+
+= Consider the polynomial $4x-7+2x^3-x^2$.
+考慮多項式 $4x-7+2x^3-x^2$。
+
+= **Write** it in standard form.
+寫成標準式。
+
+= **State** the degree, the leading coefficient and the constant term.
+寫出次數、首項係數和常數項。
+
+= **Evaluate** it when $x=-1$.
+求 $x=-1$ 時的值。
+
+= **Simplify.** **Show work.**
+化簡。寫出過程。
+
+= Polynomial $P$ plus $2x^2-5x+3$ equals $6x^2+x-4$.
+多項式 $P$ 加上 $2x^2-5x+3$ 等於 $6x^2+x-4$。
+
+= **Determine** $P$.
+求 $P$。
+
+= **Check** your answer by adding.
+用加法檢查答案。
+
+= The figure is a rectangle. All lengths are in centimeters.
+圖中是一個長方形，長度單位是公分。
+
+= **Write** the perimeter in simplest form.
+寫出周長並化簡。
+
+= A square has side $2x+1$. **Write** the difference between the perimeter of the rectangle and the perimeter of the square.
+一個正方形的邊長是 $2x+1$。寫出長方形周長減去正方形周長的差。
+
+= **Determine** the value of $x$ for which the two perimeters differ by $20$.
+求 $x$ 是多少時，兩個周長相差 $20$。
+
+= A company makes $n$ hundred bags. The revenue is $-n^2+50n$ and the cost is $n^2+14n+30$, both in hundreds of dollars.
+公司做 $n$ 百個袋子。收入是 $-n^2+50n$，成本是 $n^2+14n+30$，單位都是百元。
+
+= **Write** the profit as a polynomial in standard form. **Show work.**
+用標準式寫出利潤。寫出過程。
+
+= **Determine** the profit for $n=5$. **Interpret** it in dollars.
+求 $n=5$ 時的利潤，並說明是多少元。
+
+= **Explain** why the whole cost must be put in parentheses.
+說明為什麼整個成本要加括號。
+
+= The graph shows $y=x^2-4x+3$.
+圖中是 $y=x^2-4x+3$。
+
+= State the solutions of $x^2-4x+3=0$.
+寫出 $x^2-4x+3=0$ 的解。
+
+= Determine how many solutions $x^2-4x+3=-1$ has. Explain using the graph.
+求 $x^2-4x+3=-1$ 有幾個解，並用圖形說明。
+
+= Solve $x^2+2x-3=0$ by graphing. Make a table for $x=-4$ to $x=2$ first.
+用圖形解 $x^2+2x-3=0$。先做 $x=-4$ 到 $x=2$ 的表。
+
+= A graph of $y=ax^2+bx+c$ has vertex $(3,2)$ and opens up. Determine the number of real solutions of $ax^2+bx+c=0$. Explain.
+$y=ax^2+bx+c$ 的圖形頂點是 $(3,2)$，開口向上。求 $ax^2+bx+c=0$ 有幾個實數解。說明理由。
+
+= Factor each trinomial.
+把下列三項式因式分解。
+
+= Solve by factoring. Write the equation with $0$ on one side first.
+用因式分解求解。先把一邊變成 $0$。
+
+= The product of two consecutive positive integers is $72$. Determine the integers.
+兩個連續正整數的乘積是 $72$。求這兩個數。
+
+= Factor completely.
+完全因式分解。
+
+= Solve by factoring.
+用因式分解求解。
+
+= A rectangle has length $2x+3$ cm, width $x$ cm and area $35$ cm$^2$. Determine its length and width.
+長方形的長是 $2x+3$ cm、寬是 $x$ cm，面積是 $35$ cm$^2$。求長和寬。
+
+= Factor each expression.
+因式分解。
+
+= A square of side $3$ cm is cut from a square of side $x$ cm. The remaining area is $112$ cm$^2$. Determine $x$.
+從邊長 $x$ cm 的正方形剪掉邊長 $3$ cm 的正方形，剩下的面積是 $112$ cm$^2$。求 $x$。
+
+= **Factor** completely.
+完全因式分解。
+
+= **Solve** by factoring. **Show work.**
+用因式分解求解。寫出過程。
+
+= Consider $y=x^2-2x-8$.
+考慮 $y=x^2-2x-8$。
+
+= **Graph** the function for $-3\le x\le5$.
+畫出 $-3\le x\le5$ 的函數圖形。
+
+= **State** the solutions of $x^2-2x-8=0$ and **explain** how the graph shows them.
+寫出 $x^2-2x-8=0$ 的解，並說明圖形怎麼表示這些解。
+
+= To solve $x(x-3)=10$, a student writes $x=10$ or $x-3=10$.
+解 $x(x-3)=10$ 時，有學生寫 $x=10$ 或 $x-3=10$。
+
+= **Explain** the error.
+說明錯在哪裡。
+
+= **Solve** the equation correctly. **Show work.**
+正確解出方程式。寫出過程。
+
+= A rectangular field is $6$ m longer than it is wide. Its area is $91$ m$^2$.
+一塊長方形場地的長比寬多 $6$ m，面積是 $91$ m$^2$。
+
+= **Define** a variable and **write** an equation in standard form.
+設未知數，並寫出標準式的方程式。
+
+= **Solve** the equation by factoring.
+用因式分解解方程式。
+
+= **State** the length and the width. **Explain** why one solution is rejected.
+寫出長和寬，並說明為什麼要捨去其中一個解。
+
+= A ball is thrown upward from a platform. Its height after $t$ seconds is $h=-5t^2+15t+20$ meters.
+從平台往上丟一顆球，$t$ 秒後的高度是 $h=-5t^2+15t+20$ 公尺。
+
+= **State** the height of the platform.
+寫出平台的高度。
+
+= **Determine** when the ball hits the ground. **Show work.**
+求球什麼時候落地。寫出過程。
+
+= **Determine** when the ball is $30$ meters high. **Explain** why there are two times.
+求球什麼時候在 $30$ 公尺高，並說明為什麼有兩個時間。
+
+= Solve. Simplify any radicals.
+解方程式，根號要化簡。
+
+= A square garden has an area of $50$ m$^2$. Determine its side length as a radical and to the nearest tenth.
+正方形花園的面積是 $50$ m$^2$。求邊長，用根號表示，並寫出到小數第一位的近似值。
+
+= Write the number that completes the square. Then write the square.
+寫出配成完全平方要加的數，再寫成平方的形式。
+
+= Solve by completing the square.
+用配方法求解。
+
+= Solve $3x^2+12x-6=0$ by completing the square. Show each step.
+用配方法解 $3x^2+12x-6=0$。寫出每一步。
+
+= A student solves $x^2+6x=7$ and writes $(x+3)^2=7$. Describe the error and solve correctly.
+有學生解 $x^2+6x=7$，寫成 $(x+3)^2=7$。描述錯誤並正確求解。
+
+= Use the quadratic formula.
+用公式解求解。
+
+= Use the discriminant to determine the number of real solutions.
+用判別式求實數解的個數。
+
+= A rocket has height $h=-5t^2+30t+2$ meters after $t$ seconds. Determine when it hits the ground. Round to the nearest tenth.
+火箭 $t$ 秒後的高度是 $h=-5t^2+30t+2$ 公尺。求它什麼時候落地，四捨五入到小數第一位。
+
+= Determine the values of $k$ for which $x^2+6x+k=0$ has two real solutions.
+求 $k$ 的範圍，使 $x^2+6x+k=0$ 有兩個實數解。
+
+= State the quickest method for each equation and solve it.
+寫出每個方程式最快的解法，並求解。
+
+= Two students solve $x^2+8x+15=0$. One factors and one uses the formula. Show both solutions and state which is shorter.
+兩個學生解 $x^2+8x+15=0$，一個用因式分解，一個用公式解。寫出兩種解法，並說明哪一種比較短。
+
+= **Solve** using square roots. Simplify any radicals.
+用開平方求解，根號要化簡。
+
+= **Solve** by completing the square. **Show** each step.
+用配方法求解。寫出每一步。
+
+= **Use** the quadratic formula to solve $2x^2-5x+1=0$.
+用公式解求解 $2x^2-5x+1=0$。
+
+= **Determine** the value of the discriminant.
+求判別式的值。
+
+= **Write** the exact solutions.
+寫出精確的解。
+
+= **Write** the solutions to the nearest hundredth.
+寫出解的近似值，到小數第二位。
+
+= For $x^2-4x-2=0$, a student writes $x=\dfrac{-4\pm\sqrt{16-8}}{2}$.
+解 $x^2-4x-2=0$ 時，有學生寫 $x=\dfrac{-4\pm\sqrt{16-8}}{2}$。
+
+= **Describe** the two errors.
+描述兩個錯誤。
+
+= **Solve** the equation correctly.
+正確求解。
+
+= Consider $x^2-10x+c=0$.
+考慮 $x^2-10x+c=0$。
+
+= **Determine** the number of real solutions when $c=16$, $c=25$ and $c=30$.
+求 $c=16$、$c=25$、$c=30$ 時各有幾個實數解。
+
+= **Determine** all values of $c$ that give no real solution.
+求所有讓方程式沒有實數解的 $c$。
+
+= **Explain** what your answer in (b) means for the graph of $y=x^2-10x+c$.
+說明 (b) 的答案在 $y=x^2-10x+c$ 的圖形上代表什麼。
+
+= A rectangular photo is $4$ cm longer than it is wide. Its area is $70$ cm$^2$.
+一張長方形照片的長比寬多 $4$ cm，面積是 $70$ cm$^2$。
+
+= **Write** an equation for the width $w$ in standard form.
+用標準式寫出寬 $w$ 的方程式。
+
+= **Explain** why this equation cannot be solved easily by factoring.
+說明為什麼這個方程式不容易用因式分解求解。
+
+= **Solve** the equation. Give the width and the length to the nearest tenth.
+解方程式，寫出寬和長，到小數第一位。
+
+= State the vertex, the axis of symmetry, and whether the vertex is a maximum or a minimum.
+寫出頂點、對稱軸，並說明頂點是最高點或最低點。
+
+= Graph $y=-(x-2)^2+4$. Label the vertex and the intercepts.
+畫出 $y=-(x-2)^2+4$，標出頂點和截距。
+
+= A parabola has vertex $(1,-3)$ and passes through $(3,5)$. Write its equation.
+拋物線的頂點是 $(1,-3)$，通過 $(3,5)$。寫出它的式子。
+
+= Determine the axis of symmetry, the vertex and the $y$-intercept.
+求對稱軸、頂點和 $y$ 截距。
+
+= A farmer has $36$ m of fence for a rectangular pen with width $x$ m.
+農夫用 $36$ m 的籬笆圍一個長方形圍欄，寬是 $x$ m。
+
+= Write the area as a function of $x$.
+把面積寫成 $x$ 的函數。
+
+= Determine the greatest area and the dimensions.
+求最大面積和長、寬。
+
+= A student finds the axis of symmetry of $y=x^2-10x+4$ and writes $x=-5$. Describe the error.
+有學生求 $y=x^2-10x+4$ 的對稱軸，寫成 $x=-5$。描述錯誤。
+
+= Determine the $x$-intercepts and the vertex.
+求 $x$ 截距和頂點。
+
+= Write $y=x^2-2x-15$ in intercept form. Then determine the intercepts and the vertex.
+把 $y=x^2-2x-15$ 寫成截距式，再求截距和頂點。
+
+= The graph shows a parabola. Write its equation in intercept form.
+圖中是一條拋物線。用截距式寫出它的式子。
+
+= Function $f$ is $f(x)=-(x-3)^2+10$. Function $g$ has $x$-intercepts $0$ and $8$ and maximum value $12$.
+函數 $f$ 是 $f(x)=-(x-3)^2+10$。函數 $g$ 的 $x$ 截距是 $0$ 和 $8$，最大值是 $12$。
+
+= Determine which function has the greater maximum.
+求哪個函數的最大值比較大。
+
+= Determine which function reaches its maximum at a greater value of $x$.
+求哪個函數在比較大的 $x$ 達到最大值。
+
+= Compare $y=x^2$, $y=4x^2$ and $y=-\dfrac14x^2$. State the order from narrowest to widest and which one opens down.
+比較 $y=x^2$、$y=4x^2$ 和 $y=-\dfrac14x^2$。由最窄到最寬排列，並寫出哪一個開口向下。
+
+= Consider $y=2(x-1)^2-8$.
+考慮 $y=2(x-1)^2-8$。
+
+= **State** the vertex and the axis of symmetry.
+寫出頂點和對稱軸。
+
+= **Determine** the $x$-intercepts.
+求 $x$ 截距。
+
+= **Graph** the function.
+畫出函數圖形。
+
+= Consider $y=-x^2+8x-7$.
+考慮 $y=-x^2+8x-7$。
+
+= **Determine** the vertex. **Show work.**
+求頂點。寫出過程。
+
+= **Write** the function in vertex form and in intercept form.
+把函數寫成頂點式和截距式。
+
+= A parabola has $x$-intercepts $-2$ and $4$ and passes through $(0,-4)$.
+一條拋物線的 $x$ 截距是 $-2$ 和 $4$，通過 $(0,-4)$。
+
+= **Write** its equation in intercept form.
+用截距式寫出它的式子。
+
+= **Determine** its minimum value.
+求它的最小值。
+
+= Two functions are given. $f(x)=(x-2)^2-3$. The table shows $g(x)$, which is also quadratic.
+有兩個函數。$f(x)=(x-2)^2-3$。表中是 $g(x)$，它也是二次函數。
+
+= **State** the vertex of each function.
+寫出每個函數的頂點。
+
+= **Compare** the minimum values and the axes of symmetry.
+比較最小值和對稱軸。
+
+= Square tables are put in a pattern. Stage $n$ has the number of tables shown.
+方形桌子照規律排列，第 $n$ 階段的桌子數如下表。
+
+= **Determine** the first and second differences.
+求第一階差和第二階差。
+
+= **Write** a general rule for $T(n)$.
+寫出 $T(n)$ 的一般式。
+
+= **Justify** why the rule is quadratic.
+說明為什麼這個規律是二次函數。
+
+= A theater sells $200$ tickets when the price is \$10. Each increase of \$1 means $10$ fewer tickets.
+劇院票價 \$10 時可以賣 $200$ 張票。每漲 \$1，就少賣 $10$ 張。
+
+= **Write** the income as a function of the number $x$ of \$1 increases.
+設漲了 $x$ 次 \$1，把收入寫成函數。
+
+= **Determine** the price that gives the greatest income. **Show work.**
+求收入最大時的票價。寫出過程。
+
+= **State** the greatest income and the number of tickets sold.
+寫出最大收入和賣出的張數。
+
+= **Explain** what the two $x$-intercepts mean in this context.
+說明兩個 $x$ 截距在這個情境中的意思。
+
+= Determine whether each table is linear or exponential. Write the rule.
+判斷每個表格是直線還是指數，並寫出式子。
+
+= State the initial value, the growth factor and the percent of growth.
+寫出初始值、成長倍率和成長的百分率。
+
+= A town has $8000$ people. The population grows $10\%$ each year.
+某鎮有 $8000$ 人，人口每年增加 $10\%$。
+
+= Write a function for the population after $t$ years.
+寫出 $t$ 年後人口的函數。
+
+= Determine the population after $2$ years.
+求 $2$ 年後的人口。
+
+= Explain why the answer is not $8000+1600$.
+說明為什麼答案不是 $8000+1600$。
+
+= Graph $y=2^x$ for $-2\le x\le3$. State the $y$-intercept and the asymptote.
+畫出 $y=2^x$ 在 $-2\le x\le3$ 的圖形，並寫出 $y$ 截距和漸近線。
+
+= Determine whether each function shows growth or decay. State the percent of change.
+判斷每個函數是成長還是衰減，並寫出變化的百分率。
+
+= A phone battery has $4000$ units of charge. It loses half of its charge every day.
+手機電池有 $4000$ 單位的電量，每天少掉一半。
+
+= Write a function for the charge after $d$ days.
+寫出 $d$ 天後電量的函數。
+
+= Determine after how many days the charge is $500$ units.
+求幾天後電量是 $500$ 單位。
+
+= A student says, "A price of \$100 falls by $50\%$ and then by $50\%$ again, so it is free." Explain the error.
+有學生說：「\$100 的東西先減 $50\%$，再減 $50\%$，所以變成免費。」說明錯在哪裡。
+
+= The graph shows $y=a\cdot b^x$. Determine $a$ and $b$.
+圖中是 $y=a\cdot b^x$。求 $a$ 和 $b$。
+
+= Rewrite each model and state the percent of change for the new time unit.
+改寫下列模型，並寫出新時間單位的變化百分率。
+
+= $y=100(1.21)^t$, with $t$ in years, for each half year
+$y=100(1.21)^t$，$t$ 的單位是年，改成每半年
+
+= $y=60(0.5)^t$, with $t$ in days, for each $2$ days
+$y=60(0.5)^t$，$t$ 的單位是天，改成每 $2$ 天
+
+= A sample of $160$ g has a half-life of $8$ days. Determine the amount after $24$ days.
+$160$ g 的樣本半衰期是 $8$ 天。求 $24$ 天後的量。
+
+= For each function, **state** the initial value, the factor, and whether it shows growth or decay.
+寫出每個函數的初始值、倍率，並說明是成長還是衰減。
+
+= **Determine** the percent of change in (a).
+求 (a) 的變化百分率。
+
+= The table shows an exponential function.
+表中是一個指數函數。
+
+= **Complete** the table.
+完成表格。
+
+= **Write** the rule.
+寫出式子。
+
+= **Determine** the value of $x$ for which $y=192$.
+求 $y=192$ 時的 $x$。
+
+= Consider $y=8\left(\dfrac12\right)^x$.
+考慮 $y=8\left(\dfrac12\right)^x$。
+
+= **Graph** the function for $0\le x\le4$.
+畫出 $0\le x\le4$ 的函數圖形。
+
+= **Explain** why the graph never meets the $x$-axis.
+說明為什麼圖形永遠不會碰到 $x$ 軸。
+
+= A student writes the model for "a price of \$60 falls by $15\%$ each month" as $y=60(0.15)^t$.
+「\$60 的價格每個月減少 $15\%$」，有學生寫成 $y=60(0.15)^t$。
+
+= **Describe** the error and **write** the correct model.
+描述錯誤，並寫出正確的模型。
+
+= **Determine** the price after $2$ months.
+求 $2$ 個月後的價格。
+
+= A paper is folded in half again and again.
+把一張紙一直對摺。
+
+= **Determine** the number of layers after $1$, $2$, $3$ and $4$ folds.
+求對摺 $1$、$2$、$3$、$4$ 次後的層數。
+
+= **Write** a general rule for the number of layers after $n$ folds.
+寫出對摺 $n$ 次後層數的一般式。
+
+= Each side of the paper has area $64$ cm$^2$ before folding. **Write** a rule for the area of one side after $n$ folds, and **justify** it.
+對摺前紙的一面面積是 $64$ cm$^2$。寫出對摺 $n$ 次後一面面積的式子，並說明理由。
+
+= Job A pays \$100 in week $1$ and \$50 more each week. Job B pays \$25 in week $1$ and doubles the pay each week.
+工作 A 第 $1$ 週付 \$100，之後每週多 \$50。工作 B 第 $1$ 週付 \$25，之後每週加倍。
+
+= **Complete** a table of the pay for weeks $1$ to $6$.
+做出第 $1$ 到第 $6$ 週薪水的表。
+
+= **Write** a rule for each job for week $n$.
+寫出兩份工作第 $n$ 週薪水的式子。
+
+= **Determine** the first week in which Job B pays more.
+求工作 B 從第幾週開始付得比較多。
+
+= **Explain** which pattern is linear and which is exponential.
+說明哪一個是直線、哪一個是指數。
+
+= Of $60$ boys, $24$ play chess. Of $40$ girls, $16$ play chess. Is there an association? Explain.
+$60$ 個男生中 $24$ 人下棋，$40$ 個女生中 $16$ 人下棋。有沒有關聯？說明理由。
+
+= Determine the median and the IQR of $4, 6, 9, 10, 13, 17, 20$.
+求 $4, 6, 9, 10, 13, 17, 20$ 的中位數和四分位距。
+
+= Solve $|x-3|=8$.
+解 $|x-3|=8$。
+
+= Solve $|x+2|\le5$.
+解 $|x+2|\le5$。
+
+= Simplify $(5x^2-3x)-(2x^2-7x+1)$.
+化簡 $(5x^2-3x)-(2x^2-7x+1)$。
+
+= Expand $(3x-5)^2$.
+展開 $(3x-5)^2$。
+
+= Solve $x^2-4x-32=0$ by factoring.
+用因式分解解 $x^2-4x-32=0$。
+
+= Solve $x^2+6x+4=0$. Give exact answers.
+解 $x^2+6x+4=0$，寫出精確值。
+
+= Determine the vertex of $y=x^2-8x+10$.
+求 $y=x^2-8x+10$ 的頂點。
+
+= Determine the $x$-intercepts and the axis of symmetry of $y=-2(x+1)(x-7)$.
+求 $y=-2(x+1)(x-7)$ 的 $x$ 截距和對稱軸。
+
+= A price of \$200 rises by $10\%$ each year. Determine the price after $2$ years.
+價格 \$200，每年漲 $10\%$。求 $2$ 年後的價格。
+
+= Is the pattern $48, 24, 12, 6$ linear or exponential? Write a rule starting at $x=0$.
+$48, 24, 12, 6$ 是直線還是指數？寫出從 $x=0$ 開始的式子。
+
+= A data set is $5, 8, 9, 11, 12, 14, 15, 40$.
+一組資料是 $5, 8, 9, 11, 12, 14, 15, 40$。
+
+= Determine $Q_1$, $Q_3$ and the IQR.
+求 $Q_1$、$Q_3$ 和四分位距。
+
+= Show that $40$ is an outlier.
+寫出過程，說明 $40$ 是離群值。
+
+= Consider $y=-|x-1|+4$.
+考慮 $y=-|x-1|+4$。
+
+= Determine the vertex and the $x$-intercepts.
+求頂點和 $x$ 截距。
+
+= State the range.
+寫出值域。
+
+= Solve each equation. Choose a method.
+選一種方法，解下列方程式。
+
+= A ball has height $h=-5t^2+20t+1$ meters after $t$ seconds.
+一顆球 $t$ 秒後的高度是 $h=-5t^2+20t+1$ 公尺。
+
+= Determine the greatest height and when it is reached.
+求最大高度，以及什麼時候達到。
+
+= Write the function in vertex form.
+把函數寫成頂點式。
+
+= A car costs \$30,000 and loses $20\%$ of its value each year.
+一輛車價格 \$30,000，每年貶值 $20\%$。
+
+= The table shows $120$ students.
+下表是 $120$ 個學生。
+
+= Club
+社團
+
+= Has a brother or sister
+有兄弟姊妹
+
+= Only child
+獨生
+
+= Music club
+音樂社
+
+= Sports club
+運動社
+
+= **Determine** the percent of only children in each club.
+求每個社團中獨生的百分比。
+
+= **Determine** whether there is a possible association. **Explain.**
+判斷是否可能有關聯。說明理由。
+
+= The five-number summaries show the minutes two buses are late.
+下表是兩條公車路線誤點的分鐘數（五個數）。
+
+= Min
+最小值
+
+= Q1
+第一四分位數
+
+= Q3
+第三四分位數
+
+= Max
+最大值
+
+= Line 1
+路線 1
+
+= Line 2
+路線 2
+
+= **Determine** the IQR of each line.
+求每條路線的四分位距。
+
+= Mia must not be more than $10$ minutes late. **Choose** a line and **justify**.
+Mia 不能晚到超過 $10$ 分鐘。選一條路線，並用數字支持。
+
+= **Solve.** **Show work.**
+求解。寫出過程。
+
+= The graph shows an absolute value function.
+圖中是一個絕對值函數。
+
+= **Write** its equation.
+寫出它的式子。
+
+= **Describe** the transformations from $y=|x|$.
+描述從 $y=|x|$ 開始的變換。
+
+= A square field has side $x$ m. A new field is $5$ m longer and $3$ m narrower.
+一塊正方形場地邊長 $x$ m。新場地的長多 $5$ m，寬少 $3$ m。
+
+= **Write** the area of the new field in standard form.
+用標準式寫出新場地的面積。
+
+= **Write** the change in area.
+寫出面積的變化。
+
+= **Determine** for which $x$ the two areas are equal.
+求 $x$ 是多少時兩塊場地面積相等。
+
+= **Explain** which field is larger when $x=10$.
+說明 $x=10$ 時哪一塊場地比較大。
+
+= **Solve** each equation. Use a different method each time.
+解下列方程式，每題用不同的方法。
+
+= Consider $2x^2+8x+k=0$.
+考慮 $2x^2+8x+k=0$。
+
+= **Determine** the value of $k$ that gives exactly one real solution.
+求讓方程式剛好有一個實數解的 $k$。
+
+= **Solve** the equation for that value of $k$.
+用那個 $k$ 解方程式。
+
+= Consider $y=x^2+2x-3$.
+考慮 $y=x^2+2x-3$。
+
+= **Determine** the intercepts and the vertex.
+求截距和頂點。
+
+= A company sells $x$ hundred hats. Its profit is $P=-3x^2+24x-21$ thousand dollars.
+公司賣出 $x$ 百頂帽子，利潤是 $P=-3x^2+24x-21$ 千元。
+
+= **Determine** the number of hats that gives the greatest profit.
+求利潤最大時賣出的帽子數。
+
+= **State** the greatest profit in dollars.
+寫出最大利潤是多少元。
+
+= **Solve** $P=0$ and **explain** what the solutions mean.
+解 $P=0$，並說明解的意思。
+
+= A lake has $5000$ fish. The number falls by $10\%$ each year.
+湖裡有 $5000$ 條魚，每年減少 $10\%$。
+
+= **Write** a function for the number of fish after $t$ years.
+寫出 $t$ 年後魚的數量的函數。
+
+= **Determine** the number after $3$ years.
+求 $3$ 年後的數量。
+
+= **Explain** why the number does not fall by the same amount each year.
+說明為什麼每年減少的數量不一樣。
+
+= Three patterns are shown.
+下表有三個規律。
+
+= **Determine** whether each pattern is linear, quadratic or exponential. **Justify.**
+判斷每個規律是直線、二次還是指數，並用數字支持。
+
+= **Write** a rule for each pattern.
+寫出每個規律的式子。
+
+= **Verify** the rule for $C$ with $n=4$ by continuing the pattern.
+把 $C$ 的規律往下寫，用 $n=4$ 驗證。
+

@@ -26,6 +26,21 @@ perfect square trinomial | 完全平方三項式
 = 時間不能是負的，所以只取 $t=2$。
 = 答案：$2$ 秒後。檢查：$-5(4)+5(2)+10=0$。
 ~ [r for r in solve(-5*t**2+5*t+10,t) if r > 0] == [2]
+& The graph shows $y=x^2-4x+3$.
+%fig win -2 6 -3 9; fn x**2-4*x+3; pt 1 0; pt 3 0; pt 2 -1 "(2, -1)"
+(a) State the solutions of $x^2-4x+3=0$.
+(b) Determine how many solutions $x^2-4x+3=-1$ has. Explain using the graph.
+! (a) $x=1$ and $x=3$
+! (b) One, $x=2$. The line $y=-1$ touches the graph only at the vertex.
+~ solveset(x**2-4*x+3,x,S.Reals) == FiniteSet(1,3) and solveset(x**2-4*x+4,x,S.Reals) == FiniteSet(2)
+& Solve $x^2+2x-3=0$ by graphing. Make a table for $x=-4$ to $x=2$ first.
+! $y=5,0,-3,-4,-3,0,5$
+! %fig win -5 4 -5 6; fn x**2+2*x-3; pt -3 0 "(-3, 0)"; pt 1 0 "(1, 0)"; pt -1 -4 "(-1, -4)"
+! The graph meets the $x$-axis at $x=-3$ and $x=1$.
+~ [i**2+2*i-3 for i in range(-4,3)] == [5,0,-3,-4,-3,0,5]
+& A graph of $y=ax^2+bx+c$ has vertex $(3,2)$ and opens up. Determine the number of real solutions of $ax^2+bx+c=0$. Explain.
+! None. The lowest point is above the $x$-axis, so the graph never meets the axis.
+~ solveset((x-3)**2+2,x,S.Reals) == S.EmptySet
 @les 17.2 | Solve Quadratic Equations by Factoring x2+bx+c | 因式分解解 $x^2+bx+c=0$
 - **零積性質**：兩數相乘是 $0$，至少有一個是 $0$。所以 $(x-2)(x-5)=0$ 表示 $x=2$ 或 $x=5$。
 - 要分解 $x^2+bx+c$，找兩個數：**乘起來是** $c$，**加起來是** $b$。
@@ -42,6 +57,37 @@ perfect square trinomial | 完全平方三項式
 = 分解：$(w+8)(w-5)=0$，$w=-8$ 或 $w=5$
 = 長度不能是負的。寬 $5$ 分米、長 $8$ 分米。
 ~ [r for r in solve(w*(w+3)-40,w) if r > 0] == [5]
+? 解 $x^2+2x=15$。
+= 右邊不是 $0$，先移項：$x^2+2x-15=0$
+= 乘積 $-15$ 表示一正一負，和是 $2$ 表示正的比較大：$5$ 和 $-3$
+= $(x+5)(x-3)=0$，$x=-5$ 或 $x=3$
+= 檢查：$25-10=15$，$9+6=15$，都對
+~ solveset(x**2+2*x-15,x,S.Reals) == FiniteSet(-5,3)
+& Solve.
+(a) $(x-6)(x+1)=0$
+(b) $x(x+4)=0$
+! (a) $x=6$ or $x=-1$
+! (b) $x=0$ or $x=-4$
+~ solveset(x*(x+4),x,S.Reals) == FiniteSet(0,-4) and solveset((x-6)*(x+1),x,S.Reals) == FiniteSet(6,-1)
+& Factor each trinomial.
+(a) $x^2+9x+20$
+(b) $x^2-10x+21$
+(c) $x^2-3x-28$
+(d) $x^2+x-30$
+! (a) $(x+4)(x+5)$
+! (b) $(x-3)(x-7)$
+! (c) $(x-7)(x+4)$
+! (d) $(x+6)(x-5)$
+~ factor(x**2+9*x+20) == (x+4)*(x+5) and factor(x**2-10*x+21) == (x-3)*(x-7) and factor(x**2-3*x-28) == (x-7)*(x+4) and factor(x**2+x-30) == (x+6)*(x-5)
+& Solve by factoring. Write the equation with $0$ on one side first.
+(a) $x^2-5x=24$
+(b) $x^2=7x$
+! (a) $x^2-5x-24=0$, $(x-8)(x+3)=0$, $x=8$ or $x=-3$
+! (b) $x^2-7x=0$, $x(x-7)=0$, $x=0$ or $x=7$
+~ solveset(x**2-5*x-24,x,S.Reals) == FiniteSet(8,-3) and solveset(x**2-7*x,x,S.Reals) == FiniteSet(0,7)
+& The product of two consecutive positive integers is $72$. Determine the integers.
+! $n(n+1)=72$, $n^2+n-72=0$, $(n+9)(n-8)=0$. $n$ is positive, so the integers are $8$ and $9$.
+~ [i for i in solve(n*(n+1)-72,n) if i > 0] == [8]
 @les 17.3 | Solve Quadratic Equations by Factoring ax2+bx+c | 因式分解解 $ax^2+bx+c=0$
 - 先看有沒有**公因數**可以提出來。
 - 分組法：找兩個數，乘起來是 $ac$、加起來是 $b$，把 $bx$ 拆成兩項，再兩兩分組。
@@ -57,6 +103,30 @@ perfect square trinomial | 完全平方三項式
 = $5t^2-10t+2t-4=5t(t-2)+2(t-2)=(5t+2)(t-2)$
 = $t=-\dfrac25$ 或 $t=2$。取正的：$2$ 秒後落地。
 ~ [r for r in solve(-5*t**2+8*t+4,t) if r > 0] == [2]
+? 解 $6x^2-10x-4=0$。
+= 先提公因數 $2$：$2(3x^2-5x-2)=0$，所以 $3x^2-5x-2=0$
+= $ac=-6$，和是 $-5$：選 $-6$ 和 $1$
+= $3x^2-6x+x-2=3x(x-2)+1(x-2)=(3x+1)(x-2)$
+= $x=-\dfrac13$ 或 $x=2$
+~ solveset(6*x**2-10*x-4,x,S.Reals) == FiniteSet(R(-1,3),2)
+& Factor completely.
+(a) $2x^2+11x+5$
+(b) $3x^2-10x+8$
+(c) $4x^2+10x-6$
+! (a) $(2x+1)(x+5)$
+! (b) $(3x-4)(x-2)$
+! (c) $2(2x^2+5x-3)=2(2x-1)(x+3)$
+~ expand((2*x+1)*(x+5)) == 2*x**2+11*x+5 and expand((3*x-4)*(x-2)) == 3*x**2-10*x+8 and expand(2*(2*x-1)*(x+3)) == 4*x**2+10*x-6
+& Solve by factoring.
+(a) $5x^2+13x-6=0$
+(b) $3x^2+12x=36$
+! (a) $(5x-2)(x+3)=0$, $x=\dfrac25$ or $x=-3$
+! (b) $3(x^2+4x-12)=0$, $(x+6)(x-2)=0$, $x=-6$ or $x=2$
+~ solveset(5*x**2+13*x-6,x,S.Reals) == FiniteSet(R(2,5),-3) and solveset(3*x**2+12*x-36,x,S.Reals) == FiniteSet(-6,2)
+& A rectangle has length $2x+3$ cm, width $x$ cm and area $35$ cm$^2$. Determine its length and width.
+! $x(2x+3)=35$, $2x^2+3x-35=0$, $(2x-7)(x+5)=0$. $x>0$, so $x=3.5$.
+! Width $3.5$ cm and length $10$ cm
+~ [i for i in solve(x*(2*x+3)-35,x) if i > 0] == [R(7,2)] and 2*R(7,2)+3 == 10
 @les 17.4 | Use Special Factoring Patterns to Solve Quadratic Equations | 用特殊因式公式解二次方程式
 - 平方差：$a^2-b^2=(a+b)(a-b)$。
 - 完全平方：$a^2+2ab+b^2=(a+b)^2$，$a^2-2ab+b^2=(a-b)^2$。
@@ -72,6 +142,37 @@ perfect square trinomial | 完全平方三項式
 = 平方差：$(s+5+9)(s+5-9)=(s+14)(s-4)=0$
 = 邊長是正的，所以 $s=4$ 公尺。
 ~ [r for r in solve((s+5)**2-81,s) if r > 0] == [4]
+& Factor each expression.
+(a) $x^2-49$
+(b) $9x^2-4$
+(c) $x^2+16x+64$
+(d) $4x^2-20x+25$
+! (a) $(x+7)(x-7)$
+! (b) $(3x+2)(3x-2)$
+! (c) $(x+8)^2$
+! (d) $(2x-5)^2$
+~ expand((3*x+2)*(3*x-2)) == 9*x**2-4 and expand((x+8)**2) == x**2+16*x+64 and expand((2*x-5)**2) == 4*x**2-20*x+25
+& Solve.
+(a) $16x^2-9=0$
+(b) $x^2-18x+81=0$
+(c) $3x^2-75=0$
+! (a) $(4x+3)(4x-3)=0$, $x=\pm\dfrac34$
+! (b) $(x-9)^2=0$, $x=9$
+! (c) $3(x+5)(x-5)=0$, $x=\pm5$
+~ solveset(16*x**2-9,x,S.Reals) == FiniteSet(R(3,4),R(-3,4)) and solveset(x**2-18*x+81,x,S.Reals) == FiniteSet(9) and solveset(3*x**2-75,x,S.Reals) == FiniteSet(5,-5)
+& A square of side $3$ cm is cut from a square of side $x$ cm. The remaining area is $112$ cm$^2$. Determine $x$.
+! $x^2-9=112$, $x^2-121=0$, $(x+11)(x-11)=0$. $x>0$, so $x=11$.
+~ [i for i in solve(x**2-9-112,x) if i > 0] == [11]
+@sum
+- 因式分解解二次方程式的步驟？ => 一邊變成 $0$、提公因數、分解、每個因式等於 $0$、檢查合不合情境。
+- $x^2+bx+c$ 要找怎樣的兩個數？ => 乘積是 $c$，和是 $b$。
+- $ax^2+bx+c$ 的分組法，兩個數的乘積是什麼？ => 乘積是 $ac$，和是 $b$，再把中間項拆開分組。
+- 三個特殊公式？ => $a^2-b^2=(a+b)(a-b)$、$a^2+2ab+b^2=(a+b)^2$、$a^2-2ab+b^2=(a-b)^2$。
+- 看圖怎麼知道有幾個解？ => 數圖形和 $x$ 軸有幾個交點。
+@ask
+- $(x-2)(x-5)=10$ 為什麼不能寫 $x-2=10$ 或 $x-5=10$？ => 乘積是 $10$ 的兩個數有很多可能，例如 $2\times5$。只有乘積是 $0$ 才能確定其中一個是 $0$。
+- 分解後怎麼檢查？ => 乘開，看是否回到原式。
+- 為什麼不能兩邊同除以 $x$？ => $x$ 可能是 $0$，除了就會漏掉這個解。
 @err
 - $x(x-4)=12$ 就寫 $x=12$ 或 $x-4=12$ => 右邊要先變成 $0$：$x^2-4x-12=0$，$x=6$ 或 $x=-2$
 - $x^2=9x$ 兩邊除以 $x$ => 會漏掉 $x=0$。移項成 $x(x-9)=0$
@@ -91,3 +192,61 @@ perfect square trinomial | 完全平方三項式
 ! $8$ 種
 ! $24=1\times24=2\times12=3\times8=4\times6$，和是 $25,14,11,10$；兩個因數都取負也可以，所以再加四個相反數。
 ~ len(set(i+24//i for i in range(-24,25) if i != 0 and 24 % i == 0)) == 8
+@paper Graphing and Factoring
+#15 **Factor** completely.
+(a) $x^2-11x+24$
+%line 2
+(b) $2x^2+9x+4$
+%line 2
+(c) $25x^2-36$
+%line 2
+! (a) $(x-3)(x-8)$
+! (b) $(2x+1)(x+4)$
+! (c) $(5x+6)(5x-6)$
+~ expand((x-3)*(x-8)) == x**2-11*x+24 and expand((2*x+1)*(x+4)) == 2*x**2+9*x+4 and expand((5*x+6)*(5*x-6)) == 25*x**2-36
+#15 **Solve** by factoring. **Show work.**
+(a) $x^2+3x=40$
+%line 3
+(b) $3x^2-11x-4=0$
+%line 4
+! (a) $x^2+3x-40=0$, $(x+8)(x-5)=0$, $x=-8$ or $x=5$
+! (b) $(3x+1)(x-4)=0$, $x=-\dfrac13$ or $x=4$
+~ solveset(x**2+3*x-40,x,S.Reals) == FiniteSet(-8,5) and solveset(3*x**2-11*x-4,x,S.Reals) == FiniteSet(R(-1,3),4)
+#15 Consider $y=x^2-2x-8$.
+(a) **Graph** the function for $-3\le x\le5$.
+%space win -4 6 -10 8; step 1 2
+(b) **State** the solutions of $x^2-2x-8=0$ and **explain** how the graph shows them.
+%line 3
+! %fig win -4 6 -10 8; step 1 2; fn x**2-2*x-8 -3 5; pt -2 0 "(-2, 0)"; pt 4 0 "(4, 0)"; pt 1 -9 "(1, -9)"
+! (b) $x=-2$ and $x=4$, the $x$-coordinates where the graph meets the $x$-axis, because $y=0$ there.
+~ solveset(x**2-2*x-8,x,S.Reals) == FiniteSet(-2,4)
+#15 To solve $x(x-3)=10$, a student writes $x=10$ or $x-3=10$.
+(a) **Explain** the error.
+%line 3
+(b) **Solve** the equation correctly. **Show work.**
+%line 4
+! (a) The zero-product property only works when the product is $0$.
+! (b) $x^2-3x-10=0$, $(x-5)(x+2)=0$, $x=5$ or $x=-2$
+~ solveset(x*(x-3)-10,x,S.Reals) == FiniteSet(5,-2)
+#20 A rectangular field is $6$ m longer than it is wide. Its area is $91$ m$^2$.
+(a) **Define** a variable and **write** an equation in standard form.
+%line 3
+(b) **Solve** the equation by factoring.
+%line 3
+(c) **State** the length and the width. **Explain** why one solution is rejected.
+%line 3
+! (a) Let $w$ be the width in meters: $w(w+6)=91$, $w^2+6w-91=0$.
+! (b) $(w+13)(w-7)=0$, $w=-13$ or $w=7$
+! (c) Width $7$ m, length $13$ m. A width cannot be negative.
+~ [i for i in solve(w*(w+6)-91,w) if i > 0] == [7]
+#20 A ball is thrown upward from a platform. Its height after $t$ seconds is $h=-5t^2+15t+20$ meters.
+(a) **State** the height of the platform.
+%line 1
+(b) **Determine** when the ball hits the ground. **Show work.**
+%line 4
+(c) **Determine** when the ball is $30$ meters high. **Explain** why there are two times.
+%line 4
+! (a) $20$ meters
+! (b) $-5(t^2-3t-4)=0$, $(t-4)(t+1)=0$. $t>0$, so $4$ seconds.
+! (c) $-5t^2+15t-10=0$, $t^2-3t+2=0$, $t=1$ or $t=2$. Once going up and once coming down.
+~ [i for i in solve(-5*t**2+15*t+20,t) if i > 0] == [4] and solve(-5*t**2+15*t-10,t) == [1,2]

@@ -23,6 +23,38 @@ box plot | 盒狀圖
 = 中位數是 $4$，平均數是 $\dfrac{53}{7}\approx7.6$。
 = $30$ 是離群值，把平均數拉到比六個資料都大，所以用中位數。
 ~ sorted([2,3,3,4,5,6,30])[3] == 4 and R(sum([2,3,3,4,5,6,30]),7) == R(53,7)
+? 資料 $15,3,9,6,20,12,8,10$。求中位數、$Q_1$、$Q_3$ 和 $IQR$，並畫盒狀圖。
+%fig win 0 24 0 4 noaxes; seg 0 0.8 24 0.8; txt 0 0.4 "0"; txt 5 0.4 "5"; txt 10 0.4 "10"; txt 15 0.4 "15"; txt 20 0.4 "20"; box 3 7 9.5 13.5 20 2.3 1.2
+= 第一步**排序**：$3,6,8,9,10,12,15,20$，共 $8$ 個
+= 中位數是第 $4$、第 $5$ 個的平均：$\dfrac{9+10}{2}=9.5$
+= 前半 $3,6,8,9$ 的中間：$Q_1=\dfrac{6+8}{2}=7$
+= 後半 $10,12,15,20$ 的中間：$Q_3=\dfrac{12+15}{2}=13.5$
+= $IQR=13.5-7=6.5$，意思是中間一半的資料分布在寬 $6.5$ 的範圍
+~ sorted([15,3,9,6,20,12,8,10]) == [3,6,8,9,10,12,15,20] and R(12+15,2)-R(6+8,2) == R(13,2)
+? 看下圖 A、B 兩個分布，說出形狀，並各選一組統計量。
+%fig win 0 13 0 9 noaxes; seg 0 0 13 0; bar 0 1 8; bar 1 2 6; bar 2 3 4; bar 3 4 2; bar 4 5 1; bar 7 8 1; bar 8 9 4; bar 9 10 7; bar 10 11 4; bar 11 12 1; txt 2.5 8.6 "A"; txt 9.5 8.6 "B"
+= A：尾巴往右拖，**右偏**。用中位數和 $IQR$
+= B：左右大致相同，**對稱**。用平均數和標準差
+= 理由：平均數會被尾巴的大數拉走，中位數只看位置，不受影響
+~ 8 > 6 > 4 > 2 > 1
+& Determine the mean, the median and the range of $11, 4, 7, 15, 8$.
+! Mean: $\dfrac{45}{5}=9$. Ordered: $4,7,8,11,15$. Median $8$. Range $15-4=11$.
+~ sum([11,4,7,15,8]) == 45 and sorted([11,4,7,15,8])[2] == 8
+& Determine the five-number summary and the IQR of $2, 5, 6, 9, 11, 14, 18, 21$.
+! Minimum $2$, $Q_1=5.5$, median $10$, $Q_3=16$, maximum $21$. $IQR=10.5$.
+~ R(5+6,2) == R(11,2) and R(9+11,2) == 10 and R(14+18,2) == 16 and 16-R(11,2) == R(21,2)
+& Determine the standard deviation of $5, 7, 9, 11, 13$. Show each step. Round to the nearest tenth.
+! Mean: $9$. Differences: $-4,-2,0,2,4$. Squares: $16,4,0,4,16$. Mean of the squares: $\dfrac{40}{5}=8$.
+! $\sqrt8\approx2.8$
+~ R(sum([(i-9)**2 for i in [5,7,9,11,13]]),5) == 8 and round(float(sqrt(8)),1) == 2.8
+& The daily steps, in thousands, of a walker are $6, 7, 7, 8, 9, 9, 31$.
+(a) Determine the mean and the median.
+(b) Explain which one describes a typical day better.
+(c) Explain what happens to each if the $31$ is changed to $11$.
+! (a) Mean $\dfrac{77}{7}=11$, median $8$
+! (b) The median. Six of the seven days are below the mean.
+! (c) The sum falls by $20$, so the mean falls to $\dfrac{57}{7}\approx8.1$. The median stays $8$.
+~ sum([6,7,7,8,9,9,31]) == 77 and sorted([6,7,7,8,9,9,11])[3] == 8 and 77-31+11 == 57
 @les 22.2 | Compare Data Distributions | 比較資料分布
 - 比較兩組資料要講**兩件事**：中心誰大、分散誰大。再用情境解釋。
 - 盒狀圖的五個數：最小值、第一四分位數 $Q_1$、中位數、第三四分位數 $Q_3$、最大值。$IQR=Q_3-Q_1$。
@@ -37,6 +69,36 @@ box plot | 盒狀圖
 = $IQR=8$，上界是 $20+1.5\times8=32$。
 = $35>32$，算離群值。
 ~ 20+R(3,2)*(20-12) == 32 and 35 > 32
+? 甲班成績：最小 $50$、$Q_1=62$、中位數 $70$、$Q_3=78$、最大 $95$。乙班：$55$、$68$、$74$、$80$、$88$。用兩句話比較。
+= 中心：中位數甲 $70$、乙 $74$，乙班通常比較高
+= 分散：$IQR$ 甲 $78-62=16$、乙 $80-68=12$，乙班比較集中
+= 英文寫法：Class B typically scored higher (median $74$ compared with $70$). Its scores were also more consistent (IQR $12$ compared with $16$).
+= 記住：每一句都要有**數字**和**情境**
+~ 78-62 == 16 and 80-68 == 12 and 74 > 70
+& The box plots show the minutes two teams need to finish a puzzle.
+%fig win 2 42 0 5 noaxes; seg 8 0.8 40 0.8; txt 10 0.4 "10"; txt 20 0.4 "20"; txt 30 0.4 "30"; txt 40 0.4 "40"; box 12 18 20 24 30 3.8 0.8; box 10 14 22 32 38 2.2 0.8; txt 5 3.8 "Red"; txt 5 2.2 "Blue"
+(a) Determine the median and the IQR of each team. Red: $Q_1=18$, $Q_3=24$. Blue: $Q_1=14$, $Q_3=32$, median $22$.
+(b) Write two sentences comparing the teams.
+! (a) Red: median $20$, IQR $6$. Blue: median $22$, IQR $18$.
+! (b) Red is typically a little faster (median $20$ compared with $22$ minutes). Red is also much more consistent (IQR $6$ compared with $18$ minutes).
+~ 24-18 == 6 and 32-14 == 18
+& A data set has $Q_1=40$, median $46$ and $Q_3=50$. Determine which of $22$, $28$, $63$ and $70$ are outliers. Show work.
+! $IQR=10$. Limits: $40-15=25$ and $50+15=65$.
+! $22$ and $70$ are outliers. $28$ and $63$ are not.
+~ [i for i in (22,28,63,70) if i < 40-15 or i > 50+15] == [22,70]
+& Two machines fill bags of rice. Both have mean $1000$ g. Machine P has standard deviation $4$ g and Machine Q has standard deviation $15$ g. Determine which machine the factory should use. Justify.
+! Machine P. The means are equal, but P has the smaller standard deviation, so its bags stay closer to $1000$ g.
+~ 4 < 15
+@sum
+- 求四分位數的三個步驟？ => 排序、找中位數分成兩半、每一半再找中位數。
+- 求標準差的步驟？ => 求平均數、每個數減平均數、平方、把平方取平均、開根號。
+- 對稱和偏斜的分布，各用哪一組統計量？ => 對稱：平均數和標準差。偏斜或有離群值：中位數和四分位距。
+- 離群值的界線怎麼算？ => 下界 $Q_1-1.5\times IQR$，上界 $Q_3+1.5\times IQR$。
+- 比較兩組資料要講哪兩件事？ => 中心和分散程度，都要附數字和情境。
+@ask
+- 算標準差為什麼要平方？ => 不平方的話，正負差加起來一定是 $0$，看不出分散程度。
+- 盒狀圖的盒子比較長，表示資料比較多嗎？ => 不是。每一段都約占 $25\%$ 的資料，長表示比較分散。
+- 兩組平均數相同，就表示兩組差不多嗎？ => 不一定。分散程度可能差很多，要再看標準差或四分位距。
 @err
 - 找中位數前沒有排序 => 先由小到大排好
 - 只比中心就下結論 => 中心和分散都要比較
@@ -55,3 +117,66 @@ box plot | 盒狀圖
 ! 總和 $70$。其他數盡量小：$1,2,3,12,13,14$，和是 $45$。
 ! 最大是 $70-45=25$。
 ~ 70-sum([1,2,3,12,13,14]) == 25
+@paper Numerical Data
+#15 The ages of eight players are $14, 19, 12, 16, 25, 17, 13, 20$.
+(a) **Determine** the mean.
+%line 2
+(b) **Determine** the five-number summary. **Show work.**
+%line 4
+! (a) $\dfrac{136}{8}=17$
+! (b) Ordered: $12,13,14,16,17,19,20,25$. Minimum $12$, $Q_1=13.5$, median $16.5$, $Q_3=19.5$, maximum $25$.
+~ sum([14,19,12,16,25,17,13,20]) == 136 and sorted([14,19,12,16,25,17,13,20]) == [12,13,14,16,17,19,20,25] and R(13+14,2) == R(27,2) and R(16+17,2) == R(33,2) and R(19+20,2) == R(39,2)
+#15 Consider the values $3, 6, 8, 9, 14$.
+(a) **Determine** the standard deviation. **Show work.** Round to the nearest tenth.
+%line 4
+(b) Each value is increased by $10$. **State** the new mean and the new standard deviation.
+%line 2
+! (a) Mean $8$. Squared differences: $25,4,0,1,36$. Mean of the squares: $\dfrac{66}{5}=13.2$. $\sqrt{13.2}\approx3.6$
+! (b) Mean $18$, standard deviation still about $3.6$. All values move together, so the distances do not change.
+~ sum([3,6,8,9,14]) == 40 and sum([(i-8)**2 for i in [3,6,8,9,14]]) == 66 and round(float(sqrt(R(66,5))),1) == 3.6
+#15 The histogram shows the prices of meals at a market.
+%fig win 0 60 0 14; step 10 2; xl "Price ($)"; yl "Meals"; bar 0 10 4; bar 10 20 12; bar 20 30 7; bar 30 40 3; bar 40 50 1; bar 50 60 1
+(a) **Determine** the number of meals.
+%line 1
+(b) **Describe** the shape of the distribution.
+%line 2
+(c) **State** the best measures of center and spread. **Explain.**
+%line 3
+! (a) $4+12+7+3+1+1=28$
+! (b) Skewed right: most prices are low and the tail is on the right.
+! (c) Median and IQR, because a few high prices would pull the mean up.
+~ 4+12+7+3+1+1 == 28
+#15 For a set of test times, $Q_1=24$ and $Q_3=36$ minutes.
+(a) **Determine** whether $5$ minutes and $52$ minutes are outliers. **Show work.**
+%line 4
+(b) **Explain** why the IQR is not changed when the greatest value becomes even greater.
+%line 3
+! (a) $IQR=12$. Limits: $24-18=6$ and $36+18=54$. $5$ is an outlier and $52$ is not.
+! (b) $Q_1$ and $Q_3$ depend on the middle half of the data. The greatest value is not in that part.
+~ 24-18 == 6 and 36+18 == 54 and 5 < 6 and 52 < 54
+#20 The box plots show the daily number of customers at two cafés.
+%fig win -2 105 0 5 noaxes; seg 15 0.8 100 0.8; txt 20 0.4 "20"; txt 30 0.4 "30"; txt 40 0.4 "40"; txt 50 0.4 "50"; txt 60 0.4 "60"; txt 70 0.4 "70"; txt 80 0.4 "80"; txt 90 0.4 "90"; txt 100 0.4 "100"; box 40 50 55 60 70 3.8 0.8; box 20 40 65 80 100 2.2 0.8; txt 6 3.8 "Nori"; txt 6 2.2 "Oak"
+(a) **State** the median and the IQR of each café.
+%line 3
+(b) **Compare** the center and the spread in context.
+%line 4
+(c) The owner wants to order the same amount of milk every day. **Determine** for which café this is easier. **Justify.**
+%line 3
+! (a) Nori: median $55$, IQR $10$. Oak: median $65$, IQR $40$.
+! (b) Oak typically has more customers (median $65$ compared with $55$). Its numbers vary much more (IQR $40$ compared with $10$).
+! (c) Nori. Its middle half is between $50$ and $60$ customers, so each day is similar.
+~ 60-50 == 10 and 80-40 == 40
+#20 Two runners recorded their times, in seconds, for five races.
+%table Race | 1 | 2 | 3 | 4 | 5
+%table Ivy | 61 | 59 | 60 | 62 | 58
+%table Tao | 55 | 66 | 57 | 67 | 55
+(a) **Determine** the mean time of each runner.
+%line 3
+(b) **Determine** the standard deviation for Ivy. Round to the nearest tenth.
+%line 3
+(c) The standard deviation for Tao is about $5.4$. To win, a runner needs a time below $57$ seconds. **Choose** a runner and **justify** your choice.
+%line 4
+! (a) Ivy: $\dfrac{300}{5}=60$. Tao: $\dfrac{300}{5}=60$.
+! (b) Squared differences: $1,1,0,4,4$. Mean $2$. $\sqrt2\approx1.4$
+! (c) Tao. The means are equal, but Tao varies more and ran below $57$ seconds twice. Ivy never did.
+~ sum([61,59,60,62,58]) == 300 and sum([55,66,57,67,55]) == 300 and sum([(i-60)**2 for i in [61,59,60,62,58]]) == 10 and round(float(sqrt(R(sum([(i-60)**2 for i in [55,66,57,67,55]]),5))),1) == 5.4

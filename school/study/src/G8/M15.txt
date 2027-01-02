@@ -20,6 +20,36 @@ special product | 乘法公式
 ? 化簡 $(2x^3)^4$。
 = $2^4\cdot(x^3)^4=16x^{12}$
 ~ expand((2*x**3)**4 - 16*x**12) == 0
+? 化簡 $(2x^2y)^3(-xy^2)$。
+= 先做括號外的指數：$(2x^2y)^3=2^3\cdot x^{2\times3}\cdot y^3=8x^6y^3$
+= 再乘：係數 $8\times(-1)=-8$，$x^6\cdot x=x^7$，$y^3\cdot y^2=y^5$
+= 答案 $-8x^7y^5$
+~ expand((2*x**2*y)**3*(-x*y**2)+8*x**7*y**5) == 0
+& Simplify.
+(a) $3x^4\cdot2x^5$
+(b) $(-2a^3)(5a)$
+(c) $(4m^2n)(3mn^3)$
+! (a) $6x^9$
+! (b) $-10a^4$
+! (c) $12m^3n^4$
+~ 3*x**4*2*x**5 == 6*x**9 and expand((-2*a**3)*(5*a)+10*a**4) == 0 and 4*m**2*n*3*m*n**3 == 12*m**3*n**4
+& Simplify. Do the outside exponent first.
+(a) $(3x^2)^3$
+(b) $(2x)^3\cdot x^2$
+(c) $(-3y^2)^2(2y)$
+! (a) $27x^6$
+! (b) $8x^3\cdot x^2=8x^5$
+! (c) $9y^4\cdot2y=18y^5$
+~ expand((3*x**2)**3) == 27*x**6 and expand((2*x)**3*x**2) == 8*x**5 and expand((-3*y**2)**2*2*y) == 18*y**5
+& A student writes $(2x^3)^2=2x^5$. Find both errors and write the correct answer.
+! The $2$ must also be squared, and the exponents must be multiplied, not added: $(2x^3)^2=4x^6$.
+~ expand((2*x**3)**2) == 4*x**6
+& A rectangle has sides $5a^2b$ and $2ab^3$. A cube has edge $2x^2$.
+(a) Write the area of the rectangle.
+(b) Write the volume of the cube.
+! (a) $10a^3b^4$
+! (b) $(2x^2)^3=8x^6$
+~ 5*a**2*b*2*a*b**3 == 10*a**3*b**4 and expand((2*x**2)**3) == 8*x**6
 @les 15.2 | Multiply Monomials, Binomials, and Trinomials | 單項式、二項式與三項式乘法
 - 分配律：一邊的**每一項**都要乘另一邊的**每一項**，再合併同類項。
 - 可以畫長方形：邊長分段，每一小塊面積就是一個乘積。
@@ -34,6 +64,39 @@ special product | 乘法公式
 = $-2(x^2+3x-1)=-2x^2-6x+2$
 = 合併：$x^3+x^2-7x+2$
 ~ expand((x-2)*(x**2+3*x-1) - (x**3+x**2-7*x+2)) == 0
+? 計算 $-2x(3x^2-x+4)$。
+= 外面的 $-2x$ 要乘括號裡**三項**，負號跟著走
+= $-2x\cdot3x^2=-6x^3$，$-2x\cdot(-x)=2x^2$，$-2x\cdot4=-8x$
+= $-6x^3+2x^2-8x$
+~ expand(-2*x*(3*x**2-x+4)-(-6*x**3+2*x**2-8*x)) == 0
+? 用方格法展開 $(2x-5)(3x+4)$。
+= $\begin{array}{c|c|c}&3x&+4\\\hline2x&6x^2&8x\\\hline-5&-15x&-20\end{array}$
+= 四格相加：$6x^2+8x-15x-20$
+= 合併同類項：$6x^2-7x-20$
+= 檢查：代 $x=1$，左邊 $(-3)(7)=-21$，右邊 $6-7-20=-21$，相同
+~ expand((2*x-5)*(3*x+4)-(6*x**2-7*x-20)) == 0
+& Multiply.
+(a) $4x(x-6)$
+(b) $-3x^2(2x^2-x+5)$
+! (a) $4x^2-24x$
+! (b) $-6x^4+3x^3-15x^2$
+~ expand(4*x*(x-6)) == 4*x**2-24*x and expand(-3*x**2*(2*x**2-x+5)) == -6*x**4+3*x**3-15*x**2
+& Multiply and simplify. Show the four products first.
+(a) $(x+7)(x-2)$
+(b) $(3x-1)(2x+5)$
+! (a) $x^2-2x+7x-14=x^2+5x-14$
+! (b) $6x^2+15x-2x-5=6x^2+13x-5$
+~ expand((x+7)*(x-2)) == x**2+5*x-14 and expand((3*x-1)*(2*x+5)) == 6*x**2+13*x-5
+& Multiply $(x+4)(x^2-2x+3)$. Check your answer with $x=1$.
+! $x^3-2x^2+3x+4x^2-8x+12=x^3+2x^2-5x+12$
+! Check: $5\times2=10$ and $1+2-5+12=10$.
+~ expand((x+4)*(x**2-2*x+3)) == x**3+2*x**2-5*x+12 and 5*2 == 1+2-5+12
+& A garden is $8$ m by $5$ m. Both sides are made $x$ m longer.
+(a) Write the new area in standard form.
+(b) Determine how much the area increases when $x=2$.
+! (a) $(x+8)(x+5)=x^2+13x+40$
+! (b) $4+26+40=70$, and $70-40=30$ m$^2$
+~ expand((x+8)*(x+5)) == x**2+13*x+40 and 4+26+40-40 == 30
 @les 15.3 | Special Products of Binomials | 二項式乘法公式
 - $(a+b)^2=a^2+2ab+b^2$。把邊長 $a+b$ 的正方形切開，會有兩塊 $ab$，所以中間項不能漏。
 - $(a-b)^2=a^2-2ab+b^2$。
@@ -45,6 +108,48 @@ special product | 乘法公式
 ? 用公式算 $47\times53$。
 = $(50-3)(50+3)=2500-9=2491$
 ~ 47*53 == 2491
+? 為什麼 $(x+3)^2$ 不是 $x^2+9$？用圖說明。
+%fig win -1.5 8 -1 8 noaxes equal; poly 0 0 7 0 7 7 0 7; seg 4 0 4 7; seg 0 3 7 3; txt 2 5 "x²"; txt 5.5 5 "3x"; txt 2 1.5 "3x"; txt 5.5 1.5 "9"; txt 2 7.5 "x"; txt 5.5 7.5 "3"; txt -0.6 5 "x"; txt -0.6 1.5 "3"
+= 邊長 $x+3$ 的正方形切成四塊：$x^2$、$3x$、$3x$、$9$
+= 全部相加：$(x+3)^2=x^2+6x+9$
+= 寫成 $x^2+9$ 就漏了兩塊長方形，共 $6x$
+= 用數字看：$x=1$ 時 $(1+3)^2=16$，但 $1+9=10$
+~ expand((x+3)**2) == x**2+6*x+9 and (1+3)**2 == 16
+& Expand.
+(a) $(x+9)^2$
+(b) $(2a-3)^2$
+(c) $(5x+1)(5x-1)$
+! (a) $x^2+18x+81$
+! (b) $4a^2-12a+9$
+! (c) $25x^2-1$
+~ expand((x+9)**2) == x**2+18*x+81 and expand((2*a-3)**2) == 4*a**2-12*a+9 and expand((5*x+1)*(5*x-1)) == 25*x**2-1
+& Use a special product to calculate without a calculator. Show work.
+(a) $61\times59$
+(b) $102^2$
+! (a) $(60+1)(60-1)=3600-1=3599$
+! (b) $(100+2)^2=10000+400+4=10404$
+~ 61*59 == 3599 and 102**2 == 10404
+& Find each missing positive number.
+(a) $(x+\square)^2=x^2+14x+49$
+(b) $(x-\square)(x+\square)=x^2-64$
+! (a) $7$, because $2\times7=14$ and $7^2=49$
+! (b) $8$ and $8$
+~ expand((x+7)**2) == x**2+14*x+49 and expand((x-8)*(x+8)) == x**2-64
+& A square photo has side $x$ cm. A frame $3$ cm wide goes around it.
+(a) Write the side length of the photo with the frame.
+(b) Write the area of the frame only, in simplest form.
+! (a) $x+6$
+! (b) $(x+6)^2-x^2=12x+36$ cm$^2$
+~ expand((x+6)**2-x**2) == 12*x+36
+@sum
+- $x^m\cdot x^n$ 和 $(x^m)^n$ 的指數各怎麼算？ => 前者相加 $x^{m+n}$，後者相乘 $x^{mn}$。
+- 二項式乘二項式會先得到幾項？ => $4$ 項，再合併同類項。
+- 寫出三個乘法公式。 => $(a+b)^2=a^2+2ab+b^2$、$(a-b)^2=a^2-2ab+b^2$、$(a+b)(a-b)=a^2-b^2$。
+- 展開後怎麼快速檢查？ => 代一個簡單的數，例如 $x=1$，看兩邊是否相等。
+@ask
+- 為什麼同底相乘，指數是相加不是相乘？ => $x^2\cdot x^3$ 是 $2$ 個 $x$ 再乘 $3$ 個 $x$，總共 $5$ 個 $x$。
+- $(a+b)(a-b)$ 為什麼沒有中間項？ => 兩個中間項 $-ab$ 和 $+ab$ 剛好抵消。
+- $(a-b)^2$ 和 $(b-a)^2$ 一樣嗎？ => 一樣。$b-a$ 是 $a-b$ 的相反數，平方後負號消失。
 @err
 - $x^2\cdot x^3=x^6$ => 同底相乘指數相加：$x^5$
 - $(x+5)^2=x^2+25$ => 還有中間項：$x^2+10x+25$
@@ -61,3 +166,74 @@ special product | 乘法公式
 ! $\left(x+\dfrac1x\right)^3=x^3+\dfrac1{x^3}+3\left(x+\dfrac1x\right)$
 ! 所以答案是 $27-9=18$。
 ~ all([simplify(expand(radsimp(r**3+1/r**3))-18) == 0 for r in solve(Eq(x+1/x,3),x)])
+@paper Polynomial Multiplication
+#15 **Simplify.**
+(a) $6x^3\cdot4x^2$
+%line 1
+(b) $(-3p^2q)(2pq^4)$
+%line 2
+(c) $(2n^3)^3\cdot n$
+%line 2
+! (a) $24x^5$
+! (b) $-6p^3q^5$
+! (c) $8n^9\cdot n=8n^{10}$
+~ 6*x**3*4*x**2 == 24*x**5 and expand((2*n**3)**3*n) == 8*n**10
+#15 **Multiply** and simplify. **Show work.**
+(a) $-5x(2x^2-3x+1)$
+%line 2
+(b) $(x-6)(x+9)$
+%line 3
+(c) $(4x+3)(2x-7)$
+%line 3
+! (a) $-10x^3+15x^2-5x$
+! (b) $x^2+9x-6x-54=x^2+3x-54$
+! (c) $8x^2-28x+6x-21=8x^2-22x-21$
+~ expand(-5*x*(2*x**2-3*x+1)) == -10*x**3+15*x**2-5*x and expand((x-6)*(x+9)) == x**2+3*x-54 and expand((4*x+3)*(2*x-7)) == 8*x**2-22*x-21
+#15 **Expand** using a special product.
+(a) $(x-11)^2$
+%line 2
+(b) $(4y+5)^2$
+%line 2
+(c) $(7-2m)(7+2m)$
+%line 2
+! (a) $x^2-22x+121$
+! (b) $16y^2+40y+25$
+! (c) $49-4m^2$
+~ expand((x-11)**2) == x**2-22*x+121 and expand((4*y+5)**2) == 16*y**2+40*y+25 and expand((7-2*m)*(7+2*m)) == 49-4*m**2
+#15 A student writes $(x-5)^2=x^2-25$.
+(a) **Show** that this is wrong by substituting $x=1$.
+%line 2
+(b) **Write** the correct expansion.
+%line 2
+(c) **Use** a special product to calculate $198\times202$. **Show work.**
+%line 2
+! (a) $(1-5)^2=16$, but $1-25=-24$.
+! (b) $x^2-10x+25$
+! (c) $(200-2)(200+2)=40000-4=39996$
+~ (1-5)**2 == 16 and expand((x-5)**2) == x**2-10*x+25 and 198*202 == 39996
+#20 The diagram shows a rectangle with a smaller rectangle cut out.
+%fig win -2 12 -1 8 noaxes equal; poly 0 0 10 0 10 6.5 0 6.5; poly 3 2 7 2 7 4.5 3 4.5 fill; txt 5 7 "3x + 2"; txt 11 3.3 "2x + 1"; txt 5 4.9 "x + 1"; txt 2.5 3.3 "x"
+(a) **Write** the area of the large rectangle in standard form.
+%line 2
+(b) **Write** the area of the part that remains. **Show work.**
+%line 4
+(c) **Determine** the remaining area when $x=4$.
+%line 2
+! (a) $(3x+2)(2x+1)=6x^2+7x+2$
+! (b) $6x^2+7x+2-x(x+1)=5x^2+6x+2$
+! (c) $80+24+2=106$
+~ expand((3*x+2)*(2*x+1)-x*(x+1)) == 5*x**2+6*x+2 and 5*16+6*4+2 == 106
+#20 Consider products of the form $(x+a)(x+b)$.
+(a) **Expand** $(x+2)(x+6)$ and $(x+2)(x-6)$.
+%line 3
+(b) **Write** $(x+a)(x+b)$ in the form $x^2+\square x+\square$.
+%line 2
+(c) **Determine** $a$ and $b$ if the product is $x^2+12x+35$ and $a<b$.
+%line 3
+(d) **Explain** when the middle term disappears.
+%line 2
+! (a) $x^2+8x+12$ and $x^2-4x-12$
+! (b) $x^2+(a+b)x+ab$
+! (c) The sum is $12$ and the product is $35$: $a=5$, $b=7$.
+! (d) When $a+b=0$, for example $1$ and $-1$.
+~ expand((x+2)*(x+6)) == x**2+8*x+12 and expand((x+2)*(x-6)) == x**2-4*x-12 and expand((x+5)*(x+7)) == x**2+12*x+35
