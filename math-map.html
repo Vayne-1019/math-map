@@ -266,8 +266,9 @@ table.rate th { color: var(--muted); font-weight: 500; white-space: nowrap; }
 .aimeles h3 { margin: 16px 0 4px; } .aimeles h4 { margin: 14px 0 2px; font-size: 15px; color: var(--muted); }
 .ch-sec > .lespt { margin: 14px 0 6px; font-size: 17px; } .item.lesup { scroll-margin-top: 70px; margin: 44px 0 0; padding: 10px 0 0; background: none; border: 0; border-top: 3px solid var(--accent); border-radius: 0; }
 @media (max-width: 600px) { .aime svg.fig { float: none; display: block; max-width: 100%; margin: 0 auto 6px; } }
+.a8 .a8sm p { margin: 8px 0; } .a8 .a8no { border-left: 3px solid var(--dG); }
 /* 題目會提到白格、灰格，所以附圖深色模式也用白底 */
-.a8 svg.qf { --g1: #c9ced8; --g2: #eceef3; --g3: #aab1bf; --grid: #d3d8e0; --fg: #172033; --surface: #fff; --accent: #2a55b8; --accent-weak: #e6ecfa; --muted: #8791a3; --dG: #b42318; background: #fff; border-radius: 6px; }
+.a8 svg.qf { --g1: #c9ced8; --g2: #eceef3; --g3: #aab1bf; --grid: #b3bccb; --fg: #172033; --surface: #fff; --accent: #2a55b8; --accent-weak: #e6ecfa; --muted: #8791a3; --dG: #b42318; background: #fff; border-radius: 6px; }
 .a8 .en { color: var(--muted); margin-top: 6px; } .a8 svg.qf text { text-anchor: middle; font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; fill: var(--fg); } .a8 svg.qf .i { font-family: Georgia, serif; font-style: italic; }
 .a8 .qfs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 4px; } .a8 .item ul, .a8 .item ol { margin: 6px 0; padding-left: 1.5em; } .a8 .item li { margin: 5px 0; } .a8 .wd { font-size: .88rem; color: var(--muted); margin: 8px 0 0; } .a8 .wd span { display: inline-block; margin-right: 1.1em; }
 .qlist { display: flex; flex-direction: column; gap: 10px; }
@@ -1521,10 +1522,10 @@ function viewAmcChapter(no) {
 
 /* ===================== AMC 8 四領域（amc8/course.js，版面和 AIME 的上課內容相同） ===================== */
 const A8_SRC = 'amc8/course.js', a8Ready = () => need(A8_SRC, () => !!window.AMC8);
-const a8Qs = t => t.lec.length + t.prac.length + t.ext.length, a8All = x => x.topics.reduce((n, t) => n + a8Qs(t), 0);
+const a8Qs = t => t.lec.length + t.prac.length + t.ext.length + t.ho.length, a8All = x => x.topics.reduce((n, t) => n + a8Qs(t), 0);
 const a8Steps = st => `<ol>${st.map(x => `<li>${x}</li>`).join('')}</ol>`;
 function viewAmc8() {
-  const head = `<div><h1>AMC 8</h1><p class="lead">給八年級以下的學生，多半從 G6 到 G8 開始準備。下面分四個領域，每個觀念先看重點，再做歷屆題。</p></div>`;
+  const head = `<div><h1>AMC 8</h1><p class="lead">給八年級以下的學生，多半從 G6 到 G8 開始準備。下面分四個領域，每個觀念先看小例子和重點，再做練習。</p></div>`;
   if (!a8Ready()) return head + amcInfo('amc8') + waitMsg(A8_SRC);
   return head + window.AMC8.domains.map(x => `<section class="domain" style="--dc:var(--d${x.d})"><h2><span class="letter">${x.d}</span><a href="#amc8-${x.d}">${x.name}</a></h2><p class="note">${x.topics.length} 個觀念，${a8All(x)} 題</p><ol class="course">${x.topics.map((t, i) => `<li><span class="no">${i + 1}</span><span><a href="#amc8-${x.d}_${i + 1}">${t.name}</a></span><span class="prog full">${a8Qs(t)} 題</span></li>`).join('')}</ol></section>`).join('')
     + amcInfo('amc8') + `<section class="panel"><p><a href="school/index.html#contest">四個領域的出題比例，和學校哪裡會教</a></p></section>
@@ -1537,6 +1538,9 @@ function amc8Item(no, lab) {
     <details><summary>提示</summary><div>${q.hint}</div></details>
     <details><summary>詳解</summary><div class="steps"><p class="ansline">答案：${q.ans}</p>${a8Steps(q.st)}</div></details></div>`;
 }
+/* 本站自編的例題、基本練習 */
+const a8Own = (e, lab) => `<div class="item"><div class="ih"><b>${lab}</b></div><div class="body">${e.zh}<div class="en" lang="en">${e.en}</div>${e.fig ? `<div class="qfs">${e.fig}</div>` : ''}</div>
+    ${e.hint ? `<details><summary>提示</summary><div>${e.hint}</div></details>` : ''}<details><summary>詳解</summary><div class="steps"><p class="ansline">答案：${e.ans}</p>${a8Steps(e.st)}</div></details></div>`;
 /* 一個領域一頁；to 是第幾個觀念 */
 function viewAmc8Domain(d, to) {
   const crumb = `<div class="crumb"><a href="#amc8">AMC 8</a><span>›</span><span>${d} ${DNAME[d]}</span></div>`;
@@ -1545,14 +1549,20 @@ function viewAmc8Domain(d, to) {
   if (to > x.topics.length) return viewNotFound();
   if (to) jumpTo = `amc8-${d}_${to}`;
   let n = 0;
-  const fold = (name, l) => l.length ? `<details class="lesex"><summary>${name}（${l.length} 題）</summary><div>${l.map((q, j) => amc8Item(q, `${name} ${j + 1}`)).join('')}</div></details>` : '';
+  const ul = l => `<ul>${l.map(p => `<li>${p}</li>`).join('')}</ul>`;
+  const fold = (name, lab, l) => l.length ? `<details class="lesex"><summary>${name}（${l.length} 題）</summary><div>${l.map((q, j) => amc8Item(q, `${lab} ${j + 1}`)).join('')}</div></details>` : '';
   const sec = (t, i) => `<section class="ch-sec aime a8"><h2 class="item lesh" data-lab="amc8-${d}_${i + 1}">${i + 1}. ${t.name}</h2>
-    <h3 class="lespt">重點</h3><div class="item thm"><div class="body"><ul>${t.pts.map(p => `<li>${p}</li>`).join('')}</ul></div>${t.why ? `<details><summary>為什麼</summary><div>${t.why}</div></details>` : ''}</div>
-    <div class="item"><div class="ih"><b>例題</b></div><div class="body">${t.ex.zh}<div class="en" lang="en">${t.ex.en}</div></div><details><summary>詳解</summary><div class="steps">${a8Steps(t.ex.st)}</div></details></div>
-    <h3 class="lespt">講義題目</h3>${t.lec.map(q => amc8Item(q, `第 ${++n} 題`)).join('')}${fold('練習', t.prac)}${fold('延伸', t.ext)}</section>`;
+    ${t.lec.length + t.prac.length ? '' : '<p class="note">這個觀念多半考在第 21 題以後，可以最後再看。</p>'}
+    ${t.sm.length ? `<h3 class="lespt">先看小例子</h3><div class="item"><div class="body a8sm">${t.sm.map(p => `<p>${p}</p>`).join('')}</div></div>` : ''}
+    <h3 class="lespt">重點</h3><div class="item thm"><div class="body">${ul(t.pts)}</div>${t.why ? `<details><summary>為什麼</summary><div>${t.why}</div></details>` : ''}</div>
+    ${t.no.length ? `<div class="item a8no"><div class="ih"><b>容易錯的地方</b></div><div class="body">${ul(t.no)}</div></div>` : ''}
+    <h3 class="lespt">例題</h3>${t.ex.map((e, j) => a8Own(e, `例題 ${j + 1}`)).join('')}
+    ${t.lec.length ? `<h3 class="lespt">講義題目</h3>${t.lec.map(q => amc8Item(q, `第 ${++n} 題`)).join('')}` : ''}
+    ${t.ho.length ? `<h3 class="lespt">自己練習</h3>${t.ho.map((e, j) => a8Own(e, `練習 ${j + 1}`)).join('')}` : ''}
+    ${fold('歷屆題練習：第 1～20 題', '歷屆題', t.prac)}${fold('挑戰：第 21～25 題，可以先跳過', '挑戰', t.ext)}</section>`;
   const voc = `<details class="lesex"><summary>數學單字表（英文題目常見）</summary><div class="lesvoc"><table><tbody>${x.words.map(w => `<tr><td>${w[0]}</td><td>${w[1]}</td><td>${w[2] || ''}</td></tr>`).join('')}</tbody></table></div></details>`;
   const link = y => `<a href="#amc8-${y.d}">${y.d} ${y.name}</a>`;
-  return `${crumb}<div><h1><span class="mono" style="color:var(--d${d})">${d}</span> ${x.name}</h1><p class="lead">${x.goal}</p><p class="note">${x.topics.length} 個觀念，${a8All(x)} 題，中英對照。題目下面有提示和詳解。</p></div>
+  return `${crumb}<div><h1><span class="mono" style="color:var(--d${d})">${d}</span> ${x.name}</h1><p class="lead">${x.goal}</p><p class="note">${x.topics.length} 個觀念，${a8All(x)} 題，中英對照。先以前 20 題為目標，第 21～25 題收在「挑戰」裡。</p></div>
   <nav class="lestoc">${x.topics.map((t, i) => `<a href="#amc8-${d}_${i + 1}">${i + 1}. ${t.name}</a>`).join('')}</nav>${voc}${x.topics.map(sec).join('')}
   <nav class="pager"><span>${D[k - 1] ? '← ' + link(D[k - 1]) : ''}</span><span>${D[k + 1] ? link(D[k + 1]) + ' →' : ''}</span></nav>`;
 }
@@ -1619,7 +1629,7 @@ function viewAimeLesson(no, to) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "amc8/course.js": "9895343641", "aime/course.js": "b3f4d49153", "school/hub/contests.js": "d5f8490bd5"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "amc8/course.js": "9186fef895", "aime/course.js": "b3f4d49153", "school/hub/contests.js": "d5f8490bd5"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {

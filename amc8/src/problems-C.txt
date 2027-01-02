@@ -1,0 +1,660 @@
+# AMC 8 題目：中英文敘述、附圖與解答都是自己寫的；出處是題號（年份-題號），版權屬 MAA。格式見 tools/build_amc8.py
+
+%q 2026-10
+領域 C
+中文 五個人跑步：Nico 比 Pedro 晚 $11$ 分鐘；Olympia 比 Melina 早 $2$ 分鐘、比 Pedro 晚 $3$ 分鐘、比 Luke 早 $6$ 分鐘。誰第四個到？
+英文 Five runners finish a race. Nico is $11$ minutes behind Pedro. Olympia is $2$ minutes ahead of Melina, $3$ minutes behind Pedro and $6$ minutes ahead of Luke. Who finishes fourth?
+提示 把 Pedro 到達的時間當成 $0$ 分，其他人的時間就可以一個一個寫出來。
+步驟 先把比較當成時間來寫：「晚 $3$ 分鐘」就是加 $3$，「早 $2$ 分鐘」就是減 $2$。數字越大，越晚到。
+步驟 設 Pedro 在 $0$ 分到。Nico 晚 $11$ 分鐘，是 $11$。Olympia 比 Pedro 晚 $3$ 分鐘，是 $3$。
+步驟 Olympia 比 Melina 早 $2$ 分鐘，也就是 Melina 比 Olympia 晚 $2$ 分鐘，是 $3+2=5$。
+步驟 Olympia 比 Luke 早 $6$ 分鐘，也就是 Luke 比 Olympia 晚 $6$ 分鐘，是 $3+6=9$。
+步驟 由小到大排：Pedro $0$、Olympia $3$、Melina $5$、Luke $9$、Nico $11$。第四個到的是 Luke。
+答案 Luke
+選項 A
+
+%q 2026-12
+領域 C
+中文 六個圓圈填 $1$ 到 $6$ 各一次，方格裡的數是兩旁圓圈的和。最上面填什麼？
+英文 The numbers $1$ to $6$ go in the circles, one each. Each box shows the sum of the two circles it joins. What number is in the top circle?
+提示 先看方格裡最小的數 $4$。$1$ 到 $6$ 裡，哪兩個不同的數加起來是 $4$？
+步驟 先看懂圖：方格 $4$ 的兩旁是右邊中間的圓圈和右下角的圓圈，這兩個數加起來要是 $4$。
+步驟 數字不能重複，所以 $4$ 只能是 $1+3$（$2+2$ 重複了）。右邊中間的圓圈不是 $3$ 就是 $1$，兩種都試。
+步驟 試右邊中間填 $3$、右下角填 $1$：最上面是 $6-3=3$，和右邊中間的 $3$ 重複，不合。
+步驟 試右邊中間填 $1$、右下角填 $3$：最上面是 $6-1=5$。往左邊繼續：$9-5=4$，左下角 $10-4=6$，下面中間 $8-6=2$。
+步驟 檢查：$2+3=5$，和方格一樣。六個數是 $5,4,6,2,3,1$，剛好各用一次。
+步驟 所以最上面的圓圈填 $5$。
+答案 $5$
+選項 D
+單字 exactly=剛好；digit=數字（0 到 9）；sum=和
+附圖 <svg class="qf" viewBox="0 0 384 233" width="384" role="img" aria-label="2026-12 附圖"><polyline points="192,40.8 276,116.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="276,116.4 343.2,192" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="343.2,192 192,192" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="192,192 40.8,192" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="40.8,192 108,116.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="108,116.4 192,40.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="222.2,68.1 245.8,68.1 245.8,89.1 222.2,89.1" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="234" y="83.5" font-size="14">6</text><circle cx="192" cy="40.8" r="16.8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="297.8,143.7 321.4,143.7 321.4,164.7 297.8,164.7" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="309.6" y="159.1" font-size="14">4</text><circle cx="276" cy="116.4" r="16.8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="255.8,181.5 279.4,181.5 279.4,202.5 255.8,202.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="267.6" y="196.9" font-size="14">5</text><circle cx="343.2" cy="192" r="16.8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="104.6,181.5 128.2,181.5 128.2,202.5 104.6,202.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="116.4" y="196.9" font-size="14">8</text><circle cx="192" cy="192" r="16.8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="62.6,143.7 86.2,143.7 86.2,164.7 62.6,164.7" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="74.4" y="159.1" font-size="14">10</text><circle cx="40.8" cy="192" r="16.8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="138.2,68.1 161.8,68.1 161.8,89.1 138.2,89.1" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="150" y="83.5" font-size="14">9</text><circle cx="108" cy="116.4" r="16.8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="192" y="46.0" font-size="15">?</text></svg>
+
+%q 2026-17
+領域 C
+中文 四個學生坐一排。重新排座位，原本相鄰的人都不能再相鄰，有幾種排法？
+英文 Four students sit in a row. They change seats so that no two who were neighbors before are neighbors now. How many new orders are possible?
+提示 把四個人叫做 $1,2,3,4$。先想 $2$ 號現在旁邊可以坐誰。
+步驟 原本的座位是 $1,2,3,4$，相鄰的有 $1$ 和 $2$、$2$ 和 $3$、$3$ 和 $4$。這三對新座位都不能坐在隔壁。
+步驟 看 $2$ 號：不能坐在 $1$ 和 $3$ 旁邊，所以隔壁只能是 $4$。看 $3$ 號：不能坐在 $2$ 和 $4$ 旁邊，所以隔壁只能是 $1$。
+步驟 坐在中間的人，左右各有一個人，會有兩個鄰居。$2$ 號和 $3$ 號都只能有一個鄰居，所以一定坐在最左和最右。
+步驟 $2$ 號在最左邊：旁邊是 $4$；$3$ 號在最右邊，旁邊是 $1$，排成 $2,4,1,3$。
+步驟 $3$ 號在最左邊：旁邊是 $1$；$2$ 號在最右邊，旁邊是 $4$，排成 $3,1,4,2$。
+步驟 檢查兩種都符合，所以共 $2$ 種排法。
+答案 $2$ 種
+選項 A
+單字 rearrange=重新排列；in a row=排成一列
+
+%q 2026-20
+領域 C
+中文 金幣厚 $1$ 毫米，銀幣厚 $3$ 毫米，疊成高 $8$ 毫米。上下順序不同算不同，有幾種疊法？
+英文 Gold coins are $1$ mm thick and silver coins $3$ mm thick. How many different stacks, counting order, are exactly $8$ mm high?
+提示 先決定銀幣用幾枚。剩下的高度都用金幣補，再想它們的上下順序。
+步驟 銀幣比較厚，所以從銀幣開始想。$3$ 枚銀幣是 $9$ 毫米，超過 $8$ 毫米，所以銀幣最多 $2$ 枚。
+步驟 銀幣 $0$ 枚：全部用金幣，$8$ 枚，只有 $1$ 種疊法。
+步驟 銀幣 $1$ 枚：剩 $8-3=5$ 毫米，用 $5$ 枚金幣。一共 $6$ 枚，銀幣可以放在 $6$ 個位置的任何一個，有 $6$ 種。
+步驟 銀幣 $2$ 枚：剩 $8-6=2$ 毫米，用 $2$ 枚金幣。一共 $4$ 枚，選 $2$ 個位置放銀幣，$\mathrm C^{4}_{2}=\dfrac{4\times3}{2}=6$ 種。
+步驟 三種情況相加：$1+6+6=13$，共有 $13$ 種疊法。
+答案 $13$ 種
+選項 D
+單字 arrange=排列；order matters=順序有差
+
+%q 2026-21
+領域 C
+中文 蜘蛛在星形網的一個外側頂點上。每次隨機沿著線走到相鄰的點，機會相同。走 $3$ 步後在外側頂點的機率？
+英文 A spider is on one of the five outer points of the star-shaped web. Each move takes it along a strand to a neighboring point, all equally likely. What is the probability that it is on an outer point after $3$ moves?
+提示 只要記「在外點」的機率
+步驟 外點的兩個鄰居都是內點；內點的四個鄰居是 $2$ 外 $2$ 內。
+步驟 第 $1$ 步後一定在內點。第 $2$ 步後，在外點、內點的機率各 $\dfrac12$。
+步驟 第 $3$ 步要到外點，第 $2$ 步後必須在內點：$\dfrac12\cdot\dfrac12=\dfrac14$。
+答案 $\dfrac14$
+選項 B
+單字 equal probability=機會相等；probability=機率
+附圖 <svg class="qf" viewBox="0 0 232 218" width="232" role="img" aria-label="2026-21 附圖"><polyline points="116,24 61.9,190.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="28.5,87.6 170.1,190.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="61.9,190.4 203.5,87.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="170.1,190.4 116,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="203.5,87.6 28.5,87.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="116" cy="24" r="4.5" fill="var(--fg)"/><circle cx="28.5" cy="87.6" r="4.5" fill="var(--fg)"/><circle cx="61.9" cy="190.4" r="4.5" fill="var(--fg)"/><circle cx="170.1" cy="190.4" r="4.5" fill="var(--fg)"/><circle cx="203.5" cy="87.6" r="4.5" fill="var(--fg)"/><circle cx="95.3" cy="87.6" r="4.5" fill="var(--fg)"/><circle cx="82.6" cy="126.9" r="4.5" fill="var(--fg)"/><circle cx="116" cy="151.1" r="4.5" fill="var(--fg)"/><circle cx="149.4" cy="126.9" r="4.5" fill="var(--fg)"/><circle cx="136.7" cy="87.6" r="4.5" fill="var(--fg)"/></svg>
+
+%q 2026-22
+領域 C
+中文 把 $1$ 到 $25$ 分成五組，每組 $5$ 個。先取每組的中位數，再取這五個中位數的中位數 $M$。$M$ 最小是多少？
+英文 The integers $1$ to $25$ are split into five groups of five. Take the median of each group, and let $M$ be the median of those five medians. What is the smallest possible $M$?
+提示 中位數 $\le M$ 的組，至少有 3 個數 $\le M$
+步驟 $M$ 是五個中位數的中位數，所以至少 $3$ 組的中位數 $\le M$。
+步驟 每組至少有 $3$ 個數 $\le M$，一共至少 $9$ 個不同的數，$M\ge9$。
+步驟 做得到：$\{1,2,3\},\{4,5,6\},\{7,8,9\}$ 各再配兩個大的數，$M=9$。
+答案 $9$
+選項 A
+單字 least=最小、最少；median=中位數；integer=整數
+
+%q 2025-11
+領域 C
+中文 四格方塊有 I、O、L、T、S 五種，可以旋轉和翻面。用三塊鋪滿 $3\times4$，至少一塊是 S，另外兩塊是什麼？
+英文 The five tetrominoes are shown. Three tiles, which may be turned or flipped, cover a $3\times4$ rectangle exactly. At least one is an S. What are the other two?
+提示 先放 S。放好後，不能留下單獨一格，因為沒有別的方塊能補一格。
+步驟 $3\times4$ 有 $12$ 格，每塊 $4$ 格，所以剛好三塊。題目說至少一塊是 S，就先放 S。
+步驟 <svg class="fig" viewBox="0 0 148 116" width="148" role="img" aria-label="S 放在左上角，剩下兩塊都是 L"><rect x="10" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="42" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="42" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="74" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="74" y="10" width="32" height="32" fill="var(--surface)"/><rect x="106" y="10" width="32" height="32" fill="var(--surface)"/><rect x="106" y="42" width="32" height="32" fill="var(--surface)"/><rect x="106" y="74" width="32" height="32" fill="var(--surface)"/><rect x="10" y="42" width="32" height="32" fill="var(--surface)"/><rect x="10" y="74" width="32" height="32" fill="var(--surface)"/><rect x="42" y="74" width="32" height="32" fill="var(--surface)"/><rect x="74" y="74" width="32" height="32" fill="var(--surface)"/><line x1="10" y1="10" x2="42" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="10" y1="42" x2="42" y2="42" stroke="var(--fg)" stroke-width="2"/><line x1="10" y1="10" x2="10" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="26" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">S</text><line x1="42" y1="10" x2="74" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="74" y1="10" x2="74" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="58" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">S</text><line x1="42" y1="74" x2="74" y2="74" stroke="var(--fg)" stroke-width="2"/><line x1="42" y1="42" x2="42" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="58" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">S</text><line x1="74" y1="42" x2="106" y2="42" stroke="var(--fg)" stroke-width="2"/><line x1="74" y1="74" x2="106" y2="74" stroke="var(--fg)" stroke-width="2"/><line x1="106" y1="42" x2="106" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="90" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">S</text><line x1="74" y1="10" x2="106" y2="10" stroke="var(--fg)" stroke-width="2"/><text x="90" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text><line x1="106" y1="10" x2="138" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="138" y1="10" x2="138" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="122" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text><line x1="138" y1="42" x2="138" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="122" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text><line x1="106" y1="106" x2="138" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="106" y1="74" x2="106" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="138" y1="74" x2="138" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="122" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text><line x1="10" y1="42" x2="10" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="26" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text><line x1="10" y1="106" x2="42" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="10" y1="74" x2="10" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="26" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text><line x1="42" y1="106" x2="74" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="58" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text><line x1="74" y1="106" x2="106" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="90" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">L</text></svg>先把 S 橫著放。如果沒有貼著角落，就會有一個角落剩下單獨一格，補不起來。所以 S 要貼著角落，像圖中塗色的樣子。
+步驟 S 放好後，右上角的 $4$ 格只能連成一塊，是一個 L。左下角的 $4$ 格也連成一塊，也是一個 L。
+步驟 S 貼著別的角落時，只是把圖翻過來或轉過來，結果一樣。
+步驟 再把 S 直著放，它占 $3$ 列、$2$ 行。S 要放在正中間兩行，不然會剩下單獨一格。這時左邊剩 $4$ 格、右邊剩 $4$ 格，也各是一個 L。
+步驟 所以另外兩塊都是 L。
+答案 兩塊都是 L
+選項 C
+單字 rotated=旋轉
+附圖 <svg class="qf" viewBox="0 0 468 186" width="468" role="img" aria-label="2025-11 附圖"><polygon points="24,114 54,114 54,144 24,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,84 54,84 54,114 24,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,54 54,54 54,84 24,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,24 54,24 54,54 24,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="54" y="164.3" font-size="15">I</text><polygon points="84,114 114,114 114,144 84,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="114,114 144,114 144,144 114,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="84,84 114,84 114,114 84,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="114,84 144,84 144,114 114,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="114" y="164.3" font-size="15">O</text><polygon points="174,114 204,114 204,144 174,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="204,114 234,114 234,144 204,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="174,84 204,84 204,114 174,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="174,54 204,54 204,84 174,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="204" y="164.3" font-size="15">L</text><polygon points="264,84 294,84 294,114 264,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="294,84 324,84 324,114 294,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="324,84 354,84 354,114 324,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="294,114 324,114 324,144 294,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="294" y="164.3" font-size="15">T</text><polygon points="369,114 399,114 399,144 369,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="399,114 429,114 429,144 399,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="399,84 429,84 429,114 399,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="429,84 459,84 459,114 429,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="399" y="164.3" font-size="15">S</text></svg>
+
+%q 2025-15
+領域 C
+中文 $6\times6$ 的格子，$13$ 格銀色，其他金色。沿中間直線左右對摺，兩兩重疊。金色疊金色的對數最少 $m$、最多 $M$，求 $m+M$。
+英文 In a $6\times6$ grid, $13$ squares are silver and the rest gold. The grid is folded along the dashed line, so the squares match up in pairs. The number of gold-on-gold pairs is at least $m$ and at most $M$. Find $m+M$.
+提示 先算金色有幾格、對摺後一共有幾對。最少和最多要分開想。
+步驟 全部是 $6\times6=36$ 格，金色有 $36-13=23$ 格。對摺後兩格疊成一對，共 $36\div2=18$ 對。
+步驟 求最少：讓金色盡量和銀色疊在一起。銀色有 $13$ 格，每格銀色配一格金色，最多用掉 $13$ 格金色。
+步驟 金色還剩 $23-13=10$ 格，只能金色疊金色，$10\div2=5$ 對。所以 $m=5$。
+步驟 求最多：讓金色盡量和金色疊在一起。$23\div2=11$ 餘 $1$，最多 $11$ 對。剩下的 $1$ 格金色配 $1$ 格銀色，其餘 $12$ 格銀色自己成 $6$ 對，做得到。所以 $M=11$。
+步驟 $m+M=5+11=16$。
+答案 $16$
+選項 C
+單字 least=最小、最少；greatest possible=可能的最大值；overlap=重疊；respectively=依序分別是
+附圖 <svg class="qf" viewBox="0 0 228 258" width="228" role="img" aria-label="2025-15 附圖"><polyline points="24,39 24,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="54,39 54,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="84,39 84,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="114,39 114,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="144,39 144,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="174,39 174,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="204,39 204,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,39 204,39" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,69 204,69" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,99 204,99" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,129 204,129" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,159 204,159" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,189 204,189" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,219 204,219" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="114,24 114,234" fill="none" stroke="var(--dG)" stroke-width="2.2" stroke-dasharray="7 5"/></svg>
+
+%q 2025-21
+領域 C
+中文 $A$ 到 $G$ 七個教室是 $1$ 到 $7$ 年級各一個。有走道相連的兩間至少差 $2$ 個年級。求 $C+E+F$。
+英文 Grades $1$ to $7$ are placed in rooms $A$ to $G$, one grade per room. Rooms joined by a walkway have grades that differ by at least $2$. Find the sum of the grades in $C$, $E$ and $F$.
+提示 連最多線的位置，數字最極端
+步驟 $C$ 和 $F$ 都連到 $5$ 個地方。$2$ 到 $6$ 都有兩個相鄰的數要避開，最多只能連 $4$ 個地方，所以 $C,F$ 是 $1$ 和 $7$。
+步驟 設 $C=1$：$C$ 唯一沒連的是 $G$，所以 $G=2$。$F=7$ 唯一沒連的是 $D$，$D=6$。
+步驟 $A,B,E$ 是 $3,4,5$，$A$ 和 $B$ 相連要差 $2$，是 $3$ 和 $5$，所以 $E=4$。
+步驟 $1+4+7=12$（$C=7,F=1$ 時結果相同）。
+答案 $12$
+選項 A
+單字 sum=和
+附圖 <svg class="qf" viewBox="0 0 352 303" width="352" role="img" aria-label="2025-21 附圖"><polyline points="118.6,44.9 147.2,125.2" fill="none" stroke="var(--fg)" stroke-width="2"/><polyline points="118.6,44.9 302.3,117.5" fill="none" stroke="var(--fg)" stroke-width="2"/><polyline points="147.2,125.2 302.3,117.5" fill="none" stroke="var(--fg)" stroke-width="2"/><polyline points="147.2,125.2 44.9,192.3" fill="none" stroke="var(--fg)" stroke-width="2"/><polyline points="44.9,192.3 192.3,198.9" fill="none" stroke="var(--fg)" stroke-width="2"/><polyline points="192.3,198.9 264.9,247.3" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M118.6,44.9 C160.4,28.4 208.8,32.8 250.6,51.5" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M250.6,51.5 C274.8,63.6 296.8,85.6 302.3,117.5" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M118.6,44.9 C68,72.4 41.6,129.6 44.9,192.3" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M44.9,192.3 C85.6,270.4 191.2,288 264.9,247.3" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M264.9,247.3 C296.8,208.8 305.6,164.8 302.3,117.5" fill="none" stroke="var(--fg)" stroke-width="2"/><path d="M44.9,192.3 C164.8,208.8 164.8,103.2 302.3,117.5" fill="none" stroke="var(--fg)" stroke-width="2"/><polygon points="106.3,32.6 130.9,32.6 130.9,57.2 106.3,57.2" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="118.6" y="50.1" font-size="15" class="i">A</text><polygon points="238.3,39.2 262.9,39.2 262.9,63.8 238.3,63.8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="250.6" y="56.8" font-size="15" class="i">G</text><polygon points="134.9,112.9 159.5,112.9 159.5,137.5 134.9,137.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="147.2" y="130.4" font-size="15" class="i">B</text><polygon points="290,105.2 314.6,105.2 314.6,129.8 290,129.8" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="302.3" y="122.8" font-size="15" class="i">F</text><polygon points="32.6,180 57.2,180 57.2,204.6 32.6,204.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="44.9" y="197.6" font-size="15" class="i">C</text><polygon points="180,186.6 204.6,186.6 204.6,211.2 180,211.2" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="192.3" y="204.2" font-size="15" class="i">D</text><polygon points="252.6,235 277.2,235 277.2,259.6 252.6,259.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="264.9" y="252.6" font-size="15" class="i">E</text></svg>
+
+%q 2025-25
+領域 C
+中文 $5\times5$ 的方格斜放成菱形，路徑從最下面走到最上面，每步往右上或左上一格。每條路徑和方格右側邊界之間有一塊面積，把所有路徑的面積加起來是多少？
+英文 Paths go from the bottom to the top of the tilted $5\times5$ grid, each step one unit up and to the right or up and to the left. Every path cuts off a region between itself and the right edge of the grid, as in the two pictures. Add up the areas of these regions over all paths. What is the total?
+提示 把路徑左右翻，兩兩配對
+步驟 路徑共 $10$ 步，選 $5$ 步往右：$\mathrm C^{10}_{5}=252$ 條。
+步驟 每條路徑和它左右翻過去的那條配對，兩塊面積相加是整個 $25$。
+步驟 平均每條 $12.5$，總和 $252\times12.5=3150$。
+答案 $3150$
+選項 B
+單字 area=面積；sum=和
+附圖 <svg class="qf" viewBox="0 0 204 223" width="204" role="img" aria-label="d0 附圖"><polygon points="101.8,179.6 117.3,164 132.9,148.5 117.3,132.9 101.8,117.3 86.2,101.8 101.8,86.2 117.3,70.7 101.8,55.1 86.2,39.6 101.8,24 179.6,101.8" fill="var(--g1)" stroke="var(--g1)" stroke-width="1"/><polyline points="101.8,179.6 24,101.8" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="101.8,179.6 179.6,101.8" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="117.3,164 39.6,86.2" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="86.2,164 164,86.2" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="132.9,148.5 55.1,70.7" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="70.7,148.5 148.5,70.7" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="148.5,132.9 70.7,55.1" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="55.1,132.9 132.9,55.1" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="164,117.3 86.2,39.6" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="39.6,117.3 117.3,39.6" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="179.6,101.8 101.8,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,101.8 101.8,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="101.8,179.6 117.3,164 132.9,148.5 117.3,132.9 101.8,117.3 86.2,101.8 101.8,86.2 117.3,70.7 101.8,55.1 86.2,39.6 101.8,24" fill="none" stroke="var(--fg)" stroke-width="3.6"/><text x="101.8" y="199.9" font-size="14">area = 11</text></svg><svg class="qf" viewBox="0 0 204 223" width="204" role="img" aria-label="d1 附圖"><polygon points="101.8,179.6 86.2,164 101.8,148.5 117.3,132.9 132.9,117.3 117.3,101.8 101.8,86.2 86.2,70.7 70.7,55.1 86.2,39.6 101.8,24 179.6,101.8" fill="var(--g1)" stroke="var(--g1)" stroke-width="1"/><polyline points="101.8,179.6 24,101.8" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="101.8,179.6 179.6,101.8" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="117.3,164 39.6,86.2" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="86.2,164 164,86.2" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="132.9,148.5 55.1,70.7" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="70.7,148.5 148.5,70.7" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="148.5,132.9 70.7,55.1" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="55.1,132.9 132.9,55.1" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="164,117.3 86.2,39.6" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="39.6,117.3 117.3,39.6" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="179.6,101.8 101.8,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,101.8 101.8,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="101.8,179.6 86.2,164 101.8,148.5 117.3,132.9 132.9,117.3 117.3,101.8 101.8,86.2 86.2,70.7 70.7,55.1 86.2,39.6 101.8,24" fill="none" stroke="var(--fg)" stroke-width="3.6"/><text x="101.8" y="199.9" font-size="14">area = 13</text></svg>
+
+%q 2024-5
+領域 C
+中文 丟兩顆骰子，點數的乘積是 $6$ 的倍數。兩個點數的和不可能是哪個？選項：$5,6,7,8,9$。
+英文 Two dice are rolled, and the product of the results is a multiple of $6$. Which of these cannot be their sum: $5,6,7,8,9$?
+提示 對每一個選項，把兩顆骰子的點數一組一組寫出來，看乘積是不是 $6$ 的倍數。
+步驟 先看一個例子：擲出 $2$ 和 $3$，乘積是 $2\times3=6$，是 $6$ 的倍數，和是 $5$。所以和可以是 $5$。
+步驟 和是 $7$：$1$ 和 $6$，乘積 $6$，可以。和是 $8$：$2$ 和 $6$，乘積 $12$，可以。和是 $9$：$3$ 和 $6$，乘積 $18$，可以。
+步驟 和是 $6$：只有 $1$ 和 $5$、$2$ 和 $4$、$3$ 和 $3$，乘積是 $5,8,9$，都不是 $6$ 的倍數。
+步驟 所以兩個點數的和不可能是 $6$。
+答案 $6$
+選項 B
+單字 dice=骰子（複數）；multiple of=…的倍數；integer=整數；product=乘積；sum=和
+
+%q 2024-7
+領域 C
+中文 用 $2\times2$、$1\times4$、$1\times1$ 的磚鋪滿 $3\times7$ 的長方形，不重疊。$1\times1$ 最少要幾塊？
+英文 A $3\times7$ rectangle is covered without overlaps by $2\times2$, $1\times4$ and $1\times1$ tiles. What is the smallest possible number of $1\times1$ tiles?
+提示 每一列有 $7$ 格。$2\times2$ 和 $1\times4$ 的磚，在同一列裡會蓋住幾格？
+步驟 全部有 $3\times7=21$ 格。$2\times2$ 和 $1\times4$ 都是 $4$ 格，所以拿掉大磚後，剩下的格數是 $21$ 減去 $4$ 的倍數，只可能是 $1,5,9,\ldots$。這就是 $1\times1$ 的塊數。
+步驟 先看能不能只用 $1$ 塊。高度只有 $3$，所以 $1\times4$ 只能橫放，在一列裡蓋 $4$ 格。$2\times2$ 在它碰到的每一列裡蓋 $2$ 格。
+步驟 大磚在每一列蓋住的格數，都是 $2$ 或 $4$ 加起來的，一定是偶數。可是每列有 $7$ 格，是奇數，所以每列至少要有 $1$ 塊 $1\times1$。
+步驟 一共有 $3$ 列，$1\times1$ 至少要 $3$ 塊。所以 $1$ 塊不行，下一個可能是 $5$ 塊。
+步驟 <svg class="fig" viewBox="0 0 244 116" width="244" role="img" aria-label="左邊三條橫的長條，右上一個正方形，剩下五個小格"><rect x="10" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="42" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="74" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="106" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="10" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="42" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="74" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="106" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="10" y="74" width="32" height="32" fill="var(--accent-weak)"/><rect x="42" y="74" width="32" height="32" fill="var(--accent-weak)"/><rect x="74" y="74" width="32" height="32" fill="var(--accent-weak)"/><rect x="106" y="74" width="32" height="32" fill="var(--accent-weak)"/><rect x="138" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="170" y="10" width="32" height="32" fill="var(--accent-weak)"/><rect x="138" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="170" y="42" width="32" height="32" fill="var(--accent-weak)"/><rect x="202" y="10" width="32" height="32" fill="var(--surface)"/><rect x="202" y="42" width="32" height="32" fill="var(--surface)"/><rect x="202" y="74" width="32" height="32" fill="var(--surface)"/><rect x="138" y="74" width="32" height="32" fill="var(--surface)"/><rect x="170" y="74" width="32" height="32" fill="var(--surface)"/><line x1="10" y1="10" x2="42" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="10" y1="42" x2="42" y2="42" stroke="var(--fg)" stroke-width="2"/><line x1="10" y1="10" x2="10" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="26" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="42" y1="10" x2="74" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="42" y1="42" x2="74" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="58" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="74" y1="10" x2="106" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="74" y1="42" x2="106" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="90" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="106" y1="10" x2="138" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="106" y1="42" x2="138" y2="42" stroke="var(--fg)" stroke-width="2"/><line x1="138" y1="10" x2="138" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="122" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="10" y1="74" x2="42" y2="74" stroke="var(--fg)" stroke-width="2"/><line x1="10" y1="42" x2="10" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="26" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="42" y1="74" x2="74" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="58" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="74" y1="74" x2="106" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="90" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="106" y1="74" x2="138" y2="74" stroke="var(--fg)" stroke-width="2"/><line x1="138" y1="42" x2="138" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="122" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="10" y1="106" x2="42" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="10" y1="74" x2="10" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="26" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="42" y1="106" x2="74" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="58" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="74" y1="106" x2="106" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="90" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="106" y1="106" x2="138" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="138" y1="74" x2="138" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="122" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="138" y1="10" x2="170" y2="10" stroke="var(--fg)" stroke-width="2"/><text x="154" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="170" y1="10" x2="202" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="202" y1="10" x2="202" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="186" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="138" y1="74" x2="170" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="154" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="170" y1="74" x2="202" y2="74" stroke="var(--fg)" stroke-width="2"/><line x1="202" y1="42" x2="202" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="186" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)"></text><line x1="202" y1="10" x2="234" y2="10" stroke="var(--fg)" stroke-width="2"/><line x1="202" y1="42" x2="234" y2="42" stroke="var(--fg)" stroke-width="2"/><line x1="234" y1="10" x2="234" y2="42" stroke="var(--fg)" stroke-width="2"/><text x="218" y="31" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">1</text><line x1="202" y1="74" x2="234" y2="74" stroke="var(--fg)" stroke-width="2"/><line x1="234" y1="42" x2="234" y2="74" stroke="var(--fg)" stroke-width="2"/><text x="218" y="63" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">1</text><line x1="202" y1="106" x2="234" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="202" y1="74" x2="202" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="234" y1="74" x2="234" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="218" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">1</text><line x1="138" y1="106" x2="170" y2="106" stroke="var(--fg)" stroke-width="2"/><line x1="170" y1="74" x2="170" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="154" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">1</text><line x1="170" y1="106" x2="202" y2="106" stroke="var(--fg)" stroke-width="2"/><text x="186" y="95" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">1</text></svg>再檢查 $5$ 塊做不做得到：左邊放三塊橫的 $1\times4$，旁邊放一塊 $2\times2$，剩下剛好 $5$ 格（圖中標 $1$ 的格子）。
+步驟 所以 $1\times1$ 最少要 $5$ 塊。
+答案 $5$ 塊
+選項 E
+單字 overlap=重疊
+附圖 <svg class="qf" viewBox="0 0 468 144" width="468" role="img" aria-label="2024-7 附圖"><polyline points="234,24 234,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="264,24 264,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="294,24 294,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="324,24 324,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="354,24 354,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="384,24 384,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="414,24 414,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="444,24 444,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="234,24 444,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="234,54 444,54" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="234,84 444,84" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="234,114 444,114" fill="none" stroke="var(--grid)" stroke-width="1"/><polygon points="234,24 444,24 444,114 234,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,24 24,84" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="54,24 54,84" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="84,24 84,84" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,24 84,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,54 84,54" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,84 84,84" fill="none" stroke="var(--grid)" stroke-width="1"/><polygon points="24,24 84,24 84,84 24,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="114,24 144,24 144,54 114,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,90 24,120" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="54,90 54,120" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="84,90 84,120" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="114,90 114,120" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="144,90 144,120" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,90 144,90" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,120 144,120" fill="none" stroke="var(--grid)" stroke-width="1"/><polygon points="24,90 144,90 144,120 24,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><line x1="168.0" y1="69.0" x2="210.0" y2="69.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="210.0,69.0 200.0,64.5 200.0,73.5" fill="var(--fg)"/></svg>
+
+%q 2024-8
+領域 C
+中文 星期一有 $2$ 元。之後每天不是多 $3$ 元，就是變成 $2$ 倍。到星期四（過 $3$ 天），可能有幾種不同的金額？
+英文 Taye has $2$ dollars on Monday. Each following day he either gains $3$ dollars or doubles his money. How many different amounts could he have on Thursday, three days later?
+提示 從 $2$ 元開始畫樹狀圖，每天分成「多 $3$ 元」和「變 $2$ 倍」兩條。
+步驟 星期一是 $2$ 元。每天有兩種變法，所以一天一天寫出所有可能的金額，一樣的只留一個。
+步驟 星期二：$2+3=5$，$2\times2=4$，可能是 $4,5$。
+步驟 星期三：$4$ 變成 $4+3=7$ 或 $4\times2=8$；$5$ 變成 $5+3=8$ 或 $5\times2=10$。$8$ 出現兩次，只留一個，可能是 $7,8,10$。
+步驟 星期四：$7$ 變成 $10$ 或 $14$；$8$ 變成 $11$ 或 $16$；$10$ 變成 $13$ 或 $20$。
+步驟 $10,11,13,14,16,20$ 都不一樣，所以可能有 $6$ 種金額。
+答案 $6$ 種
+選項 D
+
+%q 2024-13
+領域 C
+中文 從地面開始，每次跳上一階或跳下一階，跳 $6$ 次回到地面（不能低於地面），有幾種跳法？
+英文 Buzz starts on the ground and makes $6$ hops, each one step up or one step down a staircase, and ends on the ground. He never goes below the ground. In how many ways can he do this?
+提示 要回到地面，往上和往下的次數要一樣多。用 $U$ 代表上、$D$ 代表下，從一開始連續往上幾步來分類。
+步驟 跳 $6$ 次回到地面，往上和往下一樣多，所以是 $3$ 次上、$3$ 次下。用 $U$ 代表上一階、$D$ 代表下一階。
+步驟 在地面不能再往下，所以第一步一定是 $U$。看一開始連續往上幾步，分成三種情況。
+步驟 一開始連上 $3$ 步：後面只能一直往下，$UUUDDD$，$1$ 種。
+步驟 一開始連上 $2$ 步、再下 $1$ 步：現在在第 $1$ 階，還剩 $1$ 個 $U$、$2$ 個 $D$。可以接 $UDD$ 或 $DUD$（接 $DDU$ 會低於地面），得到 $UUDUDD$、$UUDDUD$，$2$ 種。
+步驟 一開始只上 $1$ 步、再下 $1$ 步：回到地面，還剩 $2$ 個 $U$、$2$ 個 $D$。可以接 $UUDD$ 或 $UDUD$，得到 $UDUUDD$、$UDUDUD$，$2$ 種。
+步驟 相加：$1+2+2=5$，共有 $5$ 種跳法。
+答案 $5$ 種
+選項 B
+
+%q 2024-14
+領域 C
+中文 箭頭是單行道，數字是距離（公里）。從 $A$ 到 $Z$ 最短多少？
+英文 The arrows are one-way roads between towns, labeled with distances in km. What is the length of the shortest route from $A$ to $Z$?
+提示 從 $A$ 開始往右，在每個城鎮旁邊寫下「從 $A$ 走到這裡最短多少公里」。
+步驟 一個城鎮如果有好幾條路可以到，就每條都算，只留最小的。先看 $X$：只能從 $A$ 走，是 $5$。
+步驟 $M$：從 $A$ 直接走是 $8$，經過 $X$ 是 $5+2=7$。留 $7$。
+步驟 $Y$：從 $X$ 走是 $5+10=15$，從 $M$ 走是 $7+6=13$。留 $13$。
+步驟 $C$：從 $M$ 走是 $7+14=21$，從 $Y$ 走是 $13+5=18$。留 $18$。
+步驟 $Z$：從 $C$ 走是 $18+10=28$，從 $Y$ 走是 $13+17=30$，從 $M$ 走是 $7+25=32$。留 $28$。
+步驟 所以從 $A$ 到 $Z$ 最短是 $28$ 公里，路線是 $A\to X\to M\to Y\to C\to Z$。
+答案 $28$ 公里
+選項 A
+附圖 <svg class="qf" viewBox="0 0 524 227" width="524" role="img" aria-label="2024-14 附圖"><line x1="65.6" y1="121.3" x2="111.2" y2="72.3" stroke="var(--fg)" stroke-width="1.6"/><polygon points="111.2,72.3 101.1,76.5 107.7,82.6" fill="var(--fg)"/><text x="79.4" y="93.7" font-size="14">5</text><line x1="72.0" y1="136.0" x2="172.0" y2="136.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="172.0,136.0 162.0,131.5 162.0,140.5" fill="var(--fg)"/><text x="122" y="151.9" font-size="14">8</text><line x1="137.8" y1="72.8" x2="179.0" y2="120.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="179.0,120.8 175.9,110.3 169.1,116.2" fill="var(--fg)"/><text x="169.4" y="97.7" font-size="14">2</text><line x1="144.8" y1="57.6" x2="250.4" y2="57.6" stroke="var(--fg)" stroke-width="1.6"/><polygon points="250.4,57.6 240.4,53.1 240.4,62.1" fill="var(--fg)"/><text x="197.6" y="52.5" font-size="14">10</text><line x1="206.1" y1="121.9" x2="256.3" y2="71.7" stroke="var(--fg)" stroke-width="1.6"/><polygon points="256.3,71.7 246.0,75.6 252.4,82.0" fill="var(--fg)"/><text x="222.2" y="95.7" font-size="14">6</text><line x1="212.0" y1="136.0" x2="317.6" y2="136.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="317.6,136.0 307.6,131.5 307.6,140.5" fill="var(--fg)"/><text x="264.8" y="151.9" font-size="14">14</text><line x1="283.4" y1="72.8" x2="324.6" y2="120.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="324.6,120.8 321.5,110.3 314.7,116.2" fill="var(--fg)"/><text x="315" y="96.7" font-size="14">5</text><line x1="289.0" y1="64.8" x2="453.4" y2="128.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="453.4,128.8 445.7,120.9 442.4,129.3" fill="var(--fg)"/><text x="377.2" y="90.7" font-size="14">17</text><line x1="357.6" y1="136.0" x2="452.0" y2="136.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="452.0,136.0 442.0,131.5 442.0,140.5" fill="var(--fg)"/><text x="404.8" y="151.9" font-size="14">10</text><path d="M206,151.1 C264.8,211.6 404.8,211.6 449.6,155.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><line x1="441.2" y1="165.1" x2="458.0" y2="150.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="458.0,150.0 447.6,153.3 453.6,160.0" fill="var(--fg)"/><text x="332" y="210.5" font-size="14">25</text><circle cx="52" cy="136" r="18.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="52" y="141.6" font-size="16" class="i">A</text><circle cx="124.8" cy="57.6" r="18.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="124.8" y="63.2" font-size="16" class="i">X</text><circle cx="192" cy="136" r="18.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="192" y="141.6" font-size="16" class="i">M</text><circle cx="270.4" cy="57.6" r="18.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="270.4" y="63.2" font-size="16" class="i">Y</text><circle cx="337.6" cy="136" r="18.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="337.6" y="141.6" font-size="16" class="i">C</text><circle cx="472" cy="136" r="18.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="472" y="141.6" font-size="16" class="i">Z</text></svg>
+
+%q 2024-17
+領域 C
+中文 國王可以攻擊上下左右和斜角相鄰的格子。白王和黑王放在 $3\times3$ 的不同格，互相攻擊不到，有幾種放法？
+英文 A chess king attacks the squares one step away in any direction, as shown. A white king and a black king are placed on different squares of a $3\times3$ board, and neither attacks the other. How many placements are there?
+提示 先放白王。白王在正中間、角落、邊的中間，能攻擊的格數不同，分三種情況。
+步驟 互相攻擊不到，就是黑王不能放在白王的格子，也不能放在白王四周的格子。$3\times3$ 共有 $9$ 格，先放白王，再看黑王剩幾格。
+步驟 白王在正中間：四周 $8$ 格全部攻擊得到，黑王沒有地方放，$0$ 種。
+步驟 白王在角落：四周有 $3$ 格攻擊得到，黑王可以放 $9-1-3=5$ 格。角落有 $4$ 個，$4\times5=20$ 種。
+步驟 白王在邊的中間：四周有 $5$ 格攻擊得到，黑王可以放 $9-1-5=3$ 格。這種位置有 $4$ 個，$4\times3=12$ 種。
+步驟 三種情況相加：$0+20+12=32$，共有 $32$ 種放法。
+答案 $32$ 種
+選項 E
+附圖 <svg class="qf" viewBox="0 0 198 198" width="198" role="img" aria-label="2024-17 附圖"><polyline points="24,24 24,174" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="74,24 74,174" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="124,24 124,174" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="174,24 174,174" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,24 174,24" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,74 174,74" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,124 174,124" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,174 174,174" fill="none" stroke="var(--fg)" stroke-width="1"/><text x="99" y="104.3" font-size="15">K</text><line x1="84.0" y1="84.0" x2="49.0" y2="49.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="49.0,49.0 52.9,59.3 59.3,52.9" fill="var(--fg)"/><line x1="84.0" y1="99.0" x2="49.0" y2="99.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="49.0,99.0 59.0,103.5 59.0,94.5" fill="var(--fg)"/><line x1="84.0" y1="114.0" x2="49.0" y2="149.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="49.0,149.0 59.3,145.1 52.9,138.7" fill="var(--fg)"/><line x1="99.0" y1="84.0" x2="99.0" y2="49.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="99.0,49.0 94.5,59.0 103.5,59.0" fill="var(--fg)"/><line x1="99.0" y1="114.0" x2="99.0" y2="149.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="99.0,149.0 103.5,139.0 94.5,139.0" fill="var(--fg)"/><line x1="114.0" y1="84.0" x2="149.0" y2="49.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="149.0,49.0 138.7,52.9 145.1,59.3" fill="var(--fg)"/><line x1="114.0" y1="99.0" x2="149.0" y2="99.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="149.0,99.0 139.0,94.5 139.0,103.5" fill="var(--fg)"/><line x1="114.0" y1="114.0" x2="149.0" y2="149.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="149.0,149.0 145.1,138.7 138.7,145.1" fill="var(--fg)"/></svg>
+
+%q 2024-19
+領域 C
+中文 $15$ 雙鞋，$\frac35$ 是紅色，其他白色；$\frac23$ 是高筒，其他低筒。紅色高筒最少占全部的幾分之幾？
+英文 Of Jordan's $15$ pairs of sneakers, $\frac35$ are red and the rest white, and $\frac23$ are high-top and the rest low-top. What is the smallest possible fraction of the collection that is red high-tops?
+提示 先算紅、白、高筒各有幾雙。想讓紅色高筒最少，高筒應該盡量給哪個顏色？
+步驟 先把分數換成雙數。紅色：$15\times\frac35=9$ 雙，白色：$15-9=6$ 雙。高筒：$15\times\frac23=10$ 雙。
+步驟 想讓紅色高筒最少，就讓白色盡量都是高筒。白色只有 $6$ 雙，全部當高筒。
+步驟 高筒有 $10$ 雙，扣掉白色的 $6$ 雙，還差 $10-6=4$ 雙，這 $4$ 雙只能是紅色的。
+步驟 紅色有 $9$ 雙，拿得出 $4$ 雙，所以做得到。紅色高筒最少 $4$ 雙。
+步驟 占全部的 $\dfrac4{15}$。
+答案 $\dfrac4{15}$
+選項 C
+單字 least=最小、最少
+
+%q 2024-25
+領域 C
+中文 飛機有 $4$ 排，每排 $3$ 個位子連在一起。$8$ 個人隨機坐好了。還有某一排留著兩個相鄰空位的機率？
+英文 A small plane has $4$ rows of $3$ seats. Eight passengers sit down at random. What is the probability that some row still has two empty seats next to each other?
+提示 反過來算：空位都不相鄰
+步驟 $12$ 個位子選 $4$ 個空位：$\mathrm C^{12}_{4}=495$。
+步驟 算「同一排沒有相鄰空位」：每排空 $0$ 個 $1$ 種，空 $1$ 個 $3$ 種，空 $2$ 個只能是兩邊，$1$ 種。
+步驟 四排是 $1,1,1,1$：$3^4=81$。是 $2,1,1,0$：$12$ 種分配，各 $3\cdot3=9$，共 $108$。是 $2,2,0,0$：$6$。合計 $195$。
+步驟 $1-\dfrac{195}{495}=\dfrac{300}{495}=\dfrac{20}{33}$。
+答案 $\dfrac{20}{33}$
+選項 C
+單字 probability=機率；adjacent=相鄰；at random=隨機；equally likely=機會一樣；distribute=分配
+附圖 <svg class="qf" viewBox="0 0 192 200" width="192" role="img" aria-label="2024-25 附圖"><polygon points="24,24 64,24 64,54 24,54" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,24 112,24 112,54 72,54" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,24 160,24 160,54 120,54" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,62 64,62 64,92 24,92" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,62 112,62 112,92 72,92" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,62 160,62 160,92 120,92" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,100 64,100 64,130 24,130" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,100 112,100 112,130 72,130" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,100 160,100 160,130 120,130" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,138 64,138 64,168 24,168" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,138 112,138 112,168 72,168" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,138 160,138 160,168 120,168" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2023-6
+領域 C
+中文 把 $2,0,2,3$ 各放一格到 $\square^{\square}\times\square^{\square}$，最大值是多少？
+英文 The digits $2,0,2,3$ are placed in the boxes, one in each: two bases and two exponents. What is the largest possible value?
+提示 先想 $0$ 要放在哪裡。$0$ 放在下面和放在右上角，結果很不一樣。
+步驟 先看懂格子：大格是底數，右上角的小格是指數。例如 $3^2=3\times3=9$，而 $3^0=1$（不是 $0$ 的數，$0$ 次方都是 $1$）。
+步驟 $0$ 如果放在底數，例如 $0^2=0$，整個乘積就變成 $0$。所以 $0$ 要放在指數，那一項變成 $1$。
+步驟 剩下 $2,2,3$ 三個數，一個當 $0$ 下面的底數，另外兩個組成一個次方。
+步驟 $3$ 配 $0$：$3^0\times2^2=1\times4=4$。
+步驟 $2$ 配 $0$：$2^0\times2^3=8$，或 $2^0\times3^2=9$。
+步驟 比較 $4,8,9$，最大值是 $9$。
+答案 $9$
+選項 C
+單字 expression=算式；digit=數字（0 到 9）
+附圖 <svg class="qf" viewBox="0 0 328 136" width="328" role="img" aria-label="2023-6 附圖"><polygon points="24,48 84,48 84,108 24,108" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="6 4"/><polygon points="88,28 116,28 116,56 88,56" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="6 4"/><polygon points="192,48 252,48 252,108 192,108" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="6 4"/><polygon points="256,28 284,28 284,56 256,56" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="152" y="87.1" font-size="26">×</text></svg>
+
+%q 2023-8
+領域 C
+中文 四人打桌球，每兩人比兩場，每人共 $6$ 場。勝負紀錄（$1$ 勝、$0$ 負）：Lola $111011$、Lolo $101010$、Tiya $010100$。Tiyo 的紀錄是什麼？
+英文 Four players had a table tennis contest. Everyone played everyone else twice, one match each per round. In the table, $1$ is a win and $0$ is a loss, in round order. What is Tiyo's record?
+提示 每一輪四個人分成兩場，每場有一個人贏。所以每一輪一共有幾個 $1$？
+步驟 紀錄的第 $1$ 個數字是第 $1$ 輪的結果，第 $2$ 個數字是第 $2$ 輪，一直到第 $6$ 輪。
+步驟 每一輪四個人配成兩場，每場一人贏、一人輸，所以每一輪剛好有兩個 $1$、兩個 $0$。
+步驟 把三個人的紀錄上下對齊，一輪一輪加起來。第 $1$ 輪是 $1+1+0=2$，第 $2$ 輪 $1+0+1=2$，第 $3$ 輪 $1+1+0=2$，第 $4$ 輪 $0+0+1=1$，第 $5$ 輪 $1+1+0=2$，第 $6$ 輪 $1+0+0=1$。
+步驟 已經有兩個 $1$ 的那一輪，Tiyo 是輸，寫 $0$。只有一個 $1$ 的是第 $4$ 輪和第 $6$ 輪，Tiyo 是贏，寫 $1$。
+步驟 所以 Tiyo 的紀錄是 $000101$。
+答案 $000101$
+選項 A
+單字 exactly=剛好；win-loss record=勝負紀錄；respectively=依序分別是
+附圖 <svg class="qf" viewBox="0 0 228 198" width="228" role="img" aria-label="2023-8 附圖"><polygon points="24,24 114,24 114,54 24,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="43.9" font-size="14">Player</text><polygon points="114,24 204,24 204,54 114,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="43.9" font-size="14">Result</text><polygon points="24,54 114,54 114,84 24,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="73.9" font-size="14">Lola</text><polygon points="114,54 204,54 204,84 114,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="73.9" font-size="14">111011</text><polygon points="24,84 114,84 114,114 24,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="103.9" font-size="14">Lolo</text><polygon points="114,84 204,84 204,114 114,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="103.9" font-size="14">101010</text><polygon points="24,114 114,114 114,144 24,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="133.9" font-size="14">Tiya</text><polygon points="114,114 204,114 204,144 114,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="133.9" font-size="14">010100</text><polygon points="24,144 114,144 114,174 24,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="163.9" font-size="14">Tiyo</text><polygon points="114,144 204,144 204,174 114,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="163.9" font-size="14">??????</text></svg>
+
+%q 2023-14
+領域 C
+中文 有 $5$ 分、$10$ 分、$25$ 分郵票各 $20$ 張，要剛好湊出 $7.10$ 元（$710$ 分），最多能用幾張？
+英文 Nicolas has $20$ stamps each of $5$, $10$ and $25$ cents. He needs exactly $7.10$ dollars of postage. What is the largest number of stamps he can use?
+提示 先假設 $60$ 張全部都用，看看超過多少分。再想怎麼拿掉最少張。
+步驟 想用最多張，就先把 $60$ 張全部用上，再拿掉多餘的。全部是 $20\times5+20\times10+20\times25=100+200+500=800$ 分。
+步驟 需要的是 $710$ 分，所以要拿掉 $800-710=90$ 分。拿掉的張數越少，留下的就越多，所以先拿面額最大的 $25$ 分。
+步驟 拿掉 $3$ 張 $25$ 分是 $75$ 分，還差 $90-75=15$ 分，再拿掉 $1$ 張 $10$ 分和 $1$ 張 $5$ 分。一共拿掉 $5$ 張。
+步驟 只拿掉 $4$ 張行不行？$4$ 張 $25$ 分是 $100$ 分，太多。$3$ 張 $25$ 分加 $1$ 張，最多是 $75+10=85$ 分，不夠。$25$ 分更少時，總數也更少，所以 $4$ 張以下都湊不到 $90$ 分。
+步驟 最多能用 $60-5=55$ 張。
+答案 $55$ 張
+選項 E
+單字 exactly=剛好
+
+%q 2023-21
+領域 C
+中文 把 $1$ 到 $9$ 分成 $3$ 組，每組 $3$ 個，三組的和相同，有幾種分法？
+英文 The cards $1$ to $9$ are split into $3$ groups of three with equal sums. In how many ways can this be done?
+提示 從 9 開始列
+步驟 總和 $45$，每組 $15$。$9$ 的那組：$\{9,1,5\}$ 或 $\{9,2,4\}$。
+步驟 $\{9,1,5\}$：剩下的 $8$ 只能配 $\{8,3,4\}$，最後 $\{2,6,7\}$ ✓。
+步驟 $\{9,2,4\}$：剩下的 $8$ 只能配 $\{8,1,6\}$，最後 $\{3,5,7\}$ ✓。共 $2$ 種。
+答案 $2$ 種
+選項 C
+單字 sum=和
+
+%q 2023-23
+領域 C
+中文 $3\times3$ 的每格隨機放一塊磚，磚沿對角線一半灰一半白，灰色直角可以在四個方向，機會相同。出現一個由 $2\times2$ 格拼成的大灰菱形的機率？
+英文 Each square of a $3\times3$ grid randomly gets one of the four tiles shown, all equally likely. What is the probability that some $2\times2$ block forms a large gray diamond? (One example is at the right.)
+提示 大菱形有 4 個可能的位置
+步驟 某個 $2\times2$ 出現大菱形，四塊都要是指定的方向：$\left(\dfrac14\right)^4=\dfrac1{256}$。
+步驟 $2\times2$ 有 $4$ 個位置。兩個位置共用的那塊需要不同方向，不可能同時發生，直接相加。
+步驟 $\dfrac4{256}=\dfrac1{64}$。
+答案 $\dfrac1{64}$
+選項 C
+單字 probability=機率；at random=隨機；independently=互相獨立；equally likely=機會一樣；shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 497 189" width="497" role="img" aria-label="2023-23 附圖"><polygon points="24,24 156,24 156,156 24,156" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="68,24 68,156" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,68 156,68" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="112,24 112,156" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,112 156,112" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="191.2,41.6 235.2,41.6 235.2,85.6 191.2,85.6" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="191.2,85.6 191.2,41.6 235.2,41.6" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="248.4,41.6 292.4,41.6 292.4,85.6 248.4,85.6" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="248.4,41.6 292.4,41.6 292.4,85.6" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="191.2,94.4 235.2,94.4 235.2,138.4 191.2,138.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="235.2,94.4 235.2,138.4 191.2,138.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="248.4,94.4 292.4,94.4 292.4,138.4 248.4,138.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="292.4,138.4 248.4,138.4 248.4,94.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="336.4,24 380.4,24 380.4,68 336.4,68" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="336.4,24 380.4,24 380.4,68" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="380.4,24 424.4,24 424.4,68 380.4,68" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="424.4,24 424.4,68 380.4,68" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="424.4,24 468.4,24 468.4,68 424.4,68" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="424.4,24 468.4,24 468.4,68" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="336.4,68 380.4,68 380.4,112 336.4,112" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="336.4,68 380.4,68 380.4,112" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="380.4,68 424.4,68 424.4,112 380.4,112" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="424.4,68 424.4,112 380.4,112" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="424.4,68 468.4,68 468.4,112 424.4,112" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="468.4,112 424.4,112 424.4,68" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="336.4,112 380.4,112 380.4,156 336.4,156" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="380.4,156 336.4,156 336.4,112" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="380.4,112 424.4,112 424.4,156 380.4,156" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="380.4,112 424.4,112 424.4,156" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="424.4,112 468.4,112 468.4,156 424.4,156" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="424.4,156 424.4,112 468.4,112" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2022-12
+領域 C
+中文 轉盤 $A$ 有 $5,6,7,8$，轉盤 $B$ 有 $1,2,3,4$，每格機會相同。$N=10\times A+B$，$N$ 是完全平方數的機率？
+英文 Both spinners are spun, and each section is equally likely. Let $N=10\times(\text{result of }A)+(\text{result of }B)$. What is the probability that $N$ is a perfect square?
+提示 轉盤 $A$ 的數就是十位，轉盤 $B$ 的數就是個位。先算一共有幾種結果。
+步驟 先看一個例子：$A$ 轉到 $6$、$B$ 轉到 $4$，$N=10\times6+4=64$。所以 $A$ 是十位、$B$ 是個位。
+步驟 $A$ 有 $4$ 種、$B$ 有 $4$ 種，全部是 $4\times4=16$ 種，每種機會一樣。
+步驟 完全平方數是一個整數自己乘自己。$N$ 最小是 $51$，最大是 $84$。$7\times7=49$ 太小，$8\times8=64$，$9\times9=81$，$10\times10=100$ 太大，所以只要看 $64$ 和 $81$。
+步驟 $64$ 是 $A=6$、$B=4$；$81$ 是 $A=8$、$B=1$，兩個都轉得到，共 $2$ 種。
+步驟 機率是 $\dfrac2{16}=\dfrac18$。
+答案 $\dfrac18$
+選項 B
+單字 probability=機率；independently=互相獨立；equally likely=機會一樣；spinner=轉盤；perfect square=完全平方數
+附圖 <svg class="qf" viewBox="0 0 356 189" width="356" role="img" aria-label="2022-12 附圖"><circle cx="94.4" cy="85.6" r="57.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="37.2,85.6 151.6,85.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="94.4,28.4 94.4,142.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="70.2" y="69.5" font-size="17">5</text><text x="118.6" y="69.5" font-size="17">6</text><text x="118.6" y="115.8" font-size="17">7</text><text x="70.2" y="115.8" font-size="17">8</text><text x="94.4" y="165.3" font-size="14">Spinner A</text><circle cx="261.6" cy="85.6" r="57.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="204.4,85.6 318.8,85.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="261.6,28.4 261.6,142.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="237.4" y="69.5" font-size="17">1</text><text x="285.8" y="69.5" font-size="17">2</text><text x="285.8" y="115.8" font-size="17">3</text><text x="237.4" y="115.8" font-size="17">4</text><text x="261.6" y="165.3" font-size="14">Spinner B</text></svg>
+
+%q 2022-14
+領域 C
+中文 把 BEEKEEPER 的 $9$ 個字母重排，任兩個 E 都不相鄰，有幾種排法？
+英文 In how many ways can the letters of BEEKEEPER be arranged so that no two E's are side by side?
+提示 先算 E 有幾個。一共只有 $9$ 個位置，E 又不能相鄰，E 只能放在哪些位置？
+步驟 BEEKEEPER 有 $9$ 個字母：E 有 $5$ 個，另外 $4$ 個是 B、K、P、R，都不一樣。
+步驟 $5$ 個 E 都不相鄰，每兩個 E 中間至少要隔一個字母。$5$ 個 E 中間有 $4$ 個空隙，剛好需要 $4$ 個字母。
+步驟 其他字母也剛好只有 $4$ 個，所以每個空隙放一個，兩端不能再放別的。排法一定長成 $E\,\square\,E\,\square\,E\,\square\,E\,\square\,E$。
+步驟 在 $4$ 個空格放 B、K、P、R：第一格 $4$ 種，接下來 $3,2,1$ 種，$4\times3\times2\times1=24$ 種。
+步驟 E 都一樣，互換也看不出差別，所以共有 $24$ 種排法。
+答案 $24$ 種
+選項 D
+單字 rearrange=重新排列
+
+%q 2022-20
+領域 C
+中文 在空格填整數（其中一格是 $x$），使每行、每列的和都相同。$x$ 比另外三個空格的數都大，$x$ 最小是多少？
+英文 Put integers in the four empty squares, one of which is $x$, so that all rows and columns have equal sums. The number $x$ must be greater than each of the other three you put in. Find the least possible value of $x$.
+提示 第一列的三個數都知道了，先算出每行、每列的和。再用 $x$ 寫出其他空格。
+步驟 第一列是 $-2+9+5=12$，所以每一行、每一列的和都是 $12$。
+步驟 用 $x$ 寫出其他空格。左邊中間：直的和是 $12$，所以是 $12-(-2)-x=14-x$。下面中間：橫的和是 $12$，所以是 $12-x-8=4-x$。
+步驟 正中間：中間這一列是 $(14-x)$、正中間、$-1$，和是 $12$，所以正中間是 $12-(14-x)+1=x-1$。
+步驟 $x$ 要比三個空格都大。$x$ 一定比 $x-1$ 大。要比 $14-x$ 大，$x$ 從小開始試：$x=7$ 時 $14-7=7$，一樣大，不行；$x=8$ 時 $14-8=6$，可以。比 $7$ 小的 $x$，$14-x$ 反而更大，也不行。
+步驟 檢查 $x=8$：三個空格是 $6$、$7$、$4-8=-4$，都比 $8$ 小。所以 $x$ 最小是 $8$。
+答案 $8$
+選項 D
+單字 integer=整數；sum=和
+附圖 <svg class="qf" viewBox="0 0 192 192" width="192" role="img" aria-label="2022-20 附圖"><polygon points="24,24 72,24 72,72 24,72" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="48" y="54.0" font-size="17">−2</text><polygon points="72,24 120,24 120,72 72,72" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="96" y="54.0" font-size="17">9</text><polygon points="120,24 168,24 168,72 120,72" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="144" y="54.0" font-size="17">5</text><polygon points="24,72 72,72 72,120 24,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,72 120,72 120,120 72,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,72 168,72 168,120 120,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="144" y="102.0" font-size="17">−1</text><polygon points="24,120 72,120 72,168 24,168" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="48" y="149.9" font-size="17" class="i">x</text><polygon points="72,120 120,120 120,168 72,168" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,120 168,120 168,168 120,168" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="144" y="149.9" font-size="17">8</text></svg>
+
+%q 2022-23
+領域 C
+中文 $3\times3$ 的每一格填 △ 或 ○。同時有三個 △ 連成一線、又有三個 ○ 連成一線的填法有幾種？
+英文 Each square of a $3\times3$ grid gets a △ or a ○. How many fillings contain both a line of three △ and a line of three ○? (The figure shows one.)
+提示 兩條線一定平行，先算橫的
+步驟 三個 △ 和三個 ○ 的線不能相交，所以同是橫的或同是直的。
+步驟 橫的：第三列是混合的有 $2^3-2=6$ 種，三列排法 $3!=6$，共 $36$。第三列也是整列相同：兩列 △ 一列 ○ 有 $3$ 種，反過來 $3$ 種，共 $6$。
+步驟 $36+6=42$，直的也 $42$，共 $84$。
+答案 $84$ 種
+選項 D
+附圖 <svg class="qf" viewBox="0 0 192 192" width="192" role="img" aria-label="2022-23 附圖"><polygon points="24,24 72,24 72,72 24,72" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="48,33.6 62.4,60.5 33.6,60.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,24 120,24 120,72 72,72" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="96" cy="48" r="13.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,24 168,24 168,72 120,72" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="144,33.6 158.4,60.5 129.6,60.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,72 72,72 72,120 24,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="48,81.6 62.4,108.5 33.6,108.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,72 120,72 120,120 72,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="96" cy="96" r="13.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,72 168,72 168,120 120,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="144,81.6 158.4,108.5 129.6,108.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,120 72,120 72,168 24,168" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="48,129.6 62.4,156.5 33.6,156.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="72,120 120,120 120,168 72,168" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="96,129.6 110.4,156.5 81.6,156.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,120 168,120 168,168 120,168" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="144" cy="144" r="13.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2022-25
+領域 C
+中文 蟋蟀在 $4$ 片葉子上跳，每次跳到另外 $3$ 片之一，機會相同。跳 $4$ 次後回到起點的機率？
+英文 A cricket jumps among $4$ leaves. Each jump goes to one of the other $3$ leaves with equal chance. What is the probability that it is back at its starting leaf after $4$ jumps?
+提示 前一次不在原點，才有 $\frac13$ 機會回來
+步驟 設 $p_n$ 是跳 $n$ 次後在原點的機率，$p_n=\dfrac13(1-p_{n-1})$。
+步驟 $p_1=0$，$p_2=\dfrac13$，$p_3=\dfrac13\cdot\dfrac23=\dfrac29$。
+步驟 $p_4=\dfrac13\cdot\dfrac79=\dfrac7{27}$。
+答案 $\dfrac7{27}$
+選項 E
+單字 equal probability=機會相等；probability=機率；at random=隨機
+
+%q 2020-6
+領域 C
+中文 五節車廂各坐一人。Maren 在最後一節；Aaron 緊接在 Sharon 後面；Darren 在 Aaron 前面某節；Karen 和 Darren 中間至少隔一人。誰在正中間？
+英文 Five people sit in a five-car train, one per car. Maren is in the last car. Aaron is directly behind Sharon. Darren is in some car in front of Aaron. At least one person is between Karen and Darren. Who is in the middle car?
+提示 先畫五個空格，把 Maren 放好。再把 Sharon 和 Aaron 綁在一起。
+步驟 Maren 在最後一節，所以在第 $5$ 節。剩下第 $1$ 到第 $4$ 節。
+步驟 Aaron 緊接在 Sharon 後面，所以「Sharon、Aaron」連在一起。Darren 在 Aaron 前面，又不能插進兩人中間，所以順序是 Darren、Sharon、Aaron。
+步驟 只剩 Karen 要放。Karen 可以在 Darren 前面、Darren 和 Sharon 中間，或 Aaron 後面。
+步驟 Karen 和 Darren 中間至少隔一人，所以不能在 Darren 隔壁，前兩種都不合。Karen 在 Aaron 後面，是第 $4$ 節。
+步驟 從前到後是 Darren、Sharon、Aaron、Karen、Maren，正中間的第 $3$ 節是 Aaron。
+答案 Aaron
+選項 A
+單字 at least=至少；directly behind=緊接在後面
+
+%q 2020-7
+領域 C
+中文 $2020$ 到 $2400$ 之間，四個數字由左到右越來越大（不重複）的整數有幾個？例如 $2357$。
+英文 How many integers from $2020$ to $2400$ have four different digits that increase from left to right? (Example: $2357$.)
+提示 千位一定是 $2$。百位要比 $2$ 大，又要讓整個數不超過 $2400$，百位是多少？
+步驟 這些數在 $2020$ 到 $2400$ 之間，千位是 $2$。數字要越來越大，所以百位要比 $2$ 大。
+步驟 百位是 $4$ 的只有 $2400$，它的數字沒有越來越大，所以百位只能是 $3$。
+步驟 十位和個位要從比 $3$ 大的 $4,5,6,7,8,9$ 選兩個不同的數字，共 $6$ 個可以選。
+步驟 選好兩個數字後，小的一定放十位、大的放個位，只有 $1$ 種放法。例如選 $5$ 和 $7$，就是 $2357$。
+步驟 所以只要算選法：$\mathrm C^{6}_{2}=\dfrac{6\times5}{2}=15$，共有 $15$ 個。
+答案 $15$ 個
+選項 C
+單字 distinct=不同的；arrange=排列；digit=數字（0 到 9）；integer=整數
+
+%q 2020-8
+領域 C
+中文 共 $2020$ 枚硬幣，只有 $1$ 分和 $5$ 分，兩種都至少一枚。總金額最多和最少差幾分？
+英文 A pile of $2020$ coins has only pennies ($1$ cent) and nickels ($5$ cents), with at least one of each. By how many cents do the largest and smallest possible totals differ?
+提示 想要總金額最多，哪一種硬幣要盡量多？別忘了兩種都至少一枚。
+步驟 想要最多，就盡量用 $5$ 分。兩種都至少一枚，所以是 $2019$ 枚 $5$ 分和 $1$ 枚 $1$ 分。
+步驟 想要最少，就盡量用 $1$ 分，所以是 $1$ 枚 $5$ 分和 $2019$ 枚 $1$ 分。
+步驟 不用把兩個總金額都算出來。從最少變成最多，要把 $2019-1=2018$ 枚 $1$ 分換成 $5$ 分。
+步驟 每換一枚，多 $5-1=4$ 分。所以相差 $2018\times4=8072$ 分。
+答案 $8072$ 分
+選項 C
+單字 at least=至少；least=最小、最少；greatest possible=可能的最大值
+
+%q 2020-10
+領域 C
+中文 四顆不同的彈珠 $A,B,S,T$ 排一列，$S$ 和 $T$ 不能相鄰，有幾種排法？
+英文 Four different marbles $A,B,S,T$ are placed in a row, with $S$ and $T$ not next to each other. How many arrangements are there?
+提示 先算隨便排有幾種，再扣掉 $S$ 和 $T$ 相鄰的。
+步驟 不相鄰可以用「全部 − 相鄰」來算。全部：四顆不同的彈珠排一列，$4\times3\times2\times1=24$ 種。
+步驟 相鄰：把 $S$ 和 $T$ 綁成一個，和 $A$、$B$ 一共是 $3$ 個，排法有 $3\times2\times1=6$ 種。
+步驟 綁在一起的可以是 $ST$ 或 $TS$，有 $2$ 種，所以相鄰有 $6\times2=12$ 種。
+步驟 相減：$24-12=12$，共有 $12$ 種排法。
+答案 $12$ 種
+選項 C
+單字 in a row=排成一列
+
+%q 2020-13
+領域 C
+中文 抽屜有綠襪 $6$、紫襪 $18$、橘襪 $12$ 隻。再加一些紫襪後，抽到紫襪的機率變成 $60\%$。加了幾隻？
+英文 A drawer holds $6$ green, $18$ purple and $12$ orange socks. After some purple socks are added, the chance of drawing a purple sock is $60\%$. How many were added?
+提示 加的都是紫襪，所以「不是紫色」的襪子數量不會變。它占全部的幾 %？
+步驟 不是紫色的是綠襪和橘襪，$6+12=18$ 隻。只加紫襪，所以這 $18$ 隻不會變。
+步驟 加完後，抽到紫襪的機率是 $60\%$，所以不是紫色的占 $100\%-60\%=40\%$。
+步驟 $18$ 隻占 $40\%$，那麼 $10\%$ 就是 $18\div4=4.5$ 隻，全部 $100\%$ 是 $4.5\times10=45$ 隻。
+步驟 原本有 $6+18+12=36$ 隻，所以加了 $45-36=9$ 隻。
+步驟 檢查：紫襪變成 $18+9=27$ 隻，$\frac{27}{45}=\frac35=60\%$，對了。加了 $9$ 隻紫襪。
+答案 $9$ 隻
+選項 B
+單字 at random=隨機
+
+%q 2020-16
+領域 C
+中文 $A$ 到 $F$ 是 $1$ 到 $6$ 各一個。圖中有五條線，把每條線上的數相加，五個和加起來是 $47$，求 $B$。
+英文 The points $A$ to $F$ stand for the digits $1$ to $6$ in some order. For each of the five lines, add the digits on it. The five sums add up to $47$. What digit is $B$?
+提示 把五個和全部加起來時，每個點被加了幾次？數一數每個點在幾條線上。
+步驟 先看圖，把五條線上的點寫出來：$A,B,C$ 一條，$A,F,E$ 一條，$C,D,E$ 一條，$B,F$ 一條，$B,D$ 一條。
+步驟 一個點在幾條線上，就會被加幾次。$B$ 在 $3$ 條線上，加了 $3$ 次；$A,C,D,E,F$ 都在 $2$ 條線上，各加了 $2$ 次。
+步驟 如果每個點都只加 $2$ 次，總和是 $2\times(1+2+3+4+5+6)=2\times21=42$。
+步驟 $B$ 比別人多加了一次，所以五個和加起來是 $42+B$。
+步驟 $42+B=47$，$B=47-42=5$。
+答案 $5$
+選項 E
+單字 total=總共；digit=數字（0 到 9）
+附圖 <svg class="qf" viewBox="0 0 388 259" width="388" role="img" aria-label="2020-16 附圖"><polyline points="56,230.2 295.3,25.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="255.9,27.1 334.4,226.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="31.5,218.8 355.2,164.9" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="137.8,50.1 204.9,221.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="42.3,164.6 356.2,86.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="265.4" cy="51.2" r="5" fill="var(--fg)"/><circle cx="170.2" cy="132.8" r="5" fill="var(--fg)"/><circle cx="78.4" cy="211" r="5" fill="var(--fg)"/><circle cx="193.3" cy="191.8" r="5" fill="var(--fg)"/><circle cx="313" cy="171.9" r="5" fill="var(--fg)"/><circle cx="286.5" cy="103.9" r="5" fill="var(--fg)"/><text x="251.39999999999998" y="56.8" font-size="16" class="i">A</text><text x="157.2" y="130.4" font-size="16" class="i">B</text><text x="70.4" y="203.6" font-size="16" class="i">C</text><text x="203.3" y="185.4" font-size="16" class="i">D</text><text x="321" y="164.5" font-size="16" class="i">E</text><text x="294.5" y="96.5" font-size="16" class="i">F</text></svg>
+
+%q 2020-20
+領域 C
+中文 五棵樹排一列，高度都是整數公尺，相鄰兩棵總是一棵是另一棵的 $2$ 倍。第二棵高 $11$，五棵的平均高度小數部分是 $.2$。平均是多少？
+英文 Five trees stand in a row, each a whole number of meters tall. For any two neighbors, one is twice as tall as the other. The second tree is $11$ m tall, and the average height ends in $.2$. What is the average height?
+提示 先看第二棵的 $11$ 公尺。高度都是整數，它隔壁的樹可能是 $11$ 的一半嗎？
+步驟 相鄰兩棵，一棵是另一棵的 $2$ 倍，所以 $11$ 隔壁的樹是 $22$ 或 $5.5$。高度要是整數，所以第一棵和第三棵都是 $22$。
+步驟 第三棵是 $22$，第四棵可以是 $11$ 或 $44$。第四棵是 $11$ 時，第五棵只能是 $22$；第四棵是 $44$ 時，第五棵可以是 $22$ 或 $88$。共三種情況，前三棵的和是 $22+11+22=55$。
+步驟 第四、五棵是 $11,22$：總和 $55+33=88$，平均 $88\div5=17.6$，小數不是 $.2$。
+步驟 第四、五棵是 $44,88$：總和 $55+132=187$，平均 $187\div5=37.4$，小數不是 $.2$。
+步驟 第四、五棵是 $44,22$：總和 $55+66=121$，平均 $121\div5=24.2$，符合。
+步驟 所以平均高度是 $24.2$ 公尺。
+答案 $24.2$ 公尺
+選項 B
+單字 in a row=排成一列；average / mean=平均；integer=整數
+
+%q 2020-21
+領域 C
+中文 $8\times8$ 黑白相間的棋盤。棋子從最下列第 $6$ 格 $P$ 出發，每步走到上一列斜對角相鄰的白格，走 $7$ 步到最上列第 $7$ 格 $Q$。有幾條路？
+英文 A marker starts on square $P$ of this checkerboard. Each step moves it to a white square touching diagonally in the row above. How many $7$-step paths go from $P$ to $Q$? (The circles show one path.)
+提示 每格寫上走到那裡的方法數
+步驟 每一格的方法數＝左下＋右下。從 $P$ 往上一排一排寫。
+步驟 沒有邊界時，$7$ 步裡 $4$ 步往右、$3$ 步往左：$\mathrm C^{7}_{3}=35$。
+步驟 會走出右邊界的有 $7$ 條，$35-7=28$。
+答案 $28$ 條
+選項 A
+單字 shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 288 288" width="288" role="img" aria-label="2020-21 附圖"><polygon points="24,24 54,24 54,54 24,54" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,24 84,24 84,54 54,54" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,24 114,24 114,54 84,54" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,24 144,24 144,54 114,54" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,24 174,24 174,54 144,54" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,24 204,24 204,54 174,54" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,24 234,24 234,54 204,54" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,24 264,24 264,54 234,54" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="24,54 54,54 54,84 24,84" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,54 84,54 84,84 54,84" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,54 114,54 114,84 84,84" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,54 144,54 144,84 114,84" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,54 174,54 174,84 144,84" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,54 204,54 204,84 174,84" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,54 234,54 234,84 204,84" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,54 264,54 264,84 234,84" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="24,84 54,84 54,114 24,114" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,84 84,84 84,114 54,114" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,84 114,84 114,114 84,114" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,84 144,84 144,114 114,114" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,84 174,84 174,114 144,114" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,84 204,84 204,114 174,114" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,84 234,84 234,114 204,114" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,84 264,84 264,114 234,114" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="24,114 54,114 54,144 24,144" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,114 84,114 84,144 54,144" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,114 114,114 114,144 84,144" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,114 144,114 144,144 114,144" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,114 174,114 174,144 144,144" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,114 204,114 204,144 174,144" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,114 234,114 234,144 204,144" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,114 264,114 264,144 234,144" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="24,144 54,144 54,174 24,174" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,144 84,144 84,174 54,174" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,144 114,144 114,174 84,174" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,144 144,144 144,174 114,174" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,144 174,144 174,174 144,174" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,144 204,144 204,174 174,174" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,144 234,144 234,174 204,174" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,144 264,144 264,174 234,174" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="24,174 54,174 54,204 24,204" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,174 84,174 84,204 54,204" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,174 114,174 114,204 84,204" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,174 144,174 144,204 114,204" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,174 174,174 174,204 144,204" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,174 204,174 204,204 174,204" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,174 234,174 234,204 204,204" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,174 264,174 264,204 234,204" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="24,204 54,204 54,234 24,234" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,204 84,204 84,234 54,234" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,204 114,204 114,234 84,234" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,204 144,204 144,234 114,234" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,204 174,204 174,234 144,234" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,204 204,204 204,234 174,234" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,204 234,204 234,234 204,234" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,204 264,204 264,234 234,234" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="24,234 54,234 54,264 24,264" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="54,234 84,234 84,264 54,264" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="84,234 114,234 114,264 84,264" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="114,234 144,234 144,264 114,264" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="144,234 174,234 174,264 144,264" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="174,234 204,234 204,264 174,264" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="204,234 234,234 234,264 204,264" fill="var(--muted)" stroke="var(--fg)" stroke-width="0.8"/><polygon points="234,234 264,234 264,264 234,264" fill="var(--surface)" stroke="var(--fg)" stroke-width="0.8"/><text x="189" y="254.9" font-size="17" class="i">P</text><text x="219" y="45.0" font-size="17" class="i">Q</text><circle cx="219" cy="219" r="9.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="189" cy="189" r="9.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="159" cy="159" r="9.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="189" cy="129" r="9.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="219" cy="99" r="9.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="189" cy="69" r="9.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2020-22
+領域 C
+中文 機器規則：輸入偶數 $N$ 輸出 $\frac N2$，輸入奇數輸出 $3N+1$。例如 $7\to22\to11\to34\to17\to52\to26$。某個 $N$ 連續做 $6$ 次後得到 $1$，所有這樣的 $N$ 加起來是多少？
+英文 A machine turns an even number $N$ into $\frac N2$ and an odd number $N$ into $3N+1$. For example, $7\to22\to11\to34\to17\to52\to26$. After $6$ rounds, some starting number $N$ becomes $1$. Find the sum of all such $N$.
+提示 從 1 倒著推
+步驟 往回推：$x$ 可以來自 $2x$；如果 $\dfrac{x-1}3$ 是正奇數，也可以來自它。
+步驟 $1\gets2\gets4\gets\{8,1\}\gets\{16,2\}\gets\{32,5,4\}\gets\{64,10,8,1\}$。
+步驟 和 $64+10+8+1=83$。
+答案 $83$
+選項 E
+單字 positive integer=正整數；integer=整數；sum=和
+
+%q 2020-23
+領域 C
+中文 五個不同的獎項全部發給三個學生，每人至少一個，有幾種發法？
+英文 Five different prizes go to three students, and everyone gets at least one. In how many ways can this be done?
+提示 全部扣掉有人沒拿到
+步驟 每個獎 $3$ 種給法：$3^5=243$。
+步驟 指定某一人沒有：$2^5=32$，三個人共 $96$。
+步驟 兩人都沒有的被多扣一次，加回 $3$。
+步驟 $243-96+3=150$。
+答案 $150$ 種
+選項 B
+單字 at least=至少；distribute=分配
+
+%q 2017-20
+領域 C
+中文 從 $1000$ 到 $9999$ 隨機選一個整數，它是奇數而且四個數字都不同的機率？
+英文 An integer from $1000$ to $9999$ is picked at random. What is the probability that it is odd and has four different digits?
+提示 一位一位選數字。個位要是奇數，千位不能是 $0$，這兩個先選。
+步驟 全部：從 $1000$ 到 $9999$，共 $9999-1000+1=9000$ 個整數。
+步驟 符合的數有限制，從限制最多的開始選。個位要是奇數，可以選 $1,3,5,7,9$，有 $5$ 種。
+步驟 千位不能是 $0$，也不能和個位一樣，$10-2=8$ 種。
+步驟 百位不能和前面選的兩個一樣，$10-2=8$ 種（這時可以是 $0$）。十位不能和前面三個一樣，$10-3=7$ 種。
+步驟 每一位都要選，所以相乘：$5\times8\times8\times7=2240$ 個。
+步驟 機率是 $\dfrac{2240}{9000}$，上下同除以 $40$，得到 $\dfrac{56}{225}$。
+答案 $\dfrac{56}{225}$
+選項 B
+單字 probability=機率；distinct=不同的；at random=隨機；digit=數字（0 到 9）；integer=整數
+
+%q 2017-15
+領域 C
+中文 字母排成菱形：中間是 $A$，往外一層是 $M$，再往外是 $C$，最外是 $8$。從 $A$ 出發，每步走到上下左右相鄰的格子，拼出 AMC8 的路徑有幾條？
+英文 Start at the $A$ and move to a neighboring character up, down, left or right each time. How many paths spell AMC8?
+提示 從中間的 $A$ 開始，先看隔壁有幾個 $M$，再看每個 $M$ 的隔壁有幾個 $C$。
+步驟 要依序走 $A\to M\to C\to 8$，所以一步一步看，每一步有幾個格子可以走。
+步驟 $A$ 的上下左右都是 $M$，有 $4$ 種走法。
+步驟 看 $A$ 上面的那個 $M$：它的上、左、右都是 $C$，下面是 $A$，所以有 $3$ 種走法。其他三個 $M$ 只是方向不同，也都是 $3$ 種。
+步驟 看 $C$：最上面的 $C$，左、右各有一個 $8$；左上方的 $C$，上、左各有一個 $8$。其他的 $C$ 只是方向不同，每個 $C$ 旁邊都有 $2$ 個 $8$。
+步驟 三步都要走，所以相乘：$4\times3\times2=24$，共有 $24$ 條路徑。
+答案 $24$ 條
+選項 D
+單字 adjacent=相鄰；arrange=排列
+附圖 <svg class="qf" viewBox="0 0 238 238" width="238" role="img" aria-label="2017-15 附圖"><text x="81" y="49.0" font-size="17">8</text><text x="119" y="49.0" font-size="17">C</text><text x="157" y="49.0" font-size="17">8</text><text x="43" y="87.0" font-size="17">8</text><text x="81" y="87.0" font-size="17">C</text><text x="119" y="87.0" font-size="17">M</text><text x="157" y="87.0" font-size="17">C</text><text x="195" y="87.0" font-size="17">8</text><text x="43" y="125.0" font-size="17">C</text><text x="81" y="125.0" font-size="17">M</text><text x="119" y="125.0" font-size="17">A</text><text x="157" y="125.0" font-size="17">M</text><text x="195" y="125.0" font-size="17">C</text><text x="43" y="162.9" font-size="17">8</text><text x="81" y="162.9" font-size="17">C</text><text x="119" y="162.9" font-size="17">M</text><text x="157" y="162.9" font-size="17">C</text><text x="195" y="162.9" font-size="17">8</text><text x="81" y="200.9" font-size="17">8</text><text x="119" y="200.9" font-size="17">C</text><text x="157" y="200.9" font-size="17">8</text></svg>
+
+%q 2018-16
+領域 C
+中文 書架上排 $9$ 本不同的書：阿拉伯文 $2$、德文 $3$、西班牙文 $4$。阿拉伯文的要在一起，西班牙文的也要在一起，有幾種排法？
+英文 Nine different books stand on a shelf: $2$ Arabic, $3$ German and $4$ Spanish. The Arabic books stay together and so do the Spanish books. In how many ways can they be arranged?
+提示 要放在一起的書，先綁成一捆，當成一本書來排。
+步驟 阿拉伯文的 $2$ 本要在一起，綁成一捆。西班牙文的 $4$ 本要在一起，也綁成一捆。德文的 $3$ 本沒有限制，不用綁。
+步驟 現在有 $2$ 捆加 $3$ 本，共 $5$ 個要排：$5\times4\times3\times2\times1=120$ 種。
+步驟 捆子裡的書也可以換順序。阿拉伯文 $2$ 本有 $2$ 種，西班牙文 $4$ 本有 $4\times3\times2\times1=24$ 種。
+步驟 每一步都要做，所以相乘：$120\times2\times24=5760$，共有 $5760$ 種排法。
+答案 $5760$ 種
+選項 C
+單字 arrange=排列
+
+%q 2018-23
+領域 C
+中文 正八邊形隨機選三個頂點連成三角形，三角形至少有一邊也是八邊形的邊的機率？
+英文 Three vertices of a regular octagon are picked at random and joined to form a triangle. Find the probability that the triangle and the octagon share at least one side.
+提示 反面：三個頂點都不相鄰
+步驟 全部 $\mathrm C^{8}_{3}=56$ 個三角形。
+步驟 剛好兩邊是八邊形的邊（三個連續頂點）：$8$ 個。剛好一邊：選一條邊 $8$ 種，第三點不能跟它相鄰，$4$ 種，共 $32$ 個。
+步驟 反面有 $56-8-32=16$ 個，所以機率 $1-\dfrac{16}{56}=\dfrac57$。
+答案 $\dfrac57$
+選項 D
+單字 probability=機率；at least=至少；at random=隨機；vertex (vertices)=頂點
+附圖 <svg class="qf" viewBox="0 0 192 192" width="192" role="img" aria-label="2018-23 附圖"><polygon points="162.5,68.4 123.6,29.5 68.4,29.5 29.5,68.4 29.5,123.6 68.4,162.5 123.6,162.5 162.5,123.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="162.5" cy="68.4" r="3.4" fill="var(--fg)"/><circle cx="123.6" cy="29.5" r="3.4" fill="var(--fg)"/><circle cx="68.4" cy="29.5" r="3.4" fill="var(--fg)"/><circle cx="29.5" cy="68.4" r="3.4" fill="var(--fg)"/><circle cx="29.5" cy="123.6" r="3.4" fill="var(--fg)"/><circle cx="68.4" cy="162.5" r="3.4" fill="var(--fg)"/><circle cx="123.6" cy="162.5" r="3.4" fill="var(--fg)"/><circle cx="162.5" cy="123.6" r="3.4" fill="var(--fg)"/></svg>
+
+%q 2016-21
+領域 C
+中文 盒子裡 $3$ 紅 $2$ 綠，一次抽一個不放回，直到紅的全部抽完、或綠的全部抽完為止。結束時是紅的先抽完的機率？
+英文 A box has $3$ red and $2$ green chips. Chips are drawn one by one, without putting them back, until all the reds or both greens are out. What is the probability that the reds run out first?
+提示 想像把五個全部抽完，只看最後一個
+步驟 紅色先抽完，等於五個全部排好時，最後一個是綠色。
+步驟 最後一個是哪一個機會都相同，綠色有 $2$ 個：$\dfrac25$。
+答案 $\dfrac25$
+選項 B
+單字 probability=機率；at random=隨機
+
+%q 2017-24
+領域 C
+中文 三個孫子分別每 $3$、$4$、$5$ 天打一次電話，$2016$ 年 $12$ 月 $31$ 日三個人都打了。$2017$ 年有幾天完全沒接到電話？
+英文 Three grandchildren call every $3$, $4$ and $5$ days. All three called on December $31$, $2016$. On how many days of $2017$ was there no call?
+提示 三個集合的排容：加、減、加
+步驟 一年 $365$ 天。每 $3,4,5$ 天一次：$121+91+73=285$。
+步驟 兩人同一天（每 $12,15,20$ 天）：$30+24+18=72$。三人同一天（每 $60$ 天）：$6$。
+步驟 有電話的 $285-72+6=219$ 天，沒電話 $365-219=146$ 天。
+答案 $146$ 天
+選項 D
+
+%q 2019-25
+領域 C
+中文 $24$ 顆一樣的蘋果分給三個人，每人至少 $2$ 顆，有幾種分法？
+英文 Alice, Becky and Chris share $24$ identical apples, and each gets at least $2$. In how many ways can this be done?
+提示 先每人給 2 個，剩下的用隔板
+步驟 每人先給 $1$ 個，剩 $21$ 個，再分給三人，每人至少 $1$ 個（這樣合起來至少 $2$ 個）。
+步驟 $20$ 個空隙選 $2$ 個放隔板：$\mathrm C^{20}_{2}=190$。
+答案 $190$ 種
+選項 C
+單字 at least=至少
+
+%q 2019-19
+領域 C
+中文 六隊比賽，每兩隊比兩場。贏 $3$ 分、和 $1$ 分、輸 $0$ 分。最後前三名同分，每隊最多可能幾分？
+英文 Six teams each play every other team twice. A win is $3$ points, a draw $1$ and a loss $0$. The top three teams finish level. What is the most points each of them could have?
+提示 把前三名的比賽分成兩種：對後三名的比賽，和前三名自己互相比的比賽。
+步驟 每隊和另外 $5$ 隊各比 $2$ 場。前三名的每一隊，對後三名有 $3\times2=6$ 場，對另外兩個前三名有 $2\times2=4$ 場。
+步驟 想要分數最多，對後三名的 $6$ 場就全部贏：$6\times3=18$ 分。
+步驟 前三名自己互相比，共有 $3$ 對，每對 $2$ 場，$3\times2=6$ 場。一場有輸贏時，兩隊合計得 $3$ 分；平手時，合計只有 $1+1=2$ 分。所以這 $6$ 場最多一共得 $6\times3=18$ 分。
+步驟 三隊要同分，平分 $18$ 分，每隊最多再得 $18\div3=6$ 分。
+步驟 檢查做得到：每一對的兩場各贏一場，每隊就是 $2$ 勝 $2$ 敗，剛好 $6$ 分。
+步驟 每隊最多 $18+6=24$ 分。
+答案 $24$ 分
+選項 C
+單字 greatest possible=可能的最大值；total=總共
+
+%q 2015-23
+領域 C
+中文 $12$ 張紙條 $2,2,2,2.5,2.5,3,3,3,3,3.5,4,4.5$ 放進杯子 $A,B,C,D,E$。每杯的和都是整數，而且從 $A$ 到 $E$ 是連續遞增的五個整數。已知 $E$ 裡有一張 $2$，$B$ 裡有一張 $3$。$3.5$ 要放哪一杯？
+英文 Slips with $2,2,2,2.5,2.5,3,3,3,3,3.5,4,4.5$ go into cups $A,B,C,D,E$. The cup totals are consecutive integers, increasing from $A$ to $E$. One $2$ is in cup $E$ and one $3$ is in cup $B$. Which cup must hold the $3.5$?
+提示 先求出五個杯子的總和，再看有 .5 的紙條
+步驟 總和 $35$，平均 $7$，所以五個杯子是 $5,6,7,8,9$。
+步驟 $B=6$ 已經有一個 $3$，剩 $3$；$E=9$ 已經有一個 $2$，剩 $7$。
+步驟 $3.5$ 要配另一張有 $.5$ 的：$3.5+4.5=8$ 或 $3.5+2.5=6$。
+步驟 $8$：剛好是 $D$。$6$：$A$ 太小、$B$ 只剩 $3$、$C$ 剩 $1$ 補不了、$E$ 剩 $1$ 補不了，只有 $D$ 再放一張 $2$。都是 $D$。
+答案 $D$
+選項 D
+單字 consecutive=連續的；integer=整數；sum=和
+
+%q 2018-19
+領域 C
+中文 四層的符號金字塔。上面一格的規則：下面兩格同號就填 $+$，不同就填 $-$。最下面四格有幾種填法會讓最頂端是 $+$？
+英文 In a sign pyramid, a box gets $+$ if the two boxes below it have the same sign and $-$ if they differ. In how many ways can the bottom four boxes be filled so that the top box is $+$?
+提示 從最上面往下想。上面一格是 $+$，它下面兩格可以怎麼填？
+步驟 先看規則：上面是 $+$，下面兩格同號，可以填 $+\,+$ 或 $-\,-$。上面是 $-$，下面兩格不同號，可以填 $+\,-$ 或 $-\,+$。都剛好有 $2$ 種。
+步驟 再看整排：上面一排都填好後，下面一排只要決定最左邊那格，它右邊那格就決定了，再右邊的也一格一格跟著決定。
+步驟 最左邊那格可以是 $+$ 或 $-$，所以每往下一排，填法就變成 $2$ 倍。
+步驟 最頂端固定是 $+$，$1$ 種。第二排有 $2$ 種，第三排有 $2\times2=4$ 種，最下面一排有 $4\times2=8$ 種。
+步驟 最下面一排填好後，上面就全部決定了，所以這 $8$ 種都不一樣。答案是 $8$ 種。
+答案 $8$ 種
+選項 C
+附圖 <svg class="qf" viewBox="0 0 232 232" width="232" role="img" aria-label="2018-19 附圖"><polygon points="93,24 139,24 139,70 93,70" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="116" y="53.3" font-size="18">+</text><polygon points="70,70 116,70 116,116 70,116" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="93" y="99.3" font-size="18">+</text><polygon points="116,70 162,70 162,116 116,116" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="139" y="99.3" font-size="18">+</text><polygon points="47,116 93,116 93,162 47,162" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="70" y="145.3" font-size="18">−</text><polygon points="93,116 139,116 139,162 93,162" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="116" y="145.3" font-size="18">−</text><polygon points="139,116 185,116 185,162 139,162" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="162" y="145.3" font-size="18">−</text><polygon points="24,162 70,162 70,208 24,208" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="47" y="191.3" font-size="18">+</text><polygon points="70,162 116,162 116,208 70,208" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="93" y="191.3" font-size="18">−</text><polygon points="116,162 162,162 162,208 116,208" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="139" y="191.3" font-size="18">+</text><polygon points="162,162 208,162 208,208 162,208" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="185" y="191.3" font-size="18">−</text></svg>

@@ -2,140 +2,828 @@
 目標 會用整體代換、比例份數、總和這三個工具，不要一看到題目就設一堆 $x$。
 
 %topic 比：換成「份」
-重點 $a : b = 3 : 5$ 就當成 $3$ 份和 $5$ 份，全部 $8$ 份。
-重點 兩個比要合併，先把共同的那一項變成一樣。
-重點 「吃掉剩下的 $\frac{1}{3}$」就是乘 $\frac{2}{3}$，一直乘下去。
-原因 $a:b=3:5$ 表示有一個數 $k$，使 $a=3k$、$b=5k$。「一份」就是 $k$，全部是 $8k$。
-例題 $a : b = 2 : 3$，$b : c = 4 : 5$，求 $a : b : c$。
-英文 $a : b = 2 : 3$ and $b : c = 4 : 5$. Find $a : b : c$.
-步驟 $b$ 是 $3$ 和 $4$，變成 $12$
-步驟 $a : b = 8 : 12$，$b : c = 12 : 15$
-步驟 $a : b : c = 8 : 12 : 15$
+小例 <b>比</b>是用「份」來比較兩個量。紅球和藍球的比是 $2:3$，意思是紅球 $2$ 份、藍球 $3$ 份，每一份一樣多。
+小例 一份是 $1$ 顆時，紅 $2$ 顆、藍 $3$ 顆；一份是 $10$ 顆時，紅 $20$ 顆、藍 $30$ 顆。兩種情形的比都是 $2:3$。
+小例 如果紅球和藍球共 $20$ 顆：全部是 $2+3=5$ 份，一份是 $20\div5=4$ 顆。所以紅球 $2\times4=8$ 顆，藍球 $3\times4=12$ 顆。
+小例 再看「剩下的」。有 $12$ 塊餅乾，先吃掉 $\frac13$，留下 $\frac23$，剩 $12\times\frac23=8$ 塊。
+小例 接著吃掉<b>剩下的</b> $\frac14$，留下 $8$ 塊的 $\frac34$，剩 $8\times\frac34=6$ 塊。每次都乘「留下的比例」就好。
+重點 第 1 步：把比換成份。$a:b=3:5$ 就是 $a$ 有 $3$ 份、$b$ 有 $5$ 份，全部 $8$ 份。
+重點 第 2 步：用題目給的數量，除以它的份數，算出一份是多少。
+重點 第 3 步：看題目問幾份，就乘幾。
+重點 兩個比要合併時，先把<b>共同的那一項</b>變成一樣的份數，再接起來。
+重點 「吃掉剩下的 $\frac13$」就是乘 $\frac23$。連續吃好幾次，就一直乘下去。
+原因 先看數字：$6:10$ 兩邊都除以 $2$ 是 $3:5$，所以 $6$ 是 $3$ 份、$10$ 是 $5$ 份，一份是 $2$。一般來說，$a:b=3:5$ 表示有一個數 $k$，使 $a=3k$、$b=5k$。「一份」就是 $k$，全部是 $3k+5k=8k$。比的兩邊同時乘一樣的數，只是把每份切得更小，比不會變，所以可以把共同的那一項調成一樣。
+注意 份數不是個數。$2:3$ 不代表真的只有 $2$ 個和 $3$ 個，要先算一份是多少。
+注意 「剩下的 $\frac13$」不是「全部的 $\frac13$」。$12$ 塊先吃掉 $\frac13$ 剩 $8$ 塊，再吃掉剩下的 $\frac14$ 是 $2$ 塊，不是 $12$ 塊的 $\frac14$。
+例題 一個社團的男生和女生人數比是 $3:5$，全社共 $32$ 人。女生有幾人？
+英文 The ratio of boys to girls in a club is $3:5$. The club has $32$ members. How many are girls?
+步驟 先換成份：男生 $3$ 份，女生 $5$ 份，全部是 $3+5=8$ 份。
+步驟 $8$ 份是 $32$ 人，所以一份是 $32\div8=4$ 人。
+步驟 女生有 $5$ 份，就是 $5\times4=20$ 人。
+步驟 檢查：男生 $3\times4=12$ 人，$12+20=32$，對了。
+答案 $20$ 人
+驗算 [g for g in range(1,32) if 5*(32-g)==3*g]==[20]
+例題 麵包店今天做的紅豆麵包和奶油麵包的比是 $2:3$，奶油麵包和芋頭麵包的比是 $4:5$。三種共做了 $70$ 個，芋頭麵包有幾個？
+英文 At a bakery, the ratio of red bean buns to cream buns is $2:3$, and the ratio of cream buns to taro buns is $4:5$. There are $70$ buns in all. How many are taro buns?
+步驟 兩個比都有奶油，可是一個寫 $3$ 份，一個寫 $4$ 份。先把它們變成一樣：$3$ 和 $4$ 都能變成 $12$。
+步驟 紅豆 : 奶油 $=2:3$，兩邊乘 $4$，變成 $8:12$。
+步驟 奶油 : 芋頭 $=4:5$，兩邊乘 $3$，變成 $12:15$。
+步驟 現在可以接起來：紅豆 : 奶油 : 芋頭 $=8:12:15$，共 $8+12+15=35$ 份。
+步驟 一份是 $70\div35=2$ 個，芋頭有 $15$ 份，所以是 $15\times2=30$ 個。
+答案 $30$ 個
+驗算 [70-a-b for a in range(1,70) for b in range(1,70-a) if 3*a==2*b and 5*b==4*(70-a-b)]==[30]
 講義 2024-9 2025-17 2024-21
-練習 2020-1 2025-3 2023-5 2023-10 2022-9 2026-7 2023-13 2015-16
-延伸 2019-23 2025-20
+練習 2020-1 2025-3 2023-5 2023-10 2022-9 2026-7 2023-13 2015-16 2019-23 2025-20
+習題 收容所裡貓和狗的數量比是 $4:7$。貓有 $12$ 隻，狗有幾隻？
+英文 At a shelter, the ratio of cats to dogs is $4:7$. There are $12$ cats. How many dogs are there?
+提示 貓是 $4$ 份，共 $12$ 隻。一份是幾隻？
+步驟 貓的 $4$ 份是 $12$ 隻，所以一份是 $12\div4=3$ 隻。
+步驟 狗有 $7$ 份，是 $7\times3=21$ 隻。
+答案 $21$ 隻
+驗算 [d for d in range(1,100) if F(12,d)==F(4,7)]==[21]
+習題 哥哥和弟弟照 $5:2$ 分 $42$ 顆彈珠。哥哥比弟弟多幾顆？
+英文 Two brothers share $42$ marbles in the ratio $5:2$. How many more marbles does the older brother get?
+提示 先算全部幾份、一份幾顆，再看哥哥比弟弟多幾份。
+步驟 全部是 $5+2=7$ 份，一份是 $42\div7=6$ 顆。
+步驟 哥哥比弟弟多 $5-2=3$ 份。
+步驟 所以多 $3\times6=18$ 顆。
+答案 $18$ 顆
+驗算 [a-(42-a) for a in range(1,42) if 2*a==5*(42-a)]==[18]
+習題 一條緞帶長 $60$ 公分。先剪掉全長的 $\frac14$，再剪掉剩下的 $\frac25$。最後剩幾公分？
+英文 A ribbon is $60$ cm long. First $\frac14$ of it is cut off. Then $\frac25$ of what remains is cut off. How many centimeters are left?
+提示 剪掉 $\frac14$，會留下幾分之幾？每次都乘留下的比例。
+步驟 第一次剪掉 $\frac14$，留下 $\frac34$：$60\times\frac34=45$ 公分。
+步驟 第二次剪掉的是 $45$ 公分的 $\frac25$，留下 $\frac35$。
+步驟 $45\times\frac35=27$ 公分。
+答案 $27$ 公分
+驗算 60-15-F(2,5)*(60-15)==27
+習題 做餅乾時，麵粉和糖的重量比是 $5:2$，糖和奶油的重量比是 $3:4$。用了 $300$ 公克麵粉，要用幾公克奶油？
+英文 In a cookie recipe, the weight ratio of flour to sugar is $5:2$, and the weight ratio of sugar to butter is $3:4$. If $300$ grams of flour are used, how many grams of butter are needed?
+提示 兩個比都有糖。先把糖的 $2$ 份和 $3$ 份都變成 $6$ 份。
+步驟 糖要一樣：麵粉 : 糖 $=5:2=15:6$，糖 : 奶油 $=3:4=6:8$。
+步驟 接起來是麵粉 : 糖 : 奶油 $=15:6:8$。
+步驟 麵粉 $15$ 份是 $300$ 公克，一份是 $300\div15=20$ 公克。
+步驟 奶油 $8$ 份，是 $8\times20=160$ 公克。
+答案 $160$ 公克
+驗算 F(300)*F(2,5)*F(4,3)==160
+習題 某年級的男生和女生人數比是 $4:5$。男生有 $\frac38$ 戴眼鏡，女生有 $\frac25$ 戴眼鏡。全年級有幾分之幾的人戴眼鏡？
+英文 In a certain grade, the ratio of boys to girls is $4:5$. Of the boys, $\frac38$ wear glasses, and of the girls, $\frac25$ wear glasses. What fraction of the whole grade wears glasses?
+提示 題目沒給人數，可以自己選好除的數。試試看男生 $40$ 人、女生 $50$ 人。
+步驟 題目只問幾分之幾，人數可以自己選。選男生 $40$ 人、女生 $50$ 人，比剛好是 $4:5$。
+步驟 戴眼鏡的男生：$40\times\frac38=15$ 人。
+步驟 戴眼鏡的女生：$50\times\frac25=20$ 人。
+步驟 戴眼鏡的共 $15+20=35$ 人，全部共 $40+50=90$ 人。
+步驟 比例是 $\frac{35}{90}$，上下同除以 $5$，得到 $\frac7{18}$。
+答案 $\frac7{18}$
+驗算 (F(4,9)*F(3,8)+F(5,9)*F(2,5))==F(7,18)
 
 %topic 百分比：用乘的
-重點 漲 $20\%$ 是$\times 1.2$，打 $25\%$ off 是$\times 0.75$。
-重點 連續兩次折扣要<b>相乘</b>，不能相加。
-重點 百分比的分母是「變化前」的數。
-原因 原價 $p$ 漲 $20\%$：$p+0.2p=1.2p$。再打 $25\%$ off：$1.2p-0.25\cdot1.2p=1.2p\cdot0.75$，所以是相乘。
-例題 價格先漲 $20\%$，再降 $20\%$，總共變化多少？
-英文 A price goes up $20\%$, then down $20\%$. What is the overall change?
-步驟 $1.2 \times 0.8 = 0.96$
-步驟 比原來少 $4\%$，不是回到原價
+小例 <b>百分比</b>是「每 $100$ 份裡有幾份」。$20\%=\frac{20}{100}=0.2$，所以 $50$ 元的 $20\%$ 是 $50\times0.2=10$ 元。
+小例 $50$ 元漲價 $20\%$：多了 $10$ 元，變成 $60$ 元。也可以一次算完：原來的 $100\%$ 加上 $20\%$ 是 $120\%$，$50\times1.2=60$ 元。
+小例 $60$ 元的東西 $25\%$ off（減價 $25\%$）：少了 $60\times0.25=15$ 元，變成 $45$ 元。一次算完是 $60\times0.75=45$ 元，因為 $100\%-25\%=75\%$。
+小例 兩次連在一起：$50\times1.2\times0.75=45$ 元。所以漲價、減價都換成「乘一個數」，再依序乘下去。
+重點 第 1 步：把變化寫成倍數。漲 $20\%$ 是 $\times1.2$，減 $25\%$ 是 $\times0.75$。
+重點 第 2 步：連續變化好幾次，就把倍數<b>相乘</b>，不能把百分比相加減。
+重點 第 3 步：把結果和 $1$ 比。$1.08$ 是多了 $8\%$，$0.96$ 是少了 $4\%$。
+重點 「$A$ 是 $B$ 的百分之幾」就算 $A\div B$，再換成百分比。
+重點 「變化了百分之幾」要除以<b>變化前</b>的數。
+原因 先看 $100$ 元：漲 $20\%$ 變 $120$ 元。接著減 $25\%$，減的是 $120$ 元的 $25\%$，也就是 $30$ 元，不是 $25$ 元。因為第二次的「全部」已經變了，所以不能直接相加減。一般來說，原價 $p$ 漲 $20\%$ 是 $p+0.2p=1.2p$，再減 $25\%$ 是 $1.2p-0.25\times1.2p=1.2p\times0.75$，所以是相乘。
+注意 漲 $20\%$ 再降 $20\%$，<b>不會</b>回到原價。$100$ 元漲成 $120$ 元，再降 $120$ 元的 $20\%$（$24$ 元），剩 $96$ 元。
+注意 英文的 $20\%$ off 是減掉 $20\%$，要付 $80\%$，就是台灣說的「打 $8$ 折」，不是只付 $20\%$。
+例題 一件商品先漲價 $20\%$，再降價 $20\%$。最後的價格和原價比，多或少了百分之幾？
+英文 The price of an item goes up $20\%$ and then goes down $20\%$. By what percent is the final price higher or lower than the original price?
+步驟 先寫成倍數：漲 $20\%$ 是 $\times1.2$，降 $20\%$ 是 $\times0.8$。
+步驟 連續變化要相乘：$1.2\times0.8=0.96$。
+步驟 $0.96=96\%$，原價是 $100\%$，所以少了 $100\%-96\%=4\%$。
+步驟 用 $100$ 元檢查：$100\to120\to96$，真的少了 $4$ 元。
+答案 少了 $4\%$
+驗算 (F(100)+20)-F(20,100)*(100+20)==100-4
+例題 一雙鞋先減價 $20\%$，會員結帳時再從減價後的價錢減 $10\%$。會員付了 $1080$ 元，這雙鞋的原價是多少元？
+英文 A pair of shoes is marked down $20\%$. Members then get $10\%$ off the reduced price. A member pays $1080$ dollars. What was the original price, in dollars?
+步驟 第一次減 $20\%$，留下 $80\%$，是 $\times0.8$。
+步驟 第二次減 $10\%$，留下 $90\%$，是 $\times0.9$。
+步驟 兩次合起來是 $0.8\times0.9=0.72$，也就是會員付原價的 $72\%$。
+步驟 原價 $\times0.72=1080$，所以原價 $=1080\div0.72=1500$ 元。
+步驟 檢查：$1500\to1200\to1080$，對了。
+答案 $1500$ 元
+驗算 [p for p in range(1000,3000) if (p-F(p,5))-(p-F(p,5))/10==1080]==[1500]
 講義 2026-4 2019-22
-練習 2020-5 2026-8 2020-15
-延伸 2022-21
+練習 2020-5 2026-8 2020-15 2022-21
+習題 一份測驗有 $40$ 題，小雅答對 $85\%$。小雅答對幾題？
+英文 A test has $40$ questions. Maya answers $85\%$ of them correctly. How many questions does Maya answer correctly?
+提示 $85\%$ 就是 $0.85$。
+步驟 $85\%=0.85$，「$40$ 題的 $85\%$」就是用乘的。
+步驟 $40\times0.85=34$ 題。
+答案 $34$ 題
+驗算 [n for n in range(41) if n*100==85*40]==[34]
+習題 一件外套原價 $600$ 元，現在 $30\%$ off。現在要付多少元？
+英文 A jacket normally costs $600$ dollars. It is now $30\%$ off. How much does it cost now, in dollars?
+提示 減掉 $30\%$，還要付百分之幾？
+步驟 減掉 $30\%$，要付 $100\%-30\%=70\%$。
+步驟 $600\times0.7=420$ 元。
+答案 $420$ 元
+驗算 600-F(30*600,100)==420
+習題 小鎮去年年初有 $2000$ 人，去年一年增加 $10\%$，今年一年又減少 $5\%$。現在有幾人？
+英文 A town had $2000$ people at the start of last year. The population grew $10\%$ last year and then fell $5\%$ this year. How many people live there now?
+提示 今年減少的 $5\%$，是用去年年底的人數來算。
+步驟 增加 $10\%$ 是 $\times1.1$：$2000\times1.1=2200$ 人。
+步驟 減少 $5\%$ 是 $\times0.95$，要乘在 $2200$ 上。
+步驟 $2200\times0.95=2090$ 人。
+答案 $2090$ 人
+驗算 2200-F(5*2200,100)==2090
+習題 一個正方形的每邊都增加 $20\%$。面積增加百分之幾？
+英文 Each side of a square is increased by $20\%$. By what percent does the area increase?
+提示 邊長可以自己選。試試看原本邊長是 $10$。
+步驟 選原本的邊長是 $10$，面積是 $10\times10=100$。
+步驟 每邊增加 $20\%$，新邊長是 $10\times1.2=12$。
+步驟 新面積是 $12\times12=144$。
+步驟 多了 $144-100=44$，原本是 $100$，所以增加 $44\%$。
+答案 $44\%$
+驗算 (F(6,5)**2-1)*100==44
+習題 一杯 $300$ 公克的鹽水，其中 $20\%$ 的重量是鹽。要加幾公克的水，鹽才會變成只占 $15\%$？
+英文 A cup holds $300$ grams of salt water, and $20\%$ of its weight is salt. How many grams of water must be added so that salt makes up only $15\%$ of the weight?
+提示 加水的時候，鹽的重量不會變。先算鹽有幾公克。
+步驟 先算鹽的重量：$300\times0.2=60$ 公克。加水時鹽還是 $60$ 公克。
+步驟 加水後，鹽占全部的 $15\%$，也就是「新的總重 $\times0.15=60$」。
+步驟 新的總重 $=60\div0.15=400$ 公克。
+步驟 原本是 $300$ 公克，所以要加 $400-300=100$ 公克的水。
+答案 $100$ 公克
+驗算 [w for w in range(1,1000) if F(60,300+w)==F(15,100)]==[100]
 
 %topic 速率：平均速率要用總距離
-重點 距離 = 速率 × 時間
-重點 平均速率 = 總距離 ÷ 總時間，<b>不是</b>兩個速率相加除以 $2$。
-重點 反方向走：速率相加。同方向追：速率相減。
-重點 $6$ 小時做完，一小時就做 $\frac{1}{6}$。
-重點 一起做就把每小時的量相加。
-原因 單程 $d$，速率 $a$、$b$：平均速率 $=\dfrac{2d}{\frac da+\frac db}=\dfrac{2ab}{a+b}$，$d$ 會消掉。慢的那段花的時間多，所以答案比 $\dfrac{a+b}2$ 小。
-例題 去程時速 $60$ 公里，回程時速 $40$ 公里，求平均速率。
-英文 Drive $60$ km/h going and $40$ km/h returning. Find the average speed.
-步驟 設單程 $120$ km（好除的數）
-步驟 時間 $= 2 + 3 = 5$ 小時
-步驟 $240 \div 5 = 48$ km/h
+小例 <b>速率</b>是「單位時間走多遠」。時速 $60$ 公里就是 $1$ 小時走 $60$ 公里，所以 $2$ 小時走 $60\times2=120$ 公里。反過來，走 $180$ 公里要 $180\div60=3$ 小時。
+小例 <b>平均速率</b>：單程 $12$ 公里，去的時速是 $12$ 公里，花 $1$ 小時；回的時速是 $4$ 公里，花 $3$ 小時。來回共 $24$ 公里、$4$ 小時，平均時速是 $24\div4=6$ 公里，不是 $(12+4)\div2=8$ 公里。
+小例 <b>面對面走</b>：兩人相距 $20$ 公里，時速 $6$ 公里和 $4$ 公里。每過 $1$ 小時，兩人就近了 $6+4=10$ 公里，所以 $20\div10=2$ 小時後相遇。
+小例 <b>從後面追</b>：前面的人領先 $6$ 公里，時速 $3$ 公里；後面的人時速 $5$ 公里。每小時只追近 $5-3=2$ 公里，要 $6\div2=3$ 小時才追上。
+小例 <b>一起做事</b>：甲 $6$ 小時能刷完一面牆，每小時刷 $\frac16$；乙 $3$ 小時能刷完，每小時刷 $\frac13$。一起刷，每小時刷 $\frac16+\frac13=\frac12$，所以 $2$ 小時刷完。
+重點 距離 = 速率 × 時間。知道其中兩個，就能算第三個。
+重點 平均速率 = 總距離 ÷ 總時間，<b>不是</b>把兩個速率相加除以 $2$。題目沒給距離時，可以自己選一個好除的距離。
+重點 面對面走或背對背走，速率<b>相加</b>；同方向追，速率<b>相減</b>。
+重點 $6$ 小時做完一件事，一小時就做 $\frac16$。兩個人一起做，就把每小時做的量相加。
+重點 算之前先統一單位。時速配「小時」，分速配「分鐘」。
+原因 為什麼不能直接平均？上面的小例子裡，時速 $12$ 公里只走了 $1$ 小時，時速 $4$ 公里卻走了 $3$ 小時。慢的那段花的時間比較多，所以平均會比較靠近慢的。一般來說，單程 $d$，去、回的速率是 $a$、$b$，平均速率是 $\dfrac{2d}{\frac da+\frac db}=\dfrac{2ab}{a+b}$。$d$ 會消掉，所以單程選多長都可以。
+注意 分鐘換小時要除以 $60$。$20$ 分鐘是 $\frac{20}{60}=\frac13$ 小時，不是 $0.2$ 小時。
+注意 停下來休息的時間，算全程平均速率時也要放進總時間。例如走了 $2$ 小時，另外休息半小時，共走 $10$ 公里，全程平均是 $10\div2.5=4$ 公里／時。
+例題 開車去外婆家，去程時速 $60$ 公里，走同一條路回來時速 $40$ 公里。來回的平均時速是多少公里？
+英文 A family drives to Grandma's house at $60$ km/h and returns along the same road at $40$ km/h. What is the average speed for the whole trip, in km/h?
+步驟 題目沒給距離，就選一個能被 $60$ 和 $40$ 整除的數。選單程 $120$ 公里。
+步驟 去程花 $120\div60=2$ 小時，回程花 $120\div40=3$ 小時，共 $5$ 小時。
+步驟 來回的總距離是 $120\times2=240$ 公里。
+步驟 平均時速 $=240\div5=48$ 公里。
+答案 $48$ 公里
+驗算 2/(F(1,60)+F(1,40))==48
+例題 甲、乙兩地相距 $36$ 公里。小安早上 $8{:}00$ 從甲地騎車往乙地，時速 $12$ 公里；小柏 $8{:}30$ 從乙地騎車往甲地，時速 $18$ 公里。兩人幾點相遇？
+英文 Towns A and B are $36$ km apart. Ann leaves A for B at $8{:}00$ a.m., riding at $12$ km/h. Bob leaves B for A at $8{:}30$ a.m., riding at $18$ km/h. At what time do they meet?
+步驟 兩人出發時間不同，先算小安一個人騎的那 $30$ 分鐘。$30$ 分鐘是 $\frac12$ 小時，騎了 $12\times\frac12=6$ 公里。
+步驟 所以 $8{:}30$ 的時候，兩人相距 $36-6=30$ 公里。
+步驟 之後兩人面對面騎，每小時靠近 $12+18=30$ 公里。
+步驟 還要 $30\div30=1$ 小時才相遇。
+步驟 $8{:}30$ 再過 $1$ 小時，是 $9{:}30$。
+答案 早上 $9{:}30$
+驗算 [m for m in range(31,300) if F(12*m,60)+F(18*(m-30),60)==36]==[90]
 講義 2016-16 2026-19 2022-22
-練習 2026-5 2020-11 2018-17 2019-16 2015-17 2023-15
-延伸 2017-23 2025-19
+練習 2026-5 2020-11 2018-17 2019-16 2015-17 2023-15 2017-23 2025-19
+習題 一輛車以時速 $80$ 公里開了 $2.5$ 小時。共開了幾公里？
+英文 A car travels at $80$ km/h for $2.5$ hours. How many kilometers does it travel?
+提示 距離 = 速率 × 時間。
+步驟 速率和時間都用「小時」，可以直接乘。
+步驟 $80\times2.5=200$ 公里。
+答案 $200$ 公里
+驗算 80+80+F(80,2)==200
+習題 小宇騎車 $45$ 分鐘，騎了 $12$ 公里。時速是多少公里？
+英文 Leo rides $12$ km in $45$ minutes. What is Leo's speed in km/h?
+提示 時速要用小時。$45$ 分鐘是幾小時？
+步驟 $45$ 分鐘 $=\frac{45}{60}=\frac34$ 小時。
+步驟 速率 = 距離 ÷ 時間 $=12\div\frac34=12\times\frac43=16$。
+步驟 換個方法檢查：$45$ 分鐘騎 $12$ 公里，$15$ 分鐘騎 $4$ 公里，$60$ 分鐘就是 $16$ 公里。
+答案 時速 $16$ 公里
+驗算 [v for v in range(1,60) if F(v*45,60)==12]==[16]
+習題 兩人從操場同一點、同一時間，往同一個方向直走。小晴每分鐘走 $70$ 公尺，小凱每分鐘走 $50$ 公尺。幾分鐘後兩人相距 $300$ 公尺？
+英文 Two people start at the same place and time and walk straight in the same direction. Sunny walks $70$ meters per minute and Kai walks $50$ meters per minute. After how many minutes are they $300$ meters apart?
+提示 每過 $1$ 分鐘，兩人的距離多了幾公尺？
+步驟 兩人同方向走，每分鐘的距離差多了 $70-50=20$ 公尺。
+步驟 要差 $300$ 公尺，需要 $300\div20=15$ 分鐘。
+答案 $15$ 分鐘
+驗算 [t for t in range(1,100) if 70*t-50*t==300]==[15]
+習題 打開甲水管，$4$ 小時可以把空水池注滿；打開乙水管，$12$ 小時可以注滿。兩支水管一起開，幾小時可以注滿？
+英文 Pipe A fills an empty pool in $4$ hours. Pipe B fills it in $12$ hours. If both pipes are open, how many hours does it take to fill the pool?
+提示 先寫出每支水管一小時注滿水池的幾分之幾。
+步驟 甲每小時注滿 $\frac14$ 池，乙每小時注滿 $\frac1{12}$ 池。
+步驟 一起開，每小時注滿 $\frac14+\frac1{12}=\frac3{12}+\frac1{12}=\frac4{12}=\frac13$ 池。
+步驟 每小時 $\frac13$ 池，注滿要 $3$ 小時。
+答案 $3$ 小時
+驗算 [t for t in range(1,13) if F(t,4)+F(t,12)==1]==[3]
+習題 小羽走步道上山，時速 $3$ 公里；在山頂休息 $30$ 分鐘；再走同一條步道下山，時速 $6$ 公里。從出發到回到山下共花 $5$ 小時。步道單程長幾公里？
+英文 Robin hikes up a trail at $3$ km/h, rests at the top for $30$ minutes, and hikes down the same trail at $6$ km/h. The whole trip takes $5$ hours. How many kilometers long is the trail, one way?
+提示 先扣掉休息時間。再想：單程每 $1$ 公里，上山加下山要花幾小時？
+步驟 扣掉休息的 $0.5$ 小時，走路的時間是 $5-0.5=4.5$ 小時。
+步驟 每 $1$ 公里的步道，上山花 $\frac13$ 小時，下山花 $\frac16$ 小時。
+步驟 上山加下山共花 $\frac13+\frac16=\frac12$ 小時。
+步驟 $4.5$ 小時裡有 $4.5\div\frac12=9$ 個半小時，所以單程是 $9$ 公里。
+步驟 檢查：上山 $9\div3=3$ 小時，下山 $9\div6=1.5$ 小時，加上休息 $0.5$ 小時，共 $5$ 小時。
+答案 $9$ 公里
+驗算 [d for d in range(1,50) if F(d,3)+F(1,2)+F(d,6)==5]==[9]
 
 %topic 讀圖表：先看兩軸
-重點 先看兩軸代表什麼、一格是多少，再看題目。
-重點 距離對時間的圖：越陡越快，水平代表停著。
-例題 距離對時間的圖：9:00 在 $0$ km，11:00 到 $100$ km，之後水平到 12:00。11:00 以前的速率是多少？
-英文 A distance–time graph rises from $0$ km at 9:00 to $100$ km at 11:00, then stays flat until 12:00. What was the speed before 11:00?
-步驟 兩小時走 $100$ km
-步驟 $100 \div 2 = 50$ km/h
-步驟 水平的那一小時是休息
+小例 <svg class="fig" viewBox="0 0 204 176" width="204" height="176" role="img" aria-label="三天喝水杯數的長條圖：星期一 4 杯、星期二 8 杯、星期三 6 杯"><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="24" y="130.5" font-size="13">0</text><line x1="40" y1="102" x2="190" y2="102" stroke="var(--muted)" stroke-width="0.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="24" y="106.5" font-size="13">2</text><line x1="40" y1="78" x2="190" y2="78" stroke="var(--muted)" stroke-width="0.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="24" y="82.5" font-size="13">4</text><line x1="40" y1="54" x2="190" y2="54" stroke="var(--muted)" stroke-width="0.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="24" y="58.5" font-size="13">6</text><line x1="40" y1="30" x2="190" y2="30" stroke="var(--muted)" stroke-width="0.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="24" y="34.5" font-size="13">8</text><line x1="40" y1="126" x2="190" y2="126" stroke="var(--fg)" stroke-width="1.6"/><line x1="40" y1="126" x2="40" y2="24" stroke="var(--fg)" stroke-width="1.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="54" y="16" font-size="13">杯數</text><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="115" y="166" font-size="13">星期</text><rect x="58" y="78" width="26" height="48" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="71" y="144" font-size="13">一</text><rect x="102" y="30" width="26" height="96" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="115" y="144" font-size="13">二</text><rect x="146" y="54" width="26" height="72" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif" x="159" y="144" font-size="13">三</text><line x1="40" y1="126" x2="190" y2="126" stroke="var(--fg)" stroke-width="1.6"/></svg>這是一張<b>長條圖</b>。先看橫的軸：每一根代表星期幾。再看直的軸：代表喝了幾杯水。
+小例 接著看一格是多少。直軸的數字是 $0,2,4,6,8$，所以一格是 $2$ 杯，不是 $1$ 杯。
+小例 星期二的長條有 $4$ 格高，所以是 $4\times2=8$ 杯。星期一 $4$ 杯，星期三 $6$ 杯。
+小例 <b>圓餅圖</b>是把全部當成一個圓。占半個圓就是 $50\%$，占四分之一個圓就是 $25\%$。
+小例 <b>折線圖</b>看的是變化。線往上是變多，線往下是變少，線是平的就是沒有變。
+重點 第 1 步：看橫軸、直軸各代表什麼，單位是什麼。
+重點 第 2 步：看一格是多少，再把需要的數字抄下來。
+重點 第 3 步：回去看題目問什麼，用抄下來的數字計算。
+重點 距離對時間的圖：線越陡，走得越快；線是平的，代表停著。速率 = 直的變化 ÷ 橫的變化。
+重點 圓餅圖：某一塊的數量 = 全部 × 那一塊的百分比。
+原因 為什麼越陡越快？同樣過了 $1$ 小時，一個人走 $60$ 公里，線往上升 $60$；另一個人走 $30$ 公里，線只上升 $30$。橫的一樣長，上升比較多的線就比較陡。線是平的，表示時間過了，距離沒有變，所以是停著。
+注意 先看直軸是不是從 $0$ 開始。如果直軸從 $10$ 開始，長度看起來是 $2$ 倍，數量不一定是 $2$ 倍，要讀數字。
+注意 長條的高度是「幾個人」，橫軸才是「每人幾個」。例如橫軸 $3$ 隻、高度 $4$ 人，共有 $3\times4=12$ 隻寵物，不是 $4$ 隻。
+例題 長條圖是飲料店四天賣出的杯數。這四天共賣出幾杯？
+英文 The bar graph shows the number of drinks a shop sold on four days. How many drinks did it sell in all?
+附圖 <svg class="qf" viewBox="0 0 284 210" width="284" role="img" aria-label="四天賣出杯數的長條圖：40、25、50、35，一格 10 杯"><text x="24" y="164.5" font-size="13">0</text><line x1="40" y1="134" x2="270" y2="134" stroke="var(--g1)" stroke-width="1"/><text x="24" y="138.5" font-size="13">10</text><line x1="40" y1="108" x2="270" y2="108" stroke="var(--g1)" stroke-width="1"/><text x="24" y="112.5" font-size="13">20</text><line x1="40" y1="82" x2="270" y2="82" stroke="var(--g1)" stroke-width="1"/><text x="24" y="86.5" font-size="13">30</text><line x1="40" y1="56" x2="270" y2="56" stroke="var(--g1)" stroke-width="1"/><text x="24" y="60.5" font-size="13">40</text><line x1="40" y1="30" x2="270" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="24" y="34.5" font-size="13">50</text><line x1="40" y1="160" x2="270" y2="160" stroke="var(--fg)" stroke-width="1.6"/><line x1="40" y1="160" x2="40" y2="24" stroke="var(--fg)" stroke-width="1.6"/><text x="54" y="16" font-size="13">杯數</text><text x="155" y="200" font-size="13">星期</text><rect x="62" y="56" width="30" height="104" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="77" y="178" font-size="13">一</text><rect x="114" y="95" width="30" height="65" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="129" y="178" font-size="13">二</text><rect x="166" y="30" width="30" height="130" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="181" y="178" font-size="13">三</text><rect x="218" y="69" width="30" height="91" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="233" y="178" font-size="13">四</text><line x1="40" y1="160" x2="270" y2="160" stroke="var(--fg)" stroke-width="1.6"/></svg>
+步驟 先看軸：橫軸是星期幾，直軸是杯數，一格是 $10$ 杯。
+步驟 把數字讀出來：星期一 $40$ 杯，星期三 $50$ 杯。
+步驟 星期二在 $20$ 和 $30$ 的正中間，是 $25$ 杯；星期四在 $30$ 和 $40$ 的正中間，是 $35$ 杯。
+步驟 加起來：$40+25+50+35=150$ 杯。
+答案 $150$ 杯
+驗算 sum([40,25,50,35])==150
+例題 圖是一輛車從 $9$ 點到 $13$ 點離家的距離。不算停車休息的時間，開車時的平均時速是多少公里？
+英文 The graph shows a car's distance from home from 9:00 to 13:00. Not counting the time when the car was stopped, what was its average speed in km/h?
+附圖 <svg class="qf" viewBox="0 0 284 260" width="284" role="img" aria-label="離家距離與時間的折線圖：9 點 0 公里，11 點 100 公里，12 點 100 公里，13 點 180 公里"><text x="28" y="214.5" font-size="13">0</text><line x1="44" y1="190" x2="264" y2="190" stroke="var(--g1)" stroke-width="1"/><text x="28" y="194.5" font-size="13">20</text><line x1="44" y1="170" x2="264" y2="170" stroke="var(--g1)" stroke-width="1"/><text x="28" y="174.5" font-size="13">40</text><line x1="44" y1="150" x2="264" y2="150" stroke="var(--g1)" stroke-width="1"/><text x="28" y="154.5" font-size="13">60</text><line x1="44" y1="130" x2="264" y2="130" stroke="var(--g1)" stroke-width="1"/><text x="28" y="134.5" font-size="13">80</text><line x1="44" y1="110" x2="264" y2="110" stroke="var(--g1)" stroke-width="1"/><text x="28" y="114.5" font-size="13">100</text><line x1="44" y1="90" x2="264" y2="90" stroke="var(--g1)" stroke-width="1"/><text x="28" y="94.5" font-size="13">120</text><line x1="44" y1="70" x2="264" y2="70" stroke="var(--g1)" stroke-width="1"/><text x="28" y="74.5" font-size="13">140</text><line x1="44" y1="50" x2="264" y2="50" stroke="var(--g1)" stroke-width="1"/><text x="28" y="54.5" font-size="13">160</text><line x1="44" y1="30" x2="264" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="28" y="34.5" font-size="13">180</text><line x1="44" y1="210" x2="264" y2="210" stroke="var(--fg)" stroke-width="1.6"/><line x1="44" y1="210" x2="44" y2="24" stroke="var(--fg)" stroke-width="1.6"/><text x="58" y="16" font-size="13">公里</text><text x="154" y="250" font-size="13">時間（點）</text><text x="44" y="228" font-size="13">9</text><line x1="99" y1="210" x2="99" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="99" y="228" font-size="13">10</text><line x1="154" y1="210" x2="154" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="154" y="228" font-size="13">11</text><line x1="209" y1="210" x2="209" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="209" y="228" font-size="13">12</text><line x1="264" y1="210" x2="264" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="264" y="228" font-size="13">13</text><polyline points="44,210 154,110 209,110 264,30" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="44" cy="210" r="3.2" fill="var(--accent)"/><circle cx="154" cy="110" r="3.2" fill="var(--accent)"/><circle cx="209" cy="110" r="3.2" fill="var(--accent)"/><circle cx="264" cy="30" r="3.2" fill="var(--accent)"/><line x1="44" y1="210" x2="264" y2="210" stroke="var(--fg)" stroke-width="1.6"/><line x1="44" y1="210" x2="44" y2="30" stroke="var(--fg)" stroke-width="1.6"/></svg>
+步驟 先看軸：橫軸是時間，一格 $1$ 小時；直軸是離家的距離，一格 $20$ 公里。
+步驟 $9$ 點到 $11$ 點，從 $0$ 到 $100$ 公里。$11$ 點到 $12$ 點的線是平的，代表停車休息。
+步驟 $12$ 點到 $13$ 點，從 $100$ 到 $180$ 公里。
+步驟 總距離是 $180$ 公里。真正在開車的時間是 $2+1=3$ 小時。
+步驟 平均時速是 $180\div3=60$ 公里。
+答案 $60$ 公里
+驗算 (lambda p:F(p[-1][1]-p[0][1],sum(b[0]-a[0] for a,b in zip(p,p[1:]) if b[1]!=a[1])))([(9,0),(11,100),(12,100),(13,180)])==60
 講義 2025-7 2023-9
-練習 2022-10
-延伸 2022-15
+練習 2022-10 2022-15
+習題 長條圖是全班最喜歡的水果，每人選一種。選最多人的水果，比選最少人的水果多幾人？
+英文 The bar graph shows the favorite fruit of each student in a class. Each student chose one fruit. How many more students chose the most popular fruit than the least popular fruit?
+附圖 <svg class="qf" viewBox="0 0 284 188" width="284" role="img" aria-label="最喜歡的水果長條圖：蘋果 8、香蕉 6、葡萄 12、芒果 10"><text x="24" y="164.5" font-size="13">0</text><line x1="40" y1="138.333" x2="270" y2="138.333" stroke="var(--g1)" stroke-width="1"/><text x="24" y="142.833" font-size="13">2</text><line x1="40" y1="116.667" x2="270" y2="116.667" stroke="var(--g1)" stroke-width="1"/><text x="24" y="121.167" font-size="13">4</text><line x1="40" y1="95" x2="270" y2="95" stroke="var(--g1)" stroke-width="1"/><text x="24" y="99.5" font-size="13">6</text><line x1="40" y1="73.3333" x2="270" y2="73.3333" stroke="var(--g1)" stroke-width="1"/><text x="24" y="77.8333" font-size="13">8</text><line x1="40" y1="51.6667" x2="270" y2="51.6667" stroke="var(--g1)" stroke-width="1"/><text x="24" y="56.1667" font-size="13">10</text><line x1="40" y1="30" x2="270" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="24" y="34.5" font-size="13">12</text><line x1="40" y1="160" x2="270" y2="160" stroke="var(--fg)" stroke-width="1.6"/><line x1="40" y1="160" x2="40" y2="24" stroke="var(--fg)" stroke-width="1.6"/><text x="54" y="16" font-size="13">人數</text><rect x="62" y="73.3333" width="30" height="86.6667" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="77" y="178" font-size="13">蘋果</text><rect x="114" y="95" width="30" height="65" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="129" y="178" font-size="13">香蕉</text><rect x="166" y="30" width="30" height="130" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="181" y="178" font-size="13">葡萄</text><rect x="218" y="51.6667" width="30" height="108.333" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="233" y="178" font-size="13">芒果</text><line x1="40" y1="160" x2="270" y2="160" stroke="var(--fg)" stroke-width="1.6"/></svg>
+提示 先看直軸一格是幾人，再找最高和最低的長條。
+步驟 直軸一格是 $2$ 人。最高的是葡萄，$12$ 人；最低的是香蕉，$6$ 人。
+步驟 $12-6=6$，多 $6$ 人。
+答案 $6$ 人
+驗算 max([8,6,12,10])-min([8,6,12,10])==6
+習題 圓餅圖是 $40$ 個學生的上學方式。走路的比騎腳踏車的多幾人？
+英文 The pie chart shows how $40$ students get to school. How many more students walk than ride a bike?
+附圖 <svg class="qf" viewBox="0 0 300 222" width="300" role="img" aria-label="上學方式圓餅圖：公車 50%、接送 10%、腳踏車 15%、走路 25%"><path d="M150,112 L150.0,30.0 A82,82 0 0 1 150.0,194.0 Z" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.6"/><text x="202.5" y="116.5" font-size="13">50%</text><text x="262" y="116.5" font-size="13">公車</text><path d="M150,112 L150.0,194.0 A82,82 0 0 1 101.8,178.3 Z" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.6"/><text x="131.2" y="174.2" font-size="12">10%</text><text x="120.3" y="207.8" font-size="13">接送</text><path d="M150,112 L101.8,178.3 A82,82 0 0 1 68.0,112.0 Z" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="95.9" y="144" font-size="12">15%</text><text x="50.2" y="167.3" font-size="13">腳踏車</text><path d="M150,112 L68.0,112.0 A82,82 0 0 1 150.0,30.0 Z" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="112.9" y="79.4" font-size="13">25%</text><text x="70.8" y="37.3" font-size="13">走路</text></svg>
+提示 先從圖上讀出這兩種各占百分之幾。
+步驟 走路占 $25\%$：$40\times0.25=10$ 人。
+步驟 腳踏車占 $15\%$：$40\times0.15=6$ 人。
+步驟 $10-6=4$，多 $4$ 人。
+答案 $4$ 人
+驗算 F(40*25,100)-F(40*15,100)==4
+習題 折線圖是某天的氣溫，每 $2$ 小時量一次。哪兩次相鄰的測量之間，氣溫上升最多？上升幾度？
+英文 The line graph shows the temperature on one day, measured every $2$ hours. Between which two consecutive measurements did the temperature rise the most, and by how many degrees?
+附圖 <svg class="qf" viewBox="0 0 284 220" width="284" role="img" aria-label="氣溫折線圖：6 點 14 度、8 點 16 度、10 點 22 度、12 點 26 度、14 點 28 度、16 點 24 度"><text x="28" y="174.5" font-size="13">10</text><line x1="44" y1="135" x2="264" y2="135" stroke="var(--g1)" stroke-width="1"/><text x="28" y="139.5" font-size="13">15</text><line x1="44" y1="100" x2="264" y2="100" stroke="var(--g1)" stroke-width="1"/><text x="28" y="104.5" font-size="13">20</text><line x1="44" y1="65" x2="264" y2="65" stroke="var(--g1)" stroke-width="1"/><text x="28" y="69.5" font-size="13">25</text><line x1="44" y1="30" x2="264" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="28" y="34.5" font-size="13">30</text><line x1="44" y1="170" x2="264" y2="170" stroke="var(--fg)" stroke-width="1.6"/><line x1="44" y1="170" x2="44" y2="24" stroke="var(--fg)" stroke-width="1.6"/><text x="68" y="16" font-size="13">氣溫（度）</text><text x="154" y="210" font-size="13">時間（點）</text><text x="44" y="188" font-size="13">6</text><line x1="88" y1="170" x2="88" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="88" y="188" font-size="13">8</text><line x1="132" y1="170" x2="132" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="132" y="188" font-size="13">10</text><line x1="176" y1="170" x2="176" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="176" y="188" font-size="13">12</text><line x1="220" y1="170" x2="220" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="220" y="188" font-size="13">14</text><line x1="264" y1="170" x2="264" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="264" y="188" font-size="13">16</text><polyline points="44,142 88,128 132,86 176,58 220,44 264,72" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="44" cy="142" r="3.2" fill="var(--accent)"/><text x="58" y="133" font-size="13">14</text><circle cx="88" cy="128" r="3.2" fill="var(--accent)"/><text x="76" y="119" font-size="13">16</text><circle cx="132" cy="86" r="3.2" fill="var(--accent)"/><text x="120" y="77" font-size="13">22</text><circle cx="176" cy="58" r="3.2" fill="var(--accent)"/><text x="164" y="49" font-size="13">26</text><circle cx="220" cy="44" r="3.2" fill="var(--accent)"/><text x="220" y="35" font-size="13">28</text><circle cx="264" cy="72" r="3.2" fill="var(--accent)"/><text x="264" y="63" font-size="13">24</text><line x1="44" y1="170" x2="264" y2="170" stroke="var(--fg)" stroke-width="1.6"/><line x1="44" y1="170" x2="44" y2="30" stroke="var(--fg)" stroke-width="1.6"/></svg>
+提示 上升最多的地方，線最陡。找到以後再讀兩端的溫度。
+步驟 直軸一格是 $5$ 度，點旁邊的數字就是溫度。注意直軸是從 $10$ 度開始。
+步驟 每段的變化依序是：$16-14=2$，$22-16=6$，$26-22=4$，$28-26=2$。最後一段是下降。
+步驟 最大的是 $6$，在 $8$ 點到 $10$ 點之間，那一段的線也最陡。
+答案 $8$ 點到 $10$ 點，上升 $6$ 度
+驗算 max((b-a,h) for h,a,b in zip([6,8,10,12,14],[14,16,22,26,28],[16,22,26,28,24]))==(6,8)
+習題 長條圖是 $20$ 個學生家裡養的寵物數。平均每個學生養幾隻寵物？
+英文 The bar graph shows how many pets each of $20$ students has. What is the average number of pets per student?
+附圖 <svg class="qf" viewBox="0 0 284 224" width="284" role="img" aria-label="寵物數長條圖：0 隻 3 人、1 隻 8 人、2 隻 5 人、3 隻 4 人"><text x="24" y="178.5" font-size="13">0</text><line x1="40" y1="156" x2="270" y2="156" stroke="var(--g1)" stroke-width="1"/><text x="24" y="160.5" font-size="13">1</text><line x1="40" y1="138" x2="270" y2="138" stroke="var(--g1)" stroke-width="1"/><text x="24" y="142.5" font-size="13">2</text><line x1="40" y1="120" x2="270" y2="120" stroke="var(--g1)" stroke-width="1"/><text x="24" y="124.5" font-size="13">3</text><line x1="40" y1="102" x2="270" y2="102" stroke="var(--g1)" stroke-width="1"/><text x="24" y="106.5" font-size="13">4</text><line x1="40" y1="84" x2="270" y2="84" stroke="var(--g1)" stroke-width="1"/><text x="24" y="88.5" font-size="13">5</text><line x1="40" y1="66" x2="270" y2="66" stroke="var(--g1)" stroke-width="1"/><text x="24" y="70.5" font-size="13">6</text><line x1="40" y1="48" x2="270" y2="48" stroke="var(--g1)" stroke-width="1"/><text x="24" y="52.5" font-size="13">7</text><line x1="40" y1="30" x2="270" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="24" y="34.5" font-size="13">8</text><line x1="40" y1="174" x2="270" y2="174" stroke="var(--fg)" stroke-width="1.6"/><line x1="40" y1="174" x2="40" y2="24" stroke="var(--fg)" stroke-width="1.6"/><text x="54" y="16" font-size="13">人數</text><text x="155" y="214" font-size="13">每人養的寵物數（隻）</text><rect x="62" y="120" width="30" height="54" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="77" y="192" font-size="13">0</text><rect x="114" y="30" width="30" height="144" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="129" y="192" font-size="13">1</text><rect x="166" y="84" width="30" height="90" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="181" y="192" font-size="13">2</text><rect x="218" y="102" width="30" height="72" fill="var(--accent-weak)" stroke="var(--accent)" stroke-width="1.6"/><text x="233" y="192" font-size="13">3</text><line x1="40" y1="174" x2="270" y2="174" stroke="var(--fg)" stroke-width="1.6"/></svg>
+提示 橫軸是每人養幾隻，高度是有幾個人。每根長條代表的寵物總數，要用乘的。
+步驟 讀圖：養 $0$ 隻的 $3$ 人，$1$ 隻的 $8$ 人，$2$ 隻的 $5$ 人，$3$ 隻的 $4$ 人。
+步驟 每根長條的寵物數：$0\times3=0$，$1\times8=8$，$2\times5=10$，$3\times4=12$。
+步驟 寵物總數是 $0+8+10+12=30$ 隻。
+步驟 共有 $20$ 人，平均是 $30\div20=1.5$ 隻。
+答案 $1.5$ 隻
+驗算 F(sum([0]*3+[1]*8+[2]*5+[3]*4),20)==F(3,2)
+習題 一個空水箱，一開始只開甲水龍頭。第 $10$ 分鐘起，乙水龍頭也打開，兩個一起注水，到第 $15$ 分鐘剛好注滿。圖是水量和時間的關係。如果從空的開始，只開乙水龍頭，幾分鐘可以注滿？
+英文 At first only tap A runs into an empty tank. At minute $10$, tap B is also turned on, and both taps run until the tank is full at minute $15$. The graph shows the amount of water over time. Starting from an empty tank, how many minutes would tap B alone take to fill it?
+附圖 <svg class="qf" viewBox="0 0 259 234" width="259" role="img" aria-label="水量與時間的折線圖：0 分鐘 0 公升，10 分鐘 30 公升，15 分鐘 70 公升"><text x="28" y="188.5" font-size="13">0</text><line x1="44" y1="162" x2="239" y2="162" stroke="var(--g1)" stroke-width="1"/><text x="28" y="166.5" font-size="13">10</text><line x1="44" y1="140" x2="239" y2="140" stroke="var(--g1)" stroke-width="1"/><text x="28" y="144.5" font-size="13">20</text><line x1="44" y1="118" x2="239" y2="118" stroke="var(--g1)" stroke-width="1"/><text x="28" y="122.5" font-size="13">30</text><line x1="44" y1="96" x2="239" y2="96" stroke="var(--g1)" stroke-width="1"/><text x="28" y="100.5" font-size="13">40</text><line x1="44" y1="74" x2="239" y2="74" stroke="var(--g1)" stroke-width="1"/><text x="28" y="78.5" font-size="13">50</text><line x1="44" y1="52" x2="239" y2="52" stroke="var(--g1)" stroke-width="1"/><text x="28" y="56.5" font-size="13">60</text><line x1="44" y1="30" x2="239" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="28" y="34.5" font-size="13">70</text><line x1="44" y1="184" x2="239" y2="184" stroke="var(--fg)" stroke-width="1.6"/><line x1="44" y1="184" x2="44" y2="24" stroke="var(--fg)" stroke-width="1.6"/><text x="68" y="16" font-size="13">水量（公升）</text><text x="141.5" y="224" font-size="13">時間（分鐘）</text><text x="44" y="202" font-size="13">0</text><line x1="109" y1="184" x2="109" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="109" y="202" font-size="13">5</text><line x1="174" y1="184" x2="174" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="174" y="202" font-size="13">10</text><line x1="239" y1="184" x2="239" y2="30" stroke="var(--g1)" stroke-width="1"/><text x="239" y="202" font-size="13">15</text><polyline points="44,184 174,118 239,30" fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle cx="44" cy="184" r="3.2" fill="var(--accent)"/><circle cx="174" cy="118" r="3.2" fill="var(--accent)"/><circle cx="239" cy="30" r="3.2" fill="var(--accent)"/><line x1="44" y1="184" x2="239" y2="184" stroke="var(--fg)" stroke-width="1.6"/><line x1="44" y1="184" x2="44" y2="30" stroke="var(--fg)" stroke-width="1.6"/></svg>
+提示 前 $10$ 分鐘可以算出甲每分鐘注幾公升。後 $5$ 分鐘可以算出兩個一起每分鐘注幾公升。
+步驟 前 $10$ 分鐘只有甲，從 $0$ 到 $30$ 公升，甲每分鐘注 $30\div10=3$ 公升。
+步驟 第 $10$ 到 $15$ 分鐘，從 $30$ 到 $70$ 公升。$5$ 分鐘多了 $40$ 公升，兩個一起每分鐘注 $40\div5=8$ 公升。
+步驟 乙自己每分鐘注 $8-3=5$ 公升。
+步驟 水箱滿的時候是 $70$ 公升，只開乙要 $70\div5=14$ 分鐘。
+答案 $14$ 分鐘
+驗算 [t for t in range(1,100) if F(70,t)==F(70-30,15-10)-F(30,10)]==[14]
 
 %topic 平均：先變成總和
-重點 總和 = 平均 × 個數。平均題幾乎都從這一步開始。
-重點 中位數要先由小到大排好。
-原因 平均的定義是「總和 $\div$ 個數」，兩邊乘上個數就得到總和。
-例題 五個數平均 $12$，加入第六個數後平均變 $14$，第六個數是多少？
-英文 Five numbers average $12$. A sixth number makes the average $14$. What is it?
-步驟 原本總和 $5 \times 12 = 60$
-步驟 新的總和 $6 \times 14 = 84$
-步驟 $84 - 60 = 24$
+小例 <b>平均</b>就是把全部加起來，再平分。$3,5,10$ 的總和是 $18$，平分成 $3$ 份，平均是 $18\div3=6$。
+小例 反過來，知道 $3$ 個數的平均是 $6$，總和就是 $6\times3=18$。就算不知道每個數是多少，也能算出總和。
+小例 <b>中位數</b>是排好順序後最中間的數。$7,2,9$ 要先排成 $2,7,9$，中位數是 $7$。
+小例 有偶數個數時，中間有兩個。$2,7,9,12$ 的中間是 $7$ 和 $9$，中位數是它們的平均 $(7+9)\div2=8$。
+小例 <b>眾數</b>是出現最多次的數，<b>全距</b>是最大減最小。$2,5,5,9$ 的眾數是 $5$，全距是 $9-2=7$。
+重點 第 1 步：看到平均，先換成總和。總和 = 平均 × 個數。
+重點 第 2 步：比較前後的總和。多一個數，總和就多那個數；少一個數，總和就少那個數。
+重點 第 3 步：題目要平均的話，最後再除以<b>新的個數</b>。
+重點 中位數要先由小到大排好，再看中間。
+原因 平均 $6$ 的意思是把 $3,5,10$ 換成 $6,6,6$，總和不變，都是 $18$。一般來說，平均的定義是「總和 $\div$ 個數」，兩邊都乘上個數，就得到「總和 $=$ 平均 $\times$ 個數」。總和可以直接加減，平均不行，所以要先換成總和。
+注意 兩組人數不同時，不能把兩個平均直接相加除以 $2$。$1$ 個人考 $100$ 分，$9$ 個人都考 $60$ 分，全部平均是 $640\div10=64$ 分，不是 $80$ 分。
+注意 找中位數前一定要排順序。$9,1,2,5,8$ 寫在中間的是 $2$，但排好是 $1,2,5,8,9$，中位數是 $5$。
+例題 五個數的平均是 $12$。加入第六個數以後，平均變成 $14$。第六個數是多少？
+英文 The average of five numbers is $12$. After a sixth number is added, the average becomes $14$. What is the sixth number?
+步驟 先算原本 $5$ 個數的總和：$12\times5=60$。
+步驟 再算後來 $6$ 個數的總和：$14\times6=84$。
+步驟 總和多出來的部分，就是第六個數：$84-60=24$。
+答案 $24$
+驗算 [x for x in range(200) if F(12*5+x,6)==14]==[24]
+例題 五個<b>不同</b>的正整數，平均是 $10$，中位數是 $12$。最大的那個數最大可能是多少？
+英文 Five different positive integers have an average of $10$ and a median of $12$. What is the largest possible value of the greatest of these integers?
+步驟 先換成總和：$10\times5=50$。由小到大排好，第三個（中位數）是 $12$。
+步驟 總和固定是 $50$，想讓最大的數越大越好，其他的數就要越小越好。
+步驟 前兩個最小是 $1$ 和 $2$，因為要不同的正整數。
+步驟 第四個要比 $12$ 大，最小是 $13$。
+步驟 最大的是 $50-1-2-12-13=22$。
+答案 $22$
+驗算 max(38-a-b-d for a in range(1,12) for b in range(a+1,12) for d in range(13,50) if 38-a-b-d>d)==22
 講義 2025-9 2025-14 2018-13
-練習 2020-2 2020-14 2022-16
-延伸 2022-19 2023-20
+練習 2020-2 2020-14 2022-16 2022-19 2023-20
+習題 小琪四次小考的分數是 $78$、$85$、$92$、$81$。平均是幾分？
+英文 Kiki's four quiz scores are $78$, $85$, $92$, and $81$. What is the average score?
+提示 先全部加起來，再除以個數。
+步驟 總和是 $78+85+92+81=336$。
+步驟 共 $4$ 次，平均是 $336\div4=84$ 分。
+答案 $84$ 分
+驗算 F(78+85+92+81,4)==84
+習題 求 $8,3,10,5,3,12$ 的中位數。
+英文 Find the median of $8,3,10,5,3,12$.
+提示 先由小到大排好。共有 $6$ 個數，中間有兩個。
+步驟 由小到大排好：$3,3,5,8,10,12$。重複的 $3$ 也要寫兩次。
+步驟 共 $6$ 個數，中間是第 $3$、第 $4$ 個，也就是 $5$ 和 $8$。
+步驟 中位數是 $(5+8)\div2=6.5$。
+答案 $6.5$
+驗算 (lambda s:F(s[2]+s[3],2))(sorted([8,3,10,5,3,12]))==F(13,2)
+習題 小誠前 $4$ 次考試平均 $85$ 分。第 $5$ 次要考幾分，$5$ 次的平均才會是 $87$ 分？
+英文 Evan's average on the first $4$ tests is $85$. What score is needed on the $5$th test to make the average of all $5$ tests $87$?
+提示 分別算出 $4$ 次的總分和 $5$ 次的總分。
+步驟 前 $4$ 次的總分是 $85\times4=340$ 分。
+步驟 $5$ 次平均 $87$ 分，總分要 $87\times5=435$ 分。
+步驟 第 $5$ 次要考 $435-340=95$ 分。
+答案 $95$ 分
+驗算 [s for s in range(101) if F(85*4+s,5)==87]==[95]
+習題 合唱團有 $10$ 個七年級生，平均身高 $150$ 公分；有 $15$ 個八年級生，平均身高 $160$ 公分。全團的平均身高是幾公分？
+英文 A choir has $10$ seventh graders whose average height is $150$ cm and $15$ eighth graders whose average height is $160$ cm. What is the average height of the whole choir, in centimeters?
+提示 兩個年級的人數不同，不能直接取 $150$ 和 $160$ 的中間。先算兩組的身高總和。
+步驟 七年級的身高總和：$150\times10=1500$ 公分。
+步驟 八年級的身高總和：$160\times15=2400$ 公分。
+步驟 全團共 $10+15=25$ 人，總和是 $1500+2400=3900$ 公分。
+步驟 平均是 $3900\div25=156$ 公分。八年級的人比較多，所以比較靠近 $160$。
+答案 $156$ 公分
+驗算 F(sum([150]*10+[160]*15),25)==156
+習題 六位評審打分數，平均是 $80$ 分。去掉一個最高分和一個最低分以後，剩下四個分數的平均是 $84$ 分。最高分是 $95$ 分，原本六個分數的全距是多少？
+英文 Six judges give scores with an average of $80$. After one highest score and one lowest score are removed, the average of the other four scores is $84$. The highest score is $95$. What is the range of the original six scores?
+提示 先用兩個總和相減，算出「最高分加最低分」。全距是最高減最低。
+步驟 六個分數的總和是 $80\times6=480$。
+步驟 剩下四個分數的總和是 $84\times4=336$。
+步驟 去掉的兩個分數共 $480-336=144$，也就是最高分加最低分。
+步驟 最高分是 $95$，所以最低分是 $144-95=49$。
+步驟 全距 = 最高 − 最低 $=95-49=46$。
+答案 $46$
+驗算 [95-m for m in range(95) if F(95+m+84*4,6)==80]==[46]
 
 %topic 等差數列與分組求和
-重點 項數 = (末 − 首) ÷ 公差 <b>$+ 1$</b>
-重點 總和 = (首 + 末) × 項數$\div 2$
-重點 間隔數比個數少 $1$，咬 $9$ 口會變 $10$ 段。
-原因 把和 $S$ 正著寫、倒著寫各一次相加，每一對都是「首 $+$ 末」，共 $n$ 對，所以 $2S=n(\text{首}+\text{末})$。項數要 $+1$：從首項走到末項，走的步數比項數少 $1$。
-例題 求 $5 + 8 + 11 + \cdots + 50$。
-英文 $5 + 8 + 11 + \cdots + 50$ = ?
-步驟 項數 $= 45 \div 3 + 1 = 16$
-步驟 總和 $= 55 \times 16 \div 2 = 440$
+小例 <b>等差數列</b>是每次都加同一個數的一排數。$2,5,8,11$ 每次加 $3$，這個 $3$ 叫做<b>公差</b>。第一個數叫<b>首項</b>，最後一個數叫<b>末項</b>。
+小例 從第 $1$ 個走到第 $4$ 個，只走了 $3$ 步。所以第 $4$ 個是 $2+3\times3=11$。
+小例 反過來算有幾個數：從 $2$ 到 $11$ 差 $9$，每步 $3$，走了 $9\div3=3$ 步。步數再加 $1$ 才是個數，所以有 $4$ 個。
+小例 求 $2+5+8+11$：頭尾相加 $2+11=13$，中間兩個 $5+8=13$。有 $2$ 對，和是 $13\times2=26$。
+小例 有加有減時，先試著分組。$10-9+8-7+6-5$，每兩個一組都是 $1$，共 $3$ 組，答案是 $3$。
+重點 第 $n$ 個數 = 首項 + $(n-1)\times$ 公差。
+重點 項數（有幾個數）= (末項 − 首項) ÷ 公差 <b>$+1$</b>。
+重點 總和 = (首項 + 末項) × 項數 $\div2$。
+重點 個數是奇數時，平均就是正中間的數，所以總和 = 中間的數 × 個數。
+重點 間隔數比個數少 $1$。反過來，一條繩子剪 $9$ 刀會變 $10$ 段。
+原因 為什麼可以用頭加尾？把 $2+5+8+11$ 倒過來寫成 $11+8+5+2$，上下對齊相加，每一對都是 $13$，共 $4$ 對，得到 $13\times4=52$。但同樣的和加了兩次，所以要除以 $2$，得到 $26$。一般來說，共 $n$ 個數時，$2S=n\times(\text{首項}+\text{末項})$。項數要 $+1$，是因為從首項走到末項，步數比個數少 $1$。
+注意 算項數常常忘記 $+1$。$5,6,7,8$ 有 $4$ 個數，可是 $8-5=3$，要再加 $1$。
+注意 第 $20$ 個數只加了 $19$ 次公差，不是 $20$ 次。
+例題 求 $5+8+11+\cdots+50$。
+英文 Find the sum $5+8+11+\cdots+50$.
+步驟 每次加 $3$，所以公差是 $3$，首項是 $5$，末項是 $50$。
+步驟 先算有幾個數：$(50-5)\div3+1=15+1=16$ 個。
+步驟 頭加尾是 $5+50=55$。
+步驟 總和是 $55\times16\div2=440$。
+答案 $440$
+驗算 sum(range(5,51,3))==440
+例題 一個劇場的第 $1$ 排有 $12$ 個座位，後面每一排都比前一排多 $2$ 個。劇場共有 $15$ 排，總共有幾個座位？
+英文 The first row of a theater has $12$ seats. Each row after that has $2$ more seats than the row in front of it. There are $15$ rows. How many seats are there in all?
+步驟 每排的座位數是 $12,14,16,\dots$，公差是 $2$。要用公式，還缺最後一排有幾個。
+步驟 從第 $1$ 排到第 $15$ 排，走了 $14$ 步，所以第 $15$ 排有 $12+14\times2=40$ 個。
+步驟 頭加尾是 $12+40=52$。
+步驟 總和是 $52\times15\div2=780\div2=390$ 個。
+答案 $390$ 個
+驗算 sum(12+2*i for i in range(15))==390
 講義 2022-6 2015-18 2026-18
-練習 2026-1 2026-2 2025-4 2020-4 2022-11 2026-14 2016-19
-延伸 2025-16 2023-25
+練習 2026-1 2026-2 2025-4 2020-4 2022-11 2026-14 2016-19 2025-16 2023-25
+習題 求 $1+2+3+\cdots+30$。
+英文 Find the sum $1+2+3+\cdots+30$.
+提示 共有 $30$ 個數。頭加尾是多少？
+步驟 頭加尾是 $1+30=31$，共 $30$ 個數。
+步驟 總和是 $31\times30\div2=465$。
+答案 $465$
+驗算 sum(range(1,31))==465
+習題 一條直路長 $120$ 公尺，從起點開始每 $8$ 公尺種一棵樹，起點和終點都種。共種了幾棵？
+英文 A straight road is $120$ meters long. Trees are planted every $8$ meters, including one at each end. How many trees are planted?
+提示 先算有幾個間隔。兩端都種時，樹比間隔多還是少？
+步驟 間隔有 $120\div8=15$ 個。
+步驟 兩端都種，樹的數量比間隔多 $1$，所以是 $15+1=16$ 棵。
+答案 $16$ 棵
+驗算 len(range(0,121,8))==16
+習題 數列 $7,11,15,19,\dots$ 每次加 $4$。第 $20$ 個數比第 $10$ 個數大多少？第 $20$ 個數是多少？
+英文 In the sequence $7,11,15,19,\dots$, each term is $4$ more than the one before it. How much greater is the $20$th term than the $10$th term? What is the $20$th term?
+提示 從第 $10$ 個走到第 $20$ 個，要走幾步？從第 $1$ 個走到第 $20$ 個呢？
+步驟 從第 $10$ 個到第 $20$ 個走 $10$ 步，每步加 $4$，所以大 $10\times4=40$。
+步驟 從第 $1$ 個到第 $20$ 個走 $19$ 步，要加 $19\times4=76$。
+步驟 第 $20$ 個數是 $7+76=83$。
+答案 大 $40$；第 $20$ 個數是 $83$
+驗算 (lambda s:(s[19]-s[9],s[19]))(list(range(7,200,4)))==(40,83)
+習題 求 $40-38+36-34+\cdots+4-2$。
+英文 Find the value of $40-38+36-34+\cdots+4-2$.
+提示 每兩個一組，先算 $40-38$ 和 $36-34$。再想共有幾組。
+步驟 兩個一組：$(40-38)+(36-34)+\cdots+(4-2)$，每一組都是 $2$。
+步驟 從 $2$ 到 $40$ 的偶數，共有 $40\div2=20$ 個。
+步驟 兩個一組，共 $20\div2=10$ 組。
+步驟 答案是 $10\times2=20$。
+答案 $20$
+驗算 sum(n if n%4==0 else -n for n in range(2,41,2))==20
+習題 小芸第 $1$ 天存 $5$ 元，之後每天都比前一天多存 $3$ 元。到第幾天，存的錢總共才會第一次超過 $200$ 元？
+英文 Yun saves $5$ dollars on day $1$. Each day after that, Yun saves $3$ dollars more than the day before. On which day does the total first go over $200$ dollars?
+提示 先試第 $10$ 天：那天存幾元？到那天為止總共幾元？再決定要往前還是往後試。
+步驟 先試 $10$ 天。第 $10$ 天存 $5+9\times3=32$ 元。
+步驟 $10$ 天的總和是 $(5+32)\times10\div2=185$ 元，還沒超過 $200$ 元。
+步驟 第 $11$ 天存 $32+3=35$ 元，總和變成 $185+35=220$ 元，超過了。
+步驟 所以是第 $11$ 天第一次超過。
+答案 第 $11$ 天
+驗算 min(n for n in range(1,50) if sum(5+3*i for i in range(n))>200)==11
 
 %topic 列方程式：設最小的那個
-重點 把其他的量都用同一個未知數表示，再用總和列式。
-重點 最後看清楚題目問的是哪一個，不一定是 $x$。
-例題 Tom 比 Amy 大 $3$ 歲，三年前兩人年齡和是 $21$。Tom 現在幾歲？
-英文 Tom is $3$ years older than Amy. Three years ago, their ages added up to $21$. How old is Tom now?
-步驟 現在兩人的和 $= 21 + 3 + 3 = 27$
-步驟 設 Amy 是 $x$：$x + x + 3 = 27$，$x = 12$
-步驟 Tom 是 $12 + 3 = 15$ 歲
+小例 兩個數的和是 $20$，大的比小的多 $4$。不知道的數可以先用字母 $x$ 代替，這個 $x$ 就叫<b>未知數</b>。
+小例 設小的數是 $x$，大的數就是 $x+4$。
+小例 和是 $20$，寫成 $x+(x+4)=20$，也就是 $2x+4=20$。這種有未知數的等式叫<b>方程式</b>。
+小例 兩邊都減 $4$，得到 $2x=16$；兩邊都除以 $2$，得到 $x=8$。所以小的是 $8$，大的是 $8+4=12$。
+小例 放回題目檢查：$8+12=20$，$12-8=4$，都對。
+重點 第 1 步：選一個量設成 $x$，通常選<b>最小的</b>。
+重點 第 2 步：把其他的量都用 $x$ 表示。「多 $3$」是 $x+3$，「$2$ 倍」是 $2x$。
+重點 第 3 步：用題目給的總和或相等關係，寫出方程式，再解出 $x$。
+重點 第 4 步：回去看題目問的是哪一個量，不一定是 $x$。最後把答案放回題目檢查。
+原因 為什麼設最小的？三個連續整數，設最小的是 $x$，另外兩個是 $x+1$、$x+2$，全部都是加，不容易算錯正負號。設別的也能算出一樣的答案，只是會出現減號。解方程式時兩邊要做一樣的事，因為等號像天平，兩邊同時加減或乘除一樣的數（不能除以 $0$），才會保持平衡。
+注意 算出 $x$ 以後不要馬上選答案。題目問「大的數」，$x=8$ 是小的數，答案要寫 $12$。
+注意 年齡題裡，每個人都會一起長大。三年前兩人的年齡和，比現在少 $3+3=6$，不是少 $3$。
+例題 Tom 比 Amy 大 $3$ 歲。三年前，兩人的年齡加起來是 $21$ 歲。Tom 現在幾歲？
+英文 Tom is $3$ years older than Amy. Three years ago, the sum of their ages was $21$. How old is Tom now?
+步驟 先換成現在。兩個人都多了 $3$ 歲，所以現在的年齡和是 $21+3+3=27$ 歲。
+步驟 設年紀小的 Amy 現在是 $x$ 歲，Tom 就是 $x+3$ 歲。
+步驟 寫出方程式：$x+(x+3)=27$，也就是 $2x+3=27$。
+步驟 兩邊減 $3$，$2x=24$，所以 $x=12$。這是 Amy 的年齡。
+步驟 題目問 Tom：$12+3=15$ 歲。
+答案 $15$ 歲
+驗算 [t for t in range(6,60) if (t-3)+(t-3-3)==21]==[15]
+例題 一枝筆 $15$ 元，一本筆記本 $25$ 元。小廷買筆和筆記本共 $12$ 件，付了 $240$ 元。其中筆記本有幾本？
+英文 A pen costs $15$ dollars and a notebook costs $25$ dollars. Tim buys $12$ items, all pens and notebooks, for a total of $240$ dollars. How many notebooks does Tim buy?
+步驟 設筆記本有 $x$ 本。總共 $12$ 件，所以筆有 $12-x$ 枝。
+步驟 用價錢寫方程式：$25x+15(12-x)=240$。
+步驟 把括號乘開：$15\times12=180$，所以 $25x+180-15x=240$。
+步驟 合併得到 $10x+180=240$，兩邊減 $180$，$10x=60$，$x=6$。
+步驟 檢查：$6$ 本是 $150$ 元，$6$ 枝筆是 $90$ 元，共 $240$ 元，對了。
+答案 $6$ 本
+驗算 [n for n in range(13) if 25*n+15*(12-n)==240]==[6]
 講義 2024-12 2015-20
-練習 2022-5 2022-13 2017-17
-延伸 2015-24
+練習 2022-5 2022-13 2017-17 2015-24
+習題 把一個數乘 $3$，再加 $5$，得到 $26$。這個數是多少？
+英文 A number is multiplied by $3$, and then $5$ is added. The result is $26$. What is the number?
+提示 設這個數是 $x$，照題目的順序寫出算式。
+步驟 設這個數是 $x$，題目寫成 $3x+5=26$。
+步驟 兩邊減 $5$，$3x=21$；兩邊除以 $3$，$x=7$。
+答案 $7$
+驗算 [x for x in range(100) if x*3+5==26]==[7]
+習題 三個連續整數的和是 $72$。最大的是多少？
+英文 The sum of three consecutive integers is $72$. What is the largest of the three?
+提示 連續整數每次多 $1$。設最小的是 $x$，另外兩個是多少？
+步驟 設最小的是 $x$，另外兩個是 $x+1$ 和 $x+2$。
+步驟 加起來：$3x+3=72$，所以 $3x=69$，$x=23$。
+步驟 題目問最大的：$23+2=25$。
+答案 $25$
+驗算 [a+2 for a in range(100) if a+a+1+a+2==72]==[25]
+習題 一個長方形的長比寬多 $5$ 公分，周長是 $38$ 公分。面積是多少平方公分？
+英文 The length of a rectangle is $5$ cm more than its width. The perimeter is $38$ cm. What is the area, in square centimeters?
+提示 周長是兩個長加兩個寬，所以一個長加一個寬是周長的一半。
+步驟 周長的一半是 $38\div2=19$，所以長 $+$ 寬 $=19$。
+步驟 設寬是 $x$，長是 $x+5$：$x+(x+5)=19$。
+步驟 $2x=14$，所以寬是 $7$，長是 $7+5=12$。
+步驟 面積是 $12\times7=84$ 平方公分。
+答案 $84$ 平方公分
+驗算 [w*(w+5) for w in range(1,38) if 2*(w+w+5)==38]==[84]
+習題 爸爸今年 $38$ 歲，兒子今年 $8$ 歲。幾年後，爸爸的年齡會剛好是兒子的 $3$ 倍？
+英文 A father is $38$ years old and his son is $8$. In how many years will the father be exactly $3$ times as old as his son?
+提示 設 $x$ 年後。$x$ 年後兩個人都多了 $x$ 歲。
+步驟 設 $x$ 年後，爸爸是 $38+x$ 歲，兒子是 $8+x$ 歲。
+步驟 爸爸是兒子的 $3$ 倍：$38+x=3(8+x)$。
+步驟 右邊乘開是 $24+3x$，所以 $38+x=24+3x$。
+步驟 兩邊都減 $x$ 再減 $24$，得到 $14=2x$，$x=7$。
+步驟 檢查：$7$ 年後是 $45$ 歲和 $15$ 歲，$15\times3=45$，對了。
+答案 $7$ 年後
+驗算 [y for y in range(100) if 38+y==3*(8+y)]==[7]
+習題 小恩逛市集。在第一攤花掉身上錢的一半，再多花 $10$ 元；在第二攤又花掉剩下的一半，再多花 $10$ 元。最後剩 $15$ 元。一開始有多少元？
+英文 At a market, Erin spends half of her money plus $10$ dollars more at the first stand. At the second stand, she spends half of what is left plus $10$ dollars more. She has $15$ dollars left. How many dollars did she start with?
+提示 先設「第一攤之後剩下的錢」是 $y$ 元，用第二攤列方程式。
+步驟 設第一攤之後剩 $y$ 元。第二攤花掉一半再加 $10$ 元，剩下 $\frac y2-10=15$。
+步驟 兩邊加 $10$，$\frac y2=25$，所以 $y=50$。
+步驟 設一開始有 $x$ 元。第一攤之後剩 $\frac x2-10=50$。
+步驟 兩邊加 $10$，$\frac x2=60$，所以 $x=120$。
+步驟 檢查：$120$ 元花掉 $60+10$，剩 $50$；$50$ 元花掉 $25+10$，剩 $15$，對了。
+答案 $120$ 元
+驗算 [x for x in range(1,1000) if (F(x,2)-10)/2-10==15]==[120]
 
 %topic 四則、估算與單位換算
-重點 題目問 closest to，就先把數字取整再算。
-重點 換算時把單位寫出來，單位要能約掉。
-重點 同一個單位只換一次。
-例題 $3.6$ GB 的檔案，每秒下載 $20$ MB，要幾分鐘？（$1$ GB$= 1000$ MB）
-英文 A $3.6$ GB file downloads at $20$ MB per second. How many minutes does it take? ($1$ GB$= 1000$ MB)
-步驟 $3.6 \times 1000 = 3600$ MB
-步驟 $3600 \div 20 = 180$ 秒
-步驟 $180 \div 60 = 3$ 分鐘
+小例 <b>計算順序</b>：先算括號，再算乘除，最後算加減。$2+3\times4=2+12=14$，不是 $5\times4=20$。
+小例 <b>估算</b>是先把數字換成接近又好算的數。$5912\times0.21$ 可以看成 $6000\times0.2=1200$。真正的答案是 $1241.52$，很接近。
+小例 <b>單位換算</b>：$1$ 小時是 $60$ 分鐘，所以 $3$ 小時是 $3\times60=180$ 分鐘。大單位換成小單位，數字變大，用乘的。
+小例 反過來，$90$ 分鐘是 $90\div60=1.5$ 小時。小單位換成大單位，數字變小，用除的。
+重點 第 1 步：先看題目要的單位是什麼，再看給的單位是什麼。
+重點 第 2 步：先把單位換成一樣，再計算。把單位寫在數字旁邊，相同的單位可以約掉。
+重點 第 3 步：同一個單位只換一次。換完把新單位寫下來，就不會重複換。
+重點 題目問 closest to（最接近），就先把每個數取成好算的數，再算。
+重點 有分數線的算式，先把上面算完、下面算完，最後才相除。
+原因 單位為什麼能約掉？$3\text{ 小時}\times\dfrac{60\text{ 分鐘}}{1\text{ 小時}}$ 裡，$60$ 分鐘和 $1$ 小時一樣長，所以那個分數等於 $1$。乘上 $1$，時間長短不會變，只是換了單位。上下都有「小時」，可以約掉，剩下「分鐘」。如果發現單位約不掉，就表示乘除弄反了。
+注意 $1.5$ 小時是 $1$ 小時 $30$ 分鐘，不是 $1$ 小時 $50$ 分鐘，因為 $0.5\times60=30$。
+注意 面積換算時，長和寬都要換。$1$ 平方公尺是 $100\times100=10000$ 平方公分，不是 $100$ 平方公分。
+例題 一個檔案有 $3.6$ GB，每秒下載 $20$ MB。下載完要幾分鐘？（$1$ GB $=1000$ MB）
+英文 A $3.6$ GB file downloads at $20$ MB per second. How many minutes does the download take? ($1$ GB $=1000$ MB)
+步驟 檔案用 GB，速度用 MB，先換成一樣的：$3.6\times1000=3600$ MB。
+步驟 每秒 $20$ MB，所以要 $3600\div20=180$ 秒。
+步驟 題目問的是分鐘，$180\div60=3$ 分鐘。
+答案 $3$ 分鐘
+驗算 [m for m in range(1,100) if m*60*20==3600]==[3]
+例題 某人的心臟每分鐘跳 $72$ 下。一年大約跳幾下？從 $4$ 萬、$40$ 萬、$400$ 萬、$4000$ 萬、$4$ 億中選最接近的。
+英文 A person's heart beats $72$ times per minute. About how many times does it beat in one year? Choose the closest: $40{,}000$; $400{,}000$; $4{,}000{,}000$; $40{,}000{,}000$; $400{,}000{,}000$.
+步驟 先把「一年」慢慢換成分鐘：一年 $365$ 天，一天 $24$ 小時，一小時 $60$ 分鐘。
+步驟 選項差 $10$ 倍，不用精算。一小時大約跳 $70\times60=4200$ 下，看成 $4000$ 下。
+步驟 一天有 $24$ 小時，大約 $4000\times25=100000$ 下，也就是 $10$ 萬下。
+步驟 一年大約 $400$ 天，是 $10$ 萬 $\times400=4000$ 萬下。
+步驟 最接近的是 $4000$ 萬。
+答案 $4000$ 萬下
+驗算 min([4*10**k for k in range(4,9)],key=lambda v:abs(v-72*60*24*365))==40000000
 講義 2024-2 2022-7
-練習 2023-1 2020-3 2024-10
-延伸 2023-11
+練習 2023-1 2020-3 2024-10 2023-11
+習題 求 $6+4\times(9-5)\div2$。
+英文 Find the value of $6+4\times(9-5)\div2$.
+提示 先算括號，再由左到右算乘除，最後算加法。
+步驟 括號：$9-5=4$，變成 $6+4\times4\div2$。
+步驟 乘除由左到右：$4\times4=16$，$16\div2=8$。
+步驟 最後加：$6+8=14$。
+答案 $14$
+驗算 6+F(4*(9-5),2)==14
+習題 一瓶果汁有 $1.5$ 公升，每杯倒 $250$ 毫升。可以倒滿幾杯？（$1$ 公升 $=1000$ 毫升）
+英文 A bottle holds $1.5$ liters of juice. Each glass holds $250$ milliliters. How many glasses can be filled? ($1$ liter $=1000$ milliliters)
+提示 先把公升換成毫升。
+步驟 $1.5$ 公升 $=1.5\times1000=1500$ 毫升。
+步驟 $1500\div250=6$ 杯。
+答案 $6$ 杯
+驗算 len(range(250,1501,250))==6
+習題 $\dfrac{4.03\times59.8}{0.198}$ 最接近哪一個數？選項：$12$、$120$、$1200$、$12000$。
+英文 Which number is closest to $\dfrac{4.03\times59.8}{0.198}$? Choices: $12$, $120$, $1200$, $12000$.
+提示 $4.03$、$59.8$、$0.198$ 各接近哪個好算的數？
+步驟 換成好算的數：$4.03\approx4$，$59.8\approx60$，$0.198\approx0.2$。
+步驟 上面是 $4\times60=240$。
+步驟 $240\div0.2$，上下都乘 $10$，變成 $2400\div2=1200$。
+答案 $1200$
+驗算 min([12,120,1200,12000],key=lambda v:abs(v-4.03*59.8/0.198))==1200
+習題 一間浴室的地板是長 $3$ 公尺、寬 $2$ 公尺的長方形。要用邊長 $20$ 公分的正方形磁磚剛好鋪滿，需要幾塊？
+英文 A bathroom floor is a rectangle $3$ meters long and $2$ meters wide. It is covered exactly with square tiles of side $20$ centimeters. How many tiles are needed?
+提示 先把公尺換成公分，再看長邊和寬邊各能排幾塊。
+步驟 換成公分：長 $300$ 公分，寬 $200$ 公分。
+步驟 長邊排 $300\div20=15$ 塊，寬邊排 $200\div20=10$ 塊。
+步驟 共需要 $15\times10=150$ 塊。
+答案 $150$ 塊
+驗算 sum(1 for x in range(0,300,20) for y in range(0,200,20))==150
+習題 一個壞掉的水龍頭每 $3$ 秒滴 $2$ 滴水，每 $20$ 滴是 $1$ 毫升。一整天會漏掉幾公升的水？
+英文 A leaky faucet drips $2$ drops every $3$ seconds. Every $20$ drops make $1$ milliliter. How many liters of water does it leak in one full day?
+提示 先算一天有幾秒，再依序算出幾滴、幾毫升、幾公升。
+步驟 一天有 $24\times60\times60=86400$ 秒。
+步驟 每 $3$ 秒滴 $2$ 滴：$86400\div3=28800$，$28800\times2=57600$ 滴。
+步驟 每 $20$ 滴是 $1$ 毫升：$57600\div20=2880$ 毫升。
+步驟 $1$ 公升是 $1000$ 毫升，$2880\div1000=2.88$ 公升。
+答案 $2.88$ 公升
+驗算 F(24*3600*2,3*20*1000)==F(288,100)
 
 %topic 整體代換：不用解出 $x$
-重點 題目問的是一個<b>式子</b>時，先想能不能直接湊出來。
-重點 $x^{2} - y^{2} = (x + y)(x - y)$
-重點 $x^{2} + y^{2} = (x + y)^{2} - 2xy$，中間的 $2xy$ 不能漏
-原因 $(x+y)(x-y)=x^2-xy+xy-y^2$，中間兩項消掉。$(x+y)^2=x^2+xy+xy+y^2$，把 $2xy$ 移過去就是 $x^2+y^2$。
-例題 已知 $x + y = 10$、$x - y = 4$，求 $x^{2} - y^{2}$。
-英文 If $x + y = 10$ and $x - y = 4$, what is $x^{2} - y^{2}$?
-步驟 $x^{2} - y^{2} = (x + y)(x - y)$
-步驟 $= 10 \times 4 = 40$
+小例 已知 $x+y=7$，求 $3x+3y$。不知道 $x$、$y$ 各是多少也沒關係：$3x+3y$ 就是 $3$ 個 $(x+y)$，所以是 $3\times7=21$。
+小例 這種把一整個式子當成一個數來用的做法，叫<b>整體代換</b>。
+小例 再看兩個平方相減。$x^2$ 就是 $x\times x$。$5^2-3^2=25-9=16$，而 $(5+3)\times(5-3)=8\times2=16$，兩個一樣。
+小例 平方相加就不同了。$3^2+4^2=9+16=25$，但 $(3+4)^2=49$，多了 $24$。這個 $24$ 剛好是 $2\times3\times4$。
+小例 所以只要知道「和」與「乘積」，就能算平方和：$49-24=25$。
+重點 第 1 步：先看題目問的是單獨的 $x$，還是一個<b>式子</b>。
+重點 第 2 步：如果是式子，試著把它拆成題目已經給的部分，直接代數字。
+重點 平方差：$x^{2}-y^{2}=(x+y)(x-y)$。
+重點 平方和：$x^{2}+y^{2}=(x+y)^{2}-2xy$，中間的 $2xy$ 不能漏。
+重點 有兩、三個長得很像的等式，先把它們<b>全部相加</b>或相減，看看會出現什麼。
+原因 先用數字乘開：$(5+3)(5-3)=25-15+15-9=25-9$，中間的 $-15$ 和 $+15$ 消掉了。換成字母也一樣，$(x+y)(x-y)=x^2-xy+xy-y^2=x^2-y^2$。另一個公式：$(x+y)^2=(x+y)(x+y)=x^2+xy+xy+y^2=x^2+2xy+y^2$，把 $2xy$ 移到另一邊，就是 $x^2+y^2=(x+y)^2-2xy$。
+注意 $(x+y)^2$ 不等於 $x^2+y^2$。用 $x=1,\ y=1$ 試：$(1+1)^2=4$，但 $1^2+1^2=2$。
+注意 $x^2-y^2$ 也不等於 $(x-y)^2$。用 $5$ 和 $3$ 試：$25-9=16$，但 $(5-3)^2=4$。
+例題 已知 $x+y=10$、$x-y=4$，求 $x^{2}-y^{2}$。
+英文 If $x+y=10$ and $x-y=4$, what is $x^{2}-y^{2}$?
+步驟 題目問的是平方相減，用公式 $x^{2}-y^{2}=(x+y)(x-y)$。
+步驟 右邊的兩個部分題目都給了：$x+y=10$，$x-y=4$。
+步驟 所以 $x^2-y^2=10\times4=40$。
+步驟 檢查：$x=7$、$y=3$ 符合條件，$49-9=40$，對了。
+答案 $40$
+驗算 [x*x-y*y for x in range(-20,21) for y in range(-20,21) if x+y==10 and x-y==4]==[40]
+例題 一個長方形的長是 $x$、寬是 $y$，周長是 $18$，面積是 $14$。求 $x^2+y^2$。
+英文 A rectangle has length $x$ and width $y$. Its perimeter is $18$ and its area is $14$. Find $x^2+y^2$.
+步驟 先把條件寫成式子。周長是 $2(x+y)=18$，所以 $x+y=9$。面積是 $xy=14$。
+步驟 題目問平方和，用公式 $x^2+y^2=(x+y)^2-2xy$。
+步驟 代進去：$9^2-2\times14=81-28=53$。
+步驟 檢查：長 $7$、寬 $2$ 符合條件，$49+4=53$，對了。
+答案 $53$
+驗算 {x*x+y*y for x in range(1,20) for y in range(1,20) if 2*(x+y)==18 and x*y==14}=={53}
 講義 2020-25 2017-21
+習題 已知 $a+b=12$，求 $5a+5b-10$。
+英文 If $a+b=12$, what is $5a+5b-10$?
+提示 $5a+5b$ 是幾個 $(a+b)$？
+步驟 $5a+5b=5(a+b)=5\times12=60$。
+步驟 $60-10=50$。
+答案 $50$
+驗算 {5*a+5*(12-a)-10 for a in range(-20,30)}=={50}
+習題 不用直接算平方，求 $51^2-49^2$。
+英文 Without working out the squares, find $51^2-49^2$.
+提示 這是兩個平方相減。先算 $51+49$ 和 $51-49$。
+步驟 用平方差公式：$51^2-49^2=(51+49)(51-49)$。
+步驟 $=100\times2=200$。
+答案 $200$
+驗算 51**2-49**2==200
+習題 買 $2$ 枝筆和 $3$ 本筆記本要 $95$ 元，買 $3$ 枝筆和 $2$ 本筆記本要 $80$ 元。買 $1$ 枝筆和 $1$ 本筆記本共要多少元？
+英文 Two pens and three notebooks cost $95$ dollars. Three pens and two notebooks cost $80$ dollars. What is the total cost, in dollars, of one pen and one notebook?
+提示 把兩次買的東西合在一起，共有幾枝筆、幾本筆記本？
+步驟 兩次合起來：$2+3=5$ 枝筆，$3+2=5$ 本筆記本，共 $95+80=175$ 元。
+步驟 這就是 $5$ 組「$1$ 枝筆加 $1$ 本筆記本」。
+步驟 一組是 $175\div5=35$ 元。不用知道筆和筆記本各多少錢。
+答案 $35$ 元
+驗算 [p+n for p in range(60) for n in range(60) if 2*p+3*n==95 and 3*p+2*n==80]==[35]
+習題 甲、乙、丙三個西瓜，每次秤兩個。甲和乙共 $15$ 公斤，乙和丙共 $21$ 公斤，甲和丙共 $18$ 公斤。最重的西瓜是幾公斤？
+英文 Three watermelons A, B, and C are weighed two at a time. A and B together weigh $15$ kg, B and C together weigh $21$ kg, and A and C together weigh $18$ kg. How many kilograms is the heaviest watermelon?
+提示 把三次的重量全部加起來，每個西瓜被算了幾次？
+步驟 三次全部相加：$15+21+18=54$ 公斤。每個西瓜都被秤了兩次。
+步驟 所以三個西瓜共重 $54\div2=27$ 公斤。
+步驟 丙 $=$ 全部減掉甲和乙 $=27-15=12$ 公斤。
+步驟 甲 $=27-21=6$ 公斤，乙 $=27-18=9$ 公斤。最重的是丙，$12$ 公斤。
+答案 $12$ 公斤
+驗算 [max(a,15-a,18-a) for a in range(1,15) if (15-a)+(18-a)==21]==[12]
+習題 兩個正方形的邊長相加是 $20$ 公分，面積相差 $80$ 平方公分。兩個正方形的面積相加是多少平方公分？
+英文 The side lengths of two squares add up to $20$ cm. Their areas differ by $80$ square centimeters. What is the sum of their areas, in square centimeters?
+提示 設邊長是 $x$、$y$（$x$ 比較大）。面積相差就是 $x^2-y^2$，用平方差公式可以算出 $x-y$。
+步驟 設大的邊長是 $x$，小的是 $y$。題目說 $x+y=20$，$x^2-y^2=80$。
+步驟 用平方差：$(x+y)(x-y)=80$，也就是 $20(x-y)=80$，所以 $x-y=4$。
+步驟 把 $x+y=20$ 和 $x-y=4$ 相加，$y$ 消掉，$2x=24$，$x=12$，$y=8$。
+步驟 面積相加：$12^2+8^2=144+64=208$ 平方公分。
+答案 $208$ 平方公分
+驗算 [x*x+(20-x)**2 for x in range(11,20) if x*x-(20-x)**2==80]==[208]
 
 %topic 連乘約分（telescoping）
-重點 一長串分數相乘，先寫前三項，看看什麼會約掉。
-重點 $1 - \frac{1}{n^{2}} = \frac{(n-1)(n+1)}{n\cdot n}$
-原因 $1-\dfrac1{n^2}=\dfrac{n^2-1}{n^2}=\dfrac{n-1}n\cdot\dfrac{n+1}n$，前一半和後一半各自連續約分。
-例題 求這串連乘的值。
-英文 $(1 - \frac{1}{2})(1 - \frac{1}{3})(1 - \frac{1}{4}) \cdots (1 - \frac{1}{10})$ = ?
-步驟 $= \frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \times \cdots \times \frac{9}{10}$
-步驟 中間全部約掉，剩 $\frac{1}{10}$
+小例 先看兩個分數相乘：$\frac12\times\frac23$。前面的分母是 $2$，後面的分子也是 $2$，可以約掉，剩 $\frac13$。
+小例 再多乘一個：$\frac12\times\frac23\times\frac34$。$2$ 約掉，$3$ 也約掉，剩 $\frac14$。
+小例 不管乘多長，中間的數都一對一對約掉，只剩最前面的分子和最後面的分母。
+小例 有時候要先把括號算完才看得出來。$1-\frac12=\frac12$，$1-\frac13=\frac23$，$1-\frac14=\frac34$，相乘就變成上面那一串。
+小例 帶平方的也可以拆。$1-\frac1{3^2}=\frac{9-1}{9}=\frac89=\frac{2\times4}{3\times3}$，上面剛好是 $3$ 的前一個數和後一個數。
+重點 第 1 步：把每個括號先算成<b>一個分數</b>。
+重點 第 2 步：寫出前三項和最後兩項，看哪些數會約掉。
+重點 第 3 步：找出沒有約掉的數，通常在最前面和最後面。
+重點 常用的拆法：$1-\frac{1}{n^{2}}=\frac{(n-1)(n+1)}{n\cdot n}$。上面是前一個數乘後一個數。
+原因 先看 $n=5$：$1-\frac1{25}=\frac{24}{25}=\frac{4\times6}{5\times5}=\frac45\times\frac65$。一般來說，$1-\dfrac1{n^2}=\dfrac{n^2-1}{n^2}$，用平方差公式，$n^2-1=(n-1)(n+1)$，所以等於 $\dfrac{n-1}n\times\dfrac{n+1}n$。把所有的前半部 $\dfrac{n-1}{n}$ 放在一起，可以連續約分；所有的後半部 $\dfrac{n+1}{n}$ 放在一起，也可以連續約分。
+注意 只有<b>相乘</b>的時候才能這樣約。$\frac12+\frac23$ 中間是加號，不能把 $2$ 約掉。
+注意 約完以後，要看清楚留下的數在分子還是分母。$\frac32\times\frac43\times\frac54$ 剩的是 $\frac52$，不是 $\frac25$。
+例題 求 $\left(1-\frac12\right)\left(1-\frac13\right)\left(1-\frac14\right)\cdots\left(1-\frac1{10}\right)$。
+英文 Find the value of $\left(1-\frac12\right)\left(1-\frac13\right)\left(1-\frac14\right)\cdots\left(1-\frac1{10}\right)$.
+步驟 先把每個括號算成一個分數：$1-\frac12=\frac12$，$1-\frac13=\frac23$，一直到 $1-\frac1{10}=\frac9{10}$。
+步驟 整串變成 $\frac12\times\frac23\times\frac34\times\cdots\times\frac9{10}$。
+步驟 每個分母都和下一個分子約掉：$2$ 約 $2$，$3$ 約 $3$，一直到 $9$ 約 $9$。
+步驟 剩下最前面的分子 $1$ 和最後面的分母 $10$，答案是 $\frac1{10}$。
+答案 $\frac1{10}$
+驗算 math.prod([1-F(1,n) for n in range(2,11)])==F(1,10)
+例題 求 $\left(1-\frac1{2^2}\right)\left(1-\frac1{3^2}\right)\left(1-\frac1{4^2}\right)\cdots\left(1-\frac1{10^2}\right)$。
+英文 Find the value of $\left(1-\frac1{2^2}\right)\left(1-\frac1{3^2}\right)\left(1-\frac1{4^2}\right)\cdots\left(1-\frac1{10^2}\right)$.
+步驟 先拆每個括號：$1-\frac1{2^2}=\frac34=\frac12\times\frac32$，$1-\frac1{3^2}=\frac89=\frac23\times\frac43$。
+步驟 每一項都可以拆成一個比 $1$ 小的分數和一個比 $1$ 大的分數。最後一項是 $\frac{99}{100}=\frac9{10}\times\frac{11}{10}$。
+步驟 小的放一起：$\frac12\times\frac23\times\cdots\times\frac9{10}=\frac1{10}$。
+步驟 大的放一起：$\frac32\times\frac43\times\cdots\times\frac{11}{10}=\frac{11}2$。
+步驟 兩部分相乘：$\frac1{10}\times\frac{11}2=\frac{11}{20}$。
+答案 $\frac{11}{20}$
+驗算 math.prod([1-F(1,n*n) for n in range(2,11)])==F(11,20)
 講義 2022-8 2019-17
+習題 求 $\frac34\times\frac45\times\frac56\times\frac67$。
+英文 Find the value of $\frac34\times\frac45\times\frac56\times\frac67$.
+提示 先不要乘開。看每個分母和下一個分子。
+步驟 分母 $4$ 和下一個分子 $4$ 約掉，$5$ 和 $5$、$6$ 和 $6$ 也約掉。
+步驟 剩下最前面的分子 $3$ 和最後面的分母 $7$，答案是 $\frac37$。
+答案 $\frac37$
+驗算 F(3*4*5*6,4*5*6*7)==F(3,7)
+習題 求 $\left(1+\frac12\right)\left(1+\frac13\right)\left(1+\frac14\right)\cdots\left(1+\frac19\right)$。
+英文 Find the value of $\left(1+\frac12\right)\left(1+\frac13\right)\left(1+\frac14\right)\cdots\left(1+\frac19\right)$.
+提示 先把括號算成分數，例如 $1+\frac12=\frac32$。
+步驟 每個括號算成分數：$\frac32\times\frac43\times\frac54\times\cdots\times\frac{10}9$。
+步驟 這次是每個<b>分子</b>和下一個<b>分母</b>約掉：$3$ 約 $3$，$4$ 約 $4$，一直到 $9$ 約 $9$。
+步驟 剩下最前面的分母 $2$ 和最後面的分子 $10$，答案是 $\frac{10}2=5$。
+答案 $5$
+驗算 math.prod([1+F(1,n) for n in range(2,10)])==5
+習題 水桶裡有 $24$ 公升的水。第 $1$ 天用掉 $\frac13$，第 $2$ 天用掉剩下的 $\frac14$，第 $3$ 天用掉剩下的 $\frac15$，照這樣下去，第 $6$ 天用掉剩下的 $\frac18$。最後剩幾公升？
+英文 A barrel holds $24$ liters of water. On day $1$, $\frac13$ of the water is used. On day $2$, $\frac14$ of what remains is used, and on day $3$, $\frac15$ of what remains is used. This pattern continues through day $6$, when $\frac18$ of what remains is used. How many liters are left?
+提示 每天都乘「留下的比例」。第 $1$ 天留下 $\frac23$，第 $2$ 天留下剩下的 $\frac34$。
+步驟 每天留下的比例是 $\frac23,\frac34,\frac45,\frac56,\frac67,\frac78$。
+步驟 剩下的水是 $24\times\frac23\times\frac34\times\frac45\times\frac56\times\frac67\times\frac78$。
+步驟 中間的 $3,4,5,6,7$ 都約掉，這串分數等於 $\frac28=\frac14$。
+步驟 $24\times\frac14=6$ 公升。
+答案 $6$ 公升
+驗算 24*math.prod([1-F(1,n) for n in range(3,9)])==6
+習題 $\left(1+\frac13\right)\left(1+\frac14\right)\left(1+\frac15\right)\cdots\left(1+\frac1n\right)=7$，求正整數 $n$。
+英文 If $\left(1+\frac13\right)\left(1+\frac14\right)\left(1+\frac15\right)\cdots\left(1+\frac1n\right)=7$, find the positive integer $n$.
+提示 先約分，把左邊變成一個只有 $n$ 的簡單分數。最後一項 $1+\frac1n$ 是 $\frac{n+1}n$。
+步驟 每個括號算成分數：$\frac43\times\frac54\times\frac65\times\cdots\times\frac{n+1}n$。
+步驟 分子和下一個分母一直約掉，剩下最前面的分母 $3$ 和最後面的分子 $n+1$。
+步驟 所以 $\frac{n+1}3=7$，兩邊乘 $3$，$n+1=21$。
+步驟 $n=20$。
+答案 $20$
+驗算 [n for n in range(3,100) if math.prod([1+F(1,k) for k in range(3,n+1)])==7]==[20]
+習題 求 $\left(1+\frac12\right)\left(1-\frac13\right)\left(1+\frac14\right)\left(1-\frac15\right)\cdots\left(1-\frac19\right)\left(1+\frac1{10}\right)$。加號和減號輪流出現。
+英文 Find the value of $\left(1+\frac12\right)\left(1-\frac13\right)\left(1+\frac14\right)\left(1-\frac15\right)\cdots\left(1-\frac19\right)\left(1+\frac1{10}\right)$, where plus and minus signs alternate.
+提示 先算前兩個括號相乘，再算第三、第四個括號相乘。看到規律了嗎？
+步驟 前兩個：$\frac32\times\frac23=1$。
+步驟 接下來兩個：$\frac54\times\frac45=1$。每兩個一組，乘起來都是 $1$。
+步驟 從 $2$ 到 $10$ 共有 $9$ 個括號。前 $8$ 個分成 $4$ 組，乘積都是 $1$。
+步驟 只剩最後一個 $1+\frac1{10}=\frac{11}{10}$，這就是答案。
+答案 $\frac{11}{10}$
+驗算 math.prod([1+F((-1)**n,n) for n in range(2,11)])==F(11,10)
 
 %topic 新定義運算
-重點 照題目給的規則代進去就好，括號先算。
-例題 規定 $a \star b = a^{2} - b$，求 $(3 \star 4) \star 5$。
-英文 If $a \star b = a^{2} - b$, find $(3 \star 4) \star 5$.
-步驟 $3 \star 4 = 9 - 4 = 5$
-步驟 $5 \star 5 = 25 - 5 = 20$
+小例 題目有時候會自己發明一個符號，再告訴你規則。這個符號就像一台機器：放進數字，照規則算出結果。
+小例 例如規定 $a\star b=2a+b$，意思是「前面的數乘 $2$，再加後面的數」。所以 $3\star4=2\times3+4=10$。
+小例 交換順序看看：$4\star3=2\times4+3=11$。結果和 $3\star4$ 不同，所以前後不能隨便換。
+小例 有括號就先算括號。$(1\star2)\star3$：先算 $1\star2=2+2=4$，再算 $4\star3=8+3=11$。
+小例 也可以倒著求。$x\star5=17$ 就是 $2x+5=17$，所以 $2x=12$，$x=6$。
+重點 第 1 步：用自己的話說一次規則，看清楚 $a$ 是前面的數，$b$ 是後面的數。
+重點 第 2 步：先算括號裡面，算出一個數，再放進外面。
+重點 第 3 步：代數字時先加上括號，特別是負數，例如 $a=-2$ 時，$a^2=(-2)^2=4$。
+重點 題目要求未知數時，照規則寫成一般的方程式，再解。
+原因 新符號只是一種簡寫，沒有別的性質。平常 $3+4=4+3$，是因為加法本來就有這個性質；但是 $a\star b=2a+b$ 把前面的數乘了 $2$，後面的沒有，所以交換後結果會變。因此不能把加法、乘法的規則直接拿來用，每一步都要照題目的規則算。
+注意 不要交換前後的數。規定 $a\star b=a-b$ 時，$5\star2=3$，但 $2\star5=-3$。
+注意 括號的位置會影響結果。規定 $a\star b=a-b$ 時，$(9\star4)\star3=5-3=2$，但 $9\star(4\star3)=9-1=8$。
+例題 規定 $a\star b=a^{2}-b$，求 $(3\star4)\star5$。
+英文 If $a\star b=a^{2}-b$, find $(3\star4)\star5$.
+步驟 規則是「前面的數平方，再減後面的數」。
+步驟 先算括號：$3\star4=3^2-4=9-4=5$。
+步驟 現在變成 $5\star5$，再用一次規則：$5^2-5=25-5=20$。
+答案 $20$
+驗算 (lambda s:s(s(3,4),5))(lambda a,b:a*a-b)==20
+例題 規定 $a\oplus b=\dfrac{a+b}2$。如果 $4\oplus(x\oplus10)=8$，求 $x$。
+英文 Define $a\oplus b=\dfrac{a+b}2$. If $4\oplus(x\oplus10)=8$, find $x$.
+步驟 規則是求兩個數的平均。括號裡有 $x$，先把整個括號當成一個數 $y$。
+步驟 外面變成 $4\oplus y=8$，也就是 $\frac{4+y}2=8$。兩邊乘 $2$，$4+y=16$，所以 $y=12$。
+步驟 $y$ 就是 $x\oplus10$，所以 $\frac{x+10}2=12$。
+步驟 兩邊乘 $2$，$x+10=24$，所以 $x=14$。
+步驟 檢查：$14\oplus10=12$，$4\oplus12=8$，對了。
+答案 $14$
+驗算 [x for x in range(-50,51) if (4+F(x+10,2))/2==8]==[14]
 講義 2023-3 2016-10
 練習 2022-2
+習題 規定 $a\triangle b=3a+2b$，求 $4\triangle5$。
+英文 If $a\triangle b=3a+2b$, find $4\triangle5$.
+提示 $4$ 放在 $a$ 的位置，$5$ 放在 $b$ 的位置。
+步驟 代進規則：$4\triangle5=3\times4+2\times5$。
+步驟 $=12+10=22$。
+答案 $22$
+驗算 (lambda a,b:3*a+2*b)(4,5)==22
+習題 規定 $\langle n\rangle$ 是從 $1$ 加到 $n$ 的和，例如 $\langle4\rangle=1+2+3+4=10$。求 $\langle10\rangle-\langle8\rangle$。
+英文 Let $\langle n\rangle$ be the sum of the integers from $1$ to $n$. For example, $\langle4\rangle=1+2+3+4=10$. Find $\langle10\rangle-\langle8\rangle$.
+提示 $\langle10\rangle$ 比 $\langle8\rangle$ 多加了哪幾個數？
+步驟 $\langle10\rangle$ 是 $1$ 加到 $10$，$\langle8\rangle$ 是 $1$ 加到 $8$。
+步驟 前面 $1$ 到 $8$ 都一樣，相減後只剩 $9$ 和 $10$。
+步驟 $9+10=19$。
+答案 $19$
+驗算 sum(range(1,11))-sum(range(1,9))==19
+習題 規定 $a\odot b=ab+1$。$2\odot(3\odot4)$ 比 $(2\odot3)\odot4$ 少多少？
+英文 Let $a\odot b=ab+1$. By how much is $2\odot(3\odot4)$ less than $(2\odot3)\odot4$?
+提示 兩個式子的括號位置不同，要分開算。都從括號裡面開始。
+步驟 規則是「兩數相乘，再加 $1$」。
+步驟 第一個：$3\odot4=12+1=13$，再算 $2\odot13=26+1=27$。
+步驟 第二個：$2\odot3=6+1=7$，再算 $7\odot4=28+1=29$。
+步驟 $29-27=2$，所以少 $2$。
+答案 $2$
+驗算 (lambda s:s(s(2,3),4)-s(2,s(3,4)))(lambda a,b:a*b+1)==2
+習題 一台機器的規則是：放進偶數，就除以 $2$；放進奇數，就加 $5$。從 $7$ 開始，每次把算出的數再放回機器。做完第 $20$ 次時，得到的數是多少？
+英文 A machine works like this: an even number is divided by $2$, and an odd number has $5$ added to it. Start with $7$, and keep putting each result back into the machine. What number comes out the $20$th time?
+提示 一個一個寫出來，寫到數字開始重複為止。
+步驟 依序寫出結果：$7\to12\to6\to3\to8\to4\to2\to1\to6$。
+步驟 第 $1$ 次是 $12$，第 $2$ 次是 $6$。第 $8$ 次又出現 $6$，後面就會重複。
+步驟 從第 $2$ 次起，一輪是 $6,3,8,4,2,1$，共 $6$ 個。
+步驟 去掉第 $1$ 次，還有 $20-1=19$ 次。$19\div6=3$ 餘 $1$，看一輪的第 $1$ 個。
+步驟 第 $1$ 個是 $6$，所以第 $20$ 次得到 $6$。
+答案 $6$
+驗算 __import__("functools").reduce(lambda n,_:n//2 if n%2==0 else n+5,range(20),7)==6
+習題 規定 $a\star b=a^2-ab$。有幾組正整數 $(a,b)$ 會使 $a\star b=12$？
+英文 Define $a\star b=a^2-ab$. For how many pairs of positive integers $(a,b)$ is $a\star b=12$?
+提示 $a^2-ab$ 可以寫成 $a\times(a-b)$。哪兩個正整數相乘是 $12$？
+步驟 $a^2$ 和 $ab$ 都有 $a$，提出來：$a^2-ab=a(a-b)$，所以 $a(a-b)=12$。
+步驟 $b$ 是正整數，所以 $a-b$ 比 $a$ 小。要把 $12$ 拆成「大 × 小」，大的是 $a$。
+步驟 拆法有 $12\times1$、$6\times2$、$4\times3$。
+步驟 對應的 $b$ 是 $12-1=11$、$6-2=4$、$4-3=1$，都是正整數。
+步驟 所以有 $3$ 組：$(12,11)$、$(6,4)$、$(4,1)$。
+答案 $3$ 組
+驗算 sum(1 for a in range(1,50) for b in range(1,50) if a*a-a*b==12)==3
 
 %words
 average speed | 平均速率 | 總距離 ÷ 總時間

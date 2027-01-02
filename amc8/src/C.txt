@@ -2,130 +2,819 @@
 目標 動筆前先問兩件事：順序有沒有差？可不可以重複？
 
 %topic 相乘還是相加
-重點 一步接一步（先選衣服<b>再</b>選褲子）：相乘。
-重點 分成不同情況（$A$ 情況<b>或</b> $B$ 情況）：相加。
-重點 有限制的那一格<b>先排</b>。
-原因 第一步有 $a$ 種，每一種後面都接 $b$ 種，畫成樹狀圖共 $a\times b$ 條。
+小例 <svg class="fig" viewBox="0 0 230 165" width="230" role="img" aria-label="兩件上衣各接三條褲子的樹狀圖，共六套"><text x="22" y="80" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">上衣</text><line x1="40" y1="76" x2="78" y2="45" stroke="var(--fg)" stroke-width="1.4"/><text x="90" y="50" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">紅</text><line x1="102" y1="45" x2="148" y2="20" stroke="var(--fg)" stroke-width="1.4"/><text x="160" y="25" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">黑</text><text x="205" y="25" text-anchor="middle" fill="var(--muted)" style="font:13px sans-serif;fill:var(--muted)">紅黑</text><line x1="102" y1="45" x2="148" y2="45" stroke="var(--fg)" stroke-width="1.4"/><text x="160" y="50" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">白</text><text x="205" y="50" text-anchor="middle" fill="var(--muted)" style="font:13px sans-serif;fill:var(--muted)">紅白</text><line x1="102" y1="45" x2="148" y2="70" stroke="var(--fg)" stroke-width="1.4"/><text x="160" y="75" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">灰</text><text x="205" y="75" text-anchor="middle" fill="var(--muted)" style="font:13px sans-serif;fill:var(--muted)">紅灰</text><line x1="40" y1="76" x2="78" y2="120" stroke="var(--fg)" stroke-width="1.4"/><text x="90" y="125" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">藍</text><line x1="102" y1="120" x2="148" y2="95" stroke="var(--fg)" stroke-width="1.4"/><text x="160" y="100" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">黑</text><text x="205" y="100" text-anchor="middle" fill="var(--muted)" style="font:13px sans-serif;fill:var(--muted)">藍黑</text><line x1="102" y1="120" x2="148" y2="120" stroke="var(--fg)" stroke-width="1.4"/><text x="160" y="125" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">白</text><text x="205" y="125" text-anchor="middle" fill="var(--muted)" style="font:13px sans-serif;fill:var(--muted)">藍白</text><line x1="102" y1="120" x2="148" y2="145" stroke="var(--fg)" stroke-width="1.4"/><text x="160" y="150" text-anchor="middle" fill="var(--fg)" style="font:15px sans-serif;fill:var(--fg)">灰</text><text x="205" y="150" text-anchor="middle" fill="var(--muted)" style="font:13px sans-serif;fill:var(--muted)">藍灰</text></svg>小安有 $2$ 件上衣（紅、藍）和 $3$ 條褲子（黑、白、灰）。一套衣服要選一件上衣，<b>再</b>選一條褲子。
+小例 選紅上衣，可以配黑、白、灰，有 $3$ 套。選藍上衣，也有 $3$ 套。一共 $3+3=6$ 套，也就是 $2\times3=6$。
+小例 換一個問題：點心只能拿一樣，可以拿 $2$ 種蛋糕的其中一種，<b>或</b>拿 $3$ 種餅乾的其中一種。這次是 $2+3=5$ 種。
+小例 衣服要做完兩步才算完成，所以相乘。點心選一樣就完成了，所以相加。
+重點 第 1 步：問自己「這件事要做完好幾步，還是選一種就完成？」
+重點 第 2 步：要一步<b>再</b>一步才完成，每一步的選法<b>相乘</b>。
+重點 第 3 步：分成幾種不同的情況（$A$ 情況<b>或</b> $B$ 情況），每種情況分開算，最後<b>相加</b>。
+重點 有限制的那一格<b>先選</b>。例如三位數的百位不能是 $0$，就先選百位。
+原因 為什麼是相乘？$2$ 件上衣、$3$ 條褲子可以畫成上面的樹狀圖：先分出 $2$ 條，每一條的後面又分出 $3$ 條，最右邊共有 $2\times3=6$ 個終點，每個終點就是一套。一般來說，第一步有 $a$ 種，每一種後面都接 $b$ 種，樹狀圖共有 $a\times b$ 個終點。
+注意 看到兩個數字不要急著相加。$2$ 件上衣配 $3$ 條褲子是 $6$ 套，不是 $2+3=5$ 套。
+注意 數字「不能重複」時，後面的選法會變少。例如從 $1$ 到 $5$ 選兩個不同的數字當十位和個位，是 $5\times4$，不是 $5\times5$。
 例題 十位和個位是不同奇數的兩位數有幾個？
 英文 How many two-digit numbers have two different odd digits?
-步驟 十位 $5$ 種，個位剩 $4$ 種
-步驟 $5 \times 4 = 20$
+步驟 奇數數字有 $1,3,5,7,9$，共 $5$ 個。
+步驟 先選十位，有 $5$ 種選法。
+步驟 再選個位。十位用掉了一個奇數，所以只剩 $4$ 種選法。
+步驟 要選完十位再選個位才算完成，所以相乘：$5\times4=20$，共有 $20$ 個。
+答案 $20$ 個
+驗算 sum(1 for n in range(10,100) if n//10%2==1 and n%2==1 and n//10!=n%10)==20
+例題 用數字 $0,1,2,3,4$ 組成三位數，數字不能重複。可以組成幾個偶數？
+英文 Three different digits are chosen from $0,1,2,3,4$ to form a three-digit number. How many of these numbers are even?
+步驟 有兩個限制：個位要是 $0,2,4$，百位不能是 $0$。$0$ 很特別，所以把個位分成「是 $0$」和「不是 $0$」兩種情況。
+步驟 情況一，個位是 $0$：百位可以選 $1,2,3,4$，有 $4$ 種；十位剩 $3$ 種。共 $4\times3=12$ 個。
+步驟 情況二，個位是 $2$ 或 $4$：個位有 $2$ 種。百位不能是 $0$，也不能和個位一樣，有 $3$ 種。十位從剩下的 $3$ 個數字選，有 $3$ 種。共 $2\times3\times3=18$ 個。
+步驟 兩種情況只會發生一種，所以相加：$12+18=30$ 個。
+答案 $30$ 個
+驗算 sum(1 for a,b,c in P.permutations(range(5),3) if a!=0 and c%2==0)==30
 講義 2024-17 2022-23
 練習 2017-20
+習題 早餐店有 $4$ 種三明治和 $3$ 種飲料。一份套餐是一個三明治加一杯飲料，有幾種套餐？
+英文 A breakfast shop has $4$ kinds of sandwiches and $3$ kinds of drinks. A set meal is one sandwich and one drink. How many different set meals are there?
+提示 選完三明治，還要再選飲料。是一步再一步。
+步驟 先選三明治，有 $4$ 種。
+步驟 每一種三明治都可以配 $3$ 種飲料，所以相乘：$4\times3=12$ 種。
+答案 $12$ 種
+驗算 len(list(P.product('abcd','xyz')))==12
+習題 書架上有 $5$ 本漫畫、$4$ 本小說和 $2$ 本雜誌，每本都不同。小貝只能借一本，有幾種選擇？
+英文 A shelf has $5$ comic books, $4$ novels and $2$ magazines, all different. Bea may borrow only one of them. How many choices does she have?
+提示 只借一本就完成了，需要相乘嗎？
+步驟 借的是漫畫、小說「或」雜誌，選其中一本就完成，所以是分情況，要相加。
+步驟 $5+4+2=11$，共有 $11$ 種選擇。
+答案 $11$ 種
+驗算 len([('c',i) for i in range(5)]+[('n',i) for i in range(4)]+[('m',i) for i in range(2)])==11
+習題 從甲地到丙地，可以先走到乙地再到丙地，也可以直接到丙地。甲到乙有 $3$ 條路，乙到丙有 $2$ 條路，甲直接到丙有 $2$ 條路。從甲到丙共有幾種走法？（不走回頭路）
+英文 There are $3$ roads from $A$ to $B$, $2$ roads from $B$ to $C$, and $2$ roads that go straight from $A$ to $C$. Without turning back, in how many ways can you go from $A$ to $C$?
+附圖 <svg class="qf" viewBox="0 0 340 160" width="340" role="img" aria-label="A 到 B 三條路，B 到 C 兩條路，A 直接到 C 兩條路"><path d="M40,120 Q105,70 170,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><line x1="40" y1="120" x2="170" y2="120" stroke="var(--fg)" stroke-width="1.6"/><path d="M40,120 Q105,170 170,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><path d="M170,120 Q235,80 300,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><path d="M170,120 Q235,160 300,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><path d="M40,120 Q170,-40 300,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><path d="M40,120 Q170,-95 300,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="40" cy="120" r="15" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="40" y="125" font-size="15">A</text><circle cx="170" cy="120" r="15" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="170" y="125" font-size="15">B</text><circle cx="300" cy="120" r="15" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="300" y="125" font-size="15">C</text></svg>
+提示 先分成「經過乙」和「不經過乙」兩種情況。
+步驟 圖中 $A$ 是甲地、$B$ 是乙地、$C$ 是丙地。
+步驟 情況一，經過乙：要先走到乙，再走到丙，所以相乘，$3\times2=6$ 種。
+步驟 情況二，直接到丙：$2$ 種。
+步驟 兩種情況選一種走，所以相加：$6+2=8$ 種。
+答案 $8$ 種
+驗算 len(list(P.product('abc','de'))+['f','g'])==8
+習題 行李箱的密碼是三個數字，每個數字都從 $1$ 到 $5$ 選。相鄰的兩個數字不能一樣，但第一個和第三個可以一樣。有幾組密碼？
+英文 A suitcase code has three digits, each chosen from $1$ to $5$. Digits next to each other must be different, but the first and third may be the same. How many codes are possible?
+提示 一個一個選。選第二個數字時，只要避開第一個。
+步驟 第一個數字沒有限制，有 $5$ 種。
+步驟 第二個數字不能和第一個一樣，有 $5-1=4$ 種。
+步驟 第三個數字只要不和第二個一樣就好，也有 $4$ 種。
+步驟 三個都要選，所以相乘：$5\times4\times4=80$ 組。
+答案 $80$ 組
+驗算 sum(1 for a,b,c in P.product(range(5),repeat=3) if a!=b and b!=c)==80
+習題 有紅、黃、藍、綠旗子各一面。把 $1$ 面、$2$ 面或 $3$ 面旗子由上到下掛在旗桿上，就是一個信號，上下順序不同算不同的信號。一共可以做出幾種信號？
+英文 There is one red, one yellow, one blue and one green flag. A signal is made by hanging $1$, $2$ or $3$ of them on a pole from top to bottom, and the order matters. How many different signals are possible?
+提示 依照用了幾面旗子，分成三種情況。
+步驟 用的旗子數量不同，就是不同的情況，所以先分開算，最後再相加。
+步驟 掛 $1$ 面：$4$ 種。
+步驟 掛 $2$ 面：上面 $4$ 種，下面剩 $3$ 種，$4\times3=12$ 種。
+步驟 掛 $3$ 面：$4\times3\times2=24$ 種。
+步驟 相加：$4+12+24=40$ 種信號。
+答案 $40$ 種
+驗算 sum(len(list(P.permutations('RYBG',k))) for k in (1,2,3))==40
 
 %topic 排列與組合
-重點 順序有差：排列，$n \times (n - 1)$ × ⋯
-重點 順序沒差：組合，再除以重複的次數。
-重點 $\mathrm C^{n}_{2} = n(n - 1) \div 2$，$\mathrm C^{n}_{3} = n(n - 1)(n - 2) \div 6$
-重點 有重複的東西：先當成都不同，再除以每種重複的階乘。BANANA 有 $720 \div (6 \times 2) = 60$ 種。
-原因 從 $n$ 個選 $k$ 個並排好順序有 $n(n-1)\cdots(n-k+1)$ 種。同一組 $k$ 個人被排了 $k!$ 次，所以組合要除以 $k!$。
-例題 $6$ 個學生中：(a) 選正副會長；(b) 選兩個幫手，各有幾種？
-英文 From $6$ students, choose (a) a president and a vice president, (b) two helpers.
-步驟 (a) 有順序：$6 \times 5 = 30$
-步驟 (b) 沒順序：$30 \div 2 = 15$
+小例 有 $A,B,C$ 三個人。要選一個班長、一個副班長。「$A$ 當班長、$B$ 當副班長」寫成 $AB$，全部是 $AB,BA,AC,CA,BC,CB$，共 $6$ 種。用算的是 $3\times2=6$。
+小例 這裡 $AB$ 和 $BA$ 不一樣，因為職位換了。像這樣<b>順序有差</b>，叫做<b>排列</b>。
+小例 改成選兩個值日生。$A$ 和 $B$ 當值日生，跟 $B$ 和 $A$ 當值日生是同一件事，所以只有 $AB,AC,BC$，共 $3$ 種。像這樣<b>順序沒差</b>，叫做<b>組合</b>。
+小例 剛才的 $6$ 種裡，每一組兩個人都出現 $2$ 次，所以 $6\div2=3$。
+小例 規則：先當成順序有差來算，再除以每一組重複出現的次數。
+重點 第 1 步：把選出來的兩個交換看看。結果不同，就是順序有差；結果一樣，就是順序沒差。
+重點 順序有差（排列）：一個一個選，每次少一種。從 $n$ 個選 $2$ 個是 $n(n-1)$，選 $3$ 個是 $n(n-1)(n-2)$。
+重點 順序沒差（組合）：先照排列算，再除以重複的次數。選 $2$ 個要除以 $2$，選 $3$ 個要除以 $6$。從 $n$ 個選 $k$ 個的組合數，記作 $\mathrm C^{n}_{k}$。例如 $\mathrm C^{5}_{2}=\dfrac{5\times4}{2}=10$，$\mathrm C^{5}_{3}=\dfrac{5\times4\times3}{6}=10$。
+重點 $n!$ 讀作「$n$ 階乘」，就是從 $n$ 一直乘到 $1$，例如 $4!=4\times3\times2\times1=24$。$n$ 個不同的東西排一排，有 $n!$ 種排法。
+重點 有相同的字母時：先當成全部不同，再除以相同字母互換的次數。例如 SEE 有兩個 E，排法是 $3!\div2!=3$ 種：SEE、ESE、EES。
+原因 為什麼選 $3$ 個要除以 $6$？從 $5$ 個人選 $3$ 個並排好順序，有 $5\times4\times3=60$ 種。可是同樣的三個人 $A,B,C$，可以排成 $ABC,ACB,BAC,BCA,CAB,CBA$，共 $3!=6$ 種，所以每一組都被算了 $6$ 次，真正的組數是 $60\div6=10$。一般來說，從 $n$ 個選 $k$ 個並排順序有 $n(n-1)\cdots(n-k+1)$ 種，同一組 $k$ 個人被算了 $k!$ 次，所以組合要除以 $k!$。相同的字母也是這個道理：BANANA 有 $3$ 個 A、$2$ 個 N，所以是 $720\div(6\times2)=60$ 種。
+注意 選 $3$ 個是除以 $6$，不是除以 $3$，因為三個人有 $3\times2\times1=6$ 種順序。
+注意 兩個人握手、兩隊比一場，都是順序沒差。$A$ 和 $B$ 握手，跟 $B$ 和 $A$ 握手是同一次，記得除以 $2$。
+例題 $6$ 個學生中：(a) 選正、副會長各一人；(b) 選兩個幫手。各有幾種選法？
+英文 From $6$ students, in how many ways can you choose (a) a president and a vice president, (b) two helpers?
+步驟 (a) 先選會長，有 $6$ 種；剩下 $5$ 人選副會長，有 $5$ 種。兩個職位不同，順序有差，所以是 $6\times5=30$ 種。
+步驟 (b) 兩個幫手做一樣的事，選 $A,B$ 和選 $B,A$ 是同一組。$30$ 種裡，每一組都被算了 $2$ 次。
+步驟 所以除以 $2$：$30\div2=15$ 種。
+答案 (a) $30$ 種；(b) $15$ 種
+驗算 (len(list(P.permutations(range(6),2))),len(list(P.combinations(range(6),2))))==(30,15)
+例題 從 $4$ 個男生和 $5$ 個女生中，選 $2$ 個男生和 $1$ 個女生組成一隊，有幾種選法？
+英文 A team of $2$ boys and $1$ girl is chosen from $4$ boys and $5$ girls. How many different teams are possible?
+步驟 先選男生。$4$ 人選 $2$ 人，一個一個選有 $4\times3=12$ 種。
+步驟 同隊的兩個男生沒有先後，每一組被算了 $2$ 次，所以是 $12\div2=6$ 種。
+步驟 再選女生。$5$ 人選 $1$ 人，有 $5$ 種。
+步驟 選完男生還要再選女生，所以相乘：$6\times5=30$ 種。
+答案 $30$ 種
+驗算 sum(1 for t in P.combinations(range(9),3) if sum(x<4 for x in t)==2)==30
 講義 2020-7
+習題 $5$ 本不同的書在書架上排一排，有幾種排法？
+英文 In how many ways can $5$ different books be lined up on a shelf?
+提示 從左到右，一格一格選書。每放一本，就少一本可以選。
+步驟 第一格有 $5$ 本可以選，接下來依序剩 $4,3,2,1$ 本。
+步驟 每一格都要放，所以相乘：$5\times4\times3\times2\times1=120$ 種。
+答案 $120$ 種
+驗算 len(list(P.permutations(range(5))))==120
+習題 有 $7$ 支球隊，每兩隊剛好比一場。一共比幾場？
+英文 There are $7$ teams, and every two teams play each other exactly once. How many games are played?
+提示 一場比賽就是選出兩隊。$A$ 對 $B$ 和 $B$ 對 $A$ 是同一場嗎？
+步驟 先選一隊有 $7$ 種，再選對手有 $6$ 種，$7\times6=42$。
+步驟 $A$ 對 $B$ 和 $B$ 對 $A$ 是同一場，每一場都被算了 $2$ 次。
+步驟 $42\div2=21$，一共比 $21$ 場。
+答案 $21$ 場
+驗算 sum(1 for a in range(7) for b in range(7) if a<b)==21
+習題 把 LEVEL 的 $5$ 個字母重新排列（包含原來的順序），可以排出幾種不同的字串？
+英文 How many different arrangements are there of the letters in LEVEL, including the original one?
+提示 先把兩個 L、兩個 E 都當成不同的字母，再想每種排法被算了幾次。
+步驟 先當成 $5$ 個字母都不同，有 $5!=120$ 種。
+步驟 其實兩個 L 一樣，互換後看不出差別，所以要除以 $2$。兩個 E 一樣，也要除以 $2$。
+步驟 $120\div2\div2=30$ 種。
+答案 $30$ 種
+驗算 len(set(P.permutations('LEVEL')))==30
+習題 圓上有 $6$ 個點。用其中 $3$ 個點當頂點，可以畫出幾個不同的三角形？
+英文 Six points lie on a circle. How many different triangles can be drawn using three of these points as vertices?
+附圖 <svg class="qf" viewBox="0 0 190 190" width="190" role="img" aria-label="圓上有六個點"><circle cx="95" cy="95" r="70" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="95" cy="25" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="34.4" cy="60" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="34.4" cy="130" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="95" cy="165" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="155.6" cy="130" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="155.6" cy="60" r="5" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/></svg>
+提示 選出 $3$ 個點就決定一個三角形。點的先後順序有差嗎？
+步驟 圓上任三點都不在同一條直線上，所以每選 $3$ 個點，就有一個三角形。
+步驟 先照順序選：$6\times5\times4=120$ 種。
+步驟 三角形 $ABC$ 和 $BCA$ 是同一個，三個點有 $3!=6$ 種順序，所以除以 $6$。
+步驟 $120\div6=20$ 個三角形。
+答案 $20$ 個
+驗算 len(list(P.combinations(range(6),3)))==20
+習題 羽球社有 $8$ 人，要選 $1$ 個隊長和 $2$ 個器材管理員，三個人都不同。有幾種選法？
+英文 A badminton club has $8$ members. They choose $1$ captain and $2$ equipment managers, and all three must be different people. In how many ways can this be done?
+提示 隊長和管理員的職位不同，但兩個管理員之間沒有差別。分兩步選。
+步驟 先選隊長，有 $8$ 種。
+步驟 再從剩下的 $7$ 人選 $2$ 個管理員。兩人做一樣的事，順序沒差：$\mathrm C^{7}_{2}=\dfrac{7\times6}{2}=21$ 種。
+步驟 兩步都要做，所以相乘：$8\times21=168$ 種。
+答案 $168$ 種
+驗算 sum(1 for c in range(8) for m in P.combinations(range(8),2) if c not in m)==168
 
 %topic 相鄰與不相鄰
-重點 相鄰：把兩個人<b>綁成一個</b>，記得乘回內部的 $2$ 種。
-重點 不相鄰：全部 − 相鄰。
-原因 「相鄰」和「不相鄰」合起來是全部。相鄰時把兩人看成一個，外面排 $(n-1)!$，兩人自己還能互換，乘 $2$。
+小例 $A,B,C$ 三個人排一排，全部有 $6$ 種：$ABC,ACB,BAC,BCA,CAB,CBA$。
+小例 <b>相鄰</b>就是站在隔壁、中間沒有別人。$A$ 和 $B$ 相鄰的有 $ABC,BAC,CAB,CBA$，共 $4$ 種。
+小例 不用全部列出來也能算。把 $A$ 和 $B$ 綁成一組 $[AB]$，和 $C$ 排一排，有 $2$ 種。綁在一起的兩個人可以是 $AB$ 或 $BA$，又有 $2$ 種。所以是 $2\times2=4$ 種。
+小例 $A$ 和 $B$ 不相鄰，就是剩下的 $6-4=2$ 種，也就是 $ACB$ 和 $BCA$。
+重點 要相鄰：第 1 步，把要相鄰的人<b>綁成一個</b>，和其他人一起排。
+重點 第 2 步，乘上綁在一起的人自己的排法。綁兩個人乘 $2$，綁三個人乘 $3!=6$。
+重點 兩個人不相鄰：<b>全部 − 相鄰</b>。
+重點 三個人以上「任兩個都不相鄰」：先排其他人，再把這些人放進不同的空隙（包含最左邊和最右邊）。
+原因 以 $4$ 個人為例，$A$、$B$ 不是相鄰就是不相鄰，沒有第三種，所以兩種加起來就是全部的 $4!=24$ 種。相鄰時，$[AB]$、$C$、$D$ 當成 $3$ 個，有 $3!=6$ 種排法，$A$ 和 $B$ 互換又有 $2$ 種，共 $12$ 種。一般來說，$n$ 個人排一排，其中兩人相鄰有 $(n-1)!\times2$ 種。
+注意 綁完後不要忘記乘上裡面的排法。$[AB]$ 和 $[BA]$ 是兩種不同的排法。
+注意 「三個人任兩個都不相鄰」不能用「全部 − 三個綁在一起」。像 $ABxCx$ 只有 $A$、$B$ 相鄰，沒有三個全在一起，可是也不合規定。
 例題 $4$ 人排一排，其中兩人一定要相鄰，有幾種排法？
-英文 In how many ways can $4$ people stand in a row if two of them must be adjacent?
-步驟 綁起來剩 $3$ 個單位：$3! = 6$
-步驟 內部 $2$ 種：$6 \times 2 = 12$
+英文 In how many ways can $4$ people stand in a row if two particular people must be next to each other?
+步驟 把 $4$ 人叫做 $A,B,C,D$，要相鄰的是 $A$ 和 $B$。
+步驟 把 $A$、$B$ 綁成一個，和 $C$、$D$ 一共是 $3$ 個，排法有 $3!=3\times2\times1=6$ 種。
+步驟 綁在一起的兩人可以是 $AB$ 或 $BA$，有 $2$ 種。
+步驟 相乘：$6\times2=12$ 種。
+答案 $12$ 種
+驗算 sum(1 for p in P.permutations('ABCD') if abs(p.index('A')-p.index('B'))==1)==12
+例題 $3$ 個男生和 $2$ 個女生排一排拍照，兩個女生不能相鄰。有幾種排法？
+英文 Three boys and two girls line up for a photo. The two girls may not stand next to each other. How many arrangements are possible?
+步驟 不相鄰可以用「全部 − 相鄰」來算。
+步驟 先算全部：$5$ 個人排一排，$5!=120$ 種。
+步驟 再算兩個女生相鄰：綁成一個後，和 $3$ 個男生一共是 $4$ 個，$4!=24$ 種；兩個女生可以互換，$24\times2=48$ 種。
+步驟 相減：$120-48=72$ 種。
+答案 $72$ 種
+驗算 sum(1 for p in P.permutations('xyzGH') if abs(p.index('G')-p.index('H'))!=1)==72
 講義 2020-10 2022-14
-練習 2018-16
-延伸 2026-17
+練習 2018-16 2026-17
+習題 $5$ 個人排隊買票，其中姊姊和弟弟一定要站在隔壁。有幾種排法？
+英文 Five people line up to buy tickets. Among them, a sister and her brother must stand next to each other. In how many ways can they line up?
+提示 把姊姊和弟弟綁成一個，現在一共有幾個要排？
+步驟 綁成一個後，和另外 $3$ 人一共是 $4$ 個，$4!=24$ 種。
+步驟 姊姊在前或弟弟在前，有 $2$ 種。
+步驟 $24\times2=48$ 種。
+答案 $48$ 種
+驗算 sum(1 for p in P.permutations(range(5)) if abs(p.index(0)-p.index(1))==1)==48
+習題 書架上要排 $3$ 本不同的數學書和 $2$ 本不同的英文書。$3$ 本數學書要全部放在一起，有幾種排法？
+英文 Three different math books and two different English books are placed on a shelf. The three math books must all be together. How many arrangements are there?
+提示 這次是三本綁成一捆。三本書在捆子裡有幾種排法？
+步驟 把 $3$ 本數學書綁成一捆，和 $2$ 本英文書一共是 $3$ 個，$3!=6$ 種。
+步驟 捆子裡的 $3$ 本數學書也可以換順序，有 $3!=6$ 種。
+步驟 相乘：$6\times6=36$ 種。
+答案 $36$ 種
+驗算 sum(1 for p in P.permutations(range(5)) if max(p.index(i) for i in range(3))-min(p.index(i) for i in range(3))==2)==36
+習題 一排有 $5$ 個空位。小安和小貝各選一個坐下，兩人不想坐在隔壁。有幾種坐法？
+英文 There are $5$ empty seats in a row. Ann and Bea each take one seat, and they do not want to sit next to each other. In how many ways can they sit?
+附圖 <svg class="qf" viewBox="0 0 270 80" width="270" role="img" aria-label="一排五個空位，編號 1 到 5"><rect x="20" y="18" width="38" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4"/><text x="39" y="42" font-size="15">1</text><rect x="68" y="18" width="38" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4"/><text x="87" y="42" font-size="15">2</text><rect x="116" y="18" width="38" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4"/><text x="135" y="42" font-size="15">3</text><rect x="164" y="18" width="38" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4"/><text x="183" y="42" font-size="15">4</text><rect x="212" y="18" width="38" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4"/><text x="231" y="42" font-size="15">5</text></svg>
+提示 先算隨便坐有幾種，再扣掉坐在隔壁的。
+步驟 隨便坐：小安有 $5$ 個位子可以選，小貝剩 $4$ 個，$5\times4=20$ 種。
+步驟 坐在隔壁的兩個位子，只能是第 $1,2$、第 $2,3$、第 $3,4$ 或第 $4,5$ 個，有 $4$ 對。每對兩人可以互換，$4\times2=8$ 種。
+步驟 相減：$20-8=12$ 種。
+答案 $12$ 種
+驗算 sum(1 for a in range(5) for b in range(5) if a!=b and abs(a-b)!=1)==12
+習題 $A,B,C,D,E$ 五個人排一排。$C$ 要站在最左邊，$A$ 和 $B$ 要相鄰。有幾種排法？
+英文 Five people $A,B,C,D,E$ stand in a row. $C$ must be at the left end, and $A$ and $B$ must be next to each other. How many arrangements are there?
+提示 先把 $C$ 放好，後面就只剩四個人要排。
+步驟 $C$ 的位置已經固定在最左邊，只有 $1$ 種，所以只要排後面的 $A,B,D,E$。
+步驟 把 $A$、$B$ 綁成一個，和 $D$、$E$ 一共是 $3$ 個，$3!=6$ 種。
+步驟 $A$、$B$ 可以互換，$6\times2=12$ 種。
+答案 $12$ 種
+驗算 sum(1 for p in P.permutations('ABCDE') if p[0]=='C' and abs(p.index('A')-p.index('B'))==1)==12
+習題 $3$ 個男生和 $3$ 個女生排一排，任兩個女生都不能相鄰。有幾種排法？
+英文 Three boys and three girls stand in a row so that no two girls are next to each other. How many arrangements are possible?
+附圖 <svg class="qf" viewBox="0 0 330 76" width="330" role="img" aria-label="三個男生排一排，兩端和中間共四個空隙"><rect x="16" y="18" width="34" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="77" cy="37" r="17" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><text x="77" y="42" font-size="15">男</text><rect x="104" y="18" width="34" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="165" cy="37" r="17" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><text x="165" y="42" font-size="15">男</text><rect x="192" y="18" width="34" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="253" cy="37" r="17" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><text x="253" y="42" font-size="15">男</text><rect x="280" y="18" width="34" height="38" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="5 4"/></svg>
+提示 先把男生排好，再看女生可以站進哪些空隙。
+步驟 先排男生，$3!=6$ 種。
+步驟 三個男生排好後，左邊、中間、右邊一共有 $4$ 個空隙（圖中的虛線框）。每個空隙最多站一個女生，女生就不會相鄰。
+步驟 第一個女生有 $4$ 個空隙可以選，第二個剩 $3$ 個，第三個剩 $2$ 個，$4\times3\times2=24$ 種。
+步驟 相乘：$6\times24=144$ 種。
+答案 $144$ 種
+驗算 sum(1 for p in P.permutations('xyzGHI') if all(not(p[i] in 'GHI' and p[i+1] in 'GHI') for i in range(5)))==144
 
 %topic 有系統地列舉
-重點 數字不大時，直接列最快，但要<b>固定順序</b>（從最大的開始）。
+小例 <b>列舉</b>就是把每一種都寫出來。用 $1$ 元和 $5$ 元硬幣湊 $12$ 元，有幾種方法？
+小例 從比較大的 $5$ 元開始想，因為它能用的個數比較少，最多 $2$ 個。
+小例 $5$ 元用 $2$ 個，還差 $2$ 元，補 $2$ 個 $1$ 元。$5$ 元用 $1$ 個，補 $7$ 個 $1$ 元。$5$ 元用 $0$ 個，補 $12$ 個 $1$ 元。
+小例 $2,1,0$ 都試過了，不會漏掉，所以共 $3$ 種。
+小例 規則：照固定的順序列，一種都不跳過，就不會漏掉也不會重複。
+重點 第 1 步：先挑最大的那個（面額最大、數字最大），從最多個開始，一次少一個。
+重點 第 2 步：每試一種，就看剩下的部分要怎麼補。
+重點 第 3 步：試到 $0$ 個為止，再把所有情況加起來。
+重點 一步一步變化的題目（每天可能變多或變少）畫樹狀圖，結果一樣的只算一次。
+重點 找最短路線：從起點往後走，在每一站寫下「到這裡最短要走多少」。一站有好幾條路可以到，就取最小的。
+原因 亂列的話，不知道自己有沒有漏掉。用 $1$ 元和 $5$ 元湊 $12$ 元時，每一種方法裡 $5$ 元的個數一定是 $2$、$1$ 或 $0$，所以三種情況都看過，就是全部。而且 $5$ 元個數不同，就是不同的方法，所以也不會重複。
+注意 不要忘記「$0$ 個」。$12$ 個 $1$ 元、沒有 $5$ 元，也是一種方法。
+注意 先看清楚順序有沒有差。把 $6$ 顆糖分成三堆，$1+2+3$ 和 $3+2+1$ 是同一種；分給三個不同的人，就是兩種。
 例題 用 $5$ 分和 $10$ 分硬幣湊 $25$ 分，有幾種方法？
-英文 In how many ways can you make $25$¢ using nickels ($5$¢) and dimes ($10$¢)?
-步驟 dime 有 $2$、$1$、$0$ 個
-步驟 $5$¢ 各補 $1$、$3$、$5$ 個，共 $3$ 種
+英文 In how many ways can you make $25$ cents using nickels ($5$ cents) and dimes ($10$ cents)?
+步驟 從比較大的 $10$ 分開始。$3$ 個就是 $30$ 分，太多了，所以最多 $2$ 個。
+步驟 $10$ 分用 $2$ 個：還差 $5$ 分，補 $1$ 個 $5$ 分。
+步驟 $10$ 分用 $1$ 個：還差 $15$ 分，補 $3$ 個 $5$ 分。
+步驟 $10$ 分用 $0$ 個：還差 $25$ 分，補 $5$ 個 $5$ 分。
+步驟 三種情況各有 $1$ 種補法，所以共 $3$ 種。
+答案 $3$ 種
+驗算 sum(1 for d in range(3) for n in range(6) if 10*d+5*n==25)==3
+例題 從 $1$ 到 $9$ 選三個不同的數字，和是 $12$。有幾種選法？（順序不同算同一種）
+英文 Three different digits from $1$ to $9$ have a sum of $12$. In how many ways can they be chosen, if order does not matter?
+步驟 順序沒差，所以每一組都由小到大寫，這樣就不會重複。從最小的數字開始試。
+步驟 最小是 $1$：另外兩個的和是 $11$，有 $2+9$、$3+8$、$4+7$、$5+6$，共 $4$ 種。
+步驟 最小是 $2$：另外兩個都要比 $2$ 大，和是 $10$，有 $3+7$、$4+6$，共 $2$ 種。（$5+5$ 重複，不行。）
+步驟 最小是 $3$：另外兩個都要比 $3$ 大，和是 $9$，只有 $4+5$，$1$ 種。
+步驟 最小是 $4$：最少也要 $4+5+6=15$，超過 $12$，所以停止。共 $4+2+1=7$ 種。
+答案 $7$ 種
+驗算 sum(1 for t in P.combinations(range(1,10),3) if sum(t)==12)==7
 講義 2025-11 2020-22
-練習 2024-8 2024-14 2026-20
-延伸 2023-21
+練習 2024-8 2024-14 2026-20 2023-21
+習題 把 $7$ 顆一樣的糖果分成兩堆，每堆至少 $1$ 顆。有幾種分法？（兩堆不分先後）
+英文 In how many ways can $7$ identical candies be split into two piles with at least one candy in each pile? The order of the piles does not matter.
+提示 從比較小的那一堆開始寫：$1$ 顆、$2$ 顆……
+步驟 比較小的那堆是 $1$ 顆，另一堆 $6$ 顆；$2$ 顆配 $5$ 顆；$3$ 顆配 $4$ 顆。
+步驟 再下去是 $4$ 顆配 $3$ 顆，和前面重複，所以停止。共 $3$ 種。
+答案 $3$ 種
+驗算 sum(1 for a in range(1,7) for b in range(a,7) if a+b==7)==3
+習題 一個長方形的長和寬都是整數公分，周長是 $16$ 公分。有幾種不同的長方形？（正方形也算，轉個方向算同一種）
+英文 The side lengths of a rectangle are whole numbers of centimeters, and its perimeter is $16$ cm. How many different rectangles are possible? Squares count, and turning a rectangle does not make a new one.
+提示 周長是 $16$，長加寬是多少？
+步驟 周長是「長加寬」的 $2$ 倍，所以長 $+$ 寬 $=16\div2=8$。
+步驟 從比較短的邊開始列：$1$ 和 $7$、$2$ 和 $6$、$3$ 和 $5$、$4$ 和 $4$。
+步驟 再下去就重複了，所以共 $4$ 種。
+答案 $4$ 種
+驗算 sum(1 for a in range(1,9) for b in range(a,9) if 2*(a+b)==16)==4
+習題 箭頭是單行道，數字是公里數。從 $A$ 到 $D$，最短要走幾公里？
+英文 The arrows are one-way roads, and the numbers are distances in kilometers. What is the length of the shortest route from $A$ to $D$?
+附圖 <svg class="qf" viewBox="0 0 325 130" width="325" role="img" aria-label="單行道：A 到 B 是 3，A 到 C 是 6，B 到 C 是 2，B 到 D 是 9，C 到 D 是 4"><line x1="48.9" y1="85.2" x2="100.4" y2="48.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="106.1,44.8 95.4,47.1 100.3,54.1" fill="var(--fg)"/><text x="68.5" y="59" font-size="15">3</text><line x1="52" y1="95" x2="181" y2="95" stroke="var(--fg)" stroke-width="1.6"/><polygon points="188,95 177.9,90.7 177.9,99.3" fill="var(--fg)"/><text x="120" y="114" font-size="15">6</text><line x1="133.9" y1="44.8" x2="185.4" y2="81.2" stroke="var(--fg)" stroke-width="1.6"/><polygon points="191.1,85.2 185.3,75.9 180.4,82.9" fill="var(--fg)"/><text x="173.5" y="61" font-size="15">2</text><line x1="137" y1="35" x2="266" y2="35" stroke="var(--fg)" stroke-width="1.6"/><polygon points="273,35 262.9,30.7 262.9,39.3" fill="var(--fg)"/><text x="205" y="27" font-size="15">9</text><line x1="218.9" y1="85.2" x2="270.4" y2="48.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="276.1,44.8 265.4,47.1 270.3,54.1" fill="var(--fg)"/><text x="258.5" y="80" font-size="15">4</text><circle cx="35" cy="95" r="16" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="35" y="100" font-size="15">A</text><circle cx="120" cy="35" r="16" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="120" y="40" font-size="15">B</text><circle cx="205" cy="95" r="16" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="205" y="100" font-size="15">C</text><circle cx="290" cy="35" r="16" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="290" y="40" font-size="15">D</text></svg>
+提示 先在 $B$、$C$ 旁邊寫下從 $A$ 走到那裡的最短距離。
+步驟 到 $B$ 只有一條路，是 $3$。
+步驟 到 $C$ 有兩條路：直接走是 $6$，經過 $B$ 是 $3+2=5$。取比較小的 $5$。
+步驟 到 $D$ 有兩條路：從 $B$ 走是 $3+9=12$，從 $C$ 走是 $5+4=9$。取比較小的 $9$。
+步驟 所以最短要走 $9$ 公里，路線是 $A\to B\to C\to D$。
+答案 $9$ 公里
+驗算 min(6+4,3+9,3+2+4)==9
+習題 用 $1$ 元、$5$ 元、$10$ 元硬幣湊 $20$ 元，不一定每種都要用到。有幾種方法？
+英文 In how many ways can you make $20$ dollars using $1$-dollar, $5$-dollar and $10$-dollar coins? You do not have to use every kind.
+提示 先看 $10$ 元用幾個，再看 $5$ 元用幾個。剩下的都用 $1$ 元補。
+步驟 決定好 $10$ 元和 $5$ 元的個數後，剩下的只能用 $1$ 元補，只有 $1$ 種補法。所以只要看 $10$ 元和 $5$ 元。
+步驟 $10$ 元用 $2$ 個：剛好 $20$ 元，$1$ 種。
+步驟 $10$ 元用 $1$ 個：還差 $10$ 元，$5$ 元可以用 $2,1,0$ 個，$3$ 種。
+步驟 $10$ 元用 $0$ 個：還差 $20$ 元，$5$ 元可以用 $4,3,2,1,0$ 個，$5$ 種。
+步驟 相加：$1+3+5=9$ 種。
+答案 $9$ 種
+驗算 sum(1 for a in range(3) for b in range(5) for c in range(21) if 10*a+5*b+c==20)==9
+習題 一個三位數，三個數字加起來是 $4$。這樣的三位數有幾個？
+英文 How many three-digit numbers have digits that add up to $4$?
+提示 百位不能是 $0$。從百位是 $1$ 開始，看後兩位的和要是多少。
+步驟 百位可以是 $1,2,3,4$，一個一個看。
+步驟 百位是 $1$：後兩位的和是 $3$，有 $03,12,21,30$，$4$ 個。
+步驟 百位是 $2$：後兩位的和是 $2$，有 $02,11,20$，$3$ 個。
+步驟 百位是 $3$：後兩位是 $01,10$，$2$ 個。百位是 $4$：後兩位是 $00$，$1$ 個。
+步驟 相加：$4+3+2+1=10$ 個。
+答案 $10$ 個
+驗算 sum(1 for n in range(100,1000) if sum(map(int,str(n)))==4)==10
 
 %topic 格子走法
-重點 只能往右和往上：從所有步數選出哪幾步往右。
-重點 一定要經過某點：前段 × 後段。
-原因 每條路徑寫成一串 $R$ 和 $U$，例如 $RRURU$。決定哪幾個位置是 $U$，路徑就決定了。也可以每格寫上「左邊 $+$ 下面」。
-例題 往右 $3$ 步、往上 $2$ 步的最短路徑有幾條？
-英文 How many shortest paths go $3$ right and $2$ up?
-步驟 一共 $5$ 步，選 $2$ 步往上
-步驟 $\mathrm C^{5}_{2} = 10$
+小例 <svg class="fig" viewBox="0 0 172 116" width="172" role="img" aria-label="往右兩格、往上一格的格線，從 A 到 B"><line x1="30" y1="86" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="86" y1="86" x2="86" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="142" y1="86" x2="142" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="86" x2="142" y2="86" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="142" y2="30" stroke="var(--fg)" stroke-width="1.2"/><circle cx="30" cy="86" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="142" cy="30" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><text x="17" y="101" text-anchor="middle" fill="var(--fg)" style="font:bold 16px sans-serif;fill:var(--fg)">A</text><text x="155" y="23" text-anchor="middle" fill="var(--fg)" style="font:bold 16px sans-serif;fill:var(--fg)">B</text></svg>從 $A$ 走到 $B$，只能往右或往上，要往右 $2$ 步、往上 $1$ 步。用 $R$ 代表往右、$U$ 代表往上，走法有 $RRU$、$RUR$、$URR$，共 $3$ 條。
+小例 <svg class="fig" viewBox="0 0 168 168" width="168" role="img" aria-label="每個路口寫上走法數：第一排 1、1、1，第二排 1、2、3，第三排 1、3、6"><line x1="30" y1="138" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="84" y1="138" x2="84" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="138" y1="138" x2="138" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="138" x2="138" y2="138" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="84" x2="138" y2="84" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="138" y2="30" stroke="var(--fg)" stroke-width="1.2"/><circle cx="30" cy="138" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="30" y="143" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">1</text><circle cx="84" cy="138" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="84" y="143" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">1</text><circle cx="138" cy="138" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="138" y="143" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">1</text><circle cx="30" cy="84" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="30" y="89" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">1</text><circle cx="84" cy="84" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="84" y="89" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">2</text><circle cx="138" cy="84" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="138" y="89" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">3</text><circle cx="30" cy="30" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="30" y="35" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">1</text><circle cx="84" cy="30" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="84" y="35" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">3</text><circle cx="138" cy="30" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><text x="138" y="35" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">6</text><text x="10" y="152" text-anchor="middle" fill="var(--fg)" style="font:bold 15px sans-serif;fill:var(--fg)">A</text><text x="158" y="24" text-anchor="middle" fill="var(--fg)" style="font:bold 15px sans-serif;fill:var(--fg)">B</text></svg>格子變大時，可以在每個路口寫上「從 $A$ 走到這裡有幾條路」。最下面一排只能一直往右，最左邊一排只能一直往上，所以都寫 $1$。
+小例 其他路口只能從<b>左邊</b>或<b>下面</b>走過來，所以把左邊的數和下面的數相加：$1+1=2$，$2+1=3$，最後 $3+3=6$。往右 $2$ 步、往上 $2$ 步，共 $6$ 條。
+小例 規則：每個路口的走法 $=$ 左邊的數 $+$ 下面的數。
+重點 方法一（寫數字）：第 1 步，最下面一排和最左邊一排都寫 $1$。第 2 步，其他路口寫「左邊 $+$ 下面」，一直寫到終點。
+重點 方法二（用組合）：往右 $a$ 步、往上 $b$ 步，一共 $a+b$ 步，從裡面選出哪 $b$ 步往上，有 $\mathrm C^{a+b}_{b}$ 條。
+重點 一定要經過某一點：分成「起點到那一點」和「那一點到終點」，兩段的走法<b>相乘</b>。
+重點 有一個路口不能走：在那裡寫 $0$，其他照樣相加。
+原因 往右 $3$ 步、往上 $2$ 步的每條路徑，都可以寫成一串 $3$ 個 $R$ 和 $2$ 個 $U$，例如 $RRURU$。只要決定 $5$ 個位置裡哪 $2$ 個是 $U$，路徑就決定了，所以有 $\mathrm C^{5}_{2}=10$ 條。寫數字的方法為什麼也對？要走到一個路口，最後一步不是從左邊來，就是從下面來，兩種情況不會重複，所以相加。
+注意 要看清楚是走「格線」還是走「格子」。一排 $3$ 格有 $4$ 條直線，沿著格線從最左走到最右是 $3$ 步。
+注意 一定要經過某點時，兩段是「先走完這段，再走下一段」，所以相乘，不是相加。例如前段 $2$ 條、後段 $3$ 條，共 $6$ 條，不是 $5$ 條。
+例題 沿著格線從 $A$ 走到 $B$，每步只能往右或往上一格，要往右 $3$ 步、往上 $2$ 步。共有幾條路？
+英文 Moving along the grid lines from $A$ to $B$, each step goes one unit right or one unit up. The trip takes $3$ steps right and $2$ steps up. How many paths are there?
+附圖 <svg class="qf" viewBox="0 0 186 144" width="186" role="img" aria-label="往右三格、往上兩格的格線，從 A 到 B"><line x1="30" y1="114" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="72" y1="114" x2="72" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="114" y1="114" x2="114" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="156" y1="114" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="114" x2="156" y2="114" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="72" x2="156" y2="72" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><circle cx="30" cy="114" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="156" cy="30" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><text x="17" y="129" font-size="16" font-weight="bold">A</text><text x="169" y="23" font-size="16" font-weight="bold">B</text></svg>
+步驟 用寫數字的方法。最下面一排和最左邊一排的路口，都只有 $1$ 條路可以到，寫 $1$。
+步驟 由下往上第二排，從左到右寫「左邊 $+$ 下面」：$1,\ 2,\ 3,\ 4$。
+步驟 第三排：$1$，$1+2=3$，$3+3=6$，$6+4=10$。
+步驟 終點 $B$ 寫的是 $10$，所以有 $10$ 條路。
+步驟 用組合檢查：一共 $5$ 步，選 $2$ 步往上，$\mathrm C^{5}_{2}=\dfrac{5\times4}{2}=10$，一樣。
+答案 $10$ 條
+驗算 len(set(P.permutations('RRRUU')))==10
+例題 沿著格線從 $A$ 走到 $B$，每步只能往右或往上一格，而且一定要經過 $P$ 點。共有幾條路？
+英文 Moving along the grid lines from $A$ to $B$, each step goes one unit right or one unit up. The path must pass through $P$. How many paths are there?
+附圖 <svg class="qf" viewBox="0 0 228 144" width="228" role="img" aria-label="往右四格、往上兩格的格線，P 在 A 的右方兩格、上方一格"><line x1="30" y1="114" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="72" y1="114" x2="72" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="114" y1="114" x2="114" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="156" y1="114" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="198" y1="114" x2="198" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="114" x2="198" y2="114" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="72" x2="198" y2="72" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="198" y2="30" stroke="var(--fg)" stroke-width="1.2"/><circle cx="30" cy="114" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="198" cy="30" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><text x="17" y="129" font-size="16" font-weight="bold">A</text><text x="211" y="23" font-size="16" font-weight="bold">B</text><circle cx="114" cy="72" r="5" fill="var(--accent)" stroke="var(--fg)" stroke-width="1.4"/><text x="102" y="64" font-size="16" font-weight="bold">P</text></svg>
+步驟 一定要經過 $P$，所以分成兩段：先從 $A$ 走到 $P$，再從 $P$ 走到 $B$。
+步驟 從圖上數，$A$ 到 $P$ 要往右 $2$ 步、往上 $1$ 步。$3$ 步裡選 $1$ 步往上，有 $3$ 條。
+步驟 $P$ 到 $B$ 也是往右 $2$ 步、往上 $1$ 步，有 $3$ 條。
+步驟 前面每一條都可以接後面的 $3$ 條，所以相乘：$3\times3=9$ 條。
+答案 $9$ 條
+驗算 sum(1 for s in set(P.permutations('RRRRUU')) if s[:3].count('U')==1)==9
 講義 2017-15 2020-21
-練習 2024-13
-延伸 2025-25
+練習 2024-13 2025-25
+習題 沿著格線從 $A$ 走到 $B$，每步只能往右或往上一格。有幾條路？把每個路口的數字都寫出來。
+英文 Moving along the grid lines from $A$ to $B$, each step goes one unit right or one unit up. How many paths are there? Write a number at every corner.
+附圖 <svg class="qf" viewBox="0 0 186 186" width="186" role="img" aria-label="往右三格、往上三格的格線，從 A 到 B"><line x1="30" y1="156" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="72" y1="156" x2="72" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="114" y1="156" x2="114" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="156" y1="156" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="156" x2="156" y2="156" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="114" x2="156" y2="114" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="72" x2="156" y2="72" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><circle cx="30" cy="156" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="156" cy="30" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><text x="17" y="171" font-size="16" font-weight="bold">A</text><text x="169" y="23" font-size="16" font-weight="bold">B</text></svg>
+提示 最下面一排和最左邊一排都是 $1$，其他是「左邊 $+$ 下面」。
+步驟 從下往上，第一排是 $1,1,1,1$，第二排是 $1,2,3,4$。
+步驟 第三排是 $1,3,6,10$。
+步驟 第四排是 $1,4,10,20$，終點是 $20$，所以有 $20$ 條路。
+答案 $20$ 條
+驗算 len(set(P.permutations('RRRUUU')))==20
+習題 小安要往東走 $4$ 個街區、往北走 $1$ 個街區到學校，只能往東或往北走。有幾條路線？
+英文 Ann walks $4$ blocks east and $1$ block north to school, and she only goes east or north. How many routes can she take?
+提示 一共走 $5$ 個街區，只要決定哪一個街區往北。
+步驟 一共要走 $4+1=5$ 個街區，其中只有 $1$ 個往北。
+步驟 往北的那一段可以是第 $1,2,3,4$ 或 $5$ 個街區，所以有 $5$ 條路線。
+答案 $5$ 條
+驗算 len(set(P.permutations('EEEEN')))==5
+習題 沿著格線從 $A$ 走到 $B$，每步只能往右或往上一格，而且一定要走過粗線的那一段。有幾條路？
+英文 Moving along the grid lines from $A$ to $B$, each step goes one unit right or one unit up. The path must use the thick segment. How many paths are there?
+附圖 <svg class="qf" viewBox="0 0 186 144" width="186" role="img" aria-label="往右三格、往上兩格的格線，粗線從右一格上一格的路口，到右兩格上一格的路口"><line x1="30" y1="114" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="72" y1="114" x2="72" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="114" y1="114" x2="114" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="156" y1="114" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="114" x2="156" y2="114" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="72" x2="156" y2="72" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="72" y1="72" x2="114" y2="72" stroke="var(--accent)" stroke-width="5.5"/><circle cx="30" cy="114" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="156" cy="30" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><text x="17" y="129" font-size="16" font-weight="bold">A</text><text x="169" y="23" font-size="16" font-weight="bold">B</text></svg>
+提示 粗線有左端和右端。先走到左端，走過粗線，再從右端走到 $B$。
+步驟 分成三段：$A$ 到粗線左端、粗線、粗線右端到 $B$。
+步驟 $A$ 到粗線左端：往右 $1$ 步、往上 $1$ 步，有 $RU$、$UR$，共 $2$ 條。
+步驟 走過粗線：$1$ 種。粗線右端到 $B$：往右 $1$ 步、往上 $1$ 步，$2$ 條。
+步驟 一段接一段，所以相乘：$2\times1\times2=4$ 條。
+答案 $4$ 條
+驗算 sum(1 for s in set(P.permutations('RRRUU')) if s[:2].count('R')==1 and s[2]=='R')==4
+習題 沿著格線從 $A$ 走到 $B$，每步只能往右或往上一格。打 × 的路口在施工，不能經過。有幾條路？
+英文 Moving along the grid lines from $A$ to $B$, each step goes one unit right or one unit up. The corner marked × is closed. How many paths avoid it?
+附圖 <svg class="qf" viewBox="0 0 186 186" width="186" role="img" aria-label="往右三格、往上三格的格線，從 A 往右一格、往上兩格的路口打叉"><line x1="30" y1="156" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="72" y1="156" x2="72" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="114" y1="156" x2="114" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="156" y1="156" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="156" x2="156" y2="156" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="114" x2="156" y2="114" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="72" x2="156" y2="72" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="156" y2="30" stroke="var(--fg)" stroke-width="1.2"/><circle cx="30" cy="156" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="156" cy="30" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><text x="17" y="171" font-size="16" font-weight="bold">A</text><text x="169" y="23" font-size="16" font-weight="bold">B</text><circle cx="72" cy="72" r="10" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><line x1="67" y1="67" x2="77" y2="77" stroke="var(--dG)" stroke-width="2.4"/><line x1="67" y1="77" x2="77" y2="67" stroke="var(--dG)" stroke-width="2.4"/></svg>
+提示 在打 × 的路口寫 $0$，其他路口照樣寫「左邊 $+$ 下面」。
+步驟 從下往上，第一排是 $1,1,1,1$，第二排是 $1,2,3,4$。
+步驟 第三排的第二個路口不能走，寫 $0$。後面是 $0+3=3$，$3+4=7$。這一排是 $1,0,3,7$。
+步驟 第四排：$1$，$1+0=1$，$1+3=4$，$4+7=11$。
+步驟 終點是 $11$，所以有 $11$ 條路。
+答案 $11$ 條
+驗算 sum(1 for s in set(P.permutations('RRRUUU')) if s[:3].count('R')!=1)==11
+習題 棋子從 $A$ 走到 $B$。每步可以往右一格、往上一格，或沿對角線往右上走一格。有幾條路？
+英文 A piece moves from $A$ to $B$. Each step goes one unit right, one unit up, or diagonally up and to the right across one square. How many paths are there?
+附圖 <svg class="qf" viewBox="0 0 164 164" width="164" role="img" aria-label="往右兩格、往上兩格的格線，從 A 可以往右、往上或往右上走"><line x1="30" y1="134" x2="30" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="82" y1="134" x2="82" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="134" y1="134" x2="134" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="134" x2="134" y2="134" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="82" x2="134" y2="82" stroke="var(--fg)" stroke-width="1.2"/><line x1="30" y1="30" x2="134" y2="30" stroke="var(--fg)" stroke-width="1.2"/><line x1="36" y1="128" x2="74.1" y2="89.9" stroke="var(--fg)" stroke-width="1.6"/><polygon points="79,85 68.8,89.1 74.9,95.2" fill="var(--fg)"/><line x1="30" y1="130" x2="30" y2="91" stroke="var(--fg)" stroke-width="1.6"/><polygon points="30,84 25.7,94.1 34.3,94.1" fill="var(--fg)"/><line x1="34" y1="134" x2="73" y2="134" stroke="var(--fg)" stroke-width="1.6"/><polygon points="80,134 69.9,129.7 69.9,138.3" fill="var(--fg)"/><circle cx="30" cy="134" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="134" cy="30" r="4" fill="var(--fg)" stroke="var(--fg)" stroke-width="1.4"/><text x="17" y="149" font-size="16" font-weight="bold">A</text><text x="147" y="23" font-size="16" font-weight="bold">B</text></svg>
+提示 現在每個路口可以從三個方向走過來：左邊、下面、左下角。
+步驟 最下面一排只能一直往右，最左邊一排只能一直往上，所以都寫 $1$。
+步驟 其他路口可以從左邊、下面、左下角過來，所以把這三個數相加。
+步驟 由下往上第二排：$1$，$1+1+1=3$，$3+1+1=5$。
+步驟 第三排：$1$，$1+3+1=5$，最後是左邊 $5$、下面 $5$、左下 $3$，$5+5+3=13$。
+步驟 終點是 $13$，所以有 $13$ 條路。
+答案 $13$ 條
+驗算 sum(1 for n in range(2,5) for s in P.product([(1,0),(0,1),(1,1)],repeat=n) if (sum(a for a,b in s),sum(b for a,b in s))==(2,2))==13
 
 %topic 「至少一個」：反過來算
-重點 至少一個 = 全部 − 一個都沒有。
-重點 看到 at least 先想反面有幾種情況。
-原因 「至少一個」和「一個都沒有」剛好把全部情況分成兩半，不重疊也不遺漏。
-例題 擲三枚公正硬幣，至少一個正面的機率？
-英文 Three fair coins are tossed. What is the probability of at least one head?
-步驟 全部反面：$\frac{1}{8}$
-步驟 $1 - \frac{1}{8} = \frac{7}{8}$
+小例 丟兩枚硬幣，結果有 $4$ 種：正正、正反、反正、反反。
+小例 <b>至少一個</b>正面，意思是有 $1$ 個或更多個正面。正正、正反、反正都可以，共 $3$ 種。
+小例 反過來想更快：不合的只有「一個正面都沒有」，也就是反反，$1$ 種。$4-1=3$ 種，答案一樣。
+小例 用機率說也可以。全部的機率加起來是 $1$，反反的機率是 $\frac14$，所以至少一個正面的機率是 $1-\frac14=\frac34$。
+重點 第 1 步：看到「至少一個」（at least one），先寫出它的反面：「一個都沒有」。
+重點 第 2 步：算「一個都沒有」有幾種，或機率是多少。
+重點 第 3 步：從全部扣掉。算種數用「全部的種數 − 一個都沒有」；算機率用「$1$ − 一個都沒有的機率」。
+原因 丟三枚硬幣時，「至少一個正面」要分成剛好 $1$ 個、$2$ 個、$3$ 個正面，要算三次。它的反面只有一種情況：反反反。「至少一個」和「一個都沒有」剛好把全部分成兩半，不重疊也不遺漏，所以用全部減掉反面就對了。
+注意 「至少一個正面」的反面是「全部都是反面」，不是「剛好一個反面」。
+注意 「至少一個」包含兩個、三個……全部都是。丟兩枚硬幣，正正也算「至少一個正面」。
+例題 擲三枚公正的硬幣，至少一個正面的機率是多少？（公正：正面和反面的機會一樣）
+英文 Three fair coins are tossed. What is the probability of getting at least one head?
+步驟 「至少一個正面」的反面是「一個正面都沒有」，也就是三枚都是反面。
+步驟 每枚是反面的機率是 $\frac12$，三枚都要是反面，所以相乘：$\frac12\times\frac12\times\frac12=\frac18$。
+步驟 從 $1$ 扣掉：$1-\frac18=\frac78$。
+答案 $\frac78$
+驗算 F(sum(1 for c in P.product('HT',repeat=3) if 'H' in c),8)==F(7,8)
+例題 擲兩顆骰子，至少有一顆是 $6$ 點的機率是多少？
+英文 Two dice are rolled. What is the probability that at least one of them shows a $6$?
+步驟 先看全部：每顆骰子有 $6$ 種點數，$6\times6=36$ 種結果。
+步驟 反面是「兩顆都不是 $6$ 點」。每顆可以是 $1$ 到 $5$，有 $5$ 種，所以是 $5\times5=25$ 種。
+步驟 至少一顆 $6$ 點：$36-25=11$ 種。
+步驟 機率是 $\frac{11}{36}$。
+答案 $\frac{11}{36}$
+驗算 F(sum(1 for a in range(1,7) for b in range(1,7) if a==6 or b==6),36)==F(11,36)
 講義 2018-23 2024-25
+習題 丟 $4$ 枚不同的硬幣，有幾種結果是「至少一個反面」？
+英文 Four different coins are tossed. In how many outcomes is there at least one tail?
+提示 反面的情況是「一個反面都沒有」，這樣的結果有幾種？
+步驟 每枚有正、反 $2$ 種，全部是 $2\times2\times2\times2=16$ 種。
+步驟 「一個反面都沒有」就是四枚全是正面，只有 $1$ 種。
+步驟 $16-1=15$ 種。
+答案 $15$ 種
+驗算 sum(1 for c in P.product('HT',repeat=4) if 'T' in c)==15
+習題 轉盤分成 $4$ 個一樣大的格子，其中 $1$ 格是紅色（圖中標 R）。轉兩次，至少一次停在紅色的機率是多少？
+英文 A spinner has $4$ equal sections, and one of them is red (marked R). It is spun twice. What is the probability that it lands on red at least once?
+附圖 <svg class="qf" viewBox="0 0 170 170" width="170" role="img" aria-label="轉盤分成四等分，右上一格標 R"><path d="M85,85 L85,20 A65,65 0 0 1 150,85 Z" fill="var(--g1)"/><circle cx="85" cy="85" r="65" fill="none" stroke="var(--fg)" stroke-width="1.6"/><line x1="20" y1="85" x2="150" y2="85" stroke="var(--fg)" stroke-width="1.6"/><line x1="85" y1="20" x2="85" y2="150" stroke="var(--fg)" stroke-width="1.6"/><text x="108" y="68" font-size="17">R</text></svg>
+提示 先算兩次都「不是」紅色的機率。
+步驟 轉一次不是紅色的機率是 $\frac34$。
+步驟 兩次都不是紅色：$\frac34\times\frac34=\frac9{16}$。
+步驟 至少一次紅色：$1-\frac9{16}=\frac7{16}$。
+答案 $\frac7{16}$
+驗算 F(sum(1 for a in range(4) for b in range(4) if 0 in (a,b)),16)==F(7,16)
+習題 從 $10$ 到 $99$ 的兩位數中，至少有一個數字是 $5$ 的有幾個？
+英文 How many two-digit numbers from $10$ to $99$ contain at least one digit $5$?
+提示 先算完全沒有 $5$ 的兩位數。十位還有另一個限制。
+步驟 全部的兩位數有 $99-10+1=90$ 個。
+步驟 完全沒有 $5$：十位不能是 $0$ 和 $5$，有 $8$ 種；個位不能是 $5$，有 $9$ 種。共 $8\times9=72$ 個。
+步驟 $90-72=18$ 個。
+答案 $18$ 個
+驗算 sum(1 for n in range(10,100) if '5' in str(n))==18
+習題 從 $3$ 個男生和 $2$ 個女生中選 $2$ 人當小老師，至少要有一個女生。有幾種選法？
+英文 Two tutors are chosen from $3$ boys and $2$ girls. At least one of them must be a girl. How many choices are there?
+提示 反面是選到的兩個人都是男生。
+步驟 全部：$5$ 人選 $2$ 人，$\mathrm C^{5}_{2}=\dfrac{5\times4}{2}=10$ 種。
+步驟 一個女生都沒有，就是兩個都是男生：$3$ 人選 $2$ 人，$\dfrac{3\times2}{2}=3$ 種。
+步驟 $10-3=7$ 種。
+答案 $7$ 種
+驗算 sum(1 for t in P.combinations('xyzGH',2) if 'G' in t or 'H' in t)==7
+習題 小安、小貝、小希各投一球，投進的機率分別是 $\frac12$、$\frac13$、$\frac14$，三個人互不影響。至少有一個人投進的機率是多少？
+英文 Ann, Bea and Cyn each take one shot. Their chances of scoring are $\frac12$, $\frac13$ and $\frac14$, and the shots do not affect each other. What is the probability that at least one of them scores?
+提示 先把每個人「沒投進」的機率寫出來。
+步驟 反面是「三個人都沒投進」。
+步驟 沒投進的機率：小安 $1-\frac12=\frac12$，小貝 $1-\frac13=\frac23$，小希 $1-\frac14=\frac34$。
+步驟 三個都沒進，所以相乘：$\frac12\times\frac23\times\frac34=\frac{6}{24}=\frac14$。
+步驟 至少一人投進：$1-\frac14=\frac34$。
+答案 $\frac34$
+驗算 sum(F(1,2)*(F(1,3) if b else F(2,3))*(F(1,4) if c else F(3,4)) for a,b,c in P.product((0,1),repeat=3) if a or b or c)==F(3,4)
 
 %topic 機率 = 要的 ÷ 全部
-重點 兩顆骰子全部是 $36$ 種，$(2, 6)$ 和 $(6, 2)$ 算<b>兩種</b>。
-重點 不放回時，第二次的分母和分子都會變。
-原因 公式只在<b>每種結果機會一樣</b>時能用。兩顆骰子分成紅、藍就看得出 $(2,6)$ 和 $(6,2)$ 是兩種結果，才會機會一樣。多步驟的題目，就把每一步的機率相乘。
-例題 袋裡 $4$ 紅 $2$ 藍，不放回抽兩顆，兩顆都紅的機率？
-英文 A bag has $4$ red and $2$ blue marbles. Two are drawn without replacement. Find the probability that both are red.
-步驟 第一次 $\frac{4}{6}$，第二次 $\frac{3}{5}$
-步驟 相乘 $= \frac{2}{5}$
+小例 <b>機率</b>是一件事發生的機會有多大，在 $0$ 到 $1$ 之間。擲一顆骰子有 $6$ 種結果，大於 $4$ 的是 $5$ 和 $6$，有 $2$ 種，所以機率是 $\frac26=\frac13$。
+小例 擲一顆紅骰子和一顆藍骰子。紅的 $6$ 種，每一種都可以配藍的 $6$ 種，全部是 $6\times6=36$ 種。
+小例 點數和是 $3$ 的有「紅 $1$ 藍 $2$」和「紅 $2$ 藍 $1$」，共 $2$ 種，機率是 $\frac2{36}=\frac1{18}$。
+小例 袋裡有 $2$ 紅 $1$ 藍，抽一顆<b>不放回</b>（不放進袋裡），再抽一顆。第一顆是紅的機率是 $\frac23$。袋裡剩 $1$ 紅 $1$ 藍，第二顆也是紅的機率是 $\frac12$。兩次都要紅，所以相乘：$\frac23\times\frac12=\frac13$。
+重點 第 1 步：算全部有幾種結果，每種的機會要一樣大。
+重點 第 2 步：算符合題目的有幾種。
+重點 第 3 步：機率 $=\dfrac{\text{符合的種數}}{\text{全部的種數}}$，再約分。
+重點 兩顆骰子全部是 $36$ 種，$(2,6)$ 和 $(6,2)$ 算<b>兩種</b>。
+重點 一次一次抽的題目，把每一次的機率相乘。不放回時，第二次的總數會少 $1$，抽掉的那種顏色也會少 $1$。
+原因 <svg class="fig" viewBox="0 0 215 218" width="215" role="img" aria-label="兩顆骰子的 36 格表，標出 2,6 和 6,2 兩格，以及 6,6 一格"><text x="127" y="16" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">紅骰子</text><text x="14" y="112" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">藍</text><text x="14" y="129" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">骰</text><text x="14" y="146" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">子</text><text x="52" y="36" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">1</text><text x="32" y="61" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">1</text><rect x="38" y="42" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="38" y="70" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="38" y="98" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="38" y="126" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="38" y="154" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="38" y="182" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><text x="80" y="36" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">2</text><text x="32" y="89" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">2</text><rect x="66" y="42" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="66" y="70" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="66" y="98" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="66" y="126" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="66" y="154" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="66" y="182" width="28" height="28" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1"/><text x="108" y="36" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">3</text><text x="32" y="117" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">3</text><rect x="94" y="42" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="94" y="70" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="94" y="98" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="94" y="126" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="94" y="154" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="94" y="182" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><text x="136" y="36" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">4</text><text x="32" y="145" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">4</text><rect x="122" y="42" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="122" y="70" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="122" y="98" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="122" y="126" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="122" y="154" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="122" y="182" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><text x="164" y="36" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">5</text><text x="32" y="173" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">5</text><rect x="150" y="42" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="150" y="70" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="150" y="98" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="150" y="126" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="150" y="154" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="150" y="182" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><text x="192" y="36" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">6</text><text x="32" y="201" text-anchor="middle" fill="var(--fg)" style="font:13px sans-serif;fill:var(--fg)">6</text><rect x="178" y="42" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="178" y="70" width="28" height="28" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1"/><rect x="178" y="98" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="178" y="126" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="178" y="154" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><rect x="178" y="182" width="28" height="28" fill="none" stroke="var(--fg)" stroke-width="1"/><text x="80" y="201" text-anchor="middle" fill="var(--fg)" style="font:11px sans-serif;fill:var(--fg)">2,6</text><text x="192" y="89" text-anchor="middle" fill="var(--fg)" style="font:11px sans-serif;fill:var(--fg)">6,2</text><text x="192" y="201" text-anchor="middle" fill="var(--fg)" style="font:11px sans-serif;fill:var(--fg)">6,6</text></svg>公式只在<b>每種結果機會一樣</b>時能用。把兩顆骰子畫成表格，橫的是紅骰子、直的是藍骰子，$36$ 格的機會都一樣。「一顆 $2$、一顆 $6$」占了 $(2,6)$ 和 $(6,2)$ 兩格（塗色的地方），「兩顆都是 $6$」只占一格，所以不能當成機會一樣。抽兩次相乘的道理也一樣：$3$ 顆球抽兩顆不放回，共 $3\times2=6$ 種，兩顆都紅有 $2\times1=2$ 種，$\frac{2\times1}{3\times2}$ 就是 $\frac23\times\frac12$。
+注意 兩顆骰子的和是 $2$ 到 $12$，有 $11$ 種，但每種和的機會不一樣，不能說和是 $7$ 的機率是 $\frac1{11}$。正確是 $\frac6{36}=\frac16$。
+注意 「一次抽兩顆」和「抽一顆不放回、再抽一顆」的機率一樣，都可以一次一次算。
+例題 袋裡有 $4$ 顆紅球和 $2$ 顆藍球，不放回抽兩顆，兩顆都是紅球的機率是多少？
+英文 A bag has $4$ red and $2$ blue balls. Two balls are drawn without replacement. What is the probability that both are red?
+步驟 第一次：一共 $6$ 顆，$4$ 顆紅的，機率是 $\frac46$。
+步驟 第一顆抽到紅的而且不放回，袋裡剩 $5$ 顆，紅的剩 $3$ 顆。第二次抽到紅的機率是 $\frac35$。
+步驟 兩次都要是紅的，所以相乘：$\frac46\times\frac35=\frac{12}{30}$。
+步驟 上下同除以 $6$，得到 $\frac25$。
+答案 $\frac25$
+驗算 F(sum(1 for t in P.combinations('abcdXY',2) if 'X' not in t and 'Y' not in t),15)==F(2,5)
+例題 擲兩顆骰子，點數和是 $5$ 的倍數的機率是多少？
+英文 Two dice are rolled. What is the probability that the sum of the numbers is a multiple of $5$?
+步驟 全部有 $6\times6=36$ 種結果。
+步驟 兩顆的和在 $2$ 到 $12$ 之間，$5$ 的倍數只有 $5$ 和 $10$。
+步驟 和是 $5$：$(1,4),(2,3),(3,2),(4,1)$，共 $4$ 種。
+步驟 和是 $10$：$(4,6),(5,5),(6,4)$，共 $3$ 種。
+步驟 符合的有 $4+3=7$ 種，機率是 $\frac7{36}$。
+答案 $\frac7{36}$
+驗算 F(sum(1 for a in range(1,7) for b in range(1,7) if (a+b)%5==0),36)==F(7,36)
 講義 2020-13 2022-25
-練習 2024-5 2022-12 2016-21 2026-21
-延伸 2023-23
+練習 2024-5 2022-12 2016-21 2026-21 2023-23
+習題 $10$ 張卡片寫著 $1$ 到 $10$，隨機抽一張。抽到質數的機率是多少？（質數：只能被 $1$ 和自己整除的數，$1$ 不算）
+英文 Ten cards are numbered $1$ to $10$. One card is drawn at random. What is the probability that its number is prime?
+提示 把 $1$ 到 $10$ 的質數寫出來。最小的質數是 $2$。
+步驟 全部有 $10$ 種結果。
+步驟 質數有 $2,3,5,7$，共 $4$ 種。
+步驟 機率是 $\frac4{10}=\frac25$。
+答案 $\frac25$
+驗算 F(sum(1 for n in range(2,11) if all(n%d for d in range(2,n))),10)==F(2,5)
+習題 擲兩顆骰子，兩顆點數一樣的機率是多少？
+英文 Two dice are rolled. What is the probability that both show the same number?
+提示 點數一樣的結果是 $(1,1),(2,2),\ldots$，一共有幾種？
+步驟 全部有 $36$ 種結果。
+步驟 點數一樣的是 $(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)$，共 $6$ 種。
+步驟 機率是 $\frac6{36}=\frac16$。
+答案 $\frac16$
+驗算 F(sum(1 for a in range(6) for b in range(6) if a==b),36)==F(1,6)
+習題 盒子裡有 $3$ 顆紅球和 $3$ 顆白球，不放回抽兩顆。兩顆顏色不同的機率是多少？
+英文 A box holds $3$ red and $3$ white balls. Two balls are drawn without replacement. What is the probability that they are different colors?
+提示 第一顆抽到什麼顏色都可以。抽完後，盒子裡剩幾顆是另一種顏色？
+步驟 第一顆不管是紅或白都可以。
+步驟 抽走一顆後剩 $5$ 顆，其中和第一顆不同顏色的有 $3$ 顆。
+步驟 所以第二顆顏色不同的機率是 $\frac35$，這就是答案。
+答案 $\frac35$
+驗算 F(sum(1 for a,b in P.combinations((1,1,1,0,0,0),2) if a!=b),15)==F(3,5)
+習題 四張卡片寫著 $1,2,3,4$。隨機抽一張當十位，再從剩下的抽一張當個位。這個兩位數是 $3$ 的倍數的機率是多少？
+英文 Four cards are numbered $1,2,3,4$. One card is drawn at random for the tens digit, then another card is drawn for the ones digit. What is the probability that the two-digit number is a multiple of $3$?
+提示 先算可以組成幾個兩位數，再把 $3$ 的倍數一個一個寫出來。
+步驟 十位有 $4$ 種，個位剩 $3$ 種，全部是 $4\times3=12$ 個兩位數，機會都一樣。
+步驟 兩個數字的和是 $3$ 的倍數，這個數就是 $3$ 的倍數。和是 $3$ 的有 $1,2$；和是 $6$ 的有 $2,4$。
+步驟 可以組成 $12,21,24,42$，共 $4$ 個。
+步驟 機率是 $\frac4{12}=\frac13$。
+答案 $\frac13$
+驗算 F(sum(1 for a,b in P.permutations((1,2,3,4),2) if (10*a+b)%3==0),12)==F(1,3)
+習題 小安和小貝各擲一顆骰子。小安的點數比小貝大的機率是多少？
+英文 Ann and Bea each roll one die. What is the probability that Ann's number is greater than Bea's?
+提示 先想小貝擲出 $1$ 點時，小安有幾種點數可以贏。再想 $2$ 點、$3$ 點……
+步驟 全部有 $36$ 種結果。
+步驟 小貝是 $1$ 點時，小安可以是 $2$ 到 $6$，$5$ 種。小貝是 $2$ 點時，小安可以是 $3$ 到 $6$，$4$ 種。
+步驟 照這樣下去，小貝是 $3,4,5,6$ 點時，小安有 $3,2,1,0$ 種。
+步驟 相加：$5+4+3+2+1+0=15$ 種。
+步驟 機率是 $\frac{15}{36}=\frac5{12}$。
+答案 $\frac5{12}$
+驗算 F(sum(1 for a in range(6) for b in range(6) if a>b),36)==F(5,12)
 
 %topic 排容：重疊的扣一次
-重點 $A$ 或 $B = A + B$ − 兩者都有。
-重點 全部 = 至少一個 + 都沒有。
-原因 $A+B$ 把兩者都有的算了兩次，扣掉一次剛好。三個集合：先加三個，扣掉三個兩兩重疊，再加回三個都重疊的。
+小例 <svg class="fig" viewBox="0 0 240 175" width="240" role="img" aria-label="兩個重疊的圓：只喜歡狗 7 人，都喜歡 3 人，只喜歡貓 5 人"><circle cx="95" cy="80" r="60" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="165" cy="80" r="52" fill="none" stroke="var(--fg)" stroke-width="1.4"/><text x="75" y="86" text-anchor="middle" fill="var(--fg)" style="font:18px sans-serif;fill:var(--fg)">7</text><text x="134" y="86" text-anchor="middle" fill="var(--fg)" style="font:18px sans-serif;fill:var(--fg)">3</text><text x="185" y="86" text-anchor="middle" fill="var(--fg)" style="font:18px sans-serif;fill:var(--fg)">5</text><text x="75" y="162" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">狗 10 人</text><text x="180" y="162" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">貓 8 人</text></svg>問一群學生喜歡什麼動物：喜歡狗的有 $10$ 人，喜歡貓的有 $8$ 人，兩種都喜歡的有 $3$ 人。至少喜歡一種的有幾人？
+小例 直接加是 $10+8=18$，可是兩種都喜歡的 $3$ 人，在狗那邊算了一次，在貓那邊又算了一次。
+小例 多算了一次，所以扣掉一次：$10+8-3=15$ 人。
+小例 用圖檢查：只喜歡狗 $10-3=7$ 人，都喜歡 $3$ 人，只喜歡貓 $8-3=5$ 人，$7+3+5=15$，對了。
+小例 如果全班有 $20$ 人，兩種都不喜歡的就有 $20-15=5$ 人。
+重點 第 1 步：畫兩個重疊的圓，<b>從中間重疊的部分開始填</b>，再填兩邊。
+重點 第 2 步：至少有一種 $=A+B-$ 兩種都有。這裡 $A$、$B$ 是兩邊各自的個數。
+重點 第 3 步：兩種都沒有 $=$ 全部 $-$ 至少有一種。
+重點 問「兩種都有最少幾個」時，讓兩邊盡量不要重疊。擠不下的部分，就是一定會重疊的。
+原因 在 $10+8$ 裡，兩種都喜歡的 $3$ 人被算了兩次，其他人只算一次，所以扣掉一個 $3$，每個人就剛好算一次。有三個圓時：先加三個，再扣掉三個「兩兩重疊」，但三個都有的人被加了 $3$ 次、又被扣了 $3$ 次，變成沒算到，所以最後要再加回一次。
+注意 「喜歡狗的有 $10$ 人」<b>包含</b>兩種都喜歡的人。只喜歡狗的是 $10-3=7$ 人。
+注意 找重疊的倍數，要用最小公倍數（兩個數共同的倍數裡最小的）。同時是 $4$ 和 $6$ 的倍數，就是 $12$ 的倍數，不是 $24$ 的倍數。例如 $12$ 就是。
 例題 $1$ 到 $30$ 的整數中，$2$ 或 $3$ 的倍數有幾個？
 英文 How many integers from $1$ to $30$ are divisible by $2$ or $3$?
-步驟 $2$ 的倍數 $15$ 個，$3$ 的倍數 $10$ 個
-步驟 $6$ 的倍數 $5$ 個算了兩次
-步驟 $15 + 10 - 5 = 20$
+步驟 $2$ 的倍數：$30\div2=15$ 個。$3$ 的倍數：$30\div3=10$ 個。
+步驟 像 $6$、$12$ 這種數，兩邊都算到了。同時是 $2$ 和 $3$ 的倍數，就是 $6$ 的倍數，有 $30\div6=5$ 個。
+步驟 這 $5$ 個算了兩次，所以扣掉一次：$15+10-5=20$ 個。
+答案 $20$ 個
+驗算 sum(1 for n in range(1,31) if n%2==0 or n%3==0)==20
+例題 一班有 $30$ 人。會游泳的有 $18$ 人，會騎腳踏車的有 $15$ 人，兩種都不會的有 $4$ 人。兩種都會的有幾人？
+英文 In a class of $30$ students, $18$ can swim, $15$ can ride a bike, and $4$ can do neither. How many can do both?
+步驟 先算至少會一種的人。全班扣掉兩種都不會的：$30-4=26$ 人。
+步驟 把兩種直接加起來：$18+15=33$ 人，比 $26$ 多。
+步驟 多出來的，就是被算了兩次的人：$33-26=7$ 人。
+步驟 檢查：只會游泳 $11$ 人、都會 $7$ 人、只會騎車 $8$ 人、都不會 $4$ 人，$11+7+8+4=30$，對了。
+答案 $7$ 人
+驗算 [b for b in range(16) if (18-b)+b+(15-b)+4==30]==[7]
 講義 2024-19 2017-24
 練習 2020-23
+習題 社區裡有 $14$ 戶養狗，$9$ 戶養貓，其中 $4$ 戶狗和貓都養。至少養一種的有幾戶？
+英文 In a neighborhood, $14$ families have a dog, $9$ have a cat, and $4$ of them have both. How many families have at least one of these pets?
+提示 兩種都養的 $4$ 戶，在 $14+9$ 裡被算了幾次？
+步驟 直接加：$14+9=23$，兩種都養的 $4$ 戶被算了兩次。
+步驟 扣掉一次：$23-4=19$ 戶。
+答案 $19$ 戶
+驗算 len(set(range(14))|set(range(10,19)))==19
+習題 $25$ 個學生投票選冰淇淋，每人可以選一種、兩種或都不選。$12$ 人選巧克力，$10$ 人選草莓，$5$ 人兩種都選。兩種都沒選的有幾人？
+英文 Each of $25$ students may vote for chocolate, strawberry, both or neither. Chocolate got $12$ votes, strawberry got $10$, and $5$ students voted for both. How many voted for neither?
+提示 先算至少選一種的有幾人。
+步驟 至少選一種：$12+10-5=17$ 人。
+步驟 兩種都沒選：$25-17=8$ 人。
+答案 $8$ 人
+驗算 len(set(range(25))-set(range(12))-set(range(7,17)))==8
+習題 $1$ 到 $50$ 的整數中，$3$ 或 $5$ 的倍數有幾個？
+英文 How many integers from $1$ to $50$ are multiples of $3$ or $5$?
+提示 $50\div3$ 除不盡時，只看商。再想哪些數兩邊都算到了。
+步驟 $50\div3=16$ 餘 $2$，所以 $3$ 的倍數有 $16$ 個。$50\div5=10$，所以 $5$ 的倍數有 $10$ 個。
+步驟 兩邊都算到的是 $15$ 的倍數：$15,30,45$，共 $3$ 個。
+步驟 $16+10-3=23$ 個。
+答案 $23$ 個
+驗算 sum(1 for n in range(1,51) if n%3==0 or n%5==0)==23
+習題 走廊有 $60$ 盞燈，編號 $1$ 到 $60$，一開始全部亮著。編號是 $4$ 的倍數或 $6$ 的倍數的燈被關掉。還亮著的有幾盞？
+英文 A hallway has $60$ lamps numbered $1$ to $60$, all on. Every lamp whose number is a multiple of $4$ or a multiple of $6$ is turned off. How many lamps are still on?
+提示 先算關掉的有幾盞。同時是 $4$ 和 $6$ 的倍數，是哪個數的倍數？
+步驟 $4$ 的倍數有 $60\div4=15$ 個，$6$ 的倍數有 $60\div6=10$ 個。
+步驟 $4$ 和 $6$ 的最小公倍數是 $12$，所以重疊的是 $12$ 的倍數，有 $60\div12=5$ 個。
+步驟 關掉的有 $15+10-5=20$ 盞。
+步驟 還亮著的有 $60-20=40$ 盞。
+答案 $40$ 盞
+驗算 sum(1 for n in range(1,61) if n%4 and n%6)==40
+習題 $1$ 到 $30$ 的整數中，至少是 $2$、$3$、$5$ 其中一個的倍數的有幾個？
+英文 How many integers from $1$ to $30$ are multiples of at least one of $2$, $3$ and $5$?
+提示 三個先加起來，再扣掉兩兩重疊的，最後想想 $30$ 被算了幾次。
+步驟 先加三個：$2$ 的倍數 $15$ 個，$3$ 的倍數 $10$ 個，$5$ 的倍數 $6$ 個，$15+10+6=31$。
+步驟 扣掉兩兩重疊：$6$ 的倍數 $5$ 個，$10$ 的倍數 $3$ 個，$15$ 的倍數 $2$ 個，$31-5-3-2=21$。
+步驟 $30$ 是三個數的倍數，被加了 $3$ 次、扣了 $3$ 次，變成沒算到，要加回 $1$ 個。
+步驟 $21+1=22$ 個。
+答案 $22$ 個
+驗算 sum(1 for n in range(1,31) if n%2==0 or n%3==0 or n%5==0)==22
 
 %topic 分相同的東西（隔板）
-重點 每人至少 $1$ 個：$n$ 個東西有 $n - 1$ 個空隙，放隔板。
-原因 $n$ 個東西排一列，$n-1$ 個空隙選 $2$ 個放隔板，切成三段，每段至少 $1$ 個，三段的個數就是三個人拿到的。
+小例 <svg class="fig" viewBox="0 0 220 145" width="220" role="img" aria-label="四顆糖排一列，隔板放在三個空隙，分成 1 和 3、2 和 2、3 和 1"><circle cx="30" cy="28" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="64" cy="28" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="98" cy="28" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="132" cy="28" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><line x1="47" y1="11" x2="47" y2="45" stroke="var(--dG)" stroke-width="3.5"/><text x="185" y="33" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">1 和 3</text><circle cx="30" cy="72" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="64" cy="72" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="98" cy="72" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="132" cy="72" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><line x1="81" y1="55" x2="81" y2="89" stroke="var(--dG)" stroke-width="3.5"/><text x="185" y="77" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">2 和 2</text><circle cx="30" cy="116" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="64" cy="116" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="98" cy="116" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="132" cy="116" r="10" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><line x1="115" y1="99" x2="115" y2="133" stroke="var(--dG)" stroke-width="3.5"/><text x="185" y="121" text-anchor="middle" fill="var(--fg)" style="font:14px sans-serif;fill:var(--fg)">3 和 1</text></svg>把 $4$ 顆一樣的糖果分給小安和小貝，每人至少 $1$ 顆。小安可以拿 $1,2,3$ 顆，剩下的給小貝，共 $3$ 種。
+小例 換個看法：把 $4$ 顆糖排成一列，中間有 $3$ 個空隙。在一個空隙放一塊<b>隔板</b>，左邊給小安，右邊給小貝。$3$ 個空隙就有 $3$ 種放法。
+小例 如果分給三個人，就要放 $2$ 塊隔板，切成三段。$3$ 個空隙選 $2$ 個，$\mathrm C^{3}_{2}=\dfrac{3\times2}{2}=3$ 種：三個人依序拿 $1,1,2$、$1,2,1$ 或 $2,1,1$ 顆。
+小例 規則：空隙比糖果少 $1$，隔板比人數少 $1$。從空隙裡選出放隔板的位置。
+重點 第 1 步：確認東西都一樣，而且每人至少 $1$ 個。
+重點 第 2 步：$n$ 個東西排一列，有 $n-1$ 個空隙。
+重點 第 3 步：分給 $2$ 人放 $1$ 塊隔板，分給 $3$ 人放 $2$ 塊。分給 $3$ 人有 $\mathrm C^{n-1}_{2}$ 種。
+重點 每人至少 $2$ 個：先發給每人 $1$ 個，剩下的再用「每人至少 $1$ 個」來算。
+重點 可以有人拿 $0$ 個：先跟每人借 $1$ 個放進來，分完再還回去。這樣就變成「每人至少 $1$ 個」。
+原因 以 $6$ 塊餅乾分給 $3$ 人為例：○○｜○｜○○○ 表示三個人依序拿 $2,1,3$ 塊。每一種放隔板的方法對到一種分法，每一種分法也對到一種放隔板的方法，所以兩邊一樣多。一般來說，$n$ 個東西排一列，從 $n-1$ 個空隙選 $2$ 個放隔板，切成三段，每段至少 $1$ 個，三段的個數就是三個人拿到的。
+注意 空隙是 $n-1$ 個，不是 $n$ 個。$6$ 塊餅乾中間只有 $5$ 個空隙。
+注意 東西要<b>一樣</b>才能用隔板。如果是 $4$ 本不同的書，拿到哪一本有差，就不能這樣算。
 例題 $6$ 塊相同的餅乾分給 $3$ 個小孩，每人至少 $1$ 塊，有幾種分法？
-英文 In how many ways can $6$ identical cookies be given to $3$ children so that each gets at least one?
-步驟 $5$ 個空隙選 $2$ 個放隔板
-步驟 $\mathrm C^{5}_{2} = 10$
+英文 In how many ways can $6$ identical cookies be given to $3$ children so that each child gets at least one?
+步驟 把 $6$ 塊餅乾排一列，中間有 $6-1=5$ 個空隙。
+步驟 要分成三段給三個小孩，需要 $2$ 塊隔板。兩塊不能放在同一個空隙，不然中間的小孩會拿到 $0$ 塊。
+步驟 從 $5$ 個空隙選 $2$ 個：$\mathrm C^{5}_{2}=\dfrac{5\times4}{2}=10$ 種。
+答案 $10$ 種
+驗算 sum(1 for a in range(1,7) for b in range(1,7) for c in range(1,7) if a+b+c==6)==10
+例題 $9$ 個相同的氣球分給 $3$ 個人，每人至少 $2$ 個，有幾種分法？
+英文 In how many ways can $9$ identical balloons be given to $3$ people so that each person gets at least two?
+步驟 隔板只能保證每人至少 $1$ 個，所以先發給每人 $1$ 個，用掉 $3$ 個。
+步驟 剩下 $9-3=6$ 個。每人還要再拿至少 $1$ 個，加起來就至少 $2$ 個。
+步驟 現在變成「$6$ 個分給 $3$ 人，每人至少 $1$ 個」：$5$ 個空隙選 $2$ 個。
+步驟 $\mathrm C^{5}_{2}=\dfrac{5\times4}{2}=10$ 種。
+答案 $10$ 種
+驗算 sum(1 for a in range(2,10) for b in range(2,10) for c in range(2,10) if a+b+c==9)==10
 講義 2019-25
+習題 $5$ 顆相同的糖果分給姊姊和妹妹，每人至少 $1$ 顆，有幾種分法？
+英文 In how many ways can $5$ identical candies be shared between two sisters so that each gets at least one?
+提示 排成一列，有幾個空隙？兩個人需要幾塊隔板？
+步驟 $5$ 顆糖排一列，有 $5-1=4$ 個空隙。
+步驟 分給兩個人只要放 $1$ 塊隔板，所以有 $4$ 種分法。
+答案 $4$ 種
+驗算 sum(1 for a in range(1,6) for b in range(1,6) if a+b==5)==4
+習題 $7$ 支相同的鉛筆分給 $3$ 個學生，每人至少 $1$ 支，有幾種分法？
+英文 In how many ways can $7$ identical pencils be given to $3$ students so that each student gets at least one?
+提示 $7$ 支鉛筆排一列，從空隙裡選 $2$ 個放隔板。
+步驟 $7$ 支鉛筆中間有 $6$ 個空隙。
+步驟 分給三個人要放 $2$ 塊隔板：$\mathrm C^{6}_{2}=\dfrac{6\times5}{2}=15$ 種。
+答案 $15$ 種
+驗算 sum(1 for a in range(1,8) for b in range(1,8) for c in range(1,8) if a+b+c==7)==15
+習題 $a,b,c$ 都是正整數，$a+b+c=10$。$(a,b,c)$ 有幾組解？（$(1,2,7)$ 和 $(2,1,7)$ 算不同的兩組）
+英文 How many ordered triples $(a,b,c)$ of positive integers satisfy $a+b+c=10$? For example, $(1,2,7)$ and $(2,1,7)$ are different.
+提示 想成 $10$ 顆一樣的球分給 $a,b,c$ 三個人，每人至少 $1$ 顆。
+步驟 正整數至少是 $1$，所以這就是「$10$ 個一樣的東西分給 $3$ 人，每人至少 $1$ 個」。
+步驟 $10$ 個東西有 $9$ 個空隙，選 $2$ 個放隔板。
+步驟 $\mathrm C^{9}_{2}=\dfrac{9\times8}{2}=36$ 組。
+答案 $36$ 組
+驗算 sum(1 for a in range(1,10) for b in range(1,10) for c in range(1,10) if a+b+c==10)==36
+習題 $5$ 顆相同的彈珠放進紅、黃、藍三個盒子，盒子可以是空的。有幾種放法？
+英文 In how many ways can $5$ identical marbles be placed in a red, a yellow and a blue box, if a box may be empty?
+提示 隔板只能算「至少 $1$ 個」。先在每個盒子多放 $1$ 顆，會變成幾顆？
+步驟 盒子可以是空的，不能直接放隔板。先每盒借 $1$ 顆，總數變成 $5+3=8$ 顆，每盒至少 $1$ 顆。
+步驟 $8$ 顆有 $7$ 個空隙，選 $2$ 個放隔板：$\mathrm C^{7}_{2}=\dfrac{7\times6}{2}=21$ 種。
+步驟 最後每盒拿走借來的 $1$ 顆，就剛好是原來的放法，所以共 $21$ 種。
+答案 $21$ 種
+驗算 sum(1 for a in range(6) for b in range(6) for c in range(6) if a+b+c==5)==21
+習題 小希要買 $11$ 個甜甜圈，有原味、草莓、巧克力三種口味。巧克力至少要 $3$ 個，另外兩種各至少 $1$ 個。有幾種買法？（只看每種口味買幾個）
+英文 Cyn buys $11$ donuts. The flavors are plain, strawberry and chocolate. She wants at least $3$ chocolate donuts and at least $1$ of each other flavor. How many different purchases are possible, if only the number of each flavor matters?
+提示 先拿走幾個巧克力，讓三種口味都變成「至少 $1$ 個」？
+步驟 巧克力至少要 $3$ 個，所以先拿 $2$ 個巧克力。剩下的部分，巧克力只要再至少 $1$ 個。
+步驟 剩下 $11-2=9$ 個要分給三種口味，每種至少 $1$ 個。
+步驟 $9$ 個有 $8$ 個空隙，選 $2$ 個放隔板：$\mathrm C^{8}_{2}=\dfrac{8\times7}{2}=28$ 種。
+答案 $28$ 種
+驗算 sum(1 for a in range(1,12) for b in range(1,12) for c in range(3,12) if a+b+c==11)==28
 
 %topic 極端情況：保證、最多、最少
-重點 題目出現 guarantee，就先想最倒楣的情況，再$+ 1$。
-重點 求最多或最少：先推到極端，再檢查做不做得到。
-原因 如果每種顏色最多拿到 $1$ 隻，總數最多等於顏色數；再多拿 $1$ 隻，一定有顏色重複（鴿籠原理）。
-例題 抽屜有紅、藍、綠襪子，至少拿幾隻，保證有一雙同色？
-英文 A drawer has red, blue, and green socks. How many must you take to guarantee a matching pair?
-步驟 最倒楣：三色各一隻
-步驟 再拿 $1$ 隻，$3 + 1 = 4$
+小例 抽屜裡有很多紅襪和藍襪，閉著眼睛拿。至少要拿幾隻，才能<b>保證</b>有兩隻同色？「保證」的意思是：運氣再差，也一定會發生。
+小例 先想最倒楣的情況：拿了 $2$ 隻，剛好一紅一藍，還沒有同色。
+小例 再拿第 $3$ 隻，不是紅就是藍，一定和前面的某一隻同色。所以是 $2+1=3$ 隻。
+小例 再看「最多、最少」的問題：$10$ 枚硬幣只有 $1$ 元和 $5$ 元，兩種都至少一枚。想要總金額最多，就盡量用 $5$ 元：$9$ 枚 $5$ 元加 $1$ 枚 $1$ 元，$45+1=46$ 元。
+小例 想要總金額最少，就盡量用 $1$ 元：$9$ 枚 $1$ 元加 $1$ 枚 $5$ 元，$9+5=14$ 元。
+重點 看到「保證」（guarantee）：第 1 步，想最倒楣的情況，也就是還沒成功時最多能拿幾個。第 2 步，再 $+1$。
+重點 看到「最多、最少」：第 1 步，把其他的數推到極端。想讓一個數最大，就讓其他的數盡量小；想讓它最小，就讓其他的數盡量大。
+重點 第 2 步，檢查這個極端情況真的做得到：要是整數、要不重複、不能超過題目的範圍。
+原因 抽屜有紅、藍、綠三種襪子時，如果沒有兩隻同色，每種顏色最多 $1$ 隻，總數最多是 $3$ 隻。現在拿了 $4$ 隻，超過 $3$ 隻，所以一定有顏色重複。這個道理叫<b>鴿籠原理</b>：$4$ 隻鴿子飛進 $3$ 個籠子，一定有一個籠子至少有 $2$ 隻。
+注意 「有可能」和「保證」不同。兩種顏色的襪子，運氣好拿 $2$ 隻就同色，但不保證，所以答案是 $3$，不是 $2$。
+注意 推到極端後要看題目的限制。例如三個<b>不同</b>的正整數和是 $10$，最大的數最多是 $10-1-2=7$，不是 $10-1-1=8$。
+例題 抽屜裡有很多紅、藍、綠三種顏色的襪子。閉著眼睛至少要拿幾隻，才能保證有兩隻同色？
+英文 A drawer has many red, blue and green socks. Without looking, how many socks must you take to guarantee that two of them have the same color?
+步驟 看到「保證」，先想最倒楣的情況：拿了幾隻，顏色都還不一樣？
+步驟 最倒楣是紅、藍、綠各一隻，共 $3$ 隻，還沒有同色的。
+步驟 再拿 $1$ 隻，它一定是紅、藍、綠其中一種，會和前面的某一隻同色。
+步驟 所以至少要拿 $3+1=4$ 隻。
+答案 $4$ 隻
+驗算 min(n for n in range(1,7) if all(len(set(s))<n for s in P.product('RBG',repeat=n)))==4
+例題 五個不同的正整數，平均是 $10$。最大的數最多可能是多少？
+英文 Five different positive integers have an average of $10$. What is the greatest possible value of the largest number?
+步驟 先算總和：平均是 $10$，有 $5$ 個數，總和是 $10\times5=50$。
+步驟 總和固定，想讓最大的數越大，就要讓其他四個數越小。
+步驟 其他四個是不同的正整數，最小是 $1,2,3,4$，和是 $10$。
+步驟 最大的數是 $50-10=40$。
+步驟 檢查：$1,2,3,4,40$ 都不同，和是 $50$，做得到。所以最多是 $40$。
+答案 $40$
+驗算 max(50-sum(t) for t in P.combinations(range(1,20),4) if 50-sum(t)>max(t))==40
 講義 2020-8 2019-19
-練習 2023-6 2024-7 2025-15 2023-14
-延伸 2026-22
+練習 2023-6 2024-7 2025-15 2023-14 2026-22
+習題 箱子裡有紅、黃、藍、綠四種顏色的球，每種都很多。閉著眼睛至少要拿幾顆，才能保證有兩顆同色？
+英文 A box has many balls in four colors: red, yellow, blue and green. Without looking, how many balls must you take to guarantee that two have the same color?
+提示 最倒楣的時候，可以拿到幾顆都不同色？
+步驟 最倒楣：四種顏色各一顆，共 $4$ 顆，還沒有同色的。
+步驟 再拿 $1$ 顆一定重複，$4+1=5$ 顆。
+答案 $5$ 顆
+驗算 min(n for n in range(1,7) if all(len(set(s))<n for s in P.product('RYBG',repeat=n)))==5
+習題 袋子裡有 $5$ 顆紅球、$4$ 顆藍球和 $3$ 顆綠球。閉著眼睛至少要拿幾顆，才能保證拿到紅球？
+英文 A bag has $5$ red, $4$ blue and $3$ green balls. Without looking, how many balls must you take to guarantee that you get a red one?
+提示 最倒楣的時候，會先把哪些球拿完？
+步驟 最倒楣：一直拿不到紅球，把藍球和綠球全部拿完，$4+3=7$ 顆。
+步驟 袋子裡只剩紅球了，再拿 $1$ 顆一定是紅的，$7+1=8$ 顆。
+答案 $8$ 顆
+驗算 min(n for n in range(1,13) if all('R' in s for s in P.combinations('RRRRRBBBBGGG',n)))==8
+習題 用 $1,2,3,4$ 各一次，組成兩個兩位數，再把它們相加。和最大是多少？
+英文 The digits $1,2,3,4$ are each used once to make two two-digit numbers. What is the largest possible sum of the two numbers?
+提示 十位的數字比個位重要。哪兩個數字要放在十位？
+步驟 十位的 $1$ 代表 $10$，個位的 $1$ 只代表 $1$，所以大的數字要放十位。
+步驟 十位放 $4$ 和 $3$，個位放 $2$ 和 $1$。
+步驟 例如 $42+31=73$。換成 $41+32$ 也是 $73$，所以最大是 $73$。
+答案 $73$
+驗算 max(10*a+b+10*c+d for a,b,c,d in P.permutations((1,2,3,4)))==73
+習題 至少要有幾個人，才能保證其中有 $3$ 個人在同一個月份生日？
+英文 How many people are needed to guarantee that at least $3$ of them have birthdays in the same month?
+提示 最倒楣的時候，每個月可以有幾個人，還不會出現 $3$ 個人同月？
+步驟 一年有 $12$ 個月。還沒有 $3$ 個人同月時，每個月最多 $2$ 個人。
+步驟 最倒楣就是每個月都剛好 $2$ 個人，$12\times2=24$ 人。
+步驟 再來 $1$ 個人，不管他幾月生日，那個月都會變成 $3$ 人。所以是 $24+1=25$ 人。
+答案 $25$ 人
+驗算 min(n for n in range(1,40) if max([i%12 for i in range(n)].count(m) for m in range(12))>=3)==25
+習題 四個朋友一共有 $50$ 顆彈珠，每個人的數量都不同。彈珠最多的那個人，最少有幾顆？
+英文 Four friends have $50$ marbles in all, and no two of them have the same number. What is the smallest number of marbles that the friend with the most could have?
+提示 想讓最多的那個人盡量少，四個人的數量就要盡量接近。
+步驟 想讓最多的那個人盡量少，其他三個人就要盡量多，所以四個人的數量要很接近。平均是 $50\div4=12.5$，從 $12$、$13$ 附近開始試。
+步驟 如果最多的人只有 $13$ 顆，四個人最多是 $13+12+11+10=46$ 顆，不到 $50$ 顆，不行。
+步驟 如果最多的人有 $14$ 顆，$14+13+12+11=50$ 顆，剛好。
+步驟 所以最多的那個人最少有 $14$ 顆。
+答案 $14$ 顆
+驗算 min(max(t) for t in P.combinations(range(0,30),4) if sum(t)==50)==14
 
 %topic 邏輯推理：從最確定的線索開始
-重點 先找位置已經固定的人或數字，再處理「緊接在後」這種綁在一起的。
-重點 剩兩三種可能時，每種都試，矛盾就刪掉。
-例題 四人賽跑，Dan 最後，Bob 緊接在 Cal 之後，Ann 不是第一。誰贏？
-英文 Ann, Bob, Cal, and Dan ran a race. Dan was last. Bob finished right after Cal. Ann was not first. Who won?
-步驟 Dan 第 $4$，剩前三名
-步驟 Cal、Bob 連在一起：第 $1$、$2$ 名或第 $2$、$3$ 名
-步驟 第 $2$、$3$ 名的話 Ann 會是第一，不合
-步驟 所以 Cal 第一
+小例 $A,B,C$ 三個人賽跑，沒有同時到達。線索有兩個：「$A$ 不是第一」和「$C$ 是最後一名」。誰是第一？
+小例 先畫三個空格，代表第 $1,2,3$ 名。「$C$ 是最後」最確定，直接把 $C$ 填在第 $3$ 名。
+小例 再看「$A$ 不是第一」。$A$ 只剩第 $1$ 或第 $2$ 名，又不是第一，所以 $A$ 是第 $2$ 名。
+小例 剩下的第 $1$ 名就是 $B$。
+小例 規則：先填一定對的，再用它去推其他的。
+重點 第 1 步：畫好空格，先填位置已經固定的人或數字。
+重點 第 2 步：處理「緊接在後」這種綁在一起的線索，把兩個人當成一組，一起放。
+重點 第 3 步：剩下兩三種可能時，每一種都試。和線索矛盾的就刪掉。
+重點 第 4 步：填完後，把每個線索再讀一次，檢查都符合。
+重點 填數字的題目，可以把所有的和加起來，看每一格被算了幾次。
+原因 為什麼要先看最確定的線索？三個人的名次有 $3\times2\times1=6$ 種。「$C$ 是最後」一用，就只剩 $2$ 種；「$A$ 不是第一」單獨用，還剩 $4$ 種。先用最確定的線索，要試的情況最少。全部的可能只剩一種時，那一種就一定是答案。
+注意 directly behind（緊接在後）表示中間沒有人；behind（在後面）表示中間可以有別人。$A$ 第 $1$、$B$ 第 $3$，$B$ 在 $A$ 後面，但不是緊接在後。
+注意 試到一種可以的，不要馬上停。題目如果問「一定是誰」，其他的可能也要試過，確定它們都矛盾。
+例題 四人賽跑，沒有同時到達。Dan 最後，Bob 緊接在 Cal 之後到，Ann 不是第一。誰贏了？
+英文 Ann, Bob, Cal and Dan ran a race with no ties. Dan was last. Bob finished right after Cal. Ann was not first. Who won?
+步驟 先填最確定的：Dan 是第 $4$ 名，剩下第 $1,2,3$ 名。
+步驟 Bob 緊接在 Cal 之後，所以「Cal、Bob」綁在一起，只能是第 $1,2$ 名或第 $2,3$ 名。
+步驟 如果是第 $2,3$ 名，第 $1$ 名就是 Ann，和「Ann 不是第一」矛盾。
+步驟 所以是第 $1,2$ 名，Cal 是第一，贏的人是 Cal。
+答案 Cal
+驗算 {p[0] for p in P.permutations('ABCD') if p[3]=='D' and p.index('B')==p.index('C')+1 and p[0]!='A'}=={'C'}
+例題 把 $1,2,3,4,5$ 各填一次到圖中的五個圓圈。橫的三個數和直的三個數，和都是 $9$。中間的圓圈填多少？
+英文 The numbers $1,2,3,4,5$ are placed in the five circles, one in each. The three numbers across and the three numbers down both add up to $9$. What number is in the middle circle?
+附圖 <svg class="qf" viewBox="0 0 200 200" width="200" role="img" aria-label="十字形的五個圓圈，中間標問號"><line x1="40" y1="100" x2="160" y2="100" stroke="var(--fg)" stroke-width="1.4"/><line x1="100" y1="40" x2="100" y2="160" stroke="var(--fg)" stroke-width="1.4"/><circle cx="40" cy="100" r="18" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="160" cy="100" r="18" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="100" cy="40" r="18" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="100" cy="160" r="18" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.4"/><circle cx="100" cy="100" r="18" fill="var(--accent-weak)" stroke="var(--fg)" stroke-width="1.4"/><text x="100" y="106" font-size="17">?</text></svg>
+步驟 把橫的和、直的和加起來：$9+9=18$。
+步驟 五個數全部加起來是 $1+2+3+4+5=15$。
+步驟 算 $18$ 的時候，中間的數在橫的算了一次、直的又算一次，其他的數只算一次。所以多出來的就是中間的數：$18-15=3$。
+步驟 檢查：中間填 $3$，橫的另外兩個填 $1,5$，直的另外兩個填 $2,4$，和都是 $9$，對了。
+答案 $3$
+驗算 {m for a,b,c,d,m in P.permutations((1,2,3,4,5)) if a+b+m==9 and c+d+m==9}=={3}
 講義 2026-10 2020-20 2022-20
-練習 2020-6 2023-8 2020-16 2026-12 2018-19
-延伸 2015-23 2025-21
+練習 2020-6 2023-8 2020-16 2026-12 2018-19 2015-23 2025-21
+習題 小安、小貝、小希各戴一頂帽子，顏色是紅、藍、綠各一頂。小安的帽子不是紅色，也不是藍色。小貝的帽子不是紅色。誰戴紅帽子？
+英文 Ann, Bea and Cyn each wear a hat. One hat is red, one is blue and one is green. Ann's hat is not red and not blue. Bea's hat is not red. Who wears the red hat?
+提示 哪一個人的帽子顏色，馬上就能確定？
+步驟 小安不是紅也不是藍，所以小安是綠色。
+步驟 小貝不是紅色，綠色又被小安戴走了，所以小貝是藍色。
+步驟 剩下的紅帽子是小希的。
+答案 小希
+驗算 {p.index('R') for p in P.permutations('RBG') if p[0]=='G' and p[1]!='R'}=={2}
+習題 五個人排隊。Leo 在正中間，Ned 在最後面，Mia 緊接在 Leo 後面，Eva 在 Ted 前面。排第二個的是誰？
+英文 Five people stand in a line. Leo is in the middle. Ned is last. Mia is directly behind Leo. Eva is somewhere in front of Ted. Who is second in line?
+提示 先畫五個空格，把 Leo 和 Ned 放進去。
+步驟 Leo 在第 $3$ 個，Ned 在第 $5$ 個。
+步驟 Mia 緊接在 Leo 後面，所以在第 $4$ 個。
+步驟 剩下第 $1,2$ 個給 Eva 和 Ted。Eva 在 Ted 前面，所以 Eva 第 $1$、Ted 第 $2$。
+步驟 排第二個的是 Ted。
+答案 Ted
+驗算 {p[1] for p in P.permutations('LNMET') if p[2]=='L' and p[4]=='N' and p[3]=='M' and p.index('E')<p.index('T')}=={'T'}
+習題 甲、乙、丙、丁四隊，每兩隊比一場，每場都分出勝負。甲贏 $2$ 場，乙贏 $2$ 場，丙贏 $1$ 場。丁贏幾場？
+英文 Four teams $A$, $B$, $C$ and $D$ play each other once, and no game ends in a tie. $A$ wins $2$ games, $B$ wins $2$ and $C$ wins $1$. How many games does $D$ win?
+提示 一共比了幾場？每一場都剛好有一隊贏。
+步驟 四隊每兩隊比一場，共 $\dfrac{4\times3}{2}=6$ 場。
+步驟 每場剛好有一隊贏，所以四隊贏的場數加起來是 $6$。
+步驟 丁贏 $6-2-2-1=1$ 場。
+答案 $1$ 場
+驗算 {w.count('D') for w in P.product('AB','AC','AD','BC','BD','CD') if (w.count('A'),w.count('B'),w.count('C'))==(2,2,1)}=={1}
+習題 三個盒子 $A,B,C$，只有一個裡面有獎品。$A$ 上面寫「獎品在這裡」，$B$ 上面寫「獎品不在這裡」，$C$ 上面寫「獎品不在 $A$」。三句話只有一句是真的。獎品在哪個盒子？
+英文 One of three boxes $A$, $B$ and $C$ holds a prize. Box $A$ says "The prize is here." Box $B$ says "The prize is not here." Box $C$ says "The prize is not in $A$." Only one of these statements is true. Which box holds the prize?
+提示 只有三種可能。每一種都試，看有幾句是真的。
+步驟 假設獎品在 $A$：$A$ 的話是真的，$B$ 的話也是真的，有兩句真話，不合。
+步驟 假設獎品在 $C$：$B$ 的話是真的，$C$ 的話也是真的，有兩句真話，不合。
+步驟 假設獎品在 $B$：$A$ 的話是假的，$B$ 的話是假的，$C$ 的話是真的，剛好一句真話。
+步驟 所以獎品在 $B$ 盒。
+答案 $B$
+驗算 [x for x in 'ABC' if (x=='A')+(x!='B')+(x!='A')==1]==['B']
+習題 一條街上有五間房子，門牌從左到右是 $1$ 到 $5$，Amy、Ben、Cara、Dan、Eli 各住一間。Amy 的門牌是 Ben 的 $2$ 倍，Cara 住在 Amy 和 Ben 中間的某一間，Dan 住在 Amy 隔壁。Eli 住幾號？
+英文 Five houses on a street are numbered $1$ to $5$ from left to right. Amy, Ben, Cara, Dan and Eli each live in one. Amy's number is twice Ben's. Cara lives somewhere between Amy and Ben. Dan lives next door to Amy. What is Eli's house number?
+提示 先看「$2$ 倍」。Ben 和 Amy 的門牌只有兩種可能。
+步驟 門牌最大是 $5$，所以 Ben 和 Amy 只能是 $1$ 和 $2$，或 $2$ 和 $4$。
+步驟 如果是 $1$ 和 $2$，中間沒有房子，Cara 沒地方住，不合。
+步驟 所以 Ben 住 $2$ 號，Amy 住 $4$ 號，Cara 住中間的 $3$ 號。
+步驟 Dan 住在 Amy 隔壁，是 $3$ 號或 $5$ 號。$3$ 號有人了，所以 Dan 住 $5$ 號。
+步驟 剩下 $1$ 號，所以 Eli 住 $1$ 號。
+答案 $1$ 號
+驗算 {e for a,b,c,d,e in P.permutations((1,2,3,4,5)) if a==2*b and min(a,b)<c<max(a,b) and abs(d-a)==1}=={1}
 
 %words
 equal probability | 機會相等 | 

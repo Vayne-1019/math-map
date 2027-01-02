@@ -1,0 +1,669 @@
+# AMC 8 題目：中英文敘述、附圖與解答都是自己寫的；出處是題號（年份-題號），版權屬 MAA。格式見 tools/build_amc8.py
+
+%q 2026-3
+領域 G
+中文 鐵絲長 $24$ 公分，可以剛好彎成哪些圖形？（一）邊長 $5$ 的正六邊形；（二）面積 $36$ 的正方形；（三）兩股 $6$ 和 $8$ 的直角三角形。
+英文 A wire is $24$ cm long. Which can be made by bending it, using the whole wire? (I) a regular hexagon with side $5$ cm; (II) a square with area $36$ cm²; (III) a right triangle with legs $6$ cm and $8$ cm.
+提示 鐵絲的長度就是圖形的周長。把三個圖形的周長都算出來，看哪些剛好是 $24$。
+步驟 鐵絲要剛好用完，所以圖形的周長（繞一圈的長度）必須等於 $24$。
+步驟 （一）正六邊形有 $6$ 個邊，每邊 $5$：$6\times5=30$，比 $24$ 長，做不到。
+步驟 （二）正方形面積 $36=6\times6$，所以邊長是 $6$，周長 $4\times6=24$，可以。
+步驟 （三）先求斜邊。用畢氏定理：$6^2+8^2=36+64=100$，斜邊是 $\sqrt{100}=10$。
+步驟 周長是 $6+8+10=24$，可以。所以能做出來的是（二）和（三）。
+答案 （二）和（三）
+選項 D
+單字 regular=正（多邊形、多面體）；hexagon=六邊形；right triangle=直角三角形；leg=股；area=面積
+
+%q 2026-6
+領域 G
+中文 田地 $10\times8$ 公尺，站在外面只能採到離邊界 $1$ 公尺以內的莓果。採得到的面積占幾分之幾？
+英文 A berry field is $10$ m by $8$ m. Someone standing outside can reach berries up to $1$ m in from the edge (shaded). What fraction of the field can be reached?
+提示 先想「採不到」的地方是什麼形狀，再用全部減掉它。
+步驟 採得到的是一圈邊框，不好直接算。採不到的是中間的白色長方形，比較好算。
+步驟 邊框寬 $1$ 公尺，左右兩邊都要減，上下兩邊也都要減。中間的長是 $10-1-1=8$，寬是 $8-1-1=6$。
+步驟 整塊田是 $10\times8=80$，中間採不到的是 $8\times6=48$。
+步驟 採得到的是 $80-48=32$。
+步驟 占 $\dfrac{32}{80}$，上下同除以 $16$，得 $\dfrac25$。
+答案 $\dfrac25$
+選項 E
+單字 area=面積；shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 248 208" width="248" role="img" aria-label="2026-6 附圖"><polygon points="24,24 224,24 224,184 24,184" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="44,44 204,44 204,164 44,164" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="124" y="198.9" font-size="14">10 m</text><text x="15" y="108.9" font-size="14">8</text><text x="214" y="177.8" font-size="11">1 m</text></svg>
+
+%q 2026-11
+領域 G
+中文 邊長 $1,1,2,3,5$ 的正方形拼成長方形，每個正方形裡畫一段四分之一圓（半徑等於邊長），連成螺線。曲線多長？
+英文 Squares of side $1,1,2,3,5$ form a rectangle. A quarter circle is drawn in each square, with radius equal to its side, to make a spiral. How long is the spiral?
+提示 先算一段：四分之一圓的弧長，是整個圓周的 $\dfrac14$。五段都這樣算，再加起來。
+步驟 半徑 $r$ 的圓，圓周是 $2\pi r$。四分之一圓的弧長是 $2\pi r\div4=\dfrac{\pi}{2}r$。
+步驟 例如半徑 $2$ 的那一段，弧長是 $\dfrac\pi2\times2=\pi$。
+步驟 五段的半徑就是正方形的邊長 $1,1,2,3,5$。每段都有 $\dfrac\pi2$，所以先把半徑加起來：$1+1+2+3+5=12$。
+步驟 總長是 $\dfrac\pi2\times12=6\pi$。
+答案 $6\pi$
+選項 B
+單字 quarter circle=四分之一圓；arrange=排列
+附圖 <svg class="qf" viewBox="0 0 352 238" width="352" role="img" aria-label="2026-11 附圖"><polygon points="24,24 214,24 214,214 24,214" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="214,24 328,24 328,138 214,138" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="252,138 328,138 328,214 252,214" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="214,138 252,138 252,176 214,176" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="214,176 252,176 252,214 214,214" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="252,214 250.8,214 249.5,213.9 248.3,213.8 247,213.7 245.8,213.5 244.6,213.3 243.4,213 242.2,212.7 241,212.4 239.8,212 238.6,211.6 237.5,211.1 236.3,210.6 235.2,210.1 234.1,209.5 233,208.9 231.9,208.3 230.9,207.6 229.9,206.9 228.9,206.1 227.9,205.4 226.9,204.6 226,203.7 225.1,202.9 224.3,202 223.4,201.1 222.6,200.1 221.9,199.1 221.1,198.1 220.4,197.1 219.7,196.1 219.1,195 218.5,193.9 217.9,192.8 217.4,191.7 216.9,190.5 216.4,189.4 216,188.2 215.6,187 215.3,185.8 215,184.6 214.7,183.4 214.5,182.2 214.3,181 214.2,179.7 214.1,178.5 214,177.2 214,176" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="214,176 214,174.8 214.1,173.5 214.2,172.3 214.3,171 214.5,169.8 214.7,168.6 215,167.4 215.3,166.2 215.6,165 216,163.8 216.4,162.6 216.9,161.5 217.4,160.3 217.9,159.2 218.5,158.1 219.1,157 219.7,155.9 220.4,154.9 221.1,153.9 221.9,152.9 222.6,151.9 223.4,150.9 224.3,150 225.1,149.1 226,148.3 226.9,147.4 227.9,146.6 228.9,145.9 229.9,145.1 230.9,144.4 231.9,143.7 233,143.1 234.1,142.5 235.2,141.9 236.3,141.4 237.5,140.9 238.6,140.4 239.8,140 241,139.6 242.2,139.3 243.4,139 244.6,138.7 245.8,138.5 247,138.3 248.3,138.2 249.5,138.1 250.8,138 252,138" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138 252,138" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="328,138 328,140.5 327.8,143 327.6,145.4 327.3,147.9 327,150.4 326.5,152.8 326,155.3 325.4,157.7 324.7,160.1 324,162.4 323.1,164.8 322.2,167.1 321.2,169.4 320.2,171.6 319,173.8 317.8,176 316.5,178.1 315.2,180.2 313.8,182.3 312.3,184.3 310.7,186.2 309.1,188.1 307.5,190 305.7,191.7 304,193.5 302.1,195.1 300.2,196.7 298.3,198.3 296.3,199.8 294.2,201.2 292.1,202.5 290,203.8 287.8,205 285.6,206.2 283.4,207.2 281.1,208.2 278.8,209.1 276.4,210 274.1,210.7 271.7,211.4 269.3,212 266.8,212.5 264.4,213 261.9,213.3 259.4,213.6 257,213.8 254.5,214 252,214" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="214,24 217.7,24.1 221.5,24.2 225.2,24.5 228.9,25 232.6,25.5 236.2,26.2 239.9,27 243.5,27.9 247.1,28.9 250.6,30 254.2,31.3 257.6,32.7 261,34.2 264.4,35.8 267.7,37.5 271,39.3 274.2,41.2 277.3,43.2 280.4,45.3 283.4,47.6 286.3,49.9 289.2,52.3 291.9,54.8 294.6,57.4 297.2,60.1 299.7,62.8 302.1,65.7 304.4,68.6 306.7,71.6 308.8,74.7 310.8,77.8 312.7,81 314.5,84.3 316.2,87.6 317.8,91 319.3,94.4 320.7,97.8 322,101.4 323.1,104.9 324.1,108.5 325,112.1 325.8,115.8 326.5,119.4 327,123.1 327.5,126.8 327.8,130.5 327.9,134.3 328,138" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="24,214 24.1,207.8 24.4,201.6 24.9,195.4 25.6,189.2 26.5,183 27.7,176.9 29,170.9 30.5,164.8 32.2,158.8 34.1,152.9 36.2,147.1 38.5,141.3 40.9,135.6 43.6,130 46.4,124.4 49.5,119 52.7,113.7 56,108.4 59.6,103.3 63.3,98.3 67.1,93.5 71.2,88.7 75.3,84.1 79.6,79.6 84.1,75.3 88.7,71.2 93.5,67.1 98.3,63.3 103.3,59.6 108.4,56 113.7,52.7 119,49.5 124.4,46.4 130,43.6 135.6,40.9 141.3,38.5 147.1,36.2 152.9,34.1 158.8,32.2 164.8,30.5 170.9,29 176.9,27.7 183,26.5 189.2,25.6 195.4,24.9 201.6,24.4 207.8,24.1 214,24" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="119" y="124.3" font-size="15">5</text><text x="271" y="86.3" font-size="15">3</text><text x="300" y="191.3" font-size="15">2</text><text x="233" y="162.3" font-size="15">1</text><text x="233" y="200.3" font-size="15">1</text></svg>
+
+%q 2026-13
+領域 G
+中文 邊長 $1$ 的正方形像磚牆一樣排，每列錯開半格。灰色正方形的頂點位置如圖，求它的面積。
+英文 Unit squares are laid like bricks, each row shifted by half a unit. A shaded square is drawn with its corners on the pattern, as shown. What is its area?
+提示 正方形的面積是邊長乘邊長。在圖上選一條灰色的邊，看它往右走了幾格、往上走了幾格。
+步驟 看灰色正方形上面的那條邊。從左端走到右端，水平走了 $3$，垂直走了 $1$（剛好一列磚的高度）。
+步驟 水平和垂直互相垂直，所以這條邊是一個直角三角形的斜邊，兩股是 $3$ 和 $1$。
+步驟 用畢氏定理：邊長的平方 $=3^2+1^2=9+1=10$。
+步驟 正方形的面積就是邊長的平方，所以不用開根號，面積是 $10$。
+答案 $10$
+選項 A
+單字 area=面積；vertex (vertices)=頂點；shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 312 268" width="312" role="img" aria-label="2026-13 附圖"><polyline points="46,46 46,90" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="90,46 90,90" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="134,46 134,90" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="178,46 178,90" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="222,46 222,90" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="266,46 266,90" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,90 24,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="68,90 68,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="112,90 112,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="156,90 156,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="200,90 200,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="244,90 244,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="288,90 288,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="46,134 46,178" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="90,134 90,178" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="134,134 134,178" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="178,134 178,178" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="222,134 222,178" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="266,134 266,178" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,178 24,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="68,178 68,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="112,178 112,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="156,178 156,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="200,178 200,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="244,178 244,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="288,178 288,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,46 288,46" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,90 288,90" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,134 288,134" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,178 288,178" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,222 288,222" fill="none" stroke="var(--muted)" stroke-width="1"/><polygon points="68,90 200,46 244,178 112,222" fill="rgba(150,158,175,.6)" stroke="var(--fg)" stroke-width="2"/><circle cx="68" cy="90" r="3.4" fill="var(--fg)"/><circle cx="200" cy="46" r="3.4" fill="var(--fg)"/><circle cx="244" cy="178" r="3.4" fill="var(--fg)"/><circle cx="112" cy="222" r="3.4" fill="var(--fg)"/></svg>
+
+%q 2026-15
+領域 G
+中文 每個小正方體有 $2$ 個相鄰的面塗灰，其他 $4$ 面沒塗。面對面黏起來，要從任何方向都看不到灰面，最少要幾個？
+英文 Each small cube has two neighboring faces shaded and four unshaded. Cubes are glued together face to face (one example is shown). What is the smallest number of cubes needed so that no shaded face can be seen from any side?
+提示 每一塊有兩個相鄰的灰面都要藏起來，所以每一塊至少要碰到幾塊別的正方體？
+步驟 灰面要看不到，就一定要貼在另一塊正方體上。每塊有兩個相鄰的灰面，例如一個朝右、一個朝後。
+步驟 所以每一塊都需要兩個鄰居，而且兩個鄰居在轉彎的位置，例如一個在右邊、一個在後面。$1$ 塊或 $2$ 塊做不到。
+步驟 試 $3$ 塊：要讓某一塊有右邊和後面兩個鄰居，三塊就排成 L 形。但是 L 形兩端的那兩塊，各自只碰到一塊，還有一個灰面露在外面，不行。
+步驟 試 $4$ 塊：排成 $2\times2$ 的一層。每一塊都剛好碰到兩塊，而且在相鄰的兩個面上，把灰面都轉到那裡就全部藏住了。
+步驟 所以最少要 $4$ 個。
+答案 $4$ 個
+選項 A
+單字 shaded / unshaded=塗色的／空白的；fewest / least=最少；identical=相同的
+附圖 <svg class="qf" viewBox="0 0 530 132" width="530" role="img" aria-label="2026-15 附圖"><polygon points="24,46.4 80,46.4 80,102.4 24,102.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,46.4 40.8,29.6 96.8,29.6 80,46.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="80,46.4 96.8,29.6 96.8,85.6 80,102.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="124.8,46.4 180.8,46.4 180.8,102.4 124.8,102.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="124.8,46.4 141.6,29.6 197.6,29.6 180.8,46.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="180.8,46.4 197.6,29.6 197.6,85.6 180.8,102.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><line x1="231.2" y1="68.8" x2="287.2" y2="68.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="287.2,68.8 277.2,64.3 277.2,73.3" fill="var(--fg)"/><polygon points="309.6,46.4 365.6,46.4 365.6,102.4 309.6,102.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="309.6,46.4 326.4,29.6 382.4,29.6 365.6,46.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="365.6,46.4 382.4,29.6 382.4,85.6 365.6,102.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="365.6,46.4 421.6,46.4 421.6,102.4 365.6,102.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="365.6,46.4 382.4,29.6 438.4,29.6 421.6,46.4" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="421.6,46.4 438.4,29.6 438.4,85.6 421.6,102.4" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2026-23
+領域 G
+中文 $5$ 枚直徑 $4$ 公分的硬幣互相靠緊，上排 $2$ 枚、下排 $3$ 枚。用橡皮筋緊緊圍一圈，橡皮筋多長？
+英文 Five coins of diameter $4$ cm touch as shown, and a rubber band is stretched tightly around them. How long is the band, in cm?
+提示 直線段＝圓心連成的多邊形，弧合起來是一整圈
+步驟 半徑 $2$。直線部分等於外圍圓心連成的梯形周長：$8+4+4+4=20$。
+步驟 轉彎的弧合起來剛好轉一圈，是一個完整的圓周 $2\pi\cdot2=4\pi$。
+步驟 總長 $4\pi+20$。
+答案 $4\pi+20$ 公分
+選項 C
+單字 diameter=直徑；arrange=排列
+附圖 <svg class="qf" viewBox="0 0 288 197" width="288" role="img" aria-label="2026-23 附圖"><circle cx="64" cy="133.3" r="40.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.2"/><circle cx="144" cy="133.3" r="40.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.2"/><circle cx="224" cy="133.3" r="40.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.2"/><circle cx="104" cy="64" r="40.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.2"/><circle cx="184" cy="64" r="40.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.2"/><polygon points="224,173.3 228.2,173.1 232.3,172.4 236.4,171.3 240.3,169.8 244,167.9 247.5,165.6 250.8,163 253.7,160 256.4,156.8 258.6,153.3 260.5,149.6 262,145.6 263.1,141.6 263.8,137.5 264,133.3 263.8,129.1 263.1,125 262,120.9 260.5,117 258.6,113.3 218.6,44 217.5,42.2 216.4,40.5 215.1,38.8 213.7,37.2 212.3,35.7 210.8,34.3 209.2,32.9 207.5,31.6 205.8,30.5 204,29.4 202.2,28.4 200.3,27.5 198.3,26.7 196.4,26 194.4,25.4 192.3,24.9 190.3,24.5 188.2,24.2 186.1,24.1 184,24 104,24 101.9,24.1 99.8,24.2 97.7,24.5 95.7,24.9 93.6,25.4 91.6,26 89.7,26.7 87.7,27.5 85.8,28.4 84,29.4 82.2,30.5 80.5,31.6 78.8,32.9 77.2,34.3 75.7,35.7 74.3,37.2 72.9,38.8 71.6,40.5 70.5,42.2 69.4,44 29.4,113.3 27.5,117 26,120.9 24.9,125 24.2,129.1 24,133.3 24.2,137.5 24.9,141.6 26,145.6 27.5,149.6 29.4,153.3 31.6,156.8 34.3,160 37.2,163 40.5,165.6 44,167.9 47.7,169.8 51.6,171.3 55.7,172.4 59.8,173.1 64,173.3" fill="none" stroke="var(--fg)" stroke-width="3"/></svg>
+
+%q 2026-25
+領域 G
+中文 六邊形的內角都是 $120^\circ$，邊長都是正整數，六個頂點都在正三角形 $ABC$ 的邊上；圖中的例子邊長是 $2,3,1,3,2,2$，三角形大小跟這個例子一樣。旋轉或翻面後相同的算一種，共有幾種？
+英文 A hexagon has all angles $120^\circ$ and whole-number sides, and its six vertices lie on the sides of equilateral triangle $ABC$. The figure shows one with sides $2,3,1,3,2,2$. For a triangle of this size, how many different hexagons are possible, if turning or flipping does not make a new one?
+提示 六邊形＝大三角形切掉三個小三角形
+步驟 圖中大三角形的邊長是 $1+3+2=6$。切掉的三個小正三角形邊長設為 $a\ge b\ge c\ge1$。
+步驟 大三角形每邊要留下至少 $1$：$a+b\le5$。
+步驟 $b=1$：$c=1$，$a=1,2,3,4$，$4$ 種。$b=2$：$a=2,3$，$c=1,2$，$4$ 種。$b=3$ 時 $a+b\ge6$ 不行。
+步驟 共 $8$ 種。
+答案 $8$ 種
+選項 E
+單字 equiangular=等角的；hexagon=六邊形；equilateral=正三角形的；vertex (vertices)=頂點；inscribed=內接、內切
+附圖 <svg class="qf" viewBox="0 0 240 214" width="240" role="img" aria-label="2026-25 附圖"><polygon points="24,190.3 216,190.3 120,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="56,190.3 152,190.3 184,134.9 152,79.4 88,79.4 40,162.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="2"/><circle cx="56" cy="190.3" r="3.4" fill="var(--fg)"/><circle cx="152" cy="190.3" r="3.4" fill="var(--fg)"/><circle cx="184" cy="134.9" r="3.4" fill="var(--fg)"/><circle cx="152" cy="79.4" r="3.4" fill="var(--fg)"/><circle cx="88" cy="79.4" r="3.4" fill="var(--fg)"/><circle cx="40" cy="162.6" r="3.4" fill="var(--fg)"/><text x="15" y="200.9" font-size="16" class="i">A</text><text x="225" y="200.9" font-size="16" class="i">B</text><text x="120" y="20.6" font-size="16" class="i">C</text><text x="104" y="205.2" font-size="14">3</text><text x="159" y="163.5" font-size="14">2</text><text x="178" y="107.0" font-size="14">2</text><text x="120" y="74.3" font-size="14">2</text><text x="54" y="120.9" font-size="14">3</text><text x="34" y="177.3" font-size="14">1</text></svg>
+
+%q 2025-1
+領域 G
+中文 $4\times4$ 的方格上有一個八角星。星形占全部的百分之幾？
+英文 An eight-pointed star is drawn on a $4\times4$ grid. What percent of the whole grid does the star cover?
+提示 先看正中間的 $2\times2$ 有沒有塗滿，再看外圍的小三角形，兩個可以拼成一格。
+步驟 整個方格是 $4\times4=16$ 格。深色和淺色都是星形的一部分。
+步驟 正中間的 $2\times2$ 全部塗滿，是 $4$ 格。
+步驟 外圍有 $8$ 個小三角形，每個是半格，兩個拼成一格：$8\div2=4$ 格。
+步驟 星形共 $4+4=8$ 格，占 $\dfrac8{16}=\dfrac12=50\%$。
+答案 $50\%$
+選項 B
+單字 percent=百分比
+附圖 <svg class="qf" viewBox="0 0 248 248" width="248" role="img" aria-label="2025-1 附圖"><polygon points="124,124 74,74 124,74" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,124 124,74 174,74" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,124 174,74 174,124" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,124 174,124 174,174" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,124 174,174 124,174" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,124 124,174 74,174" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,124 74,174 74,124" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,124 74,124 74,74" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="74,74 74,24 124,74" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,74 174,24 174,74" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="174,74 224,74 174,124" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="174,124 224,174 174,174" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="174,174 174,224 124,174" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124,174 74,224 74,174" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="74,174 24,174 74,124" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="74,124 24,74 74,74" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polyline points="24,24 24,224" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="74,24 74,224" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="124,24 124,224" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="174,24 174,224" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="224,24 224,224" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,24 224,24" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,74 224,74" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,124 224,124" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,174 224,174" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,224 224,224" fill="none" stroke="var(--fg)" stroke-width="1"/></svg>
+
+%q 2025-5
+領域 G
+中文 街道是方格，只能沿路開。從 $F$ 出發，依序到 $A$、$B$、$C$，再回到 $F$，最短幾格？
+英文 A delivery driver leaves $F$, visits $A$, then $B$, then $C$, and returns to $F$, driving only along the streets of the grid. What is the shortest distance, in blocks?
+提示 不能走斜線。兩點之間最短要走的格數，是橫的差幾格，加上直的差幾格。
+步驟 先看一段。從 $F$ 到 $A$，往右 $1$ 格、往下 $2$ 格，不管怎麼轉彎，最少都要 $1+2=3$ 格。
+步驟 $A$ 到 $B$：往左 $7$ 格、往下 $3$ 格，共 $10$ 格。
+步驟 $B$ 到 $C$：往右 $2$ 格、往上 $4$ 格，共 $6$ 格。
+步驟 $C$ 回到 $F$：往右 $4$ 格、往上 $1$ 格，共 $5$ 格。
+步驟 全部加起來：$3+10+6+5=24$ 格。
+答案 $24$ 格
+選項 C
+附圖 <svg class="qf" viewBox="0 0 336 264" width="336" role="img" aria-label="2025-5 附圖"><polyline points="24,240 24,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="60,240 60,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="96,240 96,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="132,240 132,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="168,240 168,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="204,240 204,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="240,240 240,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="276,240 276,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="312,240 312,24" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,240 312,240" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,204 312,204" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,168 312,168" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,132 312,132" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,96 312,96" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,60 312,60" fill="none" stroke="var(--muted)" stroke-width="1"/><polyline points="24,24 312,24" fill="none" stroke="var(--muted)" stroke-width="1"/><circle cx="24" cy="240" r="11.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="24" y="245.3" font-size="15" class="i">B</text><circle cx="96" cy="96" r="11.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="96" y="101.3" font-size="15" class="i">C</text><circle cx="276" cy="132" r="11.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="276" y="137.3" font-size="15" class="i">A</text><circle cx="240" cy="60" r="11.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="240" y="65.3" font-size="15" class="i">F</text><text x="290" y="255.2" font-size="12">1 block</text></svg>
+
+%q 2025-8
+領域 G
+中文 把正方體紙盒剪開攤平，面積 $18$ 平方公分。正方體的體積是多少？
+英文 A cardboard cube is cut open and laid flat as shown. The flat shape has area $18$ square centimeters. What is the volume of the cube in cubic centimeters?
+提示 攤平後有幾個一樣的正方形？先算出一個正方形的面積，再求邊長。
+步驟 正方體有 $6$ 個面，攤平後是 $6$ 個一樣大的正方形，總面積 $18$。
+步驟 一個面的面積是 $18\div6=3$ 平方公分。
+步驟 邊長自己乘自己等於 $3$，所以邊長是 $\sqrt3$ 公分。
+步驟 體積是邊長乘三次：$\sqrt3\times\sqrt3\times\sqrt3$。前兩個相乘是 $3$，所以是 $3\sqrt3$ 立方公分。
+答案 $3\sqrt3$ 立方公分
+選項 A
+單字 area=面積；volume=體積
+附圖 <svg class="qf" viewBox="0 0 232 186" width="232" role="img" aria-label="2025-8 附圖"><polygon points="24,70 208,70 208,116 24,116" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="70,116 116,116 116,162 70,162" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="162,24 208,24 208,70 162,70" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="70,70 70,116" fill="none" stroke="var(--surface)" stroke-width="2.4"/><polyline points="116,70 116,116" fill="none" stroke="var(--surface)" stroke-width="2.4"/><polyline points="162,70 162,116" fill="none" stroke="var(--surface)" stroke-width="2.4"/><polyline points="70,116 116,116" fill="none" stroke="var(--surface)" stroke-width="2.4"/><polyline points="162,70 208,70" fill="none" stroke="var(--surface)" stroke-width="2.4"/><polyline points="70,70 70,116" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="3 4"/><polyline points="116,70 116,116" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="3 4"/><polyline points="162,70 162,116" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="3 4"/><polyline points="70,116 116,116" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="3 4"/><polyline points="162,70 208,70" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="3 4"/></svg>
+
+%q 2025-10
+領域 G
+中文 長方形 $AB=5$、$AD=3$，繞 $DC$ 的中點順時針轉 $90^\circ$。原本的和轉完的兩個長方形總共蓋住多少面積？
+英文 Rectangle $ABCD$ has $AB=5$ and $AD=3$. It is turned $90^\circ$ clockwise about the midpoint of side $DC$. What total area do the two rectangles cover?
+提示 兩個長方形的面積相加，重疊的地方會算兩次。先在圖上找出重疊的形狀。
+步驟 一個長方形的面積是 $5\times3=15$。旋轉不會改變面積，所以兩個加起來是 $30$。
+步驟 重疊的地方算了兩次，要減掉一次。它的左下角就是 $DC$ 的中點。
+步驟 橫的長度：中點到 $C$ 是 $5\div2=2.5$。轉完的長方形往右有 $3$，比較長，所以重疊只到 $C$，寬 $2.5$。
+步驟 直的長度：轉完後，長 $5$ 的那一邊變成直的，中點在轉軸上，所以往上、往下各 $2.5$。重疊的高是 $2.5$。
+步驟 重疊是邊長 $2.5$ 的正方形，面積 $2.5\times2.5=6.25$。總共蓋住 $30-6.25=23.75$。
+答案 $23.75$
+選項 D
+單字 area=面積；midpoint=中點；rotated=旋轉；clockwise=順時針；total=總共
+附圖 <svg class="qf" viewBox="0 0 268 268" width="268" role="img" aria-label="2025-10 附圖"><polygon points="24,144 224,144 224,24 24,24" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="124,244 244,244 244,44 124,44" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="124" cy="144" r="3.4" fill="var(--fg)"/><text x="17" y="22.6" font-size="16" class="i">A</text><text x="231" y="22.6" font-size="16" class="i">B</text><text x="215" y="158.6" font-size="16" class="i">C</text><text x="16" y="157.6" font-size="16" class="i">D</text></svg>
+
+%q 2025-12
+領域 G
+中文 圖形由 $24$ 個邊長 $1$ 的格子組成。能放進去的最大圓面積是多少？
+英文 The region is made of $24$ unit squares. What is the area of the largest circle that fits inside it?
+提示 圓心放在圖形正中央。圓變大時，最先碰到的是往內凹的角，算出圓心到那裡的距離。
+步驟 圖形上下、左右都對稱，所以把圓心放在正中央，圓可以畫得最大。
+步驟 讓圓慢慢變大。外面最遠的邊離中心 $3$ 格；往內凹的角比較近，從中心橫走 $2$ 格、直走 $1$ 格就到（或橫 $1$、直 $2$）。
+步驟 用畢氏定理算中心到凹角的距離：$2^2+1^2=5$，距離是 $\sqrt5$，大約 $2.24$，比 $3$ 小。
+步驟 所以圓先碰到凹角，最大的半徑是 $\sqrt5$。
+步驟 面積是 $\pi\times(\sqrt5)^2=5\pi$。
+答案 $5\pi$
+選項 C
+單字 area=面積
+附圖 <svg class="qf" viewBox="0 0 240 240" width="240" role="img" aria-label="2025-12 附圖"><polygon points="88,24 120,24 120,56 88,56" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,24 152,24 152,56 120,56" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="56,56 88,56 88,88 56,88" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="88,56 120,56 120,88 88,88" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,56 152,56 152,88 120,88" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="152,56 184,56 184,88 152,88" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,88 56,88 56,120 24,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="56,88 88,88 88,120 56,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="88,88 120,88 120,120 88,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,88 152,88 152,120 120,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="152,88 184,88 184,120 152,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="184,88 216,88 216,120 184,120" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,120 56,120 56,152 24,152" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="56,120 88,120 88,152 56,152" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="88,120 120,120 120,152 88,152" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,120 152,120 152,152 120,152" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="152,120 184,120 184,152 152,152" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="184,120 216,120 216,152 184,152" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="56,152 88,152 88,184 56,184" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="88,152 120,152 120,184 88,184" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,152 152,152 152,184 120,184" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="152,152 184,152 184,184 152,184" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="88,184 120,184 120,216 88,216" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="120,184 152,184 152,216 120,216" fill="none" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2025-18
+領域 G
+中文 左圓半徑 $1$，圓和內接正方形之間全部塗灰。右圓半徑 $R$，圓和內接正方形之間只塗四分之一。兩塊灰色面積相同，求 $R$。
+英文 On the left, a circle of radius $1$ has an inscribed square, and everything between them is shaded. On the right, a circle of radius $R$ has an inscribed square, and one of the four pieces between them is shaded. The shaded areas are equal. Find $R$.
+提示 兩邊的圖形狀一樣，只是大小不同。先想：右邊如果四塊全部塗色，面積是左邊的幾倍？
+步驟 圓和裡面的正方形之間，有四塊一樣大的弓形。左邊塗四塊，右邊只塗一塊。
+步驟 右邊一塊的面積，等於左邊四塊的面積。所以右邊四塊全部塗色的話，面積是左邊的 $4$ 倍。
+步驟 左右兩個圖形相似（形狀一樣，只是放大）。長度放大 $2$ 倍時，面積會放大 $2\times2=4$ 倍。
+步驟 面積是 $4$ 倍，所以半徑是 $2$ 倍：$R=1\times2=2$。
+答案 $2$
+選項 B
+單字 area=面積；inscribed=內接、內切；radius (radii)=半徑；shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 359 216" width="359" role="img" aria-label="2025-18 附圖"><circle cx="66" cy="108" r="42.0" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="36.3,137.7 95.7,137.7 95.7,78.3 36.3,78.3" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="66,108 95.7,78.3" fill="none" stroke="var(--fg)" stroke-width="1.2"/><text x="84.8" y="108.5" font-size="14">1</text><circle cx="242.4" cy="108" r="84.0" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="301.8,167.4 303.7,165.4 305.6,163.4 307.3,161.3 309,159.1 310.7,156.9 312.2,154.7 313.7,152.4 315.1,150 316.5,147.6 317.7,145.2 318.9,142.7 320,140.1 321,137.6 321.9,135 322.8,132.4 323.5,129.7 324.2,127.1 324.8,124.4 325.3,121.7 325.7,119 326,116.2 326.2,113.5 326.4,110.7 326.4,108 326.4,105.3 326.2,102.5 326,99.8 325.7,97 325.3,94.3 324.8,91.6 324.2,88.9 323.5,86.3 322.8,83.6 321.9,81 321,78.4 320,75.9 318.9,73.3 317.7,70.8 316.5,68.4 315.1,66 313.7,63.6 312.2,61.3 310.7,59.1 309,56.9 307.3,54.7 305.6,52.6 303.7,50.6 301.8,48.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="183,167.4 301.8,167.4 301.8,48.6 183,48.6" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="242.4,108 301.8,48.6" fill="none" stroke="var(--fg)" stroke-width="1.2"/><text x="275.8" y="98.3" font-size="15" class="i">R</text></svg>
+
+%q 2025-24
+領域 G
+中文 等腰梯形 $ABCD$，下底兩角 $B,C$ 都是 $60^\circ$，$AB=DC$，邊長都是正整數，周長 $30$。不全等的有幾種？
+英文 In trapezoid $ABCD$, $\angle B=\angle C=60^\circ$ and $AB=DC$. All sides are positive integers and the perimeter is $30$. How many non-congruent trapezoids are possible?
+提示 底角 60°，切出一個正三角形
+步驟 設腰 $c$、上底 $b$。從上底一端畫腰的平行線，切出邊長 $c$ 的正三角形，所以下底是 $b+c$。
+步驟 周長 $b+(b+c)+2c=2b+3c=30$，$c$ 是偶數。
+步驟 $(c,b)=(2,12),(4,9),(6,6),(8,3)$，共 $4$ 種。
+答案 $4$ 種
+選項 E
+單字 trapezoid=梯形；perimeter=周長；congruent=全等；positive integer=正整數
+附圖 <svg class="qf" viewBox="0 0 272 145" width="272" role="img" aria-label="2025-24 附圖"><polygon points="24,121 248,121 192,24 80,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="75" y="20.6" font-size="16" class="i">A</text><text x="197" y="20.6" font-size="16" class="i">D</text><text x="15" y="132.6" font-size="16" class="i">B</text><text x="257" y="132.6" font-size="16" class="i">C</text><text x="50" y="116.5" font-size="13">60°</text><text x="222" y="116.5" font-size="13">60°</text><polyline points="46.4,69.1 57.6,75.9" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="214.4,75.9 225.6,69.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2024-3
+領域 G
+中文 邊長 $4,7,9,10$ 的正方形左下角對齊疊在一起，小的在上面。由小到大是白、灰、白、灰。看得到的灰色面積是多少？
+英文 Squares of side $4,7,9,10$ are stacked with their lower left corners together, smaller ones on top, in alternating colors. What is the total visible gray area?
+提示 灰色有兩塊，都是大正方形被小正方形蓋住一部分。一塊一塊用「大的減小的」。
+步驟 邊長由小到大是 $4,7,9,10$，顏色是白、灰、白、灰。所以灰色的是邊長 $7$ 和邊長 $10$ 的正方形。
+步驟 邊長 $10$ 的灰色，被邊長 $9$ 的白色蓋住，看得到的是 $10^2-9^2=100-81=19$。
+步驟 邊長 $7$ 的灰色，被邊長 $4$ 的白色蓋住，看得到的是 $7^2-4^2=49-16=33$。
+步驟 加起來是 $19+33=52$。
+答案 $52$
+選項 E
+單字 area=面積；shaded / unshaded=塗色的／空白的；arrange=排列
+附圖 <svg class="qf" viewBox="0 0 248 248" width="248" role="img" aria-label="2024-3 附圖"><polygon points="24,224 224,224 224,24 24,24" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,224 204,224 204,44 24,44" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,224 164,224 164,84 24,84" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,224 104,224 104,144 24,144" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="64" y="238.9" font-size="14">4</text><text x="14" y="158.9" font-size="14">7</text><text x="114" y="57.9" font-size="14">9</text><text x="235" y="128.9" font-size="14">10</text></svg>
+
+%q 2024-6
+領域 G
+中文 在溜冰場上滑了圖中的四條路線 $P,Q,R,S$。從短到長怎麼排？
+英文 A skater goes around an ice rink along the four paths shown, $P,Q,R$ and $S$. List the paths from shortest to longest.
+提示 $P$ 沿著溜冰場外圍走一圈。其他三條都拿來和 $P$ 比，只看不一樣的地方。
+步驟 $R$ 和 $P$ 比：兩旁的直線差不多，但是在兩頭，$P$ 走彎的，$R$ 走直的。兩點之間直線最短，所以 $R$ 比 $P$ 短。
+步驟 $S$ 和 $P$ 比：上下兩個彎一樣，不同的是中間。$P$ 走兩條直的，$S$ 走兩條斜的。斜邊比直角三角形的股長，所以 $S$ 比 $P$ 長。
+步驟 $Q$ 和 $S$ 比：中間都是斜線，但 $S$ 從左到右只穿過一次，$Q$ 要來回穿過兩次，會更長。
+步驟 用數字試試看：設中間高 $4$、寬 $2$。$S$ 的一條斜線長 $\sqrt{4^2+2^2}=\sqrt{20}\approx4.5$。$Q$ 分成兩段，每段長 $\sqrt{2^2+2^2}=\sqrt8\approx2.8$，兩段約 $5.7$，果然比較長。
+步驟 從短到長是 $R,P,S,Q$。
+答案 $R,P,S,Q$
+選項 D
+附圖 <svg class="qf" viewBox="0 0 436 320" width="436" role="img" aria-label="2024-6 附圖"><path d="M112,224L112,70C112,48.5 94.4,31 73,31C51.6,31 34,48.5 34,70L34,224C34,245.5 51.6,263 73,263C94.4,263 112,245.5 112,224" fill="none" stroke="var(--fg)" stroke-width="1.2"/><path d="M109,224L109,70C109,50.2 92.8,34 73,34C53.2,34 37,50.2 37,70L37,224C37,243.8 53.2,260 73,260C92.8,260 109,243.8 109,224" fill="none" stroke="var(--accent)" stroke-width="4"/><text x="73" y="291.6" font-size="16">P</text><path d="M210,224L210,70C210,48.5 192.4,31 171,31C149.6,31 132,48.5 132,70L132,224C132,245.5 149.6,263 171,263C192.4,263 210,245.5 210,224" fill="none" stroke="var(--fg)" stroke-width="1.2"/><path d="M208,224L134,148L208,70C208,50 191,34 171,34C151,34 134,50 134,70L208,148L134,224C134,246 151,262 171,262C191,262 208,246 208,224" fill="none" stroke="var(--accent)" stroke-width="4"/><text x="171" y="291.6" font-size="16">Q</text><path d="M306,224L306,70C306,48.5 288.4,31 267,31C245.6,31 228,48.5 228,70L228,224C228,245.5 245.6,263 267,263C288.4,263 306,245.5 306,224" fill="none" stroke="var(--fg)" stroke-width="1.2"/><polyline points="304,224 304,70 289,42 230,70 230,224 245,252 304,224" fill="none" stroke="var(--accent)" stroke-width="4"/><text x="267" y="291.6" font-size="16">R</text><path d="M403,224L403,70C403,48.5 385.4,31 364,31C342.6,31 325,48.5 325,70L325,224C325,245.5 342.6,263 364,263C385.4,263 403,245.5 403,224" fill="none" stroke="var(--fg)" stroke-width="1.2"/><path d="M401,224L327,70C327,50 344,34 364,34C384,34 401,50 401,70L327,224C327,246 344,262 364,262C384,262 401,246 401,224" fill="none" stroke="var(--accent)" stroke-width="4"/><text x="364" y="291.6" font-size="16">S</text></svg>
+
+%q 2024-11
+領域 G
+中文 $A(5,7)$、$B(11,7)$、$C(3,y)$，$y\gt7$，三角形面積 $12$，求 $y$。
+英文 Triangle $ABC$ has vertices $A(5,7)$, $B(11,7)$ and $C(3,y)$ with $y\gt7$. Its area is $12$. Find $y$.
+提示 $A$ 和 $B$ 的高度一樣，所以 $AB$ 是水平的。拿 $AB$ 當底。
+步驟 $A(5,7)$ 和 $B(11,7)$ 的 $y$ 都是 $7$，所以 $AB$ 是水平的，長 $11-5=6$。
+步驟 拿 $AB$ 當底，高是 $C$ 到這條水平線的垂直距離，叫它 $h$。
+步驟 面積 $=6\times h\div2=3h$。面積是 $12$，所以 $3h=12$，$h=4$。
+步驟 $y\gt7$，表示 $C$ 在 $AB$ 上面，所以 $y=7+4=11$。
+答案 $11$
+選項 D
+單字 area=面積
+附圖 <svg class="qf" viewBox="0 0 320 184" width="320" role="img" aria-label="2024-11 附圖"><polygon points="92,160 296,160 24,24" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="92" y="175.9" font-size="14">A(5, 7)</text><text x="286" y="175.9" font-size="14">B(11, 7)</text><text x="38" y="19.9" font-size="14">C(3, y)</text></svg>
+
+%q 2024-18
+領域 G
+中文 三個同心圓半徑 $1,2,3$。半徑 $1$ 和 $2$ 之間整圈塗灰；半徑 $2$ 和 $3$ 之間只塗圓心角 $\angle BOC$ 的那一段。整個大圓裡灰色和白色面積相等，求 $\angle BOC$。
+英文 Three circles share center $O$ and have radii $1,2,3$. The shaded parts are the whole ring between radii $1$ and $2$ and the piece of the outer ring inside $\angle BOC$. The shaded and unshaded areas are equal. How many degrees is $\angle BOC$?
+提示 灰色和白色一樣大，所以灰色是整個大圓的一半。中間那圈已經有多少？外圈還差多少？
+步驟 大圓的面積是 $\pi\times3^2=9\pi$。灰色占一半，所以灰色共 $9\pi\div2=4.5\pi$。
+步驟 中間整圈灰色是半徑 $2$ 的圓減掉半徑 $1$ 的圓：$4\pi-\pi=3\pi$。
+步驟 外圈的灰色還要 $4.5\pi-3\pi=1.5\pi$。
+步驟 整個外圈的面積是 $9\pi-4\pi=5\pi$。灰色占外圈的 $\dfrac{1.5\pi}{5\pi}=\dfrac{15}{50}=\dfrac3{10}$。
+步驟 圓心角也占一圈的 $\dfrac3{10}$：$360^\circ\times\dfrac3{10}=108^\circ$。
+答案 $108^\circ$
+選項 A
+單字 area=面積；concentric=同心；central angle=圓心角；radius (radii)=半徑；shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 240 240" width="240" role="img" aria-label="2024-18 附圖"><circle cx="120" cy="120" r="96.0" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="168,203.1 171.6,201 175.1,198.6 178.4,196.2 181.7,193.5 184.9,190.8 187.9,187.9 190.8,184.9 193.5,181.7 196.2,178.4 198.6,175.1 201,171.6 203.1,168 205.2,164.3 207,160.6 208.7,156.7 210.2,152.8 211.6,148.9 212.7,144.8 213.7,140.8 214.5,136.7 215.2,132.5 215.6,128.4 215.9,124.2 216,120 215.9,115.8 215.6,111.6 215.2,107.5 214.5,103.3 213.7,99.2 212.7,95.2 211.6,91.1 210.2,87.2 208.7,83.3 207,79.4 205.2,75.7 203.1,72 201,68.4 198.6,64.9 196.2,61.6 193.5,58.3 190.8,55.1 187.9,52.1 184.9,49.2 181.7,46.5 178.4,43.8 175.1,41.4 171.6,39 168,36.9 120,120" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="120" cy="120" r="64.0" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="120" cy="120" r="32.0" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="168,36.9 120,120 168,203.1" fill="none" stroke="var(--fg)" stroke-width="1.3"/><circle cx="120" cy="120" r="3.4" fill="var(--fg)"/><text x="110" y="125.6" font-size="16" class="i">O</text><text x="176" y="35.5" font-size="16" class="i">B</text><text x="176" y="216.7" font-size="16" class="i">C</text></svg>
+
+%q 2024-20
+領域 G
+中文 正方體任選三個頂點連成三角形。包含頂點 $P$ 的正三角形有幾個？
+英文 Three vertices of the cube $PQRSTUVW$ are joined to form a triangle. How many of these triangles are equilateral and have $P$ as a vertex?
+提示 正方體的兩個頂點，距離只有三種：稜、面上的對角線、穿過中間的對角線。正三角形的三邊會是哪一種？
+步驟 設稜長是 $1$。兩個頂點的距離只有三種：稜長 $1$、面上的對角線 $\sqrt2$、穿過正方體中間的對角線 $\sqrt3$。
+步驟 三邊都用稜 $1$ 不行，因為從同一點出發的兩條稜會夾 $90^\circ$，正三角形要 $60^\circ$。三邊都是 $\sqrt3$ 也不行，因為每個頂點只有一條這種線。所以三邊都是面上的對角線。
+步驟 $P$ 在三個面上，每個面有一條從 $P$ 出發的對角線，另一端是 $R$、$V$、$T$。
+步驟 $R,V,T$ 之中，任兩點也都在同一個面的對角位置，距離也是 $\sqrt2$。所以從 $R,V,T$ 選兩個，和 $P$ 就組成正三角形。
+步驟 三個選兩個有 $RV$、$VT$、$RT$，共 $3$ 種，所以有 $3$ 個正三角形。
+答案 $3$ 個
+選項 D
+單字 isosceles=等腰；equilateral=正三角形的；vertex (vertices)=頂點
+附圖 <svg class="qf" viewBox="0 0 234 222" width="234" role="img" aria-label="2024-20 附圖"><polygon points="24,58.8 163.2,58.8 209.6,24 70.4,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,58.8 24,198 163.2,198 163.2,58.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="163.2,198 209.6,163.2 209.6,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,198 70.4,163.2 209.6,163.2" fill="none" stroke="var(--fg)" stroke-width="1.1" stroke-dasharray="5 4"/><polyline points="70.4,24 70.4,163.2" fill="none" stroke="var(--fg)" stroke-width="1.1" stroke-dasharray="5 4"/><text x="15" y="64.4" font-size="16" class="i">P</text><text x="154.2" y="73.4" font-size="16" class="i">Q</text><text x="219.6" y="29.6" font-size="16" class="i">R</text><text x="70.4" y="20.6" font-size="16" class="i">S</text><text x="16" y="211.6" font-size="16" class="i">W</text><text x="169.2" y="213.6" font-size="16" class="i">V</text><text x="219.6" y="168.8" font-size="16" class="i">U</text><text x="80.4" y="160.8" font-size="16" class="i">T</text></svg>
+
+%q 2024-22
+領域 G
+中文 一捲膠帶外徑（直徑）$4$ 英寸，中間的空心直徑 $2$ 英寸，膠帶厚 $0.015$ 英寸。全部拉直大約多長（取最接近的整百）？
+英文 A roll of tape has outer diameter $4$ inches and inner diameter $2$ inches. The tape is $0.015$ inch thick. About how many inches long is it when fully unrolled, to the nearest $100$?
+提示 拉開前後，側面的面積不變
+步驟 截面是一個環：$\pi(2^2-1^2)=3\pi$。
+步驟 拉開後是長 $\times0.015$ 的細長方形：長 $=\dfrac{3\pi}{0.015}=200\pi\approx628$。
+步驟 最接近的整百是 $600$。
+答案 $600$ 英寸
+選項 B
+單字 diameter=直徑；cross section=截面
+附圖 <svg class="qf" viewBox="0 0 232 255" width="232" role="img" aria-label="2024-22 附圖"><circle cx="116" cy="116" r="92.0" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="116" cy="116" r="46.0" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><line x1="116.0" y1="116.0" x2="162.0" y2="116.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="162.0,116.0 152.0,111.5 152.0,120.5" fill="var(--fg)"/><line x1="116.0" y1="116.0" x2="70.0" y2="116.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="70.0,116.0 80.0,120.5 80.0,111.5" fill="var(--fg)"/><text x="116" y="109.4" font-size="14">2 in.</text><line x1="116.0" y1="221.8" x2="208.0" y2="221.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="208.0,221.8 198.0,217.3 198.0,226.3" fill="var(--fg)"/><line x1="116.0" y1="221.8" x2="24.0" y2="221.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24.0,221.8 34.0,226.3 34.0,217.3" fill="var(--fg)"/><text x="116" y="237.7" font-size="14">4 in.</text></svg>
+
+%q 2024-24
+領域 G
+中文 兩座等腰直角三角形的山並排，高 $8$ 和 $12$，斜邊都在地上，中間有重疊。合起來的面積是 $183$。兩山交會的那個點離地多高？
+英文 A picture of two mountains is made from two overlapping isosceles right triangles with heights $8$ ft and $12$ ft, both with the right angle at the top. The whole picture has area $183$ square feet. Find $h$, the height of the point where the slopes meet.
+提示 兩座山相加，減重疊的小山
+步驟 高 $k$、底角 $45^\circ$ 的直角三角形，底是 $2k$，面積 $k^2$。
+步驟 $8^2+12^2-h^2=183$。
+步驟 $h^2=208-183=25$，$h=5$。
+答案 $5$
+選項 B
+單字 area=面積；intersect=相交
+附圖 <svg class="qf" viewBox="0 0 428 184" width="428" role="img" aria-label="2024-24 附圖"><polygon points="40.5,160.4 128.5,72.4 161.5,105.4 238.5,28.4 370.5,160.4" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="161.5,105.4 161.5,160.4" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="5 4"/><text x="171.5" y="138.5" font-size="16" class="i">h</text><polyline points="29.5,160.4 29.5,72.4" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="29.5,72.4 128.5,72.4" fill="none" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 4"/><text x="20.5" y="121.7" font-size="15">8</text><polyline points="387,160.4 387,28.4" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="238.5,28.4 387,28.4" fill="none" stroke="var(--fg)" stroke-width="1" stroke-dasharray="4 4"/><text x="399" y="99.7" font-size="15">12</text><text x="75.7" y="151.8" font-size="13">45°</text><text x="335.3" y="151.8" font-size="13">45°</text><polyline points="117.5,83.4 128.5,94.4 139.5,83.4" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="227.5,39.4 238.5,50.4 249.5,39.4" fill="none" stroke="var(--fg)" stroke-width="1"/></svg>
+
+%q 2023-2
+領域 G
+中文 正方形紙照圖對摺兩次，再沿虛線剪掉一個角。打開後是哪一張圖？
+英文 A square sheet is folded twice into quarters, as shown, and one corner is cut off along the dashed line. What does the sheet look like when it is unfolded?
+提示 想想看，摺兩次以後，兩條摺痕相交的那個角，在整張紙的哪個位置？
+步驟 先看懂摺法。圖中的粗線是摺痕。正方形對摺兩次，變成 $4$ 層的小正方形。兩條摺痕相交的那個角（右下角），就是原來整張紙的正中央。
+步驟 虛線剪掉的就是這個角，所以打開後，洞會在紙的正中央，外面的邊都不會缺。這樣只剩 C、D、E。
+步驟 每一層剪掉一個小的直角三角形，$4$ 層共剪掉 $4$ 個。它們的直角都在紙的中央，繞中央排一圈。
+步驟 $4$ 個直角三角形拼成一個斜放的正方形，尖角朝上下左右，所以是圖 E。
+答案 圖 E
+選項 E
+單字 unfolded=打開、攤開
+附圖 <svg class="qf" viewBox="0 0 568 304" width="568" role="img" aria-label="2023-2 附圖"><polygon points="24,24 104,24 104,104 24,104" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><line x1="116.0" y1="64.0" x2="152.0" y2="64.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="152.0,64.0 142.0,59.5 142.0,68.5" fill="var(--fg)"/><polygon points="168,24 208,24 208,104 168,104" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="208,24 208,104" fill="none" stroke="var(--fg)" stroke-width="3.5"/><line x1="224.0" y1="64.0" x2="260.0" y2="64.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="260.0,64.0 250.0,59.5 250.0,68.5" fill="var(--fg)"/><polygon points="276,44 316,44 316,84 276,84" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="276,84 316,84 316,44" fill="none" stroke="var(--fg)" stroke-width="3.5"/><polyline points="295.2,84 316,63.2" fill="none" stroke="var(--dG)" stroke-width="2" stroke-dasharray="4 3"/><text x="64" y="175.3" font-size="15">A</text><polygon points="24,184 44,184 64,204 84,184 104,184 104,204 84,224 104,244 104,264 84,264 64,244 44,264 24,264 24,244 44,224 24,204" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="168" y="175.3" font-size="15">B</text><polygon points="128,184 148,184 168,204 188,184 208,184 208,264 188,264 168,244 148,264 128,264" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="272" y="175.3" font-size="15">C</text><polygon points="232,184 312,184 312,264 232,264" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="252,204 292,204 292,244 252,244" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="376" y="175.3" font-size="15">D</text><polygon points="336,184 416,184 416,264 336,264" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="376,204 396,224 356,224" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="480" y="175.3" font-size="15">E</text><polygon points="440,184 520,184 520,264 440,264" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="480,204 500,224 480,244 460,224" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2023-7
+領域 G
+中文 長方形的邊平行坐標軸，兩個對角頂點是 $(15,3)$ 和 $(16,5)$。一條線過 $(0,0),(3,1)$，另一條過 $(0,10),(2,9)$。長方形上有幾個點落在這兩條線上？
+英文 A rectangle has sides parallel to the axes and opposite corners $(15,3)$ and $(16,5)$. One line passes through $A(0,0)$ and $B(3,1)$, another through $C(0,10)$ and $D(2,9)$. In how many points do these two lines meet the rectangle?
+提示 長方形的 $x$ 從 $15$ 到 $16$，$y$ 從 $3$ 到 $5$。看看兩條線走到 $x=15$ 和 $x=16$ 時，高度是多少。
+步驟 長方形在 $x=15$ 到 $16$、$y=3$ 到 $5$ 的範圍。只要看兩條線經過這裡時有多高。
+步驟 第一條線從 $(0,0)$ 到 $(3,1)$，往右 $3$ 格就往上 $1$ 格。走到 $x=15$ 是 $5$ 個 $3$ 格，所以往上 $5$，到達 $(15,5)$，剛好是長方形的左上角。
+步驟 這條線再往右會超過 $5$，就離開長方形了，所以只碰到 $1$ 點。
+步驟 第二條線從 $(0,10)$ 到 $(2,9)$，往右 $2$ 格就往下 $1$ 格。走到 $x=15$ 時往下 $15\div2=7.5$，高度是 $10-7.5=2.5$，比 $3$ 低。
+步驟 第二條線再往右只會更低，碰不到長方形。所以總共只有 $1$ 點。
+答案 $1$ 個
+選項 B
+單字 vertex (vertices)=頂點；parallel=平行；at least=至少
+附圖 <svg class="qf" viewBox="0 0 386 272" width="386" role="img" aria-label="2023-7 附圖"><polyline points="39.2,233 39.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="58.2,233 58.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="77.2,233 77.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="96.2,233 96.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="115.2,233 115.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="134.2,233 134.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="153.2,233 153.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="172.2,233 172.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="191.2,233 191.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="210.2,233 210.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="229.2,233 229.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="248.2,233 248.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="267.2,233 267.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="286.2,233 286.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="305.2,233 305.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="324.2,233 324.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="343.2,233 343.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="362.2,233 362.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,233 362.2,233" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,214 362.2,214" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,195 362.2,195" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,176 362.2,176" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,157 362.2,157" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,138 362.2,138" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,119 362.2,119" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,100 362.2,100" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,81 362.2,81" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,62 362.2,62" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,43 362.2,43" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,24 362.2,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="39.2,24 39.2,233 362.2,233" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="324.2,176 343.2,176 343.2,138 324.2,138" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="39.2" cy="233" r="3.4" fill="var(--fg)"/><text x="30.200000000000003" y="247.9" font-size="14" class="i">A</text><circle cx="96.2" cy="214" r="3.4" fill="var(--fg)"/><text x="105.2" y="210.9" font-size="14" class="i">B</text><circle cx="39.2" cy="43" r="3.4" fill="var(--fg)"/><text x="49.2" y="41.9" font-size="14" class="i">C</text><circle cx="77.2" cy="62" r="3.4" fill="var(--fg)"/><text x="86.2" y="59.9" font-size="14" class="i">D</text><text x="134.2" y="246.8" font-size="11">5</text><text x="229.2" y="246.8" font-size="11">10</text><text x="324.2" y="246.8" font-size="11">15</text><text x="29.200000000000003" y="141.8" font-size="11">5</text><text x="29.200000000000003" y="46.9" font-size="11">10</text></svg>
+
+%q 2023-12
+領域 G
+中文 大白圓半徑 $3$，其他圓的大小可以從方格看出來（格子邊長 $1$）。灰色占大圓的幾分之幾？
+英文 The large white circle has radius $3$. Its shaded region uses circles whose sizes can be read from the grid of unit squares. What fraction of the large circle is shaded?
+提示 先寫出每個圓的半徑。灰色是「中圓減掉兩個白圓」，再加三個小灰圓。
+步驟 從圖上看大小：大圓半徑 $3$，中間的灰圓半徑 $2$，裡面兩個白圓半徑 $1$，右邊三個小灰圓半徑 $\dfrac12$。
+步驟 大圓的面積是 $\pi\times3^2=9\pi$。
+步驟 中圓減掉兩個白圓：$\pi\times2^2-2\times(\pi\times1^2)=4\pi-2\pi=2\pi$。
+步驟 一個小灰圓是 $\pi\times\left(\dfrac12\right)^2=\dfrac14\pi$，三個是 $\dfrac34\pi$。
+步驟 灰色共 $2\pi+\dfrac34\pi=\dfrac{11}4\pi$。占大圓的 $\dfrac{11}4\pi\div9\pi=\dfrac{11}{4\times9}=\dfrac{11}{36}$。
+答案 $\dfrac{11}{36}$
+選項 B
+單字 shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 264 264" width="264" role="img" aria-label="2023-12 附圖"><polyline points="24,24 24,240" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="60,24 60,240" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="96,24 96,240" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="132,24 132,240" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="168,24 168,240" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="204,24 204,240" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="240,24 240,240" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,24 240,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,60 240,60" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,96 240,96" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,132 240,132" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,168 240,168" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,204 240,204" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,240 240,240" fill="none" stroke="var(--grid)" stroke-width="1"/><circle cx="132" cy="132" r="108.0" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="96" cy="132" r="72.0" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="60" cy="132" r="36.0" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="132" cy="132" r="36.0" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="186" cy="78" r="18.0" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="186" cy="186" r="18.0" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="222" cy="132" r="18.0" fill="var(--muted)" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2023-17
+領域 G
+中文 這張有 $8$ 個正三角形的紙摺成正八面體。$Q$ 的右邊（打問號的那一面）是哪個號碼？
+英文 The sheet of eight equilateral triangles is folded into a regular octahedron. Which numbered face ends up directly to the right of $Q$, where the question mark is?
+提示 先不管上下突出的 $2$ 和 $7$。中間排成一長條的六個三角形，摺起來會繞成一圈。
+步驟 正八面體有 $8$ 個面。展開圖中間有一長條，由左到右是 $1,3,4,5,6,Q$，共 $6$ 個三角形。
+步驟 像把一條紙帶圍成環一樣，這 $6$ 個三角形摺起來會繞成一圈，最左邊和最右邊接在一起。$2$ 和 $7$ 則是蓋住兩頭的蓋子。
+步驟 $Q$ 在長條的最右邊，它的左邊黏著 $6$，右邊是紙條的盡頭。
+步驟 圍成一圈後，$Q$ 的右邊接到長條的最左邊，也就是 $1$。所以答案是 $1$。
+答案 $1$
+選項 A
+單字 regular=正（多邊形、多面體）；equilateral=正三角形的；vertex (vertices)=頂點；shaded / unshaded=塗色的／空白的
+附圖 <svg class="qf" viewBox="0 0 474 183" width="474" role="img" aria-label="2023-17 附圖"><polygon points="24,69 76,69 50,114.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="50" y="91.3" font-size="15">1</text><polygon points="50,114.1 102,114.1 76,69" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="76" y="102.3" font-size="15">3</text><polygon points="76,69 128,69 102,114.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="102" y="91.3" font-size="15">4</text><polygon points="102,114.1 154,114.1 128,69" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="128" y="102.3" font-size="15">5</text><polygon points="128,69 180,69 154,114.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="154" y="91.3" font-size="15">6</text><polygon points="154,114.1 206,114.1 180,69" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="180" y="102.3" font-size="15">Q</text><polygon points="50,114.1 102,114.1 76,159.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="76" y="136.4" font-size="15">2</text><polygon points="128,69 180,69 154,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="154" y="57.1" font-size="15">7</text><line x1="232.0" y1="91.6" x2="273.6" y2="91.6" stroke="var(--fg)" stroke-width="1.6"/><polygon points="273.6,91.6 263.6,87.1 263.6,96.1" fill="var(--fg)"/><polygon points="367.2,29.2 294.4,86.4 376.6,101" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="367.2,29.2 376.6,101 440,86.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="294.4,86.4 376.6,101 367.2,159.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="376.6,101 440,86.4 367.2,159.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="357.8,72.9 367.2,29.2" fill="none" stroke="var(--fg)" stroke-width="1.1" stroke-dasharray="5 4"/><polyline points="357.8,72.9 294.4,86.4" fill="none" stroke="var(--fg)" stroke-width="1.1" stroke-dasharray="5 4"/><polyline points="357.8,72.9 440,86.4" fill="none" stroke="var(--fg)" stroke-width="1.1" stroke-dasharray="5 4"/><polyline points="357.8,72.9 367.2,159.2" fill="none" stroke="var(--fg)" stroke-width="1.1" stroke-dasharray="5 4"/><text x="339.1" y="64.7" font-size="15">Q</text><text x="395.3" y="64.7" font-size="15">?</text></svg>
+
+%q 2023-19
+領域 G
+中文 大正三角形裡放一個小正三角形，中間的部分分成三個全等的梯形。小的邊長是大的 $\frac23$。一個梯形和小三角形的面積比？
+英文 A small equilateral triangle sits inside a large one, and the space between them is split into three congruent trapezoids. The small side is $\frac23$ of the large side. Compare one trapezoid with the small triangle: what is the ratio of their areas?
+提示 先不管梯形。兩個正三角形的邊長比是 $2:3$，面積比是多少？
+步驟 兩個正三角形相似，小和大的邊長比是 $2:3$，面積比是 $2^2:3^2=4:9$。
+步驟 把小三角形看成 $4$ 份，大三角形就是 $9$ 份。中間的部分是 $9-4=5$ 份。
+步驟 中間分成三個一樣的梯形，每個是 $5\div3=\dfrac53$ 份。
+步驟 梯形和小三角形的比是 $\dfrac53:4$。兩邊同乘 $3$，得 $5:12$。
+答案 $5:12$
+選項 C
+單字 trapezoid=梯形；equilateral=正三角形的；area=面積；congruent=全等；ratio=比
+附圖 <svg class="qf" viewBox="0 0 246 221" width="246" role="img" aria-label="2023-19 附圖"><polygon points="24,195.5 222,195.5 123,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="57,176.4 189,176.4 123,62.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,195.5 222,195.5 189,176.4 57,176.4" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,195.5 57,176.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="222,195.5 189,176.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="123,24 123,62.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2023-24
+領域 G
+中文 等腰三角形 $ABC$（$AB=BC$）高 $h$。左圖用平行 $AC$ 的線切掉上面高 $11$ 的小三角形，下面塗灰。右圖下面留白的部分高 $5$，上面塗灰。兩塊灰色面積相同，求 $h$。
+英文 Isosceles triangle $ABC$ with $AB=BC$ has height $h$. On the left, the part below a line at distance $11$ from $B$ is shaded. On the right, the part above a line at height $5$ is shaded. Both lines are parallel to $AC$, and the shaded areas are equal. Find $h$.
+提示 面積比＝高的比的平方
+步驟 整個三角形面積當 $1$。左圖上面空白占 $\left(\dfrac{11}h\right)^2$，灰色是 $1-\left(\dfrac{11}h\right)^2$。
+步驟 右圖灰色是上面的小三角形，高 $h-5$，占 $\left(\dfrac{h-5}h\right)^2$。
+步驟 $h^2-121=(h-5)^2=h^2-10h+25$，$10h=146$，$h=14.6$。
+答案 $14.6$
+選項 A
+單字 isosceles=等腰；area=面積；parallel=平行；shaded / unshaded=塗色的／空白的；respectively=依序分別是
+附圖 <svg class="qf" viewBox="0 0 438 251" width="438" role="img" aria-label="2023-24 附圖"><polygon points="24,226.8 154,226.8 138,180 40,180" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,226.8 154,226.8 89,37" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="24" y="242.1" font-size="15" class="i">A</text><text x="154" y="242.1" font-size="15" class="i">C</text><text x="89" y="33.3" font-size="15" class="i">B</text><polyline points="89,37 89,180" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="101" y="107.3" font-size="15">11</text><polygon points="293.3,161.8 378.7,161.8 336,37" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="271,226.8 401,226.8 336,37" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="271" y="242.1" font-size="15" class="i">A</text><text x="401" y="242.1" font-size="15" class="i">C</text><text x="336" y="33.3" font-size="15" class="i">B</text><polyline points="336,161.8 336,226.8" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="346" y="199.6" font-size="15">5</text><polyline points="212.5,226.8 212.5,37" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="5 4"/><polyline points="89,37 336,37" fill="none" stroke="var(--fg)" stroke-width="1" stroke-dasharray="5 4"/><text x="222.5" y="137.5" font-size="16" class="i">h</text></svg>
+
+%q 2022-1
+領域 G
+中文 格子邊長 $1$ 英寸，求圖中隊徽的面積。
+英文 The team logo is drawn on a grid of $1$-inch squares. What is its area in square inches?
+提示 這個圖形左右寬 $4$ 格、上下高 $4$ 格。先畫一個 $4\times4$ 的正方形把它包住，再減掉空白。
+步驟 隊徽左右寬 $4$ 格、上下高 $4$ 格，用一個 $4\times4$ 的正方形把它包住，面積是 $16$。
+步驟 四個角落各空一個直角三角形，兩股都是 $1$，面積 $1\times1\div2=\dfrac12$。四個共 $2$。
+步驟 上、下、左、右各有一個往內凹的三角形，底是 $2$、高是 $1$，面積 $2\times1\div2=1$。四個共 $4$。
+步驟 空白共 $2+4=6$，隊徽是 $16-6=10$ 平方英寸。
+步驟 用 Pick 公式檢查：內部有 $5$ 個格子點，邊上有 $12$ 個，$5+12\div2-1=10$，一樣。
+答案 $10$ 平方英寸
+選項 A
+單字 area=面積
+附圖 <svg class="qf" viewBox="0 0 252 252" width="252" role="img" aria-label="2022-1 附圖"><polyline points="24,24 24,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="58,24 58,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="92,24 92,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="126,24 126,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="160,24 160,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="194,24 194,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="228,24 228,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,24 228,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,58 228,58" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,92 228,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,126 228,126" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,160 228,160" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,194 228,194" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,228 228,228" fill="none" stroke="var(--grid)" stroke-width="1"/><polygon points="58,160 92,126 58,92 92,58 126,92 160,58 194,92 160,126 194,160 160,194 126,160 92,194" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="126" y="124.1" font-size="14">Math</text><text x="126" y="141.1" font-size="14">Team</text></svg>
+
+%q 2022-4
+領域 G
+中文 字母 M 先對直線 $q$ 反射，再對直線 $p$ 反射。最後是哪一張圖？
+英文 Reflect the letter M over line $q$, then reflect the result over line $p$. Which picture shows where it ends up?
+提示 把直線當鏡子，一次做一步。除了位置，也要注意 M 的上面朝向哪一邊。
+步驟 直線 $q$ 是往右上 $45^\circ$ 的斜線。對它反射時，「上」和「右」會互換。
+步驟 M 原來在直線 $p$ 的上方，靠近直的線。對 $q$ 反射後，跑到右邊、靠近 $p$ 的上方，M 的上面變成朝右。
+步驟 再對水平的直線 $p$ 反射，只有上下顛倒。M 跑到 $p$ 的下方，還是在右邊，M 的上面還是朝右。
+步驟 位置在右下方、靠近 $p$ 的有 A 和 E。A 的 M 上面朝左，E 的 M 上面朝右，所以是圖 E。
+答案 圖 E
+選項 E
+單字 reflected over=對…反射
+附圖 <svg class="qf" viewBox="0 0 552 367" width="552" role="img" aria-label="2022-4 附圖"><polyline points="208.8,95.4 343.2,95.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="276,162.6 276,28.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="221.4,150 330.6,40.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="213" y="91.3" font-size="14" class="i">p</text><text x="213.4" y="150.9" font-size="14" class="i">q</text><text x="289.9" y="67.7" font-size="19"><tspan font-weight="700">M</tspan></text><polyline points="32.4,271.8 166.8,271.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="99.6,339 99.6,204.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="45,326.4 154.2,217.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="36.6" y="267.7" font-size="14" class="i">p</text><text x="37" y="327.3" font-size="14" class="i">q</text><text x="134" y="292.3" font-size="19" transform="rotate(-90 134 285.7)"><tspan font-weight="700">M</tspan></text><polyline points="208.8,271.8 343.2,271.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="276,339 276,204.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="221.4,326.4 330.6,217.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="213" y="267.7" font-size="14" class="i">p</text><text x="213.4" y="327.3" font-size="14" class="i">q</text><text x="262.1" y="244.1" font-size="19" transform="rotate(-90 262.1 237.4)"><tspan font-weight="700">M</tspan></text><polyline points="385.2,271.8 519.6,271.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="452.4,339 452.4,204.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="397.8,326.4 507,217.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="389.4" y="267.7" font-size="14" class="i">p</text><text x="389.8" y="327.3" font-size="14" class="i">q</text><text x="418" y="264.5" font-size="19" transform="rotate(-90 418 257.9)"><tspan font-weight="700">M</tspan></text><text x="36.6" y="214.1" font-size="15">A</text><text x="213" y="214.1" font-size="15">B</text><text x="389.4" y="214.1" font-size="15">C</text></svg><svg class="qf" viewBox="0 0 552 191" width="552" role="img" aria-label="2022-4b 附圖"><polyline points="108,95.4 242.4,95.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="175.2,162.6 175.2,28.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="120.6,150 229.8,40.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="112.2" y="91.3" font-size="14" class="i">p</text><text x="112.6" y="150.9" font-size="14" class="i">q</text><text x="161.3" y="136.5" font-size="19" transform="rotate(180 161.3 129.8)"><tspan font-weight="700">M</tspan></text><polyline points="309.6,95.4 444,95.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="376.8,162.6 376.8,28.2" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="322.2,150 431.4,40.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="313.8" y="91.3" font-size="14" class="i">p</text><text x="314.2" y="150.9" font-size="14" class="i">q</text><text x="411.2" y="116.0" font-size="19" transform="rotate(90 411.2 109.3)"><tspan font-weight="700">M</tspan></text><text x="112.2" y="37.6" font-size="15">D</text><text x="313.8" y="37.6" font-size="15">E</text></svg>
+
+%q 2022-18
+領域 G
+中文 長方形四邊的中點是 $(-3,0),(2,0),(5,4),(0,4)$，求長方形面積。
+英文 The midpoints of a rectangle's sides are $(-3,0),(2,0),(5,4),(0,4)$. Find the area of the rectangle.
+提示 把四個中點依序連起來，會得到一個平行四邊形。它和原來的長方形，面積有什麼關係？
+步驟 先看關係。在長方形裡連接左右兩邊的中點，再連接上下兩邊的中點，會切成 $4$ 個小長方形。四個中點圍成的圖形，在每個小長方形裡都剛好占一半。
+步驟 所以四個中點圍成的面積，是原來長方形的一半。
+步驟 求中點圍成的面積。下面的邊從 $(-3,0)$ 到 $(2,0)$，長 $2-(-3)=5$。上面的邊從 $(0,4)$ 到 $(5,4)$，長也是 $5$。這是一個平行四邊形。
+步驟 它的底是 $5$，高是 $4-0=4$，面積是 $5\times4=20$。
+步驟 長方形是它的 $2$ 倍：$20\times2=40$。
+答案 $40$
+選項 C
+單字 area=面積；midpoint=中點
+
+%q 2022-24
+領域 G
+中文 沿虛線把多邊形 $ABCDEFGH$ 摺成三角柱。已知 $AH=EF=8$、$GH=14$，求體積。
+英文 Polygon $ABCDEFGH$ is cut out and folded along the dashed lines into a triangular prism. Given $AH=EF=8$ and $GH=14$, find the volume of the prism.
+提示 摺起來會黏在一起的邊等長
+步驟 $BJ=AH=8$，是直角三角形的一股。
+步驟 柱子的長是 $FG$，摺起來和 $EF$ 重合，所以是 $8$；$HJ$ 也是柱子的長，$8$。
+步驟 另一股 $JG=14-8=6$。底面積 $\dfrac12\cdot8\cdot6=24$，體積 $24\times8=192$。
+答案 $192$
+選項 C
+單字 volume=體積；prism=柱體
+附圖 <svg class="qf" viewBox="0 0 351 270" width="351" role="img" aria-label="2022-24 附圖"><polygon points="73.5,24 141,73.5 226.5,73.5 327,208.5 276,246 226.5,178.5 141,178.5 24,91.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="141,73.5 91.5,141" fill="none" stroke="var(--fg)" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="141,73.5 141,178.5" fill="none" stroke="var(--fg)" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="226.5,73.5 226.5,178.5" fill="none" stroke="var(--fg)" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="226.5,178.5 276,141" fill="none" stroke="var(--fg)" stroke-width="1.3" stroke-dasharray="5 4"/><text x="73.5" y="20.6" font-size="16" class="i">A</text><text x="147" y="70.1" font-size="16" class="i">B</text><text x="226.5" y="69.1" font-size="16" class="i">C</text><text x="337" y="216.1" font-size="16" class="i">D</text><text x="276" y="262.6" font-size="16" class="i">E</text><text x="216.5" y="192.1" font-size="16" class="i">F</text><text x="141" y="195.1" font-size="16" class="i">G</text><text x="14" y="97.1" font-size="16" class="i">H</text><text x="286" y="140.6" font-size="16" class="i">I</text><text x="85.5" y="156.6" font-size="16" class="i">J</text><polyline points="96.8,133.7 104,139.2 98.7,146.4" fill="none" stroke="var(--fg)" stroke-width="1.1"/><polyline points="268.8,146.4 263.5,139.2 270.7,133.7" fill="none" stroke="var(--fg)" stroke-width="1.1"/></svg>
+
+%q 2020-9
+領域 G
+中文 $4\times4\times4$ 的蛋糕，上面和四個側面有糖霜，底面沒有。切成 $64$ 個小正方體，剛好兩面有糖霜的有幾塊？
+英文 A $4\times4\times4$ cake has icing on the top and the four sides, but none on the bottom. It is cut into $64$ unit cubes. How many cubes have icing on exactly two faces?
+提示 底面沒有糖霜。把蛋糕的稜分成兩種：上面的 $4$ 條，和旁邊直的 $4$ 條。
+步驟 兩面有糖霜的小塊，會在蛋糕的稜上。底面沒有糖霜，所以只看上面的稜和旁邊直的稜。
+步驟 上面有 $4$ 條稜，每條 $4$ 塊。兩端是角落，有三面糖霜，不算，所以每條剩 $4-2=2$ 塊，共 $4\times2=8$ 塊。
+步驟 直的稜也有 $4$ 條，每條 $4$ 塊。最上面那塊是角落，有三面糖霜，不算。
+步驟 最下面那塊的底面沒有糖霜，所以剛好兩面，要算。每條有 $4-1=3$ 塊，共 $4\times3=12$ 塊。
+步驟 總共 $8+12=20$ 塊。
+答案 $20$ 塊
+選項 D
+單字 exactly=剛好
+附圖 <svg class="qf" viewBox="0 0 252 238" width="252" role="img" aria-label="2020-9 附圖"><polygon points="119.2,78.4 97.1,70.8 120.9,66.5 143,74.2" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,78.4 97.1,70.8 97.1,103.1 119.2,110.7" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,78.4 143,74.2 143,106.4 119.2,110.7" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="143,74.2 120.9,66.5 144.7,62.3 166.8,69.9" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,110.7 97.1,103.1 97.1,135.3 119.2,143" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,110.7 143,106.4 143,138.8 119.2,143" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="166.8,69.9 144.7,62.3 168.5,58 190.6,65.7" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,143 97.1,135.3 97.1,167.6 119.2,175.3" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,143 143,138.8 143,171 119.2,175.3" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="190.6,65.7 168.5,58 192.3,53.8 214.4,61.4" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,175.3 97.1,167.6 97.1,199.9 119.2,207.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="119.2,175.3 143,171 143,203.4 119.2,207.6" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="97.1,70.8 75,63.1 98.8,58.9 120.9,66.5" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="97.1,70.8 75,63.1 75,95.4 97.1,103.1" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="143,74.2 166.8,69.9 166.8,102.2 143,106.4" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="120.9,66.5 98.8,58.9 122.6,54.6 144.7,62.3" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="97.1,103.1 75,95.4 75,127.7 97.1,135.3" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="143,106.4 166.8,102.2 166.8,134.5 143,138.8" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="144.7,62.3 122.6,54.6 146.4,50.4 168.5,58" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="97.1,135.3 75,127.7 75,160 97.1,167.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="143,138.8 166.8,134.5 166.8,166.8 143,171" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="168.5,58 146.4,50.4 170.2,46.1 192.3,53.8" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="97.1,167.6 75,160 75,192.3 97.1,199.9" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="143,171 166.8,166.8 166.8,199.1 143,203.4" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="75,63.1 52.9,55.5 76.7,51.2 98.8,58.9" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="75,63.1 52.9,55.5 52.9,87.8 75,95.4" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="166.8,69.9 190.6,65.7 190.6,97.9 166.8,102.2" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="98.8,58.9 76.7,51.2 100.5,47 122.6,54.6" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="75,95.4 52.9,87.8 52.9,120.1 75,127.7" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="166.8,102.2 190.6,97.9 190.6,130.3 166.8,134.5" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="122.6,54.6 100.5,47 124.3,42.7 146.4,50.4" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="75,127.7 52.9,120.1 52.9,152.3 75,160" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="166.8,134.5 190.6,130.3 190.6,162.5 166.8,166.8" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="146.4,50.4 124.3,42.7 148.1,38.5 170.2,46.1" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="75,160 52.9,152.3 52.9,184.6 75,192.3" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="166.8,166.8 190.6,162.5 190.6,194.9 166.8,199.1" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="52.9,55.5 30.8,47.8 54.6,43.5 76.7,51.2" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="52.9,55.5 30.8,47.8 30.8,80.1 52.9,87.8" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="190.6,65.7 214.4,61.4 214.4,93.7 190.6,97.9" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="76.7,51.2 54.6,43.5 78.4,39.3 100.5,47" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="52.9,87.8 30.8,80.1 30.8,112.4 52.9,120.1" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="190.6,97.9 214.4,93.7 214.4,126 190.6,130.3" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="100.5,47 78.4,39.3 102.2,35.1 124.3,42.7" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="52.9,120.1 30.8,112.4 30.8,144.7 52.9,152.3" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="190.6,130.3 214.4,126 214.4,158.3 190.6,162.5" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="124.3,42.7 102.2,35.1 126,30.8 148.1,38.5" fill="var(--g2)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="52.9,152.3 30.8,144.7 30.8,177 52.9,184.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.1"/><polygon points="190.6,162.5 214.4,158.3 214.4,190.6 190.6,194.9" fill="var(--g3)" stroke="var(--fg)" stroke-width="1.1"/></svg>
+
+%q 2020-18
+領域 G
+中文 長方形 $ABCD$ 放在半圓裡：$DA=16$ 在直徑 $FE$ 上，$B,C$ 在圓弧上，兩側剩下 $FD=AE=9$。求長方形面積。
+英文 Rectangle $ABCD$ fits inside a semicircle with diameter $FE$. Side $DA=16$ lies on the diameter, and $FD=AE=9$. Find the area of the rectangle.
+提示 先由直徑算出半徑，再從圓心連到 $C$。圓心到 $C$ 的距離就是半徑。
+步驟 直徑 $FE=9+16+9=34$，所以半徑是 $34\div2=17$。
+步驟 圓心 $O$ 在 $FE$ 的中點，也是 $DA$ 的中點，所以 $OD=16\div2=8$。
+步驟 連接 $OC$。$C$ 在圓上，所以 $OC=17$。$\triangle ODC$ 是直角三角形，斜邊是 $OC$。
+步驟 用畢氏定理求另一股：$CD^2=17^2-8^2=289-64=225$，所以 $CD=\sqrt{225}=15$。
+步驟 長方形的面積是 $16\times15=240$。
+答案 $240$
+選項 A
+單字 area=面積；inscribed=內接、內切；semicircle=半圓；diameter=直徑
+附圖 <svg class="qf" viewBox="0 0 371 210" width="371" role="img" aria-label="2020-18 附圖"><polyline points="347,185.5 346.7,174.9 345.6,164.4 343.9,154 341.5,143.7 338.4,133.6 334.7,123.7 330.3,114.1 325.4,104.8 319.8,95.8 313.6,87.2 306.9,79 299.7,71.3 292,64.1 283.8,57.4 275.2,51.2 266.3,45.6 256.9,40.7 247.3,36.3 237.4,32.6 227.3,29.5 217,27.1 206.6,25.4 196.1,24.3 185.5,24 174.9,24.3 164.4,25.4 154,27.1 143.7,29.5 133.6,32.6 123.7,36.3 114.1,40.7 104.8,45.6 95.8,51.2 87.2,57.4 79,64.1 71.3,71.3 64.1,79 57.4,87.2 51.2,95.8 45.6,104.8 40.7,114.1 36.3,123.7 32.6,133.6 29.5,143.7 27.1,154 25.4,164.4 24.3,174.9 24,185.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,185.5 347,185.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="109.5,185.5 261.5,185.5 261.5,43 109.5,43" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="24" y="202.1" font-size="16" class="i">F</text><text x="109.5" y="202.1" font-size="16" class="i">D</text><text x="261.5" y="202.1" font-size="16" class="i">A</text><text x="347" y="202.1" font-size="16" class="i">E</text><text x="100.5" y="42.6" font-size="16" class="i">C</text><text x="270.5" y="42.6" font-size="16" class="i">B</text><text x="66.8" y="180.8" font-size="15">9</text><text x="185.5" y="180.8" font-size="15">16</text><text x="304.3" y="180.8" font-size="15">9</text></svg>
+
+%q 2020-24
+領域 G
+中文 大正方形裡鋪 $n\times n$ 塊邊長 $s$ 的灰磚，磚和磚之間、磚和外框之間都留寬 $d$ 的縫。$n=24$ 時灰磚占總面積 $64\%$，求 $\frac ds$。
+英文 A large square holds an $n\times n$ pattern of gray tiles with side $s$. A border of width $d$ surrounds every tile (the figure shows $n=3$). When $n=24$, the tiles cover $64\%$ of the large square. Find $\frac ds$.
+提示 面積比開根號變成邊長比
+步驟 $64\%$ 開根號，邊長比是 $\dfrac8{10}=\dfrac45$。
+步驟 $24$ 塊磚、$25$ 條邊寬：$\dfrac{24s}{24s+25d}=\dfrac45$。
+步驟 $120s=96s+100d$，$24s=100d$，$\dfrac ds=\dfrac6{25}$。
+答案 $\dfrac6{25}$
+選項 A
+單字 area=面積；shaded / unshaded=塗色的／空白的；ratio=比
+附圖 <svg class="qf" viewBox="0 0 253 253" width="253" role="img" aria-label="2020-24 附圖"><polygon points="24,24 229.4,24 229.4,229.4 24,229.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="39.6,39.6 89,39.6 89,89 39.6,89" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="39.6,102 89,102 89,151.4 39.6,151.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="39.6,164.4 89,164.4 89,213.8 39.6,213.8" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="102,39.6 151.4,39.6 151.4,89 102,89" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="102,102 151.4,102 151.4,151.4 102,151.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="102,164.4 151.4,164.4 151.4,213.8 102,213.8" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="164.4,39.6 213.8,39.6 213.8,89 164.4,89" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="164.4,102 213.8,102 213.8,151.4 164.4,151.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/><polygon points="164.4,164.4 213.8,164.4 213.8,213.8 164.4,213.8" fill="var(--g1)" stroke="var(--muted)" stroke-width="1.6"/></svg>
+
+%q 2015-21
+領域 G
+中文 六邊形 $ABCDEF$ 每個內角都相等。往外作正方形 $ABJI$（面積 $18$）和 $FEHG$（面積 $32$），再作正三角形 $JBK$。$FE=BC$，求 $\triangle KBC$ 的面積。
+英文 All angles of hexagon $ABCDEF$ are equal. Squares $ABJI$ and $FEHG$ have areas $18$ and $32$, triangle $JBK$ is equilateral, and $FE=BC$. Find the area of triangle $KBC$.
+提示 繞著 $B$ 點把角度加起來
+步驟 $B$ 的四周：正方形 $90^\circ$、正三角形 $60^\circ$、六邊形內角 $120^\circ$，剩 $\angle KBC=360^\circ-270^\circ=90^\circ$。
+步驟 $BK=BJ=\sqrt{18}=3\sqrt2$，$BC=FE=\sqrt{32}=4\sqrt2$。
+步驟 面積 $\dfrac12\cdot3\sqrt2\cdot4\sqrt2=12$。
+答案 $12$
+選項 C
+單字 equiangular=等角的；hexagon=六邊形；equilateral=正三角形的；area=面積；respectively=依序分別是
+附圖 <svg class="qf" viewBox="0 0 354 351" width="354" role="img" aria-label="2015-21 附圖"><polygon points="177,102.2 249.1,102.2 297.2,185.5 249.1,268.8 177,268.8 128.9,185.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="177,102.2 249.1,102.2 249.1,30.1 177,30.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="128.9,185.5 177,268.8 93.7,316.8 45.6,233.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="249.1,30.1 249.1,102.2 311.6,66.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="311.6,66.1 297.2,185.5" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="5 4"/><text x="213.1" y="71.3" font-size="15">18</text><text x="111.3" y="256.4" font-size="15">32</text><text x="168" y="117.8" font-size="16" class="i">A</text><text x="245.1" y="119.8" font-size="16" class="i">B</text><text x="310.2" y="191.1" font-size="16" class="i">C</text><text x="253.1" y="286.4" font-size="16" class="i">D</text><text x="185" y="286.4" font-size="16" class="i">E</text><text x="139.9" y="187.1" font-size="16" class="i">F</text><text x="33.6" y="239.2" font-size="16" class="i">G</text><text x="93.7" y="334.4" font-size="16" class="i">H</text><text x="168" y="29.7" font-size="16" class="i">I</text><text x="258.1" y="27.7" font-size="16" class="i">J</text><text x="323.6" y="71.7" font-size="16" class="i">K</text></svg>
+
+%q 2016-23
+領域 G
+中文 兩個一樣大的圓，圓心 $A,B$，各自通過對方的圓心。直線 $AB$ 往兩邊延長，和兩圓交於最外側的 $C,D$。兩圓的一個交點是 $E$，求 $\angle CED$。
+英文 Two equal circles with centers $A$ and $B$ each pass through the other's center. Line $AB$ is extended to meet the circles again at $C$ and $D$. The circles cross at two points, and $E$ is one of them. Find $\angle CED$.
+提示 找出正三角形和直徑對的直角
+步驟 $AE=BE=AB$，三角形 $ABE$ 是正三角形，$\angle AEB=60^\circ$。
+步驟 $CB$ 是圓 $A$ 的直徑，$\angle CEB=90^\circ$；$AD$ 是圓 $B$ 的直徑，$\angle AED=90^\circ$。
+步驟 兩個角重疊了 $\angle AEB$：$90^\circ+90^\circ-60^\circ=120^\circ$。
+答案 $120^\circ$
+選項 C
+單字 congruent=全等；intersect=相交
+
+%q 2017-18
+領域 G
+中文 四邊形 $ABCD$ 在 $C$ 往內凹。$\angle BCD=90^\circ$，$AB=12$、$BC=4$、$CD=3$、$AD=13$。求面積。
+英文 In the non-convex quadrilateral $ABCD$, $\angle BCD=90^\circ$, $AB=12$, $BC=4$, $CD=3$ and $AD=13$. Find its area.
+提示 連接 $B$ 和 $D$，會出現一個小直角三角形。先求 $BD$，再看 $\triangle ABD$ 是什麼三角形。
+步驟 連接 $BD$。$\angle BCD=90^\circ$，所以 $\triangle BCD$ 是直角三角形，$BD=\sqrt{4^2+3^2}=\sqrt{25}=5$。
+步驟 再看 $\triangle ABD$，三邊是 $5,12,13$。因為 $5^2+12^2=25+144=169=13^2$，所以它也是直角三角形，直角在 $B$。
+步驟 $\triangle ABD$ 的面積是 $12\times5\div2=30$，$\triangle BCD$ 的面積是 $4\times3\div2=6$。
+步驟 $C$ 往內凹，所以四邊形是大三角形 $ABD$ <b>挖掉</b>小三角形 $BCD$，要用減的。
+步驟 面積是 $30-6=24$。
+答案 $24$
+選項 B
+單字 area=面積
+附圖 <svg class="qf" viewBox="0 0 360 178" width="360" role="img" aria-label="2017-18 附圖"><polygon points="336,154 24,154 86.4,70.8 24,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="346" y="161.6" font-size="16" class="i">A</text><text x="15" y="165.6" font-size="16" class="i">B</text><text x="98.4" y="76.4" font-size="16" class="i">C</text><text x="18" y="22.6" font-size="16" class="i">D</text><text x="180" y="169.3" font-size="15">12</text><text x="65.2" y="119.7" font-size="15">4</text><text x="51.2" y="61.6" font-size="15">3</text><text x="186" y="84.3" font-size="15">13</text></svg>
+
+%q 2018-24
+領域 G
+中文 正方體 $ABCDEFGH$ 裡，$C$ 和 $E$ 是體對角線的兩端，$J,I$ 是稜 $FB$ 和 $HD$ 的中點。截面 $EJCI$ 的面積是一個面的 $R$ 倍，求 $R^2$。
+英文 In cube $ABCDEFGH$, $C$ and $E$ are opposite vertices, and $J$ and $I$ are the midpoints of edges $FB$ and $HD$. The cross-section $EJCI$ has $R$ times the area of one face. Find $R^2$.
+提示 截面是菱形，面積＝對角線相乘除以 2
+步驟 設稜長 $2$。四邊都是 $\sqrt{2^2+1^2}=\sqrt5$，是菱形。
+步驟 對角線 $JI$ 等於一個面的對角線，$2\sqrt2$；$CE$ 是正方體的對角線，$2\sqrt3$。
+步驟 面積 $\dfrac12\cdot2\sqrt2\cdot2\sqrt3=2\sqrt6$，$R=\dfrac{2\sqrt6}4$，$R^2=\dfrac{24}{16}=\dfrac32$。
+答案 $\dfrac32$
+選項 C
+單字 area=面積；vertex (vertices)=頂點；midpoint=中點；ratio=比；respectively=依序分別是
+附圖 <svg class="qf" viewBox="0 0 209 265" width="209" role="img" aria-label="2018-24 附圖"><polygon points="117,24 24,117 92.2,241 185.2,148" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,179 92.2,241 185.2,210 185.2,86 117,24 24,55 24,179" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,55 92.2,117 185.2,86" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="92.2,117 92.2,241" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,179 117,148 185.2,210" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="5 4"/><polyline points="117,148 117,24" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="127" y="149.6" font-size="16" class="i">A</text><text x="15" y="188.6" font-size="16" class="i">B</text><text x="92.2" y="257.6" font-size="16" class="i">C</text><text x="195.2" y="219.6" font-size="16" class="i">D</text><text x="117" y="19.6" font-size="16" class="i">E</text><text x="15" y="57.6" font-size="16" class="i">F</text><text x="84.2" y="113.6" font-size="16" class="i">G</text><text x="196.2" y="91.6" font-size="16" class="i">H</text><text x="195.2" y="153.6" font-size="16" class="i">I</text><text x="14" y="122.6" font-size="16" class="i">J</text></svg>
+
+%q 2019-24
+領域 G
+中文 $\triangle ABC$ 面積 $360$。$D$ 在 $AC$ 上，$AD:DC=1:2$；$E$ 是 $BD$ 的中點；直線 $AE$ 交 $BC$ 於 $F$。求 $\triangle EBF$ 的面積。
+英文 Triangle $ABC$ has area $360$. Point $D$ on $AC$ satisfies $AD:DC=1:2$, $E$ is the midpoint of $BD$, and line $AE$ meets $BC$ at $F$. Find the area of triangle $EBF$.
+提示 同高的三角形，面積照底邊分
+步驟 $\triangle ABD=360\cdot\dfrac13=120$，$\triangle BDC=240$。
+步驟 $E$ 是 $BD$ 中點：$\triangle ABE=60$，$\triangle AED=60$，$\triangle EBC=\triangle EDC=120$。
+步驟 $\triangle AEC=60+120=180$，所以 $BF:FC=\triangle ABE:\triangle AEC=60:180=1:3$。
+步驟 $\triangle EBF=120\cdot\dfrac14=30$。
+答案 $30$
+選項 B
+單字 area=面積；midpoint=中點；intersect=相交
+附圖 <svg class="qf" viewBox="0 0 328 205" width="328" role="img" aria-label="2019-24 附圖"><polygon points="136,24 24,180.8 304,180.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,180.8 192,76.3" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="136,24 94,180.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="136" y="20.6" font-size="16" class="i">A</text><text x="15" y="191.4" font-size="16" class="i">B</text><text x="313" y="191.4" font-size="16" class="i">C</text><text x="201" y="74.9" font-size="16" class="i">D</text><text x="97" y="129.1" font-size="16" class="i">E</text><text x="94" y="197.4" font-size="16" class="i">F</text></svg>
+
+%q 2017-16
+領域 G
+中文 直角三角形 $AC=3$、$AB=4$、$BC=5$。在 $BC$ 上取 $D$，使 $\triangle ACD$ 和 $\triangle ABD$ 周長相等。求 $\triangle ABD$ 的面積。
+英文 In the right triangle, point $D$ is chosen on $BC$ so that triangles $ACD$ and $ABD$ have equal perimeters. Find the area of triangle $ABD$.
+提示 兩個三角形都有 $AD$ 這一邊。把它拿掉，剩下的兩邊加起來也要相等。
+步驟 $\triangle ACD$ 的周長是 $3+CD+AD$，$\triangle ABD$ 的周長是 $4+BD+AD$。兩邊都有 $AD$，拿掉後得 $3+CD=4+BD$。
+步驟 所以 $CD$ 比 $BD$ 多 $1$。又因為 $CD+BD=BC=5$，兩數和是 $5$、差是 $1$，得 $CD=3$，$BD=2$。
+步驟 整個 $\triangle ABC$ 的面積是 $3\times4\div2=6$。
+步驟 $\triangle ABD$ 和 $\triangle ACD$ 的頂點都是 $A$，底都在 $BC$ 上，高相同，所以面積比等於底邊比。$\triangle ABD$ 占全部的 $\dfrac{BD}{BC}=\dfrac25$。
+步驟 $\triangle ABD$ 的面積是 $6\times\dfrac25=\dfrac{12}5$。
+答案 $\dfrac{12}5$
+選項 D
+單字 area=面積
+附圖 <svg class="qf" viewBox="0 0 256 204" width="256" role="img" aria-label="2017-16 附圖"><polygon points="24,180 232,180 24,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="18" y="195.6" font-size="16" class="i">A</text><text x="240" y="193.6" font-size="16" class="i">B</text><text x="24" y="20.6" font-size="16" class="i">C</text><text x="14" y="107.3" font-size="15">3</text><text x="128" y="195.3" font-size="15">4</text><text x="138" y="99.3" font-size="15">5</text></svg>
+
+%q 2018-20
+領域 G
+中文 $\triangle ABC$ 中，$E$ 在 $AB$ 上，$AE=1$、$EB=2$。$D$ 在 $AC$ 上，$DE\parallel BC$；$F$ 在 $BC$ 上，$EF\parallel AC$。$CDEF$ 占 $\triangle ABC$ 的幾分之幾？
+英文 In triangle $ABC$, $E$ is on $AB$ with $AE=1$ and $EB=2$. Point $D$ is on $AC$ with $DE\parallel BC$, and $F$ is on $BC$ with $EF\parallel AC$. What fraction of the area of $ABC$ is $CDEF$?
+提示 $CDEF$ 不好直接算。先求兩個小三角形各占多少，再用全部減掉。
+步驟 $AB=1+2=3$。把整個 $\triangle ABC$ 的面積看成 $1$，$CDEF$ 就是 $1$ 減掉 $\triangle ADE$ 和 $\triangle EBF$。
+步驟 $DE$ 和 $BC$ 平行，所以 $\triangle AED$ 和 $\triangle ABC$ 相似。邊長比是 $AE:AB=1:3$，面積比是 $1^2:3^2=1:9$，占 $\dfrac19$。
+步驟 $EF$ 和 $AC$ 平行，所以 $\triangle EBF$ 和 $\triangle ABC$ 也相似。邊長比是 $EB:AB=2:3$，面積比是 $2^2:3^2=4:9$，占 $\dfrac49$。
+步驟 $CDEF$ 占 $1-\dfrac19-\dfrac49=\dfrac{9-1-4}9=\dfrac49$。
+答案 $\dfrac49$
+選項 A
+單字 area=面積；ratio=比
+附圖 <svg class="qf" viewBox="0 0 264 228" width="264" role="img" aria-label="2018-20 附圖"><polygon points="24,204 240,204 60,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="36,144 96,204 120,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="15" y="213.6" font-size="16" class="i">A</text><text x="249" y="213.6" font-size="16" class="i">B</text><text x="56" y="20.6" font-size="16" class="i">C</text><text x="25" y="149.6" font-size="16" class="i">D</text><text x="96" y="220.6" font-size="16" class="i">E</text><text x="130" y="83.6" font-size="16" class="i">F</text><text x="60" y="219.3" font-size="15">1</text><text x="168" y="219.3" font-size="15">2</text></svg>
+
+%q 2018-22
+領域 G
+中文 正方形 $ABCD$，$E$ 是 $CD$ 的中點，$BE$ 和對角線 $AC$ 交於 $F$。四邊形 $AFED$ 的面積是 $45$，求正方形面積。
+英文 In square $ABCD$, $E$ is the midpoint of $CD$, and $BE$ meets diagonal $AC$ at $F$. Quadrilateral $AFED$ has area $45$. Find the area of the square.
+提示 設最小的那塊，其他都用它表示
+步驟 $\triangle CEF\sim\triangle ABF$，$CE:AB=1:2$。設 $\triangle CEF=x$，則 $\triangle ABF=4x$。
+步驟 $AF:FC=2:1$，同高，$\triangle BCF=2x$。半個正方形是 $6x$，所以 $AFED=6x-x=5x=45$，$x=9$。
+步驟 正方形 $12x=108$。
+答案 $108$
+選項 B
+單字 area=面積；midpoint=中點；diagonal=對角線、斜的一排
+附圖 <svg class="qf" viewBox="0 0 208 208" width="208" role="img" aria-label="2018-22 附圖"><polygon points="24,184 184,184 184,24 24,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,24 184,184" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="184,24 104,184" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="17" y="22.6" font-size="16" class="i">A</text><text x="191" y="22.6" font-size="16" class="i">B</text><text x="192" y="197.6" font-size="16" class="i">C</text><text x="16" y="197.6" font-size="16" class="i">D</text><text x="104" y="200.6" font-size="16" class="i">E</text><text x="142.7" y="134.3" font-size="16" class="i">F</text></svg>
+
+%q 2016-25
+領域 G
+中文 等腰三角形底 $16$、高 $15$。裡面有一個半圓，直徑在底邊上，和兩腰相切。求半徑。
+英文 An isosceles triangle has base $16$ and height $15$. Inside it is a semicircle whose diameter lies on the base and whose arc touches both equal sides. Find its radius.
+提示 切成一半，圓心到腰的距離就是半徑
+步驟 底的一半 $8$、高 $15$，腰是 $17$。圓心在底邊中點。
+步驟 半徑是這個直角三角形斜邊上的高：$\dfrac12\cdot17r=\dfrac12\cdot8\cdot15$，$r=\dfrac{120}{17}$。
+答案 $\dfrac{120}{17}$
+選項 B
+單字 isosceles=等腰；inscribed=內接、內切；semicircle=半圓；radius (radii)=半徑；diameter=直徑
+附圖 <svg class="qf" viewBox="0 0 256 243" width="256" role="img" aria-label="2016-25 附圖"><polygon points="24,219 232,219 128,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="219.8,219 219.6,213 219,207 218,201.1 216.6,195.2 214.9,189.5 212.8,183.9 210.3,178.4 207.5,173.1 204.3,168 200.8,163.1 197,158.5 192.9,154.1 188.5,150 183.9,146.2 179,142.7 173.9,139.5 168.6,136.7 163.1,134.2 157.5,132.1 151.8,130.4 145.9,129 140,128 134,127.4 128,127.2 122,127.4 116,128 110.1,129 104.2,130.4 98.5,132.1 92.9,134.2 87.4,136.7 82.1,139.5 77,142.7 72.1,146.2 67.5,150 63.1,154.1 59,158.5 55.2,163.1 51.7,168 48.5,173.1 45.7,178.4 43.2,183.9 41.1,189.5 39.4,195.2 38,201.1 37,207 36.4,213 36.2,219" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2017-22
+領域 G
+中文 直角三角形 $ABC$，$\angle C=90^\circ$，$AC=12$、$BC=5$。裡面的半圓直徑在 $AC$ 上、通過 $C$，並和 $AB$ 相切。求半徑。
+英文 In right triangle $ABC$, $\angle C=90^\circ$, $AC=12$ and $BC=5$. A semicircle has its diameter on $AC$, passes through $C$ and is tangent to $AB$. Find its radius.
+提示 從圓心連到頂點 $B$，把面積分兩塊
+步驟 斜邊 $13$，面積 $30$。圓心 $O$ 在 $AC$ 上，到 $BC$ 和 $AB$ 的距離都是 $r$。
+步驟 $\triangle OBC+\triangle OAB=\dfrac12\cdot5r+\dfrac12\cdot13r=9r=30$。
+步驟 $r=\dfrac{10}3$。
+答案 $\dfrac{10}3$
+選項 D
+單字 right triangle=直角三角形；inscribed=內接、內切；semicircle=半圓；radius (radii)=半徑
+附圖 <svg class="qf" viewBox="0 0 348 173" width="348" role="img" aria-label="2017-22 附圖"><polygon points="24,149 324,149 324,24" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="324,149 323.8,143.5 323.3,138.1 322.4,132.7 321.2,127.4 319.6,122.2 317.7,117.1 315.4,112.1 312.8,107.3 310,102.7 306.8,98.3 303.3,94.1 299.6,90.1 295.6,86.3 291.4,82.9 287,79.7 282.3,76.8 277.5,74.3 272.6,72 267.5,70.1 262.2,68.5 256.9,67.3 251.5,66.4 246.1,65.8 240.7,65.7 235.2,65.8 229.8,66.4 224.4,67.3 219.1,68.5 213.9,70.1 208.8,72 203.8,74.3 199,76.8 194.4,79.7 189.9,82.9 185.7,86.3 181.7,90.1 178,94.1 174.6,98.3 171.4,102.7 168.5,107.3 165.9,112.1 163.7,117.1 161.8,122.2 160.2,127.4 158.9,132.7 158,138.1 157.5,143.5 157.3,149" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="14" y="154.6" font-size="16" class="i">A</text><text x="330" y="21.6" font-size="16" class="i">B</text><text x="334" y="158.6" font-size="16" class="i">C</text><text x="174" y="164.3" font-size="15">12</text><text x="334" y="91.8" font-size="15">5</text></svg>
+
+%q 2017-25
+領域 G
+中文 線段 $US=UT=2$，夾角 $60^\circ$。弧 $TR$ 和弧 $SR$ 都是半徑 $2$ 的六分之一圓，往圖形裡面凹，在下方的 $R$ 相接。求圍成的面積。
+英文 Segments $US$ and $UT$ have length $2$ and form a $60^\circ$ angle. Arcs $TR$ and $SR$ are each one-sixth of a circle of radius $2$. Find the area of the region they enclose.
+提示 補成一個大正三角形，再扣兩個扇形
+步驟 把 $US$、$UT$ 各延長 $2$，和 $R$ 剛好圍成邊長 $4$ 的正三角形，面積 $\dfrac{\sqrt3}4\cdot16=4\sqrt3$。
+步驟 多出來的是兩個半徑 $2$、$60^\circ$ 的扇形：$2\cdot\dfrac16\cdot4\pi=\dfrac{4\pi}3$。
+步驟 $4\sqrt3-\dfrac{4\pi}3$。
+答案 $4\sqrt3-\dfrac{4\pi}3$
+選項 B
+單字 area=面積；radius (radii)=半徑
+附圖 <svg class="qf" viewBox="0 0 266 239" width="266" role="img" aria-label="2017-25 附圖"><polygon points="133.2,29.2 185.2,119.3 182.1,121.1 179,123.1 176.1,125.2 173.2,127.4 170.4,129.7 167.6,132 165,134.5 162.4,137.1 159.9,139.7 157.5,142.5 155.2,145.3 153.1,148.2 151,151.2 149,154.2 147.1,157.3 145.4,160.5 143.7,163.7 142.2,167 140.8,170.4 139.5,173.8 138.3,177.2 137.2,180.7 136.3,184.2 135.5,187.7 134.8,191.3 134.2,194.9 133.8,198.5 133.5,202.1 133.3,205.7 133.2,209.3 133.2,209.3 133.1,205.7 132.9,202.1 132.6,198.5 132.2,194.9 131.6,191.3 130.9,187.7 130.1,184.2 129.2,180.7 128.1,177.2 126.9,173.8 125.6,170.4 124.2,167 122.7,163.7 121,160.5 119.3,157.3 117.4,154.2 115.4,151.2 113.3,148.2 111.2,145.3 108.9,142.5 106.5,139.7 104,137.1 101.4,134.5 98.8,132 96,129.7 93.2,127.4 90.3,125.2 87.4,123.1 84.3,121.1 81.2,119.3" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><text x="133.2" y="25.8" font-size="16" class="i">U</text><text x="70.2" y="124.9" font-size="16" class="i">S</text><text x="196.2" y="124.9" font-size="16" class="i">T</text><text x="133.2" y="224.9" font-size="16" class="i">R</text><text x="98.2" y="76.5" font-size="15">2</text><text x="168.2" y="76.5" font-size="15">2</text></svg>
+
+%q 2015-25
+領域 G
+中文 邊長 $5$ 的正方形，四個角各剪掉一個 $1\times1$。剩下的部分能放進去的最大正方形，面積是多少？
+英文 A $1\times1$ square is cut from each corner of a $5\times5$ square. What is the area of the largest square that fits in the rest?
+提示 正方形可以斜著放
+步驟 斜放的正方形，四個邊各通過一個切角的內側頂點，四個頂點落在大正方形的邊上。
+步驟 中間是 $3\times3=9$，外面四個三角形底 $3$、高 $1$，各 $\dfrac32$。
+步驟 $9+4\cdot\dfrac32=15$。
+答案 $15$
+選項 C
+單字 area=面積
+附圖 <svg class="qf" viewBox="0 0 238 238" width="238" role="img" aria-label="2015-25 附圖"><polygon points="24,24 214,24 214,214 24,214" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,24 62,24 62,62 24,62" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="176,24 214,24 214,62 176,62" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,176 62,176 62,214 24,214" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polygon points="176,176 214,176 214,214 176,214" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2015-8
+領域 G
+中文 三角形有兩邊是 $5$ 和 $19$。比所有這種三角形的周長都大的最小整數是多少？
+英文 A triangle has sides $5$ and $19$. What is the smallest whole number greater than the perimeter of every such triangle?
+提示 三角形的第三邊，一定要比另外兩邊的和小。先求第三邊的範圍。
+步驟 第三邊要小於另外兩邊的和，不然接不起來：第三邊 $\lt5+19=24$。
+步驟 周長是三邊相加，所以周長 $\lt5+19+24=48$。
+步驟 第三邊不一定是整數，例如 $23.9$ 也可以，這時周長是 $47.9$，比 $47$ 大。所以 $47$ 不夠大。
+步驟 周長一定比 $48$ 小，所以 $48$ 比每一個周長都大。答案是 $48$。
+答案 $48$
+選項 D
+單字 perimeter=周長
+
+%q 2015-19
+領域 G
+中文 在 $6\times5$ 的方格裡，三角形頂點是 $(1,3),(5,1),(4,4)$。它占整個方格的幾分之幾？
+英文 A triangle with vertices $A(1,3)$, $B(5,1)$ and $C(4,4)$ is drawn on a $6\times5$ grid. What fraction of the grid does it cover?
+提示 三邊都是斜的，不好找底和高。畫一個長方形剛好包住三角形，再減掉三個角落。
+步驟 $x$ 從 $1$ 到 $5$，$y$ 從 $1$ 到 $4$。包住三角形的長方形是 $4\times3=12$。
+步驟 左下角的直角三角形，從 $A(1,3)$ 到 $B(5,1)$，兩股是 $4$ 和 $2$，面積 $4\times2\div2=4$。
+步驟 右邊的從 $B(5,1)$ 到 $C(4,4)$，兩股是 $1$ 和 $3$，面積 $1.5$。左上角的從 $A(1,3)$ 到 $C(4,4)$，兩股是 $3$ 和 $1$，面積 $1.5$。
+步驟 三角形的面積是 $12-4-1.5-1.5=5$。
+步驟 整個方格是 $6\times5=30$，所以占 $\dfrac5{30}=\dfrac16$。
+答案 $\dfrac16$
+選項 A
+單字 vertex (vertices)=頂點
+附圖 <svg class="qf" viewBox="0 0 276 238" width="276" role="img" aria-label="2015-19 附圖"><polyline points="24,214 24,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="62,214 62,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="100,214 100,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="138,214 138,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="176,214 176,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="214,214 214,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="252,214 252,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,214 252,214" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,176 252,176" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,138 252,138" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,100 252,100" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,62 252,62" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="24,24 252,24" fill="none" stroke="var(--grid)" stroke-width="1"/><polygon points="62,100 214,176 176,62" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,16.4 24,214 259.6,214" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="52" y="105.6" font-size="16" class="i">A</text><text x="226" y="181.6" font-size="16" class="i">B</text><text x="184" y="57.6" font-size="16" class="i">C</text></svg>

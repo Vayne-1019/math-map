@@ -1,0 +1,963 @@
+# AMC 8 題目：中英文敘述、附圖與解答都是自己寫的；出處是題號（年份-題號），版權屬 MAA。格式見 tools/build_amc8.py
+
+%q 2026-1
+領域 A
+中文 求 $1+2-3+4+5-6+7+8-9+10+11-12$。
+英文 Evaluate $1+2-3+4+5-6+7+8-9+10+11-12$.
+提示 從左邊開始，每三個數圈成一組，先算出每一組是多少。
+步驟 這串算式一直重複「加、加、減」，所以三個數一組比較好算，也不容易看錯正負號。
+步驟 第一組：$1+2-3=0$。第二組：$4+5-6=3$。
+步驟 第三組：$7+8-9=6$。第四組：$10+11-12=9$。
+步驟 把四組加起來：$0+3+6+9=18$，所以答案是 $18$。
+答案 $18$
+選項 A
+單字 expression=算式
+
+%q 2026-2
+領域 A
+中文 $5$ 列 $7$ 行的數字表：最外圈都是 $1$，往內一圈都是 $2$，最中間是三個 $3$。全部的和是多少？
+英文 In the number array shown, the outer ring is all $1$s, the next ring all $2$s, and the center is $3$s. What is the sum of all the numbers?
+提示 一樣的數字放在一起算。先數出 $1$、$2$、$3$ 各有幾個。
+步驟 先數外圈的 $1$。最上面和最下面各 $7$ 個；中間三列的左右兩端各 $1$ 個，共 $3\times2=6$ 個。所以 $1$ 有 $7+7+6=20$ 個。
+步驟 再數往內一圈的 $2$。上、下各 $5$ 個，中間那列左右各 $1$ 個，所以 $2$ 有 $5+5+2=12$ 個。
+步驟 最中間的 $3$ 有 $3$ 個。檢查總格數：$20+12+3=35$，和 $5\times7=35$ 一樣，沒有數漏。
+步驟 把每種數字的和加起來：$20\times1+12\times2+3\times3=20+24+9=53$。
+步驟 所以全部的和是 $53$。
+答案 $53$
+選項 C
+單字 sum=和
+附圖 <svg class="qf" viewBox="0 0 258 198" width="258" role="img" aria-label="2026-2 附圖"><polygon points="24,24 54,24 54,54 24,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="39" y="44.3" font-size="15">1</text><polygon points="54,24 84,24 84,54 54,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="44.3" font-size="15">1</text><polygon points="84,24 114,24 114,54 84,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="99" y="44.3" font-size="15">1</text><polygon points="114,24 144,24 144,54 114,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="129" y="44.3" font-size="15">1</text><polygon points="144,24 174,24 174,54 144,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="44.3" font-size="15">1</text><polygon points="174,24 204,24 204,54 174,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="44.3" font-size="15">1</text><polygon points="204,24 234,24 234,54 204,54" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="219" y="44.3" font-size="15">1</text><polygon points="24,54 54,54 54,84 24,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="39" y="74.3" font-size="15">1</text><polygon points="54,54 84,54 84,84 54,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="74.3" font-size="15">2</text><polygon points="84,54 114,54 114,84 84,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="99" y="74.3" font-size="15">2</text><polygon points="114,54 144,54 144,84 114,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="129" y="74.3" font-size="15">2</text><polygon points="144,54 174,54 174,84 144,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="74.3" font-size="15">2</text><polygon points="174,54 204,54 204,84 174,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="74.3" font-size="15">2</text><polygon points="204,54 234,54 234,84 204,84" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="219" y="74.3" font-size="15">1</text><polygon points="24,84 54,84 54,114 24,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="39" y="104.3" font-size="15">1</text><polygon points="54,84 84,84 84,114 54,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="104.3" font-size="15">2</text><polygon points="84,84 114,84 114,114 84,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="99" y="104.3" font-size="15">3</text><polygon points="114,84 144,84 144,114 114,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="129" y="104.3" font-size="15">3</text><polygon points="144,84 174,84 174,114 144,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="104.3" font-size="15">3</text><polygon points="174,84 204,84 204,114 174,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="104.3" font-size="15">2</text><polygon points="204,84 234,84 234,114 204,114" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="219" y="104.3" font-size="15">1</text><polygon points="24,114 54,114 54,144 24,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="39" y="134.3" font-size="15">1</text><polygon points="54,114 84,114 84,144 54,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="134.3" font-size="15">2</text><polygon points="84,114 114,114 114,144 84,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="99" y="134.3" font-size="15">2</text><polygon points="114,114 144,114 144,144 114,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="129" y="134.3" font-size="15">2</text><polygon points="144,114 174,114 174,144 144,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="134.3" font-size="15">2</text><polygon points="174,114 204,114 204,144 174,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="134.3" font-size="15">2</text><polygon points="204,114 234,114 234,144 204,144" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="219" y="134.3" font-size="15">1</text><polygon points="24,144 54,144 54,174 24,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="39" y="164.3" font-size="15">1</text><polygon points="54,144 84,144 84,174 54,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="69" y="164.3" font-size="15">1</text><polygon points="84,144 114,144 114,174 84,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="99" y="164.3" font-size="15">1</text><polygon points="114,144 144,144 144,174 114,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="129" y="164.3" font-size="15">1</text><polygon points="144,144 174,144 174,174 144,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="159" y="164.3" font-size="15">1</text><polygon points="174,144 204,144 204,174 174,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="164.3" font-size="15">1</text><polygon points="204,144 234,144 234,174 204,174" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="219" y="164.3" font-size="15">1</text></svg>
+
+%q 2026-4
+領域 A
+中文 存款七月少了 $20\%$，八月又多了 $50\%$。現在是原來的百分之幾？
+英文 Savings went down $20\%$ in July and then up $50\%$ in August. What percent of the original amount is there now?
+提示 假設原來有 $100$ 元，一個月一個月算。
+步驟 題目沒有給原來的金額，就假設原來有 $100$ 元，這樣最後剩幾元，就是百分之幾。
+步驟 七月少了 $20\%$：少 $100\times0.2=20$ 元，剩 $100-20=80$ 元。
+步驟 八月是從 $80$ 元開始多 $50\%$：多 $80\times0.5=40$ 元，變成 $80+40=120$ 元。
+步驟 <b>注意：</b>八月的 $50\%$ 是用 $80$ 元算，不是用 $100$ 元算，所以不能直接用 $-20+50=30$。
+步驟 原來 $100$ 元，現在 $120$ 元，所以現在是原來的 $120\%$。
+答案 $120\%$
+選項 E
+單字 percent=百分比；increase by=增加了；decrease by=減少了；savings=存款
+
+%q 2026-5
+領域 A
+中文 開車 $100$ 英里，開車時平均時速 $40$ 英里，中間停下來吃午餐，總共花 $3$ 小時。午餐幾分鐘？
+英文 A $100$-mile trip, including a stop for lunch, took $3$ hours. The average speed while driving was $40$ mph. How many minutes was lunch?
+提示 $3$ 小時包含開車和吃午餐。先算開車花了幾小時。
+步驟 時速 $40$ 英里，就是每小時開 $40$ 英里。所以時間 $=$ 路程 $\div$ 速率。
+步驟 開車的時間是 $100\div40=2.5$ 小時。
+步驟 總共花 $3$ 小時，扣掉開車，剩下的就是午餐：$3-2.5=0.5$ 小時。
+步驟 題目問幾分鐘，要換單位：$0.5\times60=30$，所以午餐是 $30$ 分鐘。
+答案 $30$ 分鐘
+選項 B
+單字 average speed=平均速率；total=總共
+
+%q 2026-7
+領域 A
+中文 電動車第一次用掉 $\frac12$ 的電，第二次用掉 $\frac3{10}$，兩次共騎 $40$ 英里。充滿電可以騎幾英里？
+英文 Mika's electric bike used $\frac12$ of a full battery on one ride and $\frac3{10}$ of it on the next. The two rides were $40$ miles in all. How many miles can it go on a full battery?
+提示 先通分，算出兩次一共用掉幾分之幾的電。
+步驟 $40$ 英里是兩次合起來的路程，所以先把兩次用的電加起來。分母不同，先通分：$\dfrac12=\dfrac5{10}$。
+步驟 兩次共用掉 $\dfrac5{10}+\dfrac3{10}=\dfrac8{10}$ 的電。
+步驟 把充滿的電想成 $10$ 份，用 $8$ 份可以騎 $40$ 英里，所以 $1$ 份可以騎 $40\div8=5$ 英里。
+步驟 充滿電是 $10$ 份，可以騎 $5\times10=50$ 英里。
+答案 $50$ 英里
+選項 C
+單字 total=總共
+
+%q 2026-8
+領域 A
+中文 調查中剛好 $74\%$ 的人回答「是」。最少調查了幾個人？
+英文 In a survey, exactly $74\%$ of the people said yes. What is the smallest possible number of people surveyed?
+提示 把 $74\%$ 寫成分數，再約分到不能再約。
+步驟 先看一個小例子：如果剛好 $\dfrac12$ 的人說「是」，總人數一定要能被 $2$ 整除，不然會出現半個人。
+步驟 把 $74\%$ 寫成最簡分數，上下同除以 $2$：$74\%=\dfrac{74}{100}=\dfrac{37}{50}$。
+步驟 $37$ 和 $50$ 不能再約分，所以總人數一定要能被 $50$ 整除，也就是 $50$、$100$、$150$……
+步驟 最小的是 $50$。檢查：$50\times0.74=37$ 人，是整數，可以。所以最少調查了 $50$ 人。
+答案 $50$ 人
+選項 D
+單字 fewest / least=最少；exactly=剛好
+
+%q 2026-14
+領域 A
+中文 三個整數間隔相等，前兩個的和是 $40$，後兩個的和是 $60$。三個的和是多少？
+英文 Three integers are equally spaced on a number line. The first two add up to $40$ and the last two to $60$. What is the sum of all three?
+提示 間隔相等時，第一個加第三個，剛好是中間那個的兩倍。
+步驟 先看小例子：$3,5,7$ 間隔相等，$3+7=10$，剛好是中間 $5$ 的兩倍。因為第一個少 $2$、第三個多 $2$，加起來會抵消。
+步驟 設三個數是 $a,b,c$。把題目給的兩個和加起來：$(a+b)+(b+c)=40+60=100$。
+步驟 左邊有 $a+c$ 和兩個 $b$。因為 $a+c=2b$，所以左邊一共是 $4b$。
+步驟 $4b=100$，所以中間的數 $b=100\div4=25$。
+步驟 三個數的和是 $(a+c)+b=2b+b=3b=3\times25=75$。
+答案 $75$
+選項 B
+單字 equally spaced=等距；integer=整數；sum=和
+
+%q 2026-18
+領域 A
+中文 把 $60$ 寫成兩個以上連續正奇數的和（由小到大），有幾種寫法？
+英文 In how many ways can $60$ be written as a sum of two or more consecutive positive odd integers, listed in increasing order?
+提示 連續奇數的和 $=$ 個數 $\times$ 平均。先想一想：個數可以是奇數嗎？
+步驟 先看小例子：$5+7+9+11$ 有 $4$ 個數，平均在正中間，是 $8$，所以和是 $4\times8=32$。也就是「個數 $\times$ 平均 $=$ 和」。
+步驟 這題的和是 $60$，是偶數。奇數個奇數相加會是奇數，所以個數一定是偶數。
+步驟 個數是偶數時，平均是中間兩個連續奇數的正中央，像 $7$ 和 $9$ 的中央是 $8$，所以平均也是偶數。
+步驟 把 $60$ 寫成「偶數 $\times$ 偶數」，只有 $2\times30$、$6\times10$、$10\times6$、$30\times2$。
+步驟 $2$ 個、平均 $30$：$29+31$。$6$ 個、平均 $10$：$5+7+9+11+13+15$。都可以。
+步驟 $10$ 個、平均 $6$，會從 $-3$ 開始；$30$ 個、平均 $2$，會從更小的負數開始。題目要正奇數，都不行。所以共 $2$ 種寫法。
+答案 $2$ 種
+選項 B
+單字 consecutive=連續的；arrange=排列；positive integer=正整數；odd=奇數；sum=和
+
+%q 2026-19
+領域 A
+中文 Miguel 在公園入口把球丟到前面一棵樹旁，然後一直往前走。狗同時衝去撿球再跑回來，速度是他的 $5$ 倍。狗回到他身邊時，他走了入口到樹的幾分之幾？
+英文 At a park entrance, Miguel throws a ball next to a tree ahead and starts walking toward it. His dog runs off at the same moment, gets the ball and runs back, always at $5$ times his speed. When the dog reaches him, what fraction of the way to the tree has he walked?
+提示 兩邊花的時間一樣，狗的速度是 $5$ 倍，所以狗跑的路程也是 $5$ 倍。
+步驟 設入口到樹的距離是 $1$，狗回到他身邊時，Miguel 走了 $x$。
+步驟 狗先跑到樹，跑了 $1$。再從樹跑回 Miguel 的位置，這一段是 $1-x$。所以狗一共跑 $1+(1-x)=2-x$。
+步驟 時間相同，速度是 $5$ 倍，路程就是 $5$ 倍，所以 $2-x=5x$。
+步驟 兩邊都加 $x$：$2=6x$，所以 $x=\dfrac26=\dfrac13$。
+步驟 他走了入口到樹的 $\dfrac13$。
+答案 $\dfrac13$
+選項 D
+
+%q 2025-3
+領域 A
+中文 一副牌平均分給 $4$ 個人，每人 $15$ 張。再多 $2$ 人一起玩，每人幾張？
+英文 In a card game, all the cards are dealt out equally. With $4$ players, each gets $15$ cards. If $2$ more players join, how many cards does each get?
+提示 不管幾個人玩，整副牌的張數都不變。先算出一共有幾張牌。
+步驟 原本 $4$ 個人，每人 $15$ 張，所以整副牌有 $4\times15=60$ 張。
+步驟 再多 $2$ 人，現在一共 $4+2=6$ 個人。
+步驟 把 $60$ 張平均分給 $6$ 個人：$60\div6=10$，所以每人 $10$ 張。
+答案 $10$ 張
+選項 C
+單字 distribute=分配
+
+%q 2025-4
+領域 A
+中文 從 $100$ 開始每次減 $7$：$100,93,86,\dots$，第 $10$ 個數是多少？
+英文 Lucius counts down by $7$ from $100$: $100,93,86,\dots$. What is the $10$th number?
+提示 想一想：從第 $1$ 個數走到第 $10$ 個數，一共減了幾次 $7$？
+步驟 先看前幾個：第 $2$ 個數減了 $1$ 次，第 $3$ 個數減了 $2$ 次。減的次數都比「第幾個」少 $1$。
+步驟 所以第 $10$ 個數減了 $10-1=9$ 次，一共減掉 $7\times9=63$。
+步驟 $100-63=37$，所以第 $10$ 個數是 $37$。
+答案 $37$
+選項 B
+
+%q 2025-7
+領域 A
+中文 考試成績：$95\%$ 以上 $5$ 人、$90\%$ 以上 $13$ 人、$85\%$ 以上 $27$ 人、$80\%$ 以上 $50$ 人。至少 $80\%$ 但不到 $90\%$ 的有幾人？
+英文 On an exam, $5$ students scored at least $95\%$, $13$ at least $90\%$, $27$ at least $85\%$, and $50$ at least $80\%$. How many scored at least $80\%$ but less than $90\%$?
+提示 「$80\%$ 以上」的人裡面，已經包含「$90\%$ 以上」的人。
+步驟 先看懂人數：考 $96\%$ 的人，同時也算在「$90\%$ 以上」和「$80\%$ 以上」裡。所以這些人數有重複，不能直接相加。
+步驟 $80\%$ 以上的有 $50$ 人。題目要「不到 $90\%$」，所以要把 $90\%$ 以上的 $13$ 人拿掉。
+步驟 $50-13=37$，所以有 $37$ 人。$95\%$ 和 $85\%$ 的人數用不到。
+答案 $37$ 人
+選項 D
+單字 at least=至少
+
+%q 2025-9
+領域 A
+中文 時鐘上正對面的數字兩兩一對，共 $6$ 對。先算每對的平均，再把 $6$ 個平均數平均，是多少？
+英文 Pair each number on a clock face with the one directly across from it. Take the average of each of the $6$ pairs, then the average of those six results. What do you get?
+提示 先把 $6$ 對寫出來，正對面的兩個數都差 $6$，例如 $1$ 和 $7$。
+步驟 先寫出 $6$ 對：$1$ 和 $7$、$2$ 和 $8$、$3$ 和 $9$、$4$ 和 $10$、$5$ 和 $11$、$6$ 和 $12$。
+步驟 算每一對的平均，也就是相加除以 $2$。第一對是 $(1+7)\div2=4$，第二對是 $(2+8)\div2=5$。
+步驟 後面每一對的兩個數都再多 $1$，平均也多 $1$。所以六個平均數是 $4,5,6,7,8,9$。
+步驟 再把這六個數平均：$4+5+6+7+8+9=39$，$39\div6=6.5$。所以答案是 $6.5$。
+答案 $6.5$
+選項 B
+單字 average / mean=平均
+附圖 <svg class="qf" viewBox="0 0 235 235" width="235" role="img" aria-label="2025-9 附圖"><circle cx="117.6" cy="117.6" r="78.0" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="153.5,55.5 156.6,50.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="163.2" y="43.9" font-size="15">1</text><polyline points="179.7,81.7 185.1,78.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="196.6" y="77.3" font-size="15">2</text><polyline points="189.4,117.6 195.6,117.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="208.9" y="122.8" font-size="15">3</text><polyline points="179.7,153.5 185.1,156.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="196.6" y="168.4" font-size="15">4</text><polyline points="153.5,179.7 156.6,185.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="163.2" y="201.8" font-size="15">5</text><polyline points="117.6,189.4 117.6,195.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="117.6" y="214.2" font-size="15">6</text><polyline points="81.7,179.7 78.6,185.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="72" y="201.8" font-size="15">7</text><polyline points="55.5,153.5 50.1,156.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="38.6" y="168.4" font-size="15">8</text><polyline points="45.8,117.6 39.6,117.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="26.3" y="122.8" font-size="15">9</text><polyline points="55.5,81.7 50.1,78.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="38.6" y="77.3" font-size="15">10</text><polyline points="81.7,55.5 78.6,50.1" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="72" y="43.9" font-size="15">11</text><polyline points="117.6,45.8 117.6,39.6" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="117.6" y="31.6" font-size="15">12</text><polyline points="178.4,82.5 56.8,152.7" fill="none" stroke="var(--fg)" stroke-width="1.4" stroke-dasharray="7 5"/></svg>
+
+%q 2025-14
+領域 A
+中文 把 $N$ 放進 $2,6,7,7,28$ 裡，平均數變成中位數的 $2$ 倍，求 $N$。
+英文 A number $N$ is put into the list $2,6,7,7,28$. The mean is now twice the median. Find $N$.
+提示 先猜 $N$ 是比較大的數，這時中位數是多少？再用「平均 $\times$ 個數 $=$ 總和」。
+步驟 <b>中位數</b>是由小到大排好後，正中間的數。現在有 $6$ 個數，中間有兩個，要取第 $3$、$4$ 個的平均。
+步驟 如果 $N$ 是 $7$ 或更大，前四個數是 $2,6,7,7$，第 $3$、$4$ 個都是 $7$，中位數就是 $7$。
+步驟 平均是中位數的 $2$ 倍，所以平均是 $14$。六個數的總和是 $14\times6=84$。
+步驟 原本五個數的和是 $2+6+7+7+28=50$，所以 $N=84-50=34$。$34$ 比 $7$ 大，符合剛才的假設。
+步驟 再檢查 $N$ 比 $7$ 小的情形：總和不到 $57$，平均不到 $9.5$；但中位數至少是 $6.5$，兩倍至少是 $13$。兩邊不會相等。
+步驟 所以 $N=34$。
+答案 $34$
+選項 E
+單字 mean=平均；median=中位數
+
+%q 2025-16
+領域 A
+中文 從 $1$ 到 $10$ 選 $5$ 個數，從 $11$ 到 $20$ 選 $5$ 個數，選到的數沒有兩個差 $10$。這 $10$ 個數的和是多少？
+英文 Five integers are picked from $1$ to $10$ and five from $11$ to $20$. No two of the ten picked numbers differ by exactly $10$. What is their sum?
+提示 把 $11$ 到 $20$ 裡選到的五個數都減 $10$，再和小的五個數比一比。
+步驟 看一個例子：如果選了 $3$，就不能選 $13$，因為它們差 $10$。反過來說，$13$ 減 $10$ 以後，不會和選到的小數字重複。
+步驟 所以把大的五個數都減 $10$，它們會落在 $1$ 到 $10$，而且和小的五個數都不同。
+步驟 $5+5=10$ 個不同的數，都在 $1$ 到 $10$ 裡，所以剛好是 $1$ 到 $10$ 各一個。和是 $1+2+\cdots+10=55$。
+步驟 剛才有五個數各減了 $10$，要加回來：$55+5\times10=105$。
+步驟 所以原來這 $10$ 個數的和是 $105$。
+答案 $105$
+選項 C
+單字 exactly=剛好；distinct=不同的；integer=整數；sum=和
+
+%q 2025-17
+領域 A
+中文 $A,B,C$ 三個城市分別住了 $100$、$120$、$160$ 個上班的人，每個人都在這三個城市之一上班。箭頭旁的分數是去別的城市上班的比例，其他人在自己的城市上班。在 $A$ 上班的有幾人？
+英文 Cities $A,B,C$ have $100$, $120$ and $160$ workers living in them. Everyone works in one of the three cities. The arrows show what fraction of each city's workers travel to another city; the rest work at home. How many people work in $A$?
+提示 在 $A$ 上班的人有三種：住 $A$ 沒離開的、從 $B$ 來的、從 $C$ 來的。
+步驟 先看圖：箭頭從住的城市指向上班的城市。從 $A$ 出去的箭頭有兩條，$\dfrac14$ 去 $B$，$\dfrac15$ 去 $C$。
+步驟 住 $A$ 的有 $100$ 人。去 $B$ 的有 $100\times\dfrac14=25$ 人，去 $C$ 的有 $100\times\dfrac15=20$ 人。留在 $A$ 的有 $100-25-20=55$ 人。
+步驟 $B$ 指向 $A$ 的箭頭是 $\dfrac13$，所以從 $B$ 來的有 $120\times\dfrac13=40$ 人。
+步驟 $C$ 指向 $A$ 的箭頭是 $\dfrac18$，所以從 $C$ 來的有 $160\times\dfrac18=20$ 人。
+步驟 三種人加起來：$55+40+20=115$，所以在 $A$ 上班的有 $115$ 人。
+答案 $115$ 人
+選項 D
+附圖 <svg class="qf" viewBox="0 0 358 296" width="358" role="img" aria-label="2025-17 附圖"><line x1="156.6" y1="57.8" x2="54.8" y2="210.6" stroke="var(--fg)" stroke-width="1.6"/><polygon points="54.8,210.6 64.1,204.7 56.6,199.7" fill="var(--fg)"/><text x="92.88642546719721" y="130.2" font-size="13">1/4</text><line x1="77.4" y1="225.8" x2="179.2" y2="73.0" stroke="var(--fg)" stroke-width="1.6"/><polygon points="179.2,73.0 169.9,78.9 177.4,83.9" fill="var(--fg)"/><text x="141.1135745328028" y="162.5" font-size="13">1/3</text><line x1="178.8" y1="73.0" x2="280.6" y2="225.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="280.6,225.8 278.8,214.9 271.3,219.9" fill="var(--fg)"/><text x="216.8864254671972" y="162.5" font-size="13">1/5</text><line x1="303.2" y1="210.6" x2="201.4" y2="57.8" stroke="var(--fg)" stroke-width="1.6"/><polygon points="201.4,57.8 203.2,68.7 210.7,63.7" fill="var(--fg)"/><text x="265.11357453280283" y="130.2" font-size="13">1/8</text><line x1="75.0" y1="248.4" x2="283.0" y2="248.4" stroke="var(--fg)" stroke-width="1.6"/><polygon points="283.0,248.4 273.0,243.9 273.0,252.9" fill="var(--fg)"/><text x="179" y="268.4" font-size="13">1/6</text><line x1="283.0" y1="221.2" x2="75.0" y2="221.2" stroke="var(--fg)" stroke-width="1.6"/><polygon points="75.0,221.2 85.0,225.7 85.0,216.7" fill="var(--fg)"/><text x="179" y="210.3" font-size="13">1/10</text><circle cx="179" cy="48.8" r="20.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="179" y="54.4" font-size="16" class="i">A</text><circle cx="55" cy="234.8" r="20.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="55" y="240.4" font-size="16" class="i">B</text><circle cx="303" cy="234.8" r="20.5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="303" y="240.4" font-size="16" class="i">C</text></svg>
+
+%q 2025-19
+領域 A
+中文 $A$ 到 $B$ 共 $15$ 英里，每 $5$ 英里換一次速限，如圖。兩車從兩端同時出發、照速限開，相遇的地方離 $A$ 幾英里？
+英文 Towns $A$ and $B$ are $15$ miles apart. The speed limit changes every $5$ miles, as shown. Two cars start at the same time, one from each town, and always drive at the limit. How many miles from $A$ do they meet?
+提示 先算兩輛車各自走完第一段 $5$ 英里，要花幾分鐘。
+步驟 看圖：從 $A$ 到 $B$，三段的速限依序是 $25$、$40$、$20$。時間 $=$ 路程 $\div$ 速率，再乘 $60$ 換成分鐘。
+步驟 $A$ 車走第一段要 $\dfrac5{25}\times60=12$ 分鐘。$B$ 車從右邊出發，走第一段要 $\dfrac5{20}\times60=15$ 分鐘。
+步驟 第 $15$ 分鐘時，$A$ 車已經在中間那段走了 $15-12=3$ 分鐘，走了 $40\times\dfrac3{60}=2$ 英里，離 $A$ 有 $5+2=7$ 英里。
+步驟 這時 $B$ 車剛走完右邊的 $5$ 英里，離 $A$ 有 $15-5=10$ 英里。兩車相距 $10-7=3$ 英里。
+步驟 接下來兩車都在中間那段，時速都是 $40$，一樣快。所以剩下的 $3$ 英里一人走一半，各走 $1.5$ 英里。
+步驟 相遇的地方離 $A$ 有 $7+1.5=8.5$ 英里。
+答案 $8.5$ 英里
+選項 D
+單字 speed limit=速限；exactly=剛好
+附圖 <svg class="qf" viewBox="0 0 438 110" width="438" role="img" aria-label="2025-19 附圖"><polygon points="24,44.8 414,44.8 414,65.6 24,65.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="154,44.8 154,65.6" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="4 3"/><polyline points="284,44.8 284,65.6" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="4 3"/><text x="89" y="36.7" font-size="14">25 mph</text><text x="89" y="83.1" font-size="13">5 miles</text><text x="219" y="36.7" font-size="14">40 mph</text><text x="219" y="83.1" font-size="13">5 miles</text><text x="349" y="36.7" font-size="14">20 mph</text><text x="349" y="83.1" font-size="13">5 miles</text><text x="15" y="60.5" font-size="15" class="i">A</text><text x="423" y="60.5" font-size="15" class="i">B</text></svg>
+
+%q 2025-20
+領域 A
+中文 三個人輪流吃乳酪，每次吃掉剩下的一半，順序是 Sarika、Dev、Rajiv，再輪回 Sarika，一直下去。Sarika 總共吃了大約幾分之幾？
+英文 Sarika, Dev and Rajiv take turns with a block of cheese, in that order, again and again. Each one eats half of what is left. About what fraction of the cheese does Sarika eat in the end?
+提示 把乳酪想成 $8$ 份，算算看第一輪三個人各吃了幾份。
+步驟 假設乳酪有 $8$ 份。Sarika 吃一半，吃 $4$ 份，剩 $4$ 份。Dev 吃剩下的一半，吃 $2$ 份，剩 $2$ 份。Rajiv 再吃一半，吃 $1$ 份，剩 $1$ 份。
+步驟 第一輪三人一共吃了 $4+2+1=7$ 份，Sarika 占 $\dfrac47$。
+步驟 第二輪從剩下的 $1$ 份開始，做法一模一樣，只是整塊變小了。所以每一輪吃掉的部分，Sarika 都占 $\dfrac47$。
+步驟 一直吃下去，剩下的會越來越少，最後幾乎吃完。所以 Sarika 總共吃了大約整塊的 $\dfrac47$。
+答案 $\dfrac47$
+選項 A
+單字 total=總共
+
+%q 2024-2
+領域 A
+中文 把 $\frac{44}{11}+\frac{110}{44}+\frac{44}{1100}$ 寫成小數。
+英文 Write $\frac{44}{11}+\frac{110}{44}+\frac{44}{1100}$ as a decimal.
+提示 三個分數先各自約分，不要急著通分。
+步驟 第一個：$\dfrac{44}{11}=44\div11=4$。
+步驟 第二個上下同除以 $22$：$\dfrac{110}{44}=\dfrac52=2.5$。
+步驟 第三個上下同除以 $11$：$\dfrac{44}{1100}=\dfrac4{100}=0.04$。注意是 $0.04$，不是 $0.4$。
+步驟 小數點對齊後相加：$4+2.5+0.04=6.54$，所以答案是 $6.54$。
+答案 $6.54$
+選項 C
+單字 expression=算式
+
+%q 2024-9
+領域 A
+中文 彈珠只有紅、綠、藍。紅是綠的一半，藍是綠的兩倍。總數可能是哪個？選項：$24,25,26,27,28$。
+英文 All of Maria's marbles are red, green or blue. She has half as many red as green, and twice as many blue as green. Which could be the total: $24,25,26,27$ or $28$?
+提示 紅色最少，把紅色當成 $1$ 份，綠色和藍色各是幾份？
+步驟 紅是綠的一半，所以綠是紅的 $2$ 倍。把紅當成 $1$ 份，綠就是 $2$ 份。
+步驟 藍是綠的 $2$ 倍，所以藍是 $2\times2=4$ 份。
+步驟 全部是 $1+2+4=7$ 份。每一份的彈珠數是整數，所以總數一定是 $7$ 的倍數。
+步驟 選項 $24,25,26,27,28$ 裡，只有 $28=7\times4$ 是 $7$ 的倍數，所以答案是 $28$。
+答案 $28$
+選項 E
+單字 total=總共
+
+%q 2024-10
+領域 A
+中文 $1980$ 年一月二氧化碳濃度 $338$ ppm，之後每年大約多 $1.515$。$2030$ 年一月大約多少（四捨五入到整數）？
+英文 In January $1980$ the carbon dioxide level was $338$ ppm, and it has risen about $1.515$ ppm each year since. What level, to the nearest integer, is expected in January $2030$?
+提示 先算 $1980$ 年到 $2030$ 年過了幾年，再算一共增加多少。
+步驟 經過的年數是 $2030-1980=50$ 年。
+步驟 每年大約多 $1.515$，$50$ 年一共多 $1.515\times50=75.75$。
+步驟 加上原來的濃度：$338+75.75=413.75$。
+步驟 四捨五入到整數，小數第一位是 $7$，要進位，所以大約是 $414$ ppm。
+答案 $414$ ppm
+選項 B
+單字 average / mean=平均；nearest=最接近的；increase by=增加了
+
+%q 2024-12
+領域 A
+中文 四個魚缸共 $90$ 條魚。第二缸比第一缸多 $1$，第三缸比第二缸多 $2$，第四缸比第三缸多 $3$。第四缸有幾條？
+英文 Four tanks hold $90$ guppies in all. The second has $1$ more than the first, the third has $2$ more than the second, and the fourth has $3$ more than the third. How many are in the fourth tank?
+提示 設第一缸有 $x$ 條，把另外三缸也用 $x$ 寫出來。
+步驟 設第一缸有 $x$ 條。第二缸多 $1$，是 $x+1$。第三缸再多 $2$，是 $x+1+2=x+3$。第四缸再多 $3$，是 $x+3+3=x+6$。
+步驟 四缸共 $90$ 條：$x+(x+1)+(x+3)+(x+6)=90$，整理成 $4x+10=90$。
+步驟 兩邊減 $10$：$4x=80$，再除以 $4$：$x=20$。
+步驟 $20$ 是第一缸。題目問第四缸：$20+6=26$ 條。
+答案 $26$ 條
+選項 E
+單字 total=總共
+
+%q 2024-21
+領域 A
+中文 青蛙在陰影裡是綠的，在太陽下是黃的。一開始綠：黃 $=3:1$。後來 $3$ 隻綠的跑到太陽下，$5$ 隻黃的跑到陰影裡，變成 $4:1$。現在綠的比黃的多幾隻？
+英文 Some frogs are green in the shade and yellow in the sun. At first the ratio of green to yellow was $3:1$. Then $3$ green frogs went into the sun and $5$ yellow ones into the shade, and the ratio became $4:1$. How many more green than yellow frogs are there now?
+提示 設一份是 $x$，換位置後再列比
+步驟 原本綠 $3x$、黃 $x$。綠的少 $3$ 多 $5$，變 $3x+2$；黃的變 $x-2$。
+步驟 $3x+2=4(x-2)$，$x=10$。
+步驟 現在綠 $32$、黃 $8$，差 $24$。
+答案 $24$ 隻
+選項 E
+單字 ratio=比
+
+%q 2023-1
+領域 A
+中文 求 $(8\times4+2)-(8+4\times2)$。
+英文 Evaluate $(8\times4+2)-(8+4\times2)$.
+提示 括號裡面先算，而且先乘後加。
+步驟 先算第一個括號，先乘再加：$8\times4+2=32+2=34$。
+步驟 再算第二個括號，要先算 $4\times2$，不能先算 $8+4$：$8+4\times2=8+8=16$。
+步驟 最後相減：$34-16=18$，所以答案是 $18$。
+答案 $18$
+選項 D
+單字 expression=算式
+
+%q 2023-3
+領域 A
+中文 風寒溫度約為 $W=T-0.7S$，$T$ 是氣溫（華氏），$S$ 是風速（英里／時）。$T=36$、$S=18$ 時，$W$ 最接近多少（取整數）？
+英文 Wind chill is given roughly by $W=T-0.7S$, where $T$ is the temperature in $^\circ$F and $S$ is the wind speed in mph. When $T=36$ and $S=18$, what integer is closest to $W$?
+提示 把 $T$ 換成 $36$，$S$ 換成 $18$，先算乘法。
+步驟 $0.7S$ 的意思是 $0.7\times S$。把數字代進公式：$W=36-0.7\times18$。
+步驟 先乘：$0.7\times18=12.6$。再減：$36-12.6=23.4$。
+步驟 $23.4$ 在 $23$ 和 $24$ 之間，離 $23$ 比較近，所以最接近的整數是 $23$。
+答案 $23$
+選項 B
+單字 closest to=最接近
+
+%q 2023-5
+領域 A
+中文 湖裡有 $250$ 條鱒魚和其他魚。抽 $180$ 條，其中 $30$ 條是鱒魚。如果樣本比例和整個湖一樣，湖裡共有幾條魚？
+英文 A lake holds $250$ trout and other fish. In a sample of $180$ fish, $30$ are trout. If the sample matches the whole lake, how many fish are in the lake?
+提示 先看抽出來的 $180$ 條魚裡，鱒魚占幾分之幾。
+步驟 「樣本」就是抽出來的那 $180$ 條魚，其中鱒魚占 $\dfrac{30}{180}=\dfrac16$。
+步驟 整個湖的比例一樣，所以湖裡的鱒魚也占全部的 $\dfrac16$。也就是說，全部的魚是鱒魚的 $6$ 倍。
+步驟 湖裡有 $250$ 條鱒魚，所以全部有 $250\times6=1500$ 條魚。
+答案 $1500$ 條
+選項 B
+單字 ratio=比；total=總共
+
+%q 2023-9
+領域 A
+中文 圖上是滑雪時的高度和時間。高度在 $4$ 到 $7$ 公尺之間總共幾秒？
+英文 The graph shows a skier's height over time along a trail. For how many seconds in total is the skier between $4$ and $7$ meters high?
+提示 在圖上高度 $4$ 和 $7$ 的地方各畫一條橫線，看曲線什麼時候在兩條線中間。
+步驟 橫軸是時間，縱軸是高度。在高度 $4$ 和 $7$ 各畫一條橫線，再找曲線碰到橫線的時間。
+步驟 第 $2$ 秒時高度是 $7$，一路下降，第 $4$ 秒時是 $4$。這一段是 $4-2=2$ 秒。
+步驟 接著曲線比 $4$ 還低，到第 $6$ 秒又回到 $4$，再上升，第 $10$ 秒時是 $7$。這一段是 $10-6=4$ 秒。
+步驟 接著曲線比 $7$ 還高，到第 $12$ 秒降回 $7$，第 $14$ 秒時降到 $4$。這一段是 $14-12=2$ 秒。
+步驟 把三段加起來：$2+4+2=8$，總共 $8$ 秒。
+答案 $8$ 秒
+選項 B
+單字 elevation=高度、海拔；total=總共
+附圖 <svg class="qf" viewBox="0 0 380 330" width="380" role="img" aria-label="2023-9 附圖"><polyline points="70,272 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="87,272 87,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="104,272 104,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="121,272 121,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="138,272 138,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="155,272 155,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="172,272 172,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="189,272 189,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="206,272 206,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="223,272 223,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="240,272 240,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="257,272 257,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="274,272 274,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="291,272 291,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="308,272 308,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="325,272 325,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="342,272 342,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,272 342,272" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,257 342,257" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,242 342,242" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,227 342,227" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,212 342,212" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,197 342,197" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,182 342,182" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,167 342,167" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,152 342,152" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,137 342,137" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,122 342,122" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,107 342,107" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,92 342,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,77 342,77" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,62 342,62" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,47 342,47" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 342,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,272 342,272" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="104" y="287.2" font-size="12">2</text><text x="138" y="287.2" font-size="12">4</text><text x="172" y="287.2" font-size="12">6</text><text x="206" y="287.2" font-size="12">8</text><text x="240" y="287.2" font-size="12">10</text><text x="274" y="287.2" font-size="12">12</text><text x="308" y="287.2" font-size="12">14</text><text x="342" y="287.2" font-size="12">16</text><text x="56" y="246.2" font-size="12">2</text><text x="56" y="216.2" font-size="12">4</text><text x="56" y="186.2" font-size="12">6</text><text x="56" y="156.2" font-size="12">8</text><text x="56" y="126.2" font-size="12">10</text><text x="56" y="96.2" font-size="12">12</text><text x="56" y="66.2" font-size="12">14</text><text x="56" y="36.2" font-size="12">16</text><text x="206" y="306.6" font-size="13">Time (seconds)</text><text x="28" y="156.6" font-size="13" transform="rotate(-90 28 152.0)">Elevation (meters)</text><path d="M70,53.7C75.7,77 81.3,100.3 87,122C92.7,137 98.3,152 104,167C109.7,177 115.3,187 121,197C126.7,203.7 130.4,208.7 138,212C143.7,213.7 149.3,215.3 155,215.3C160.7,215.3 166.3,213.7 172,212C179.6,210.3 185.2,207 189,203.7C196.6,198.7 200.3,193.7 206,188.7C211.7,185.3 217.3,182 223,177C228.7,173.7 234.3,168.7 240,167C245.7,165.3 251.3,163.7 257,163.7C262.7,163.7 270.2,165.3 274,167C281.6,170.3 287.2,175.3 291,182C298.6,192 304.2,202 308,212C317.4,232 325,252 328.8,272" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg>
+
+%q 2023-10
+領域 A
+中文 Harold 吃了派的 $\frac14$。麋鹿吃掉剩下的 $\frac13$，豪豬再吃掉那時剩下的 $\frac13$。最後剩整個派的幾分之幾？
+英文 Harold ate $\frac14$ of a pie. A moose then ate $\frac13$ of what was left, and a porcupine ate $\frac13$ of what was left after that. What fraction of the whole pie remained?
+提示 吃掉「剩下的」$\frac13$，就是留下「剩下的」$\frac23$。
+步驟 Harold 吃掉 $\dfrac14$，剩下 $1-\dfrac14=\dfrac34$。
+步驟 麋鹿吃的是<b>剩下的</b> $\dfrac13$，不是整個派的 $\dfrac13$。牠吃完還留下 $\dfrac23$，所以剩 $\dfrac34\times\dfrac23=\dfrac12$。
+步驟 豪豬也一樣，留下那時候的 $\dfrac23$，所以剩 $\dfrac12\times\dfrac23=\dfrac13$。
+步驟 最後剩整個派的 $\dfrac13$。
+答案 $\dfrac13$
+選項 D
+
+%q 2023-11
+領域 A
+中文 探測車飛了 $292526838$ 英里，花大約 $6.5$ 個月。平均時速最接近多少英里？選項：$6000$、$12000$、$60000$、$120000$、$600000$。
+英文 A rover's trip to Mars covered $292526838$ miles in about $6.5$ months. Which is closest to its average speed in mph: $6000$, $12000$, $60000$, $120000$ or $600000$?
+提示 選項差很多，用大約的數就好。先把 $6.5$ 個月換成小時。
+步驟 題目問「時速」，所以時間要用小時。一個月大約 $30$ 天，一天 $24$ 小時。
+步驟 $6.5$ 個月大約是 $6.5\times30=195$ 天，當成 $200$ 天。$200\times24=4800$ 小時，大約 $5000$ 小時。
+步驟 路程 $292526838$ 大約是 $300000000$，也就是 $3$ 億。
+步驟 平均時速大約是 $300000000\div5000=60000$。
+步驟 選項裡的 $60000$ 最接近，其他選項都差很多，所以答案是時速 $60000$ 英里。
+答案 時速 $60000$ 英里
+選項 C
+單字 average / mean=平均；closest to=最接近
+
+%q 2023-13
+領域 A
+中文 比賽路線上，起點和終點之間平均放 $7$ 個水站，也平均放 $2$ 個維修站。第 $3$ 個水站在第 $1$ 個維修站後面 $2$ 英里。全長幾英里？
+英文 A bike race has $7$ water stations spaced evenly between start and finish, and $2$ repair stations also spaced evenly. The $3$rd water station is $2$ miles past the $1$st repair station. How many miles long is the race?
+提示 中間放 $7$ 個水站，會把全程分成幾段？
+步驟 先看小例子：在一段路的中間放 $1$ 個站，會分成 $2$ 段；放 $2$ 個站，會分成 $3$ 段。段數比站數多 $1$。
+步驟 $7$ 個水站分成 $8$ 段，所以第 $3$ 個水站在全程的 $\dfrac38$。
+步驟 $2$ 個維修站分成 $3$ 段，所以第 $1$ 個維修站在全程的 $\dfrac13$。
+步驟 兩站相差全程的 $\dfrac38-\dfrac13=\dfrac9{24}-\dfrac8{24}=\dfrac1{24}$。
+步驟 題目說這一段是 $2$ 英里，所以全長是 $2\times24=48$ 英里。
+答案 $48$ 英里
+選項 D
+單字 evenly spaced=平均間隔
+附圖 <svg class="qf" viewBox="0 0 496 138" width="496" role="img" aria-label="2023-13 附圖"><polygon points="24,46.4 472,46.4 472,80 24,80" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><polyline points="24,63.2 472,63.2" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="8 6"/><text x="30" y="39.8" font-size="13">Start</text><text x="464" y="39.8" font-size="13">Finish</text><polyline points="80,80 80,88.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="80" y="107.0" font-size="13">W1</text><polyline points="136,80 136,88.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="136" y="107.0" font-size="13">W2</text><polyline points="192,80 192,88.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="192" y="107.0" font-size="13">W3</text><polyline points="248,80 248,88.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="248" y="107.0" font-size="13">W4</text><polyline points="304,80 304,88.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="304" y="107.0" font-size="13">W5</text><polyline points="360,80 360,88.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="360" y="107.0" font-size="13">W6</text><polyline points="416,80 416,88.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="416" y="107.0" font-size="13">W7</text></svg>
+
+%q 2023-15
+領域 A
+中文 上學的路 $0.5$ 英里，共 $10$ 個等長路段，平常一段走 $1$ 分鐘。今天走完 $5$ 段後，下一段要繞路，$1$ 段變成 $3$ 段。從開始繞路起，時速要幾英里才能準時到？
+英文 Viswam walks half a mile to school: $10$ equal blocks, one minute each. Today, after $5$ blocks, a detour makes him walk $3$ blocks in place of the next one. From the start of the detour, at what speed in mph must he walk to arrive on time?
+提示 先算還剩幾分鐘，再算繞路以後還要走幾段。
+步驟 平常 $10$ 段要走 $10$ 分鐘。走完 $5$ 段用了 $5$ 分鐘，所以要準時到，只剩 $5$ 分鐘。
+步驟 原本還剩 $5$ 段。其中 $1$ 段變成 $3$ 段，另外 $4$ 段不變，所以要走 $3+4=7$ 段。
+步驟 一段是 $0.5\div10=0.05$ 英里，$7$ 段是 $0.05\times7=0.35$ 英里。
+步驟 時速是一小時走幾英里。$60$ 分鐘裡有 $60\div5=12$ 個 $5$ 分鐘，所以時速是 $0.35\times12=4.2$。
+步驟 他要用時速 $4.2$ 英里走，才能準時到。
+答案 時速 $4.2$ 英里
+選項 B
+單字 detour=繞路
+附圖 <svg class="qf" viewBox="0 0 519 124" width="519" role="img" aria-label="2023-15 附圖"><polygon points="46.8,35.4 73.4,35.4 73.4,56.3 46.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="46.8,67.7 73.4,67.7 73.4,88.6 46.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="84.8,35.4 111.4,35.4 111.4,56.3 84.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="84.8,67.7 111.4,67.7 111.4,88.6 84.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="122.8,35.4 149.4,35.4 149.4,56.3 122.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="122.8,67.7 149.4,67.7 149.4,88.6 122.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="160.8,35.4 187.4,35.4 187.4,56.3 160.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="160.8,67.7 187.4,67.7 187.4,88.6 160.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="198.8,35.4 225.4,35.4 225.4,56.3 198.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="198.8,67.7 225.4,67.7 225.4,88.6 198.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="236.8,35.4 263.4,35.4 263.4,56.3 236.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="236.8,67.7 263.4,67.7 263.4,88.6 236.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="274.8,35.4 301.4,35.4 301.4,56.3 274.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="274.8,67.7 301.4,67.7 301.4,88.6 274.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="312.8,35.4 339.4,35.4 339.4,56.3 312.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="312.8,67.7 339.4,67.7 339.4,88.6 312.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="350.8,35.4 377.4,35.4 377.4,56.3 350.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="350.8,67.7 377.4,67.7 377.4,88.6 350.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="388.8,35.4 415.4,35.4 415.4,56.3 388.8,56.3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polygon points="388.8,67.7 415.4,67.7 415.4,88.6 388.8,88.6" fill="var(--surface)" stroke="var(--grid)" stroke-width="1.3"/><polyline points="35.4,62 231.1,62 231.1,28.6 269.1,28.6 269.1,62 430.6,62" fill="none" stroke="var(--accent)" stroke-width="3"/><polyline points="236.8,62 263.4,62" fill="none" stroke="var(--dG)" stroke-width="5"/><polygon points="434.4,50.6 491.4,50.6 491.4,73.4 434.4,73.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="462.9" y="66.5" font-size="13">School</text></svg>
+
+%q 2023-20
+領域 A
+中文 在 $3,3,8,11,28$ 裡再加兩個整數，全距變 $2$ 倍，眾數和中位數不變。這兩個數的和最大是多少？
+英文 Two integers are added to the list $3,3,8,11,28$. The range doubles, while the mode and median stay the same. What is the largest possible sum of the two integers?
+提示 先算新的全距。想讓和最大，最大的數就要盡量大，最小的數不要變小。
+步驟 先看懂名詞：<b>全距</b>是最大減最小，<b>眾數</b>是出現最多次的數，<b>中位數</b>是排好後正中間的數。原本的眾數是 $3$，中位數是 $8$。
+步驟 原本全距是 $28-3=25$，新的全距是 $25\times2=50$。
+步驟 要讓和最大，就讓最小值維持 $3$，這樣最大值可以到 $3+50=53$。所以其中一個新的數是 $53$。
+步驟 $53$ 加在 $8$ 的右邊。要讓 $8$ 還是正中間，另一個數就不能比 $8$ 大。
+步驟 另一個數也不能是 $8$，不然 $3$ 和 $8$ 都出現兩次，眾數就變了。所以它最大是 $7$。
+步驟 檢查：$3,3,7,8,11,28,53$ 的中位數是 $8$，眾數是 $3$，全距是 $50$，都符合。最大的和是 $53+7=60$。
+答案 $60$
+選項 D
+單字 median=中位數；mode=眾數；range=全距；integer=整數；sum=和
+
+%q 2023-25
+領域 A
+中文 $15$ 個整數成等差遞增。$1\le a_1\le10$，$13\le a_2\le20$，$241\le a_{15}\le250$。$a_{14}$ 的數字和是多少？
+英文 Fifteen integers $a_1,a_2,\dots,a_{15}$ increase in equal steps, with $1\le a_1\le10$, $13\le a_2\le20$ and $241\le a_{15}\le250$. Find the sum of the digits of $a_{14}$.
+提示 先用頭尾夾出公差
+步驟 $a_{15}-a_1=14d$ 介於 $241-10=231$ 和 $250-1=249$ 之間，$14$ 的倍數只有 $238$，$d=17$。
+步驟 $a_2\le20$ 得 $a_1\le3$；$a_{15}\ge241$ 得 $a_1\ge3$。所以 $a_1=3$。
+步驟 $a_{14}=3+13\times17=224$，數字和 $8$。
+答案 $8$
+選項 A
+單字 equally spaced=等距；arrange=排列；digit=數字（0 到 9）；integer=整數；sum=和
+
+%q 2022-2
+領域 A
+中文 規定 $a\blacklozenge b=a^2-b^2$，$a\star b=(a-b)^2$。求 $(5\blacklozenge3)\star6$。
+英文 Define $a\blacklozenge b=a^2-b^2$ and $a\star b=(a-b)^2$. Evaluate $(5\blacklozenge3)\star6$.
+提示 這兩個符號是題目自己規定的算法。先算括號裡的 $5\blacklozenge3$。
+步驟 先看懂記號。$\blacklozenge$ 是「先各自平方，再相減」，$\star$ 是「先相減，再平方」。兩個順序不一樣。
+步驟 先算括號：$5\blacklozenge3=5^2-3^2=25-9=16$。
+步驟 把 $16$ 放回去：$16\star6=(16-6)^2=10^2=100$，所以答案是 $100$。
+答案 $100$
+選項 D
+
+%q 2022-5
+領域 A
+中文 Anna 和 Bella 同一天生日。五年前 Bella 滿 $6$ 歲，那天得到一隻剛出生的小貓。今天兩人和小貓的年齡加起來是 $30$，Anna 比 Bella 大幾歲？
+英文 Anna and Bella share a birthday. Five years ago, on the day Bella turned $6$, she was given a newborn kitten. Today the ages of the two girls and the kitten add up to $30$. How many years older than Bella is Anna?
+提示 先算小貓和 Bella 今天各是幾歲。
+步驟 五年前小貓剛出生，是 $0$ 歲，所以今天 $5$ 歲。
+步驟 五年前 Bella 是 $6$ 歲，所以今天是 $6+5=11$ 歲。
+步驟 三個年齡加起來是 $30$，所以 Anna 今天是 $30-5-11=14$ 歲。
+步驟 題目問大幾歲：$14-11=3$，所以 Anna 比 Bella 大 $3$ 歲。
+答案 $3$ 歲
+選項 C
+單字 sum=和
+
+%q 2022-6
+領域 A
+中文 三個正整數間隔相等，中間是 $15$，最大的是最小的 $4$ 倍。最小的是多少？
+英文 Three positive integers are equally spaced. The middle one is $15$ and the largest is $4$ times the smallest. What is the smallest?
+提示 間隔相等時，最小的加最大的，等於中間的兩倍。
+步驟 先看小例子：$2,5,8$ 間隔相等，$2+8=10$，剛好是中間 $5$ 的兩倍。
+步驟 設最小的數是 $x$，最大的就是 $4x$。中間是 $15$，所以 $x+4x=2\times15$。
+步驟 整理成 $5x=30$，所以 $x=30\div5=6$。
+步驟 檢查：$6,15,24$ 的間隔都是 $9$，而且 $24=4\times6$，符合。最小的數是 $6$。
+答案 $6$
+選項 C
+單字 equally spaced=等距；positive integer=正整數
+
+%q 2022-7
+領域 A
+中文 網速每秒 $56$ 千位元，歌曲檔案 $4.2$ MB，$1$ MB 等於 $8000$ 千位元。下載要幾分鐘？
+英文 A connection downloads $56$ kilobits per second. A song is $4.2$ megabytes, and one megabyte is $8000$ kilobits. How many minutes does the download take?
+提示 網速用的是千位元，所以先把歌曲的大小也換成千位元。
+步驟 $1$ MB 是 $8000$ 千位元，所以歌曲是 $4.2\times8000=33600$ 千位元。
+步驟 每秒下載 $56$ 千位元，需要 $33600\div56=600$ 秒。
+步驟 題目問幾分鐘，$1$ 分鐘是 $60$ 秒：$600\div60=10$，所以要 $10$ 分鐘。
+答案 $10$ 分鐘
+選項 B
+
+%q 2022-8
+領域 A
+中文 求 $\frac13\cdot\frac24\cdot\frac35\cdots\frac{18}{20}\cdot\frac{19}{21}\cdot\frac{20}{22}$。
+英文 Evaluate $\frac13\cdot\frac24\cdot\frac35\cdots\frac{18}{20}\cdot\frac{19}{21}\cdot\frac{20}{22}$.
+提示 先不要乘。看看前面分數的分母，會不會出現在後面的分子？
+步驟 先看小例子：$\dfrac13\cdot\dfrac24\cdot\dfrac35\cdot\dfrac46$。分子有 $1,2,3,4$，分母有 $3,4,5,6$，上下都有的 $3,4$ 可以約掉，剩 $\dfrac{1\cdot2}{5\cdot6}$。
+步驟 這題也一樣。分子是 $1$ 到 $20$，分母是 $3$ 到 $22$，上下都有的是 $3$ 到 $20$，全部約掉。
+步驟 分子剩 $1$ 和 $2$，分母剩 $21$ 和 $22$，所以是 $\dfrac{1\cdot2}{21\cdot22}$。
+步驟 上下同除以 $2$：$\dfrac{1}{21\cdot11}=\dfrac1{231}$，這就是答案。
+答案 $\dfrac1{231}$
+選項 B
+單字 product=乘積
+
+%q 2022-9
+領域 A
+中文 水溫 $212^\circ$F，室溫固定 $68^\circ$F。水和室溫的「差」每 $5$ 分鐘剩一半。$15$ 分鐘後水溫幾度？
+英文 Water at $212^\circ$F is left in a room that stays at $68^\circ$F. Every $5$ minutes, the gap between the two temperatures is cut in half. What is the water temperature after $15$ minutes?
+提示 每 $5$ 分鐘減半的是水溫和室溫的「差」，不是水溫。先算一開始差幾度。
+步驟 一開始水溫和室溫差 $212-68=144$ 度。
+步驟 $15$ 分鐘裡有 $15\div5=3$ 個 $5$ 分鐘，所以差要減半 $3$ 次。
+步驟 減半三次：$144\to72\to36\to18$，所以 $15$ 分鐘後還差 $18$ 度。
+步驟 水比室溫高 $18$ 度，水溫是 $68+18=86$，所以是 $86^\circ$F。
+答案 $86^\circ$F
+選項 B
+單字 halved=減半
+
+%q 2022-10
+領域 A
+中文 早上 $8$ 點出門，時速 $45$ 英里開到 $10$ 點；停車爬山 $3$ 小時；再用時速 $60$ 英里開回家。哪一張圖是車子離家的距離（英里）和時間的關係？
+英文 Ling leaves home at $8$ am and drives at $45$ mph until $10$ am. She parks and hikes for $3$ hours, then drives home at $60$ mph. Which graph shows the car's distance from home (in miles) over time?
+提示 先算車子離家最遠是幾英里，再算幾點回到家。
+步驟 先看懂圖：橫軸是時間，縱軸是離家的距離。線往上是離家越來越遠，水平是車子停著，往下是開回家。
+步驟 $8$ 點到 $10$ 點開了 $2$ 小時，離家 $45\times2=90$ 英里。所以最高的地方是 $90$，剩下圖 A 和圖 E。
+步驟 爬山 $3$ 小時，從 $10$ 點到下午 $1$ 點。車子停著不動，這一段是水平線。兩張圖都符合。
+步驟 回家要開 $90\div60=1.5$ 小時，從下午 $1$ 點開到 $2$ 點半。
+步驟 圖 A 是 $3$ 點到家，圖 E 是 $2$ 點半到家，所以答案是圖 E。
+答案 圖 E
+選項 E
+單字 constant speed=等速
+附圖 <svg class="qf" viewBox="0 0 284 190" width="284" role="img" aria-label="2022-10A 附圖"><polyline points="70,132 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="90,132 90,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="110,132 110,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="130,132 130,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="150,132 150,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="170,132 170,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="190,132 190,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="210,132 210,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="230,132 230,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,132 246,132" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,112 246,112" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,92 246,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,72 246,72" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,52 246,52" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 246,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,132 246,132" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="70" y="147.2" font-size="12">8am</text><text x="90" y="147.2" font-size="12">9</text><text x="110" y="147.2" font-size="12">10</text><text x="130" y="147.2" font-size="12">11</text><text x="150" y="147.2" font-size="12">12</text><text x="170" y="147.2" font-size="12">1</text><text x="190" y="147.2" font-size="12">2</text><text x="210" y="147.2" font-size="12">3</text><text x="230" y="147.2" font-size="12">4pm</text><text x="56" y="116.2" font-size="12">30</text><text x="56" y="96.2" font-size="12">60</text><text x="56" y="76.2" font-size="12">90</text><text x="56" y="56.2" font-size="12">120</text><text x="56" y="36.2" font-size="12">150</text><text x="158" y="166.6" font-size="13">A</text><polyline points="70,132 110,72 170,72 210,132" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg><svg class="qf" viewBox="0 0 284 190" width="284" role="img" aria-label="2022-10B 附圖"><polyline points="70,132 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="90,132 90,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="110,132 110,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="130,132 130,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="150,132 150,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="170,132 170,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="190,132 190,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="210,132 210,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="230,132 230,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,132 246,132" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,112 246,112" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,92 246,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,72 246,72" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,52 246,52" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 246,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,132 246,132" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="70" y="147.2" font-size="12">8am</text><text x="90" y="147.2" font-size="12">9</text><text x="110" y="147.2" font-size="12">10</text><text x="130" y="147.2" font-size="12">11</text><text x="150" y="147.2" font-size="12">12</text><text x="170" y="147.2" font-size="12">1</text><text x="190" y="147.2" font-size="12">2</text><text x="210" y="147.2" font-size="12">3</text><text x="230" y="147.2" font-size="12">4pm</text><text x="56" y="116.2" font-size="12">30</text><text x="56" y="96.2" font-size="12">60</text><text x="56" y="76.2" font-size="12">90</text><text x="56" y="56.2" font-size="12">120</text><text x="56" y="36.2" font-size="12">150</text><text x="158" y="166.6" font-size="13">B</text><polyline points="70,132 110,102 170,102 210,132" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg><svg class="qf" viewBox="0 0 284 190" width="284" role="img" aria-label="2022-10C 附圖"><polyline points="70,132 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="90,132 90,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="110,132 110,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="130,132 130,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="150,132 150,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="170,132 170,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="190,132 190,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="210,132 210,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="230,132 230,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,132 246,132" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,112 246,112" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,92 246,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,72 246,72" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,52 246,52" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 246,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,132 246,132" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="70" y="147.2" font-size="12">8am</text><text x="90" y="147.2" font-size="12">9</text><text x="110" y="147.2" font-size="12">10</text><text x="130" y="147.2" font-size="12">11</text><text x="150" y="147.2" font-size="12">12</text><text x="170" y="147.2" font-size="12">1</text><text x="190" y="147.2" font-size="12">2</text><text x="210" y="147.2" font-size="12">3</text><text x="230" y="147.2" font-size="12">4pm</text><text x="56" y="116.2" font-size="12">30</text><text x="56" y="96.2" font-size="12">60</text><text x="56" y="76.2" font-size="12">90</text><text x="56" y="56.2" font-size="12">120</text><text x="56" y="36.2" font-size="12">150</text><text x="158" y="166.6" font-size="13">C</text><polyline points="70,132 110,102 170,102 200,132" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg><svg class="qf" viewBox="0 0 284 190" width="284" role="img" aria-label="2022-10D 附圖"><polyline points="70,132 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="90,132 90,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="110,132 110,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="130,132 130,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="150,132 150,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="170,132 170,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="190,132 190,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="210,132 210,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="230,132 230,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,132 246,132" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,112 246,112" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,92 246,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,72 246,72" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,52 246,52" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 246,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,132 246,132" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="70" y="147.2" font-size="12">8am</text><text x="90" y="147.2" font-size="12">9</text><text x="110" y="147.2" font-size="12">10</text><text x="130" y="147.2" font-size="12">11</text><text x="150" y="147.2" font-size="12">12</text><text x="170" y="147.2" font-size="12">1</text><text x="190" y="147.2" font-size="12">2</text><text x="210" y="147.2" font-size="12">3</text><text x="230" y="147.2" font-size="12">4pm</text><text x="56" y="116.2" font-size="12">30</text><text x="56" y="96.2" font-size="12">60</text><text x="56" y="76.2" font-size="12">90</text><text x="56" y="56.2" font-size="12">120</text><text x="56" y="36.2" font-size="12">150</text><text x="158" y="166.6" font-size="13">D</text><polyline points="70,132 110,52 170,52 238,132" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg><svg class="qf" viewBox="0 0 284 190" width="284" role="img" aria-label="2022-10E 附圖"><polyline points="70,132 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="90,132 90,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="110,132 110,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="130,132 130,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="150,132 150,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="170,132 170,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="190,132 190,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="210,132 210,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="230,132 230,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,132 246,132" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,112 246,112" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,92 246,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,72 246,72" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,52 246,52" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 246,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,132 246,132" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="70" y="147.2" font-size="12">8am</text><text x="90" y="147.2" font-size="12">9</text><text x="110" y="147.2" font-size="12">10</text><text x="130" y="147.2" font-size="12">11</text><text x="150" y="147.2" font-size="12">12</text><text x="170" y="147.2" font-size="12">1</text><text x="190" y="147.2" font-size="12">2</text><text x="210" y="147.2" font-size="12">3</text><text x="230" y="147.2" font-size="12">4pm</text><text x="56" y="116.2" font-size="12">30</text><text x="56" y="96.2" font-size="12">60</text><text x="56" y="76.2" font-size="12">90</text><text x="56" y="56.2" font-size="12">120</text><text x="56" y="36.2" font-size="12">150</text><text x="158" y="166.6" font-size="13">E</text><polyline points="70,132 110,72 170,72 200,132" fill="none" stroke="var(--accent)" stroke-width="2.4"/></svg>
+
+%q 2022-11
+領域 A
+中文 一根長麵條，每咬一口都是從某一段的中間吃掉 $3$ 英寸，讓那段斷成兩段。最後剩 $10$ 段，總長 $17$ 英寸。原本多長？
+英文 Henry eats a long noodle. Each bite removes $3$ inches from the middle of one piece and leaves two pieces. At the end there are $10$ pieces with a total length of $17$ inches. How long was the noodle at first?
+提示 每咬一口，段數會多幾段？用這個算出一共咬了幾口。
+步驟 先從最小的開始看：一開始 $1$ 段，咬 $1$ 口變 $2$ 段，咬 $2$ 口變 $3$ 段。每咬一口就多 $1$ 段。
+步驟 最後有 $10$ 段，比一開始多 $10-1=9$ 段，所以咬了 $9$ 口。
+步驟 每口吃掉 $3$ 英寸，一共吃掉 $9\times3=27$ 英寸。
+步驟 原本的長度是剩下的加上吃掉的：$17+27=44$ 英寸。
+答案 $44$ 英寸
+選項 D
+單字 total=總共
+
+%q 2022-13
+領域 A
+中文 「一個正整數比另一個正整數的兩倍多 ___，兩數的和是 $28$。」空格可以填幾種正整數？
+英文 "One positive integer is ___ more than twice another, and their sum is $28$." How many positive integers can go in the blank?
+提示 設較小的數是 $x$，空格是 $n$，把另一個數用 $x$ 和 $n$ 寫出來。
+步驟 先試一個例子：如果一個數是 $5$，另一個是 $28-5=23$。$5$ 的兩倍是 $10$，$23$ 比 $10$ 多 $13$，所以空格可以填 $13$。
+步驟 換成一般的寫法：一個數是 $x$，空格是 $n$，另一個數是 $2x+n$。兩數的和是 $28$，所以 $x+2x+n=28$。
+步驟 整理成 $3x+n=28$，也就是 $n=28-3x$。
+步驟 $x$ 從 $1$ 開始試：$x=1$ 時 $n=25$，$x=2$ 時 $n=22$，每次少 $3$。到 $x=9$ 時 $n=28-27=1$。
+步驟 $x=10$ 時 $n=-2$，不是正整數，所以 $x$ 只能是 $1$ 到 $9$。每個 $x$ 得到的 $n$ 都不同，所以空格可以填 $9$ 種。
+答案 $9$ 種
+選項 D
+單字 positive integer=正整數；sum=和
+
+%q 2022-15
+領域 A
+中文 散布圖是三十種黑胡椒的重量和價格。每盎司價格最低的那一種，重量是幾盎司？
+英文 The plot shows the weight and price of thirty kinds of black pepper. Which weight, in ounces, includes the kind with the lowest price per ounce?
+提示 每盎司的價格 $=$ 價格 $\div$ 重量。先找出價格數字比重量數字還小的點。
+步驟 先看懂圖：橫軸是重量，縱軸是價格。例如重量 $2$、價格 $4$ 的點，每盎司是 $4\div2=2$ 元。
+步驟 如果價格和重量的數字一樣，每盎司剛好 $1$ 元。從 $(0,0)$ 畫一條線到 $(5,5)$，線下面的點，每盎司就不到 $1$ 元。
+步驟 線下面只有三個點，大約是：重量 $3$、價格 $2.5$；重量 $4$、價格 $3.9$；重量 $5$、價格 $4.5$。
+步驟 分別算每盎司的價格：$2.5\div3\approx0.83$，$3.9\div4\approx0.98$，$4.5\div5=0.9$。
+步驟 最低的是 $0.83$ 元，那一種的重量是 $3$ 盎司。
+答案 $3$ 盎司
+選項 C
+附圖 <svg class="qf" viewBox="0 0 360 342" width="360" role="img" aria-label="2022-15 附圖"><polyline points="70,284 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="112,284 112,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="154,284 154,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="196,284 196,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="238,284 238,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="280,284 280,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="322,284 322,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,284 322,284" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,242 322,242" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,200 322,200" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,158 322,158" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,116 322,116" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,74 322,74" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 322,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,284 322,284" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="112" y="299.2" font-size="12">1</text><text x="154" y="299.2" font-size="12">2</text><text x="196" y="299.2" font-size="12">3</text><text x="238" y="299.2" font-size="12">4</text><text x="280" y="299.2" font-size="12">5</text><text x="56" y="246.2" font-size="12">1</text><text x="56" y="204.2" font-size="12">2</text><text x="56" y="162.2" font-size="12">3</text><text x="56" y="120.2" font-size="12">4</text><text x="56" y="78.2" font-size="12">5</text><text x="196" y="318.6" font-size="13">Weight (ounces)</text><text x="28" y="162.6" font-size="13" transform="rotate(-90 28 158.0)">Price (dollars)</text><circle cx="112" cy="233.5" r="3.6" fill="var(--fg)"/><circle cx="112" cy="212.4" r="3.6" fill="var(--fg)"/><circle cx="112" cy="199.9" r="3.6" fill="var(--fg)"/><circle cx="112" cy="166.3" r="3.6" fill="var(--fg)"/><circle cx="132.9" cy="195.6" r="3.6" fill="var(--fg)"/><circle cx="132.9" cy="157.9" r="3.6" fill="var(--fg)"/><circle cx="132.9" cy="145.2" r="3.6" fill="var(--fg)"/><circle cx="132.9" cy="124.3" r="3.6" fill="var(--fg)"/><circle cx="154" cy="199.9" r="3.6" fill="var(--fg)"/><circle cx="154" cy="162" r="3.6" fill="var(--fg)"/><circle cx="154" cy="157.9" r="3.6" fill="var(--fg)"/><circle cx="154" cy="115.9" r="3.6" fill="var(--fg)"/><circle cx="154" cy="103.3" r="3.6" fill="var(--fg)"/><circle cx="154" cy="82.3" r="3.6" fill="var(--fg)"/><circle cx="174.9" cy="170.4" r="3.6" fill="var(--fg)"/><circle cx="174.9" cy="128.4" r="3.6" fill="var(--fg)"/><circle cx="174.9" cy="107.5" r="3.6" fill="var(--fg)"/><circle cx="174.9" cy="99.1" r="3.6" fill="var(--fg)"/><circle cx="196" cy="178.8" r="3.6" fill="var(--fg)"/><circle cx="196" cy="141.1" r="3.6" fill="var(--fg)"/><circle cx="196" cy="107.5" r="3.6" fill="var(--fg)"/><circle cx="216.9" cy="124.3" r="3.6" fill="var(--fg)"/><circle cx="216.9" cy="94.9" r="3.6" fill="var(--fg)"/><circle cx="216.9" cy="82.3" r="3.6" fill="var(--fg)"/><circle cx="237.9" cy="120" r="3.6" fill="var(--fg)"/><circle cx="237.9" cy="69.7" r="3.6" fill="var(--fg)"/><circle cx="258.9" cy="82.3" r="3.6" fill="var(--fg)"/><circle cx="258.9" cy="73.9" r="3.6" fill="var(--fg)"/><circle cx="279.9" cy="94.9" r="3.6" fill="var(--fg)"/><circle cx="279.9" cy="73.9" r="3.6" fill="var(--fg)"/></svg>
+
+%q 2022-16
+領域 A
+中文 四個數排一列，前兩個平均 $21$，中間兩個平均 $26$，後兩個平均 $30$。第一個和最後一個的平均是多少？
+英文 Four numbers are in a row. The first two average $21$, the middle two average $26$, and the last two average $30$. What is the average of the first and the last?
+提示 知道兩個數的平均，乘以 $2$ 就是兩個數的和。
+步驟 設四個數依序是 $a,b,c,d$。平均不能直接加減，先換成和，也就是平均乘以 $2$。
+步驟 $a+b=21\times2=42$，$b+c=26\times2=52$，$c+d=30\times2=60$。
+步驟 我們想要 $a+d$。把前兩個和後兩個相加，四個數都有了：$a+b+c+d=42+60=102$。
+步驟 再扣掉中間兩個：$a+d=102-52=50$。
+步驟 第一個和最後一個的平均是 $50\div2=25$。
+答案 $25$
+選項 B
+單字 average / mean=平均；in a row=排成一列
+
+%q 2022-19
+領域 A
+中文 點圖是 $20$ 個學生的成績。後來給某些人各加 $5$ 分，中位數變成 $85$。最少有幾人加分？
+英文 The dot plot shows the quiz scores of $20$ students. The teacher later gives some of them $5$ extra points each, and the median becomes $85$. What is the smallest number of students who got extra points?
+提示 $20$ 個人的中位數，看第 $10$ 名和第 $11$ 名。先數現在有幾人是 $85$ 分以上。
+步驟 先數圖上的點：$85$ 分 $2$ 人、$90$ 分 $3$ 人、$95$ 分 $1$ 人、$100$ 分 $1$ 人。$85$ 分以上共 $2+3+1+1=7$ 人。
+步驟 共 $20$ 人，中位數是第 $10$、$11$ 名成績的平均。要變成 $85$，最直接是兩人都 $85$ 分。
+步驟 會不會是一個 $90$、一個 $80$？那要有 $10$ 人在 $90$ 分以上。現在只有 $5$ 人，就算 $85$ 分的 $2$ 人都加分，也只有 $7$ 人，不可能。
+步驟 所以第 $11$ 名也要有 $85$ 分，$85$ 分以上至少要有 $11$ 人，還差 $11-7=4$ 人。
+步驟 $80$ 分的有 $5$ 人，選其中 $4$ 人加 $5$ 分就變成 $85$ 分。這時第 $10$、$11$ 名都是 $85$ 分，中位數是 $85$。
+步驟 所以最少有 $4$ 人加分。
+答案 $4$ 人
+選項 C
+單字 average / mean=平均；median=中位數；arrange=排列
+附圖 <svg class="qf" viewBox="0 0 368 272" width="368" role="img" aria-label="2022-19 附圖"><text x="44" y="263.6" font-size="13">65</text><circle cx="44" cy="228" r="5" fill="var(--fg)"/><circle cx="44" cy="188" r="5" fill="var(--fg)"/><text x="84" y="263.6" font-size="13">70</text><circle cx="84" cy="228" r="5" fill="var(--fg)"/><circle cx="84" cy="188" r="5" fill="var(--fg)"/><text x="124" y="263.6" font-size="13">75</text><circle cx="124" cy="228" r="5" fill="var(--fg)"/><circle cx="124" cy="188" r="5" fill="var(--fg)"/><circle cx="124" cy="148" r="5" fill="var(--fg)"/><circle cx="124" cy="108" r="5" fill="var(--fg)"/><text x="164" y="263.6" font-size="13">80</text><circle cx="164" cy="228" r="5" fill="var(--fg)"/><circle cx="164" cy="188" r="5" fill="var(--fg)"/><circle cx="164" cy="148" r="5" fill="var(--fg)"/><circle cx="164" cy="108" r="5" fill="var(--fg)"/><circle cx="164" cy="68" r="5" fill="var(--fg)"/><text x="204" y="263.6" font-size="13">85</text><circle cx="204" cy="228" r="5" fill="var(--fg)"/><circle cx="204" cy="188" r="5" fill="var(--fg)"/><text x="244" y="263.6" font-size="13">90</text><circle cx="244" cy="228" r="5" fill="var(--fg)"/><circle cx="244" cy="188" r="5" fill="var(--fg)"/><circle cx="244" cy="148" r="5" fill="var(--fg)"/><text x="284" y="263.6" font-size="13">95</text><circle cx="284" cy="228" r="5" fill="var(--fg)"/><text x="324" y="263.6" font-size="13">100</text><circle cx="324" cy="228" r="5" fill="var(--fg)"/><polyline points="24,248 344,248" fill="none" stroke="var(--fg)" stroke-width="1.6"/></svg>
+
+%q 2022-21
+領域 A
+中文 Steph 上半場投 $20$ 進 $15$，下半場投 $10$ 進 $10$。Candace 上半場投 $12$ 次、下半場投 $18$ 次，每個半場的命中率都比 Steph 低，但全場命中率一樣。Candace 下半場比上半場多進幾球？
+英文 The table shows shots made out of shots tried. In each half Candace made a smaller fraction of her shots than Steph, but over the whole game their fractions were equal. How many more shots did Candace make in the second half than in the first?
+提示 總數一樣，再用每半場的上限夾
+步驟 兩人總共都出手 $30$ 次，命中率相同，所以 Candace 也進 $25$ 球。
+步驟 上半場比 $\dfrac{15}{20}=75\%$ 低：$12$ 次中少於 $9$ 球，最多 $8$。下半場比 $100\%$ 低：$18$ 次中最多 $17$。
+步驟 $8+17=25$ 剛好，差 $17-8=9$。
+答案 $9$ 球
+選項 C
+單字 percent=百分比
+附圖 <svg class="qf" viewBox="0 0 378 150" width="378" role="img" aria-label="2022-21 附圖"><polygon points="24,24 134,24 134,58 24,58" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="134,24 244,24 244,58 134,58" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="45.9" font-size="14">First half</text><polygon points="244,24 354,24 354,58 244,58" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="299" y="45.9" font-size="14">Second half</text><polygon points="24,58 134,58 134,92 24,92" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="79" y="79.9" font-size="14">Steph</text><polygon points="134,58 244,58 244,92 134,92" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="79.9" font-size="14">15 / 20</text><polygon points="244,58 354,58 354,92 244,92" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="299" y="79.9" font-size="14">10 / 10</text><polygon points="24,92 134,92 134,126 24,126" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="79" y="113.9" font-size="14">Candace</text><polygon points="134,92 244,92 244,126 134,126" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="189" y="113.9" font-size="14">? / 12</text><polygon points="244,92 354,92 354,126 244,126" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="299" y="113.9" font-size="14">? / 18</text></svg>
+
+%q 2022-22
+領域 A
+中文 公車每站之間開 $2$ 分鐘，到站停 $1$ 分鐘。Zia 走一站要 $5$ 分鐘。她每到一站，如果公車正在前一站、或已經離開前一站，就留下來等，否則繼續走。兩者同時出發，公車在她後面 $3$ 站。幾分鐘後她上車？
+英文 A bus takes $2$ minutes between neighboring stops and waits $1$ minute at each. Zia needs $5$ minutes to walk from one stop to the next. Whenever she reaches a stop, she checks the bus: if it is standing at the stop just before hers, or is already on the way from there, she waits for it; if not, she keeps walking. They start together, with the bus $3$ stops behind her. After how many minutes does she board?
+提示 每 5 分鐘檢查一次公車在哪
+步驟 公車每站 $2+1=3$ 分鐘。以公車的起點為第 $0$ 站，Zia 在第 $3$ 站。
+步驟 $t=5$，Zia 到第 $4$ 站，公車剛到第 $2$ 站，繼續走。$t=10$，Zia 到第 $5$ 站，公車在第 $3$、$4$ 站之間，繼續走。
+步驟 $t=15$，Zia 到第 $6$ 站，公車正從第 $5$ 站開出，等車。
+步驟 $2$ 分鐘後到站，$t=17$。
+答案 $17$ 分鐘
+選項 A
+附圖 <svg class="qf" viewBox="0 0 554 158" width="554" role="img" aria-label="2022-22 附圖"><polyline points="70,70 456.4,70" fill="none" stroke="var(--fg)" stroke-width="1.6"/><circle cx="70" cy="70" r="3" fill="var(--fg)"/><circle cx="112.9" cy="70" r="3" fill="var(--fg)"/><circle cx="155.9" cy="70" r="3" fill="var(--fg)"/><circle cx="198.8" cy="70" r="3" fill="var(--fg)"/><circle cx="241.7" cy="70" r="3" fill="var(--fg)"/><circle cx="284.7" cy="70" r="3" fill="var(--fg)"/><circle cx="327.6" cy="70" r="3" fill="var(--fg)"/><circle cx="370.5" cy="70" r="3" fill="var(--fg)"/><circle cx="413.5" cy="70" r="3" fill="var(--fg)"/><circle cx="456.4" cy="70" r="3" fill="var(--fg)"/><polygon points="28.6,49.3 65.4,49.3 65.4,74.6 28.6,74.6" fill="var(--g1)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="37.8" cy="79.2" r="4.6" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><circle cx="56.2" cy="79.2" r="4.6" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.6"/><text x="47" y="65.0" font-size="12">Bus</text><polygon points="461,56.2 525.4,56.2 525.4,83.8 461,83.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="493.2" y="74.5" font-size="13">Library</text><circle cx="198.8" cy="86.1" r="6.0" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="198.8,92.1 198.8,111.4 191.9,127.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="198.8,111.4 205.7,127.5" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polyline points="189.6,99.9 208,99.9" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="224.8" y="106.8" font-size="13">Zia</text></svg>
+
+%q 2020-1
+領域 A
+中文 調檸檬水：糖是檸檬汁的 $2$ 倍，水是糖的 $4$ 倍。檸檬汁用 $3$ 杯，水要幾杯？
+英文 A lemonade recipe uses twice as much sugar as lemon juice and four times as much water as sugar. With $3$ cups of lemon juice, how many cups of water are needed?
+提示 從知道的檸檬汁開始，先算糖，再算水。
+步驟 糖是檸檬汁的 $2$ 倍，檸檬汁 $3$ 杯，所以糖是 $3\times2=6$ 杯。
+步驟 水是<b>糖</b>的 $4$ 倍，不是檸檬汁的 $4$ 倍，所以要用 $6$ 去乘。
+步驟 $6\times4=24$，所以水要 $24$ 杯。
+答案 $24$ 杯
+選項 E
+
+%q 2020-2
+領域 A
+中文 四人各賺 $15,20,25,40$ 元，要重新平分。賺 $40$ 元的人總共要拿出多少元？
+英文 Four friends earned $15,20,25$ and $40$ dollars and want to share the total equally. How many dollars in all must the one who earned $40$ give away?
+提示 先算平分以後，每個人應該有多少元。
+步驟 先算四個人總共賺了多少：$15+20+25+40=100$ 元。
+步驟 平分給 $4$ 個人，每人 $100\div4=25$ 元。
+步驟 賺 $40$ 元的人最後只留 $25$ 元，所以要拿出 $40-25=15$ 元。
+答案 $15$ 元
+選項 C
+單字 respectively=依序分別是；total=總共
+
+%q 2020-3
+領域 A
+中文 花園 $6\times8$ 平方英尺，每平方英尺種 $4$ 株草莓，每株收 $10$ 顆，總共收幾顆？
+英文 A $6$ ft by $8$ ft garden has $4$ strawberry plants per square foot, and each plant gives $10$ strawberries. How many strawberries are picked?
+提示 先算花園的面積，再算有幾株草莓。
+步驟 花園的面積是長乘寬：$6\times8=48$ 平方英尺。
+步驟 每平方英尺種 $4$ 株，所以有 $48\times4=192$ 株。
+步驟 每株收 $10$ 顆，所以總共收 $192\times10=1920$ 顆。
+答案 $1920$ 顆
+選項 D
+單字 average / mean=平均
+
+%q 2020-4
+領域 A
+中文 六邊形點陣，每次在外面多包一圈點，前三個圖有 $1,7,19$ 個點。第四個圖有幾個點？
+英文 Dots form a sequence of hexagons. Each new hexagon adds one more band of dots around the last one. How many dots are in the fourth hexagon?
+提示 算算看，每次在外面多包的那一圈有幾個點？
+步驟 先看每次多了幾個點。從 $1$ 到 $7$ 多了 $6$ 個，從 $7$ 到 $19$ 多了 $12$ 個。
+步驟 為什麼是 $6$ 和 $12$？六邊形有 $6$ 個邊。每往外一圈，每個邊多 $1$ 個點，所以一圈會比裡面那圈多 $6$ 個點。
+步驟 下一圈就是 $12+6=18$ 個點。
+步驟 第四個圖是第三個圖再加這一圈：$19+18=37$ 個點。
+答案 $37$ 個
+選項 B
+單字 hexagon=六邊形
+附圖 <svg class="qf" viewBox="0 0 371 162" width="371" role="img" aria-label="2020-4 附圖"><circle cx="46.8" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="61,81 53.9,93.3 39.7,93.3 32.5,81 39.7,68.7 53.9,68.7" fill="none" stroke="var(--fg)" stroke-width="1.2"/><circle cx="98.1" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="108.5" cy="99" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="108.5" cy="62.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="119" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="129.4" cy="99" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="129.4" cy="62.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="139.9" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="154.2,81 136.6,111.4 101.4,111.4 83.8,81 101.4,50.6 136.6,50.6" fill="none" stroke="var(--fg)" stroke-width="1.2"/><circle cx="200.7" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="211.2" cy="99" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="221.6" cy="117.1" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="211.2" cy="62.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="221.6" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="232" cy="99" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="242.5" cy="117.1" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="221.6" cy="44.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="232" cy="62.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="242.5" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="253" cy="99" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="263.4" cy="117.1" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="242.5" cy="44.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="253" cy="62.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="263.4" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="273.9" cy="99" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="263.4" cy="44.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="273.9" cy="62.9" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><circle cx="284.3" cy="81" r="8.0" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="298.6,81 270.5,129.5 214.5,129.5 186.5,81 214.5,32.5 270.5,32.5" fill="none" stroke="var(--fg)" stroke-width="1.2"/></svg>
+
+%q 2020-5
+領域 A
+中文 果汁裝了水壺的 $\frac34$，全部平均倒進 $5$ 個杯子。每杯是整壺容量的百分之幾？
+英文 A pitcher is $\frac34$ full of juice. All of it is poured equally into $5$ cups. What percent of the pitcher's capacity does each cup get?
+提示 把整壺的容量當成 $100\%$，果汁占百分之幾？
+步驟 先把分數換成百分比：$\dfrac34=\dfrac{75}{100}=75\%$，所以果汁是整壺容量的 $75\%$。
+步驟 平均倒進 $5$ 個杯子，就是把 $75\%$ 分成 $5$ 等份：$75\div5=15$。
+步驟 所以每杯是整壺容量的 $15\%$。
+答案 $15\%$
+選項 C
+單字 percent=百分比；total=總共
+
+%q 2020-11
+領域 A
+中文 兩人同時出發，去 $6$ 英里外的海灘。圖上是兩人走的距離和時間。兩人的平均時速差多少英里？
+英文 Naomi and Maya leave together for a beach $6$ miles away. The graph shows how far each has gone over time. By how many miles per hour do their average speeds differ?
+提示 先從圖上看，兩個人各是第幾分鐘走到 $6$ 英里。
+步驟 平均速率 $=$ 總路程 $\div$ 總時間。中間的線彎來彎去不用管，只要看什麼時候到 $6$ 英里。
+步驟 圖上 Naomi 的線在第 $10$ 分鐘到 $6$ 英里，Maya 的線在第 $30$ 分鐘到 $6$ 英里。兩人都從第 $0$ 分鐘開始算。
+步驟 題目問時速，要換成一小時。$60$ 分鐘有 $6$ 個 $10$ 分鐘，所以 Naomi 的平均時速是 $6\times6=36$ 英里。
+步驟 $60$ 分鐘有 $2$ 個 $30$ 分鐘，所以 Maya 的平均時速是 $6\times2=12$ 英里。
+步驟 兩人的平均時速差 $36-12=24$ 英里。
+答案 $24$ 英里
+選項 E
+單字 average speed=平均速率
+附圖 <svg class="qf" viewBox="0 0 378 270" width="378" role="img" aria-label="2020-11 附圖"><polyline points="70,212 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="115,212 115,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="160,212 160,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="205,212 205,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="250,212 250,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="295,212 295,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="340,212 340,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,212 340,212" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,182 340,182" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,152 340,152" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,122 340,122" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,92 340,92" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,62 340,62" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 340,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,212 340,212" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="115" y="227.2" font-size="12">5</text><text x="160" y="227.2" font-size="12">10</text><text x="205" y="227.2" font-size="12">15</text><text x="250" y="227.2" font-size="12">20</text><text x="295" y="227.2" font-size="12">25</text><text x="340" y="227.2" font-size="12">30</text><text x="56" y="186.2" font-size="12">1</text><text x="56" y="156.2" font-size="12">2</text><text x="56" y="126.2" font-size="12">3</text><text x="56" y="96.2" font-size="12">4</text><text x="56" y="66.2" font-size="12">5</text><text x="56" y="36.2" font-size="12">6</text><text x="205" y="246.6" font-size="13">Time (minutes)</text><text x="28" y="126.5" font-size="13" transform="rotate(-90 28 122.0)">Distance (miles)</text><polyline points="70,212 120.4,173 142.9,173 208.6,116 235.6,116 304,56 313,56 340,32" fill="none" stroke="var(--fg)" stroke-width="2"/><polyline points="88,212 119.5,101 142,101 160,32" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><text x="205" y="51.9" font-size="14">Naomi</text><text x="290.5" y="111.9" font-size="14">Maya</text></svg>
+
+%q 2020-14
+領域 A
+中文 長條圖是 $20$ 個城市的人口，虛線是平均值。總人口最接近多少？選項：$65000$、$75000$、$85000$、$95000$、$105000$。
+英文 The bar chart gives the populations of $20$ cities, and the dashed line marks their average. Which is closest to the total population: $65000$, $75000$, $85000$, $95000$ or $105000$?
+提示 不用把 $20$ 條長條一條一條加。總和 $=$ 平均 $\times$ 個數。
+步驟 先看小例子：$3$ 個數的平均是 $5$，總和就是 $5\times3=15$。所以知道平均和個數，就能算總和。
+步驟 看圖上的虛線。$4000$ 和 $6000$ 的正中間是 $5000$，虛線比 $5000$ 低一點，在 $4500$ 和 $5000$ 之間。
+步驟 有 $20$ 個城市。$4500\times20=90000$，$5000\times20=100000$，所以總人口在 $90000$ 和 $100000$ 之間。
+步驟 選項裡只有 $95000$ 在這個範圍，所以答案是 $95000$。
+答案 $95000$
+選項 D
+單字 average / mean=平均；closest to=最接近；total=總共
+附圖 <svg class="qf" viewBox="0 0 376 311" width="376" role="img" aria-label="2020-14 附圖"><polyline points="70,252.8 70,32" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,252.8 337.8,252.8" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,204.8 337.8,204.8" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,156.8 337.8,156.8" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,108.8 337.8,108.8" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,60.8 337.8,60.8" fill="none" stroke="var(--grid)" stroke-width="1"/><polyline points="70,32 70,252.8 337.8,252.8" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="56" y="209.0" font-size="12">2000</text><text x="56" y="161.0" font-size="12">4000</text><text x="56" y="113.0" font-size="12">6000</text><text x="56" y="65.0" font-size="12">8000</text><text x="203.9" y="287.4" font-size="13">Cities</text><text x="28" y="147.0" font-size="13" transform="rotate(-90 28 142.4)">Population</text><polygon points="79.1,252.8 89.5,252.8 89.5,42.4 79.1,42.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="92.1,252.8 102.5,252.8 102.5,161.5 92.1,161.5" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="105.1,252.8 115.5,252.8 115.5,132.6 105.1,132.6" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="118.1,252.8 128.5,252.8 128.5,183.2 118.1,183.2" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="131.1,252.8 141.5,252.8 141.5,99 131.1,99" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="144.1,252.8 154.5,252.8 154.5,72.4 144.1,72.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="157.1,252.8 167.5,252.8 167.5,154.3 157.1,154.3" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="170.1,252.8 180.5,252.8 180.5,219.3 170.1,219.3" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="183.1,252.8 193.5,252.8 193.5,190.4 183.1,190.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="196.1,252.8 206.5,252.8 206.5,217.7 196.1,217.7" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="209.1,252.8 219.5,252.8 219.5,190.4 209.1,190.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="222.1,252.8 232.5,252.8 232.5,82.1 222.1,82.1" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="235.1,252.8 245.5,252.8 245.5,155 235.1,155" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="248.1,252.8 258.5,252.8 258.5,72.4 248.1,72.4" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="261.1,252.8 271.5,252.8 271.5,84.5 261.1,84.5" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="274.1,252.8 284.5,252.8 284.5,58 274.1,58" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="287.1,252.8 297.5,252.8 297.5,207.3 287.1,207.3" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="300.1,252.8 310.5,252.8 310.5,214.5 300.1,214.5" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="313.1,252.8 323.5,252.8 323.5,112.3 313.1,112.3" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polygon points="326.1,252.8 336.5,252.8 336.5,114.6 326.1,114.6" fill="var(--g1)" stroke="var(--muted)" stroke-width="1"/><polyline points="70,140.7 337.8,140.7" fill="none" stroke="var(--dG)" stroke-width="2" stroke-dasharray="7 4"/></svg>
+
+%q 2020-15
+領域 A
+中文 $x$ 的 $15\%$ 等於 $y$ 的 $20\%$（$x\ne0$）。$y$ 是 $x$ 的百分之幾？
+英文 For a nonzero $x$, $15\%$ of $x$ equals $20\%$ of $y$. What percent of $x$ is $y$?
+提示 題目沒有給 $x$ 是多少，先假設 $x=100$ 算算看。
+步驟 假設 $x=100$，這樣算出來的 $y$ 是多少，就是 $x$ 的百分之幾。
+步驟 $x$ 的 $15\%$ 是 $100\times0.15=15$。
+步驟 所以 $y$ 的 $20\%$ 也是 $15$。$20\%$ 就是 $\dfrac15$，$y$ 的 $\dfrac15$ 是 $15$，所以 $y=15\times5=75$。
+步驟 $x=100$ 時 $y=75$，所以 $y$ 是 $x$ 的 $75\%$。
+答案 $75\%$
+選項 C
+單字 percent=百分比
+
+%q 2020-25
+領域 A
+中文 大長方形寬 $3322$、高 $2020$，由正方形 $S_1,S_2,S_3$ 和長方形 $R_1,R_2$ 拼成。求 $S_2$ 的邊長。
+英文 Rectangles $R_1,R_2$ and squares $S_1,S_2,S_3$ fill a rectangle $3322$ units wide and $2020$ units high. Find the side length of $S_2$.
+提示 寬和高各列一式，相減
+步驟 設三個正方形邊長 $s_1,s_2,s_3$。寬：$s_1+s_2+s_3=3322$。
+步驟 高：$R_1$ 的高是 $s_3-s_2$，所以 $s_1+s_3-s_2=2020$。
+步驟 相減：$2s_2=1302$，$s_2=651$。
+答案 $651$
+選項 A
+附圖 <svg class="qf" viewBox="0 0 380 250" width="380" role="img" aria-label="2020-25 附圖"><polygon points="24,24 356.2,24 356.2,226 24,226" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="24,24 158.4,24 158.4,158.4 24,158.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="158.4,93.3 223.5,93.3 223.5,158.4 158.4,158.4" fill="none" stroke="var(--fg)" stroke-width="1.6"/><polygon points="223.5,93.3 356.2,93.3 356.2,226 223.5,226" fill="none" stroke="var(--fg)" stroke-width="1.6"/><text x="88.2" y="96.8" font-size="16" class="i">S</text><text x="99.2" y="101.0" font-size="11">1</text><text x="188" y="131.4" font-size="16" class="i">S</text><text x="199" y="135.7" font-size="11">2</text><text x="286.9" y="165.3" font-size="16" class="i">S</text><text x="297.9" y="169.5" font-size="11">3</text><text x="120.8" y="197.8" font-size="16" class="i">R</text><text x="131.8" y="202.0" font-size="11">1</text><text x="254.3" y="64.3" font-size="16" class="i">R</text><text x="265.3" y="68.5" font-size="11">2</text></svg>
+
+%q 2017-21
+領域 A
+中文 $a,b,c$ 都不是 $0$，$a+b+c=0$。$\frac a{|a|}+\frac b{|b|}+\frac c{|c|}+\frac{abc}{|abc|}$ 可能是多少？
+英文 Nonzero real numbers $a,b,c$ satisfy $a+b+c=0$. What values can $\frac a{|a|}+\frac b{|b|}+\frac c{|c|}+\frac{abc}{|abc|}$ take?
+提示 看正負號，不用知道 $a,b,c$ 是多少
+步驟 $\dfrac{a}{|a|}$ 只會是 $1$ 或 $-1$。三數和是 $0$，不可能同號。
+步驟 兩正一負：前三項和是 $1+1-1=1$，乘積為負，最後一項 $-1$，總和 $0$。
+步驟 兩負一正：前三項和 $-1$，乘積為正，最後一項 $1$，總和 $0$。
+步驟 只有 $0$。
+答案 $0$
+選項 A
+
+%q 2015-16
+領域 A
+中文 一個九年級生最多配一個六年級生。九年級的 $\frac13$ 和六年級的 $\frac25$ 剛好配成對。有夥伴的人占兩個年級總人數的幾分之幾？
+英文 Some ninth graders are paired with sixth graders, one to one. The pairs use $\frac13$ of the ninth graders and $\frac25$ of the sixth graders. What fraction of all the students in both grades have a partner?
+提示 一對有一個九年級生和一個六年級生，所以兩邊配對的人數一樣多。先假設配成 $2$ 對。
+步驟 一個九年級生配一個六年級生，所以「九年級的 $\dfrac13$」和「六年級的 $\dfrac25$」人數一樣。
+步驟 題目只問幾分之幾，可以自己假設人數。$\dfrac25$ 的分子是 $2$，就假設配成 $2$ 對，比較好算。
+步驟 九年級：$\dfrac13$ 是 $2$ 人，所以全部是 $2\times3=6$ 人。
+步驟 六年級：$\dfrac25$ 是 $2$ 人，也就是 $5$ 份裡的 $2$ 份是 $2$ 人，一份 $1$ 人，所以全部是 $5$ 人。
+步驟 兩個年級共 $6+5=11$ 人，有夥伴的是 $2+2=4$ 人，所以占 $\dfrac4{11}$。
+答案 $\dfrac4{11}$
+選項 B
+單字 total=總共
+
+%q 2019-23
+領域 A
+中文 一場球賽，Alexa 得全隊的 $\frac14$，Brittany 得 $\frac27$，Chelsea 得 $15$ 分，其他 $7$ 人每人最多 $2$ 分。這 $7$ 人總共得幾分？
+英文 In a game, Alexa scored $\frac14$ of the team's points, Brittany scored $\frac27$, and Chelsea scored $15$. Each of the other $7$ players scored at most $2$. How many points did those $7$ score in total?
+提示 總分要同時被 4 和 7 整除
+步驟 總分是 $28$ 的倍數。$28$ 分：$7+8+15=30$ 超過了，不行。
+步驟 $56$ 分：$14+16+15=45$，其他人 $11$ 分。
+步驟 $84$ 分：$21+24+15=60$，剩 $24$，但 $7$ 人最多 $14$ 分，不行。答案 $11$。
+答案 $11$ 分
+選項 B
+單字 total=總共
+
+%q 2019-22
+領域 A
+中文 襯衫先漲價某個百分比，再降價同樣的百分比，最後是原價的 $84\%$。這個百分比是多少？
+英文 A shirt's price goes up by some percent and then down by the same percent. It ends at $84\%$ of the original. What is that percent?
+提示 先漲後降同樣比例，寫成平方差
+步驟 比例是 $p$：$(1+p)(1-p)=1-p^2=0.84$。
+步驟 $p^2=0.16$，$p=0.4=40\%$。
+答案 $40\%$
+選項 E
+單字 percent=百分比
+
+%q 2015-17
+領域 A
+中文 上學路上塞車要 $20$ 分鐘；不塞車時，時速快 $18$ 英里，只要 $12$ 分鐘。到學校幾英里？
+英文 In rush hour the drive to school takes $20$ minutes. Without traffic it is $18$ mph faster and takes $12$ minutes. How many miles away is the school?
+提示 去學校的路程不變。設塞車時的時速是 $v$，用兩種情形各寫出路程。
+步驟 時速是用小時算的，先換單位：$20$ 分鐘是 $\dfrac{20}{60}=\dfrac13$ 小時，$12$ 分鐘是 $\dfrac{12}{60}=\dfrac15$ 小時。
+步驟 設塞車時的時速是 $v$，路程是 $v\times\dfrac13$。不塞車時的時速是 $v+18$，路程是 $(v+18)\times\dfrac15$。
+步驟 路程一樣，所以 $\dfrac v3=\dfrac{v+18}5$。兩邊同乘 $15$：$5v=3(v+18)=3v+54$。
+步驟 兩邊減 $3v$：$2v=54$，所以 $v=27$。
+步驟 題目問路程：$27\times\dfrac13=9$，所以到學校 $9$ 英里。
+答案 $9$ 英里
+選項 D
+
+%q 2016-16
+領域 A
+中文 兩人在 $400$ 公尺跑道同時起跑，Annie 比 Bonnie 快 $25\%$。Annie 第一次從後面追上 Bonnie 時，跑了幾圈？
+英文 Annie and Bonnie start together on a $400$-meter track. Annie runs $25\%$ faster. How many laps has Annie run when she first passes Bonnie?
+提示 在環形跑道上，從後面追上對方，代表比對方多跑了幾圈？
+步驟 兩人從同一個地方起跑。Annie 比較快，會跑到前面。要再從後面追上 Bonnie，就要剛好多跑 $1$ 圈。
+步驟 快 $25\%$ 就是多 $\dfrac14$。所以 Bonnie 跑 $1$ 圈時，Annie 跑 $1\dfrac14$ 圈，多跑 $\dfrac14$ 圈。
+步驟 Bonnie 每跑 $1$ 圈，Annie 就多 $\dfrac14$ 圈。要多滿 $1$ 圈，Bonnie 要跑 $1\div\dfrac14=4$ 圈。
+步驟 題目問的是 Annie：她比 Bonnie 多 $1$ 圈，所以跑了 $4+1=5$ 圈。
+答案 $5$ 圈
+選項 D
+
+%q 2018-17
+領域 A
+中文 兩家相距 $10560$ 英尺。Bella 走路、Ella 騎車，同時出發面對面前進，Ella 的速度是 Bella 的 $5$ 倍。Bella 一步 $2.5$ 英尺，相遇時走了幾步？
+英文 Bella walks and Ella bikes toward each other from houses $10560$ feet apart, starting together. Ella is $5$ times as fast. Bella's step is $2.5$ feet. How many steps has she taken when they meet?
+提示 時間相同時，Bella 走 $1$ 份路，Ella 就騎 $5$ 份路。全程一共是幾份？
+步驟 兩人同時出發，到相遇時花的時間一樣。Ella 的速度是 $5$ 倍，所以路程也是 $5$ 倍。
+步驟 把 Bella 走的路當成 $1$ 份，Ella 就是 $5$ 份。兩人面對面走，合起來剛好是全程，共 $1+5=6$ 份。
+步驟 一份是 $10560\div6=1760$ 英尺，這就是 Bella 走的路。
+步驟 一步 $2.5$ 英尺，步數是 $1760\div2.5=17600\div25=704$。所以相遇時她走了 $704$ 步。
+答案 $704$ 步
+選項 A
+單字 constant speed=等速
+
+%q 2019-16
+領域 A
+中文 先用時速 $30$ 英里開了 $15$ 英里。之後用時速 $55$ 再開幾英里，全程平均才會是時速 $50$？
+英文 Qiang drives $15$ miles at $30$ mph. How many more miles must he drive at $55$ mph for the whole trip to average $50$ mph?
+提示 平均時速 $=$ 總路程 $\div$ 總時間。設後面又開了 $t$ 小時，會比設英里數好算。
+步驟 平均時速不是 $30$ 和 $55$ 直接平均，要用總路程除以總時間。前面那段花了 $15\div30=0.5$ 小時。
+步驟 設後面又開了 $t$ 小時，這段路是 $55t$ 英里。總路程是 $15+55t$，總時間是 $0.5+t$。
+步驟 平均時速要是 $50$，所以總路程 $=50\times$ 總時間：$15+55t=50(0.5+t)=25+50t$。
+步驟 兩邊減 $50t$，再減 $15$：$5t=10$，所以 $t=2$ 小時。
+步驟 題目問幾英里：$55\times2=110$ 英里。檢查：$(15+110)\div(0.5+2)=125\div2.5=50$，符合。
+答案 $110$ 英里
+選項 D
+單字 average speed=平均速率；average / mean=平均
+
+%q 2017-23
+領域 A
+中文 連續四天，每天開車一小時。每走一英里要花的分鐘數都是整數，而且每天比前一天多 $5$ 分鐘；每天走的英里數也是整數。四天共走幾英里？
+英文 Linda drives for one hour on each of four days in a row. Her minutes per mile are a whole number and go up by $5$ every day. The miles she covers each day are also a whole number. How many miles does she cover in the four days?
+提示 每英里的分鐘數要整除 60
+步驟 一小時走的英里數是 $\dfrac{60}{\text{每英里分鐘數}}$，要是整數。
+步驟 四天的分鐘數每次多 $5$，而且都是 $60$ 的因數：$5,10,15,20$。
+步驟 $12+6+4+3=25$ 英里。
+答案 $25$ 英里
+選項 C
+單字 total=總共；increase by=增加了；integer=整數
+
+%q 2018-13
+領域 A
+中文 五次考試，每次是 $0$ 到 $100$ 的整數。前四次同分，第五次比較高，平均 $82$。第五次的分數有幾種可能？
+英文 Laila took five tests, each with a whole-number score from $0$ to $100$. The first four scores were equal, the last was higher, and the average was $82$. How many values are possible for the last score?
+提示 先假設五次都是 $82$ 分。如果前四次各少 $1$ 分，第五次要多幾分，平均才不變？
+步驟 平均是 $82$，可以先想成五次都考 $82$ 分。但第五次要比較高，所以前四次要低一點。
+步驟 前四次同分。如果各少 $1$ 分，一共少 $4$ 分，第五次就要多 $4$ 分，總分才不變。所以第五次是 $82+4=86$ 分。
+步驟 前四次再各少 $1$ 分，第五次就再多 $4$ 分。分數都是整數，所以第五次只能每次多 $4$ 分：$86,90,94,98,102,\dots$
+步驟 滿分是 $100$，所以 $102$ 以後都不行，只剩 $86,90,94,98$。
+步驟 第五次的分數有 $4$ 種可能。
+答案 $4$ 種
+選項 A
+單字 average / mean=平均；integer=整數
+
+%q 2016-19
+領域 A
+中文 $25$ 個連續偶數的和是 $10000$，最大的是多少？
+英文 Twenty-five consecutive even integers add up to $10000$. What is the largest?
+提示 $25$ 個數排好以後，平均剛好是正中間的那個數。先算平均。
+步驟 先看小例子：$2,4,6$ 的平均是 $4$，就是正中間的數。連續偶數間隔相等，有奇數個時，平均就是正中間那個。
+步驟 $25$ 個數的平均是 $10000\div25=400$，所以正中間的數是 $400$。
+步驟 扣掉中間 $1$ 個，還有 $24$ 個，左右各 $12$ 個。所以最大的數在 $400$ 後面第 $12$ 個。
+步驟 連續偶數每次多 $2$：$400+12\times2=424$，所以最大的是 $424$。
+答案 $424$
+選項 E
+單字 consecutive=連續的；integer=整數；even=偶數；sum=和
+
+%q 2015-18
+領域 A
+中文 $5\times5$ 的表，每一列、每一行都是等差數列。四個角是：左上 $1$、右上 $25$、左下 $17$、右下 $81$。正中間的 $X$ 是多少？
+英文 Every row and every column of this $5\times5$ table is an arithmetic sequence. What is the value of $X$?
+提示 等差數列有 $5$ 個數時，正中間的數是頭尾的平均。先算最左邊和最右邊那兩行的中間。
+步驟 <b>等差數列</b>是每次都加同一個數的一串數。例如 $1,3,5,7,9$，正中間的 $5$ 剛好是頭尾的平均：$(1+9)\div2=5$。
+步驟 最左邊那一行，上面是 $1$，下面是 $17$，正中間是 $(1+17)\div2=9$。
+步驟 最右邊那一行，上面是 $25$，下面是 $81$，正中間是 $(25+81)\div2=53$。
+步驟 現在看中間那一列：最左是 $9$，最右是 $53$，$X$ 在正中間，所以 $X=(9+53)\div2=31$。
+答案 $31$
+選項 B
+附圖 <svg class="qf" viewBox="0 0 258 258" width="258" role="img" aria-label="2015-18 附圖"><polyline points="24,24 24,234" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="66,24 66,234" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="108,24 108,234" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="150,24 150,234" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="192,24 192,234" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="234,24 234,234" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,24 234,24" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,66 234,66" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,108 234,108" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,150 234,150" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,192 234,192" fill="none" stroke="var(--fg)" stroke-width="1"/><polyline points="24,234 234,234" fill="none" stroke="var(--fg)" stroke-width="1"/><text x="45" y="50.3" font-size="15">1</text><text x="213" y="50.3" font-size="15">25</text><text x="45" y="218.3" font-size="15">17</text><text x="213" y="218.3" font-size="15">81</text><text x="129" y="134.3" font-size="15">X</text></svg>
+
+%q 2019-17
+領域 A
+中文 求 $\left(\frac{1\cdot3}{2\cdot2}\right)\left(\frac{2\cdot4}{3\cdot3}\right)\left(\frac{3\cdot5}{4\cdot4}\right)\cdots\left(\frac{97\cdot99}{98\cdot98}\right)\left(\frac{98\cdot100}{99\cdot99}\right)$。
+英文 Evaluate $\left(\frac{1\cdot3}{2\cdot2}\right)\left(\frac{2\cdot4}{3\cdot3}\right)\left(\frac{3\cdot5}{4\cdot4}\right)\cdots\left(\frac{97\cdot99}{98\cdot98}\right)\left(\frac{98\cdot100}{99\cdot99}\right)$.
+提示 把每個括號拆成兩個分數相乘，例如 $\frac{1\cdot3}{2\cdot2}=\frac12\cdot\frac32$，再分成兩串來約分。
+步驟 先拆前幾個括號：$\dfrac{1\cdot3}{2\cdot2}=\dfrac12\cdot\dfrac32$，$\dfrac{2\cdot4}{3\cdot3}=\dfrac23\cdot\dfrac43$，$\dfrac{3\cdot5}{4\cdot4}=\dfrac34\cdot\dfrac54$。
+步驟 乘法可以換順序，所以把每個括號的第一個分數放一串，第二個分數放另一串。
+步驟 第一串是 $\dfrac12\cdot\dfrac23\cdot\dfrac34\cdots\dfrac{98}{99}$。前一個的分母和後一個的分子約掉，只剩 $\dfrac1{99}$。
+步驟 第二串是 $\dfrac32\cdot\dfrac43\cdot\dfrac54\cdots\dfrac{100}{99}$。前一個的分子和後一個的分母約掉，只剩 $\dfrac{100}2=50$。
+步驟 把兩串乘起來：$\dfrac1{99}\times50=\dfrac{50}{99}$，這就是答案。
+答案 $\dfrac{50}{99}$
+選項 B
+單字 product=乘積
+
+%q 2016-10
+領域 A
+中文 規定 $a*b=3a-b$。若 $2*(5*x)=1$，求 $x$。
+英文 Define $a*b=3a-b$. Find $x$ if $2*(5*x)=1$.
+提示 先算括號裡的 $5*x$，把它寫成含有 $x$ 的式子。
+步驟 先看懂記號：$a*b=3a-b$ 是「前面的數乘 $3$，再減後面的數」。例如 $2*1=3\times2-1=5$。
+步驟 先算括號：$5*x=3\times5-x=15-x$。
+步驟 再算外面，後面的數是整個 $15-x$，要加括號：$2*(15-x)=3\times2-(15-x)$。
+步驟 去括號要變號：$6-15+x=x-9$。
+步驟 題目說結果是 $1$，所以 $x-9=1$，$x=10$。
+答案 $10$
+選項 D
+
+%q 2015-20
+領域 A
+中文 買 $12$ 雙襪子共 $24$ 元，有 $1$ 元、$3$ 元、$4$ 元三種，每種至少一雙。$1$ 元的有幾雙？
+英文 Ralph paid $24$ dollars for $12$ pairs of socks. Pairs cost $1$, $3$ or $4$ dollars, and he bought at least one of each kind. How many $1$-dollar pairs did he buy?
+提示 先假設 $12$ 雙都是 $1$ 元，會比 $24$ 元少多少？把一雙換成 $3$ 元或 $4$ 元，各多幾元？
+步驟 假設 $12$ 雙都是 $1$ 元，只要 $12$ 元。實際付了 $24$ 元，所以還要多 $24-12=12$ 元。
+步驟 把一雙 $1$ 元的換成 $3$ 元的，多 $2$ 元；換成 $4$ 元的，多 $3$ 元。設 $3$ 元的有 $b$ 雙，$4$ 元的有 $c$ 雙，就是 $2b+3c=12$。
+步驟 每種至少一雙，所以 $c$ 從 $1$ 開始試。$c=1$ 時 $2b=9$，$b$ 不是整數。$c=2$ 時 $2b=6$，$b=3$，可以。
+步驟 $c=3$ 時 $2b=3$，$b$ 不是整數。$c=4$ 時 $b=0$，但每種至少要一雙，不行。所以只有 $b=3$、$c=2$。
+步驟 $1$ 元的有 $12-3-2=7$ 雙。檢查：$7\times1+3\times3+2\times4=24$ 元，符合。
+答案 $7$ 雙
+選項 D
+單字 total=總共；at least=至少
+
+%q 2017-17
+領域 A
+中文 每個箱子放 $9$ 枚金幣，剛好放完，但有 $2$ 個箱子是空的。改成每箱放 $6$ 枚，會多出 $3$ 枚。金幣有幾枚？
+英文 Putting $9$ gold coins in each chest leaves $2$ chests empty. Putting $6$ in each leaves $3$ coins over. How many coins are there?
+提示 兩種放法的金幣一樣多。設有 $c$ 個箱子，把金幣數用兩種方法寫出來。
+步驟 設有 $c$ 個箱子。第一種放法有 $2$ 個空箱，所以只用了 $c-2$ 個箱子，金幣有 $9(c-2)$ 枚。
+步驟 第二種放法每箱 $6$ 枚，還多 $3$ 枚，金幣有 $6c+3$ 枚。
+步驟 金幣數一樣，所以 $9(c-2)=6c+3$，展開是 $9c-18=6c+3$。
+步驟 兩邊減 $6c$，再加 $18$：$3c=21$，所以 $c=7$ 個箱子。
+步驟 題目問金幣：$6\times7+3=45$ 枚。檢查第一種放法：$9\times(7-2)=45$，一樣。
+答案 $45$ 枚
+選項 C
+
+%q 2015-24
+領域 A
+中文 兩個分組各 $4$ 隊。跟同組每隊打 $N$ 場，跟另一組每隊打 $M$ 場，$N\gt2M$，$M\gt4$，每隊總共打 $76$ 場。每隊在自己組內打幾場？
+英文 A league has two divisions of $4$ teams. Each team plays every team in its own division $N$ times and every team in the other division $M$ times, where $N\gt2M$ and $M\gt4$. Each team plays $76$ games. How many are inside its own division?
+提示 一條式子，靠整除和範圍找整數解
+步驟 同組 $3$ 隊各打 $N$ 場，另一組 $4$ 隊各打 $M$ 場：$3N+4M=76$。
+步驟 $76-4M$ 要是 $3$ 的倍數，且 $M\gt4$：$M=7,10,13,\dots$。
+步驟 $M=7$：$N=16\gt14$ ✓。$M=10$：$N=12$，不大於 $20$ ✗。
+步驟 同組打 $3\times16=48$ 場。
+答案 $48$ 場
+選項 B
