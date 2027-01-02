@@ -23,6 +23,37 @@ solution region | 解區域
 = 整理成 $y$：$-3y\le 6-2x$，除以 $-3$ 要反向，得 $y\ge \dfrac23x-2$。
 = 塗直線上方。用原點檢查：$0\le 6$，成立。
 ~ 2*0-3*(-2) == 6 and 2*3-3*0 == 6 and 2*0-3*0 <= 6
+? 上圖塗色區域是哪個不等式的解？
+%fig win -3 6 -3 6; shade > -x+2; fn -x+2; pt 0 2 "(0, 2)"; pt 2 0 "(2, 0)"
+= 先寫邊界線：過 $(0,2)$、$(2,0)$，斜率 $-1$，是 $y=-x+2$
+= 邊界是**實線**，所以有等號
+= 塗在線的**上方**，所以是 $y\ge-x+2$
+= 用塗色區裡的點 $(3,3)$ 檢查：$3\ge-1$，對
+~ R(0-2,2-0) == -1 and 3 >= -3+2
+& Determine whether each point is a solution of $3x-y<5$. Show work.
+(a) $(1,2)$
+(b) $(2,1)$
+(c) $(4,-1)$
+! (a) $3-2=1$ and $1<5$. Yes.
+! (b) $6-1=5$, but $5<5$ is false. No. The point is on the dashed boundary.
+! (c) $12+1=13$, and $13<5$ is false. No.
+~ 3*1-2 < 5 and not 3*2-1 < 5 and not 3*4+1 < 5
+& Graph $x+2y\ge6$.
+! %fig win -2 8 -2 6; shade > -x/2+3; fn -x/2+3; pt 0 3 "(0, 3)"; pt 6 0 "(6, 0)"
+! Draw a solid line through $(0,3)$ and $(6,0)$. Test $(0,0)$: $0\ge6$ is false, so shade the other side, above the line.
+~ 0+2*3 == 6 and 6+2*0 == 6 and not 0 >= 6
+& Write the inequality shown in the graph.
+%fig win -3 6 -4 6; shade < 2*x-1; fn 2*x-1 dash; pt 0 -1 "(0, -1)"; pt 2 3 "(2, 3)"
+! The line has slope $2$ and $y$-intercept $-1$. It is dashed and the region below is shaded: $y<2x-1$.
+~ R(3+1,2) == 2
+& Juice packs cost \$25 and sandwiches cost \$40. A class can spend at most \$400 on $x$ juice packs and $y$ sandwiches.
+(a) Write an inequality.
+(b) Can the class buy $6$ of each? Justify.
+(c) The class buys $8$ juice packs. Determine the greatest number of sandwiches.
+! (a) $25x+40y\le400$, with $x\ge0$ and $y\ge0$
+! (b) $150+240=390\le400$. Yes.
+! (c) $200+40y\le400$, $y\le5$. At most $5$ sandwiches.
+~ 25*6+40*6 == 390 and max(i for i in range(20) if 25*8+40*i <= 400) == 5
 @les 10.2 | Graph Systems of Linear Inequalities | 聯立不等式圖解
 - 聯立不等式要**每一條都成立**，所以解是各個解區域的**重疊部分**。
 - 一條一條畫、一條一條塗，最後找被塗最多次（全部都塗到）的地方。
@@ -39,6 +70,42 @@ solution region | 解區域
 = 代 $(5,7)$：$5+7=12\le 12$，$15+35=50\ge 45$。
 = 兩條都成立，可以。實際情境裡 $x$、$y$ 還必須是整數。
 ~ 5+7 <= 12 and 3*5+5*7 >= 45
+? 上圖是 $\begin{cases}y>x+2\\ y<x-1\end{cases}$。有解嗎？
+%fig win -4 5 -5 7; shade > x+2; shade < x-1; fn x+2 dash; fn x-1 dash
+= 兩條邊界線斜率都是 $1$，所以平行
+= 一條塗上面那條線的上方，一條塗下面那條線的下方，兩塊沒有重疊
+= 所以**無解**。不等式的方向換掉就會變成中間一條帶狀區域
+~ not any(j > i+2 and j < i-1 for i in range(-9,10) for j in range(-9,10))
+& Determine whether $(2,1)$ is a solution of the system $y\le2x$ and $x+y>4$. Show work.
+! $1\le4$ is true, but $2+1=3$ and $3>4$ is false. It is not a solution because both must be true.
+~ 1 <= 2*2 and not 2+1 > 4
+& Graph the system $y>-x+2$ and $y\le2x-1$. Name one solution.
+! %fig win -3 6 -4 7; shade > -x+2; shade < 2*x-1; fn -x+2 dash; fn 2*x-1; pt 1 1 open; pt 3 2 "(3, 2)"
+! Use a dashed line for $y=-x+2$ (shade above) and a solid line for $y=2x-1$ (shade below). The darker overlap is the solution.
+! For example $(3,2)$: $2>-1$ and $2\le5$.
+~ 2 > -3+2 and 2 <= 2*3-1 and solve([Eq(y,-x+2),Eq(y,2*x-1)],[x,y]) == {x:1,y:1}
+& The region is given by $x\ge0$, $y\ge0$ and $2x+y\le8$.
+(a) Determine the vertices of the region.
+(b) Determine its area.
+! (a) $(0,0)$, $(4,0)$ and $(0,8)$
+! (b) $\dfrac{4\times8}{2}=16$ square units
+~ 2*4 == 8 and R(4*8,2) == 16
+& Mia earns \$200 per hour tutoring and \$150 per hour in a shop. Mia can work at most $12$ hours a week and wants to earn at least \$1,950.
+(a) Write a system of inequalities.
+(b) Is $7$ hours of tutoring and $5$ hours in the shop possible? Justify.
+(c) Mia works exactly $12$ hours. Determine the least number of tutoring hours.
+! (a) Let $x$ be tutoring hours and $y$ shop hours: $x+y\le12$, $200x+150y\ge1950$, $x\ge0$, $y\ge0$.
+! (b) $7+5=12\le12$ and $1400+750=2150\ge1950$. Yes.
+! (c) $y=12-x$: $200x+150(12-x)\ge1950$, $50x\ge150$, $x\ge3$. At least $3$ hours.
+~ 200*7+150*5 == 2150 and solve(200*x+150*(12-x)-1950,x) == [3]
+@sum
+- 什麼時候畫實線、什麼時候畫虛線？ => $\le$、$\ge$ 畫實線；$<$、$>$ 畫虛線。
+- 怎麼決定塗哪一邊？ => 代一個不在線上的點（常用原點）。成立就塗那一邊，不成立就塗另一邊。
+- 聯立不等式的解是哪一塊？ => 每一條都成立的重疊區域。
+- at most、at least 各用哪個符號？ => at most 是 $\le$，at least 是 $\ge$。
+@ask
+- 邊界線通過原點時，可以用原點當測試點嗎？ => 不可以。原點在線上，代進去兩邊相等，看不出要塗哪邊。換 $(1,0)$ 這類不在線上的點。
+- 聯立方程式的解常是一個點，聯立不等式的解為什麼是一塊區域？ => 每條不等式的解就是半個平面，兩個半平面重疊通常是一塊區域。
 @err
 - $-2y<8$ 寫成 $y<-4$ => 除以負數要反向：$y>-4$
 - $<$ 或 $>$ 的邊界畫成實線 => 不含邊界要畫虛線
@@ -57,3 +124,65 @@ solution region | 解區域
 ! 四個象限各是一個兩股長 $3$ 的直角三角形，合起來是正方形，兩條對角線都是 $6$。
 ! 面積 $=\dfrac{6\times6}{2}=18$
 ~ 4*(R(1,2)*3*3) == 18
+@paper Linear Inequalities
+#15 **Determine** whether each point is a solution of $4x-3y\le12$. **Show work.**
+(a) $(3,0)$
+%line 1
+(b) $(5,2)$
+%line 1
+(c) $(0,-5)$
+%line 1
+! (a) $12\le12$ is true. Yes.
+! (b) $20-6=14$; $14\le12$ is false. No.
+! (c) $0+15=15$; $15\le12$ is false. No.
+~ 4*3 <= 12 and not 4*5-3*2 <= 12 and not -3*(-5) <= 12
+#15 Consider $2x+y<4$.
+(a) **Graph** the inequality.
+%space win -4 5 -3 6
+(b) **Explain** why the boundary line is solid or dashed.
+%line 2
+! %fig win -3 5 -3 6; shade < -2*x+4; fn -2*x+4 dash; pt 0 4 "(0, 4)"; pt 2 0 "(2, 0)"
+! (b) Dashed, because $<$ does not include the points on the line.
+~ 2*0+4 == 4 and 2*2+0 == 4 and 0 < 4
+#15 A student changes $-5x-2y\ge10$ into $y\ge-\dfrac52x-5$.
+(a) **Describe** the error.
+%line 2
+(b) **Write** the correct inequality and **verify** it with a test point.
+%line 3
+! (a) Dividing by $-2$ must reverse the inequality sign.
+! (b) $y\le-\dfrac52x-5$. Test $(0,0)$: $0\ge10$ is false, and $0\le-5$ is also false, so both forms agree.
+~ solve(-5*x-2*y-10,y)[0] == -R(5,2)*x-5 and not 0 >= 10 and not 0 <= -5
+#15 The graph shows a system of inequalities.
+%fig win -3 7 -4 6; shade > x-2; shade < -x+4; fn x-2; fn -x+4 dash; pt 3 1 open; pt 0 -2 "(0, -2)"; pt 0 4 "(0, 4)"
+(a) **Write** the system. The solution is the darker region.
+%line 2
+(b) **Determine** whether $(3,1)$ is a solution. **Explain.**
+%line 2
+! (a) $y\ge x-2$ and $y<-x+4$
+! (b) $1\ge1$ is true, but $1<1$ is false. It is not a solution, because it lies on the dashed line.
+~ solve([Eq(y,x-2),Eq(y,-x+4)],[x,y]) == {x:3,y:1}
+#20 Consider the system $y\ge\dfrac12x-1$ and $y<-x+5$.
+(a) **Graph** the system and shade the solution.
+%space win -3 8 -4 7
+(b) **Write** one solution and **verify** it.
+%line 2
+(c) **Determine** whether $(4,1)$ is a solution. **Justify.**
+%line 2
+! %fig win -3 8 -4 7; shade > x/2-1; shade < -x+5; fn x/2-1; fn -x+5 dash; pt 4 1 open
+! (b) For example $(0,0)$: $0\ge-1$ and $0<5$.
+! (c) $1\ge1$ is true, but $1<1$ is false. Not a solution.
+~ R(4,2)-1 == 1 and -4+5 == 1 and 0 >= -1 and 0 < 5
+#20 A bake sale can make at most $40$ items. Each box of cookies earns \$30 and each cake earns \$50. The club wants to earn at least \$1,500.
+(a) **Define** your variables and **write** a system of inequalities.
+%line 3
+(b) **Determine** whether $20$ boxes of cookies and $18$ cakes meet both conditions.
+%line 2
+(c) The club makes $10$ boxes of cookies. **Determine** the least and the greatest number of cakes.
+%line 3
+(d) **Explain** why not every point in the shaded region is a possible answer.
+%line 2
+! (a) Let $x$ be boxes of cookies and $y$ be cakes: $x+y\le40$, $30x+50y\ge1500$, $x\ge0$, $y\ge0$.
+! (b) $38\le40$ and $600+900=1500\ge1500$. Yes, both are met.
+! (c) $300+50y\ge1500$ gives $y\ge24$; $10+y\le40$ gives $y\le30$. From $24$ to $30$ cakes.
+! (d) The numbers of boxes and cakes must be whole numbers.
+~ 30*20+50*18 == 1500 and [i for i in range(60) if 10+i <= 40 and 300+50*i >= 1500] == list(range(24,31))

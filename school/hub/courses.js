@@ -71,7 +71,7 @@ window.COURSES={"G10":{"head":"G10 的重點是 Algebra 2，最長的單元是�
 ["U8 積分應用",23,25,["平均值與運動","面積與體積","弧長"]],
 ["U10 無窮級數",26,29,["收斂與發散、比較與積分檢定","交錯級數、比值檢定、誤差","泰勒多項式與誤差界","冪級數、泰勒與馬克勞林級數"]],
 ["U9 參數、極坐標與向量函數",30,31,["參數方程與向量函數","極坐標面積"]]]}]}};
-window.HONORS={"G8":{"id":1402,"note":"課名同樣是 Algebra 1，順序和一般班差很多：聯立方程式下學期才上。","units":[["Unit 1 實數與代數",1,9,["M1","M2"]],
+window.HONORS={"G8":{"id":1402,"en":["Real Numbers and Connections to Algebra","Linear Functions and Equations","Build Linear Functions and Models (M6)","Data Analysis","Build Linear Functions and Models (M8)","Linear Systems","Polynomial Operations and Models","Quadratic Functions and Equations","Functions and Models","Exponential Functions and Equations"],"note":"課名同樣是 Algebra 1，順序和一般班差很多：聯立方程式下學期才上。","units":[["Unit 1 實數與代數",1,9,["M1","M2"]],
 ["Unit 2 線性函數",10,18,["M3","M4","M5","反函數"]],
 ["Unit 3 M6 資料配適直線",19,20,["散布圖與配適直線","殘差與相關"]],
 ["Unit 10 資料分析",23,26,["M21","M22"]],
@@ -80,7 +80,7 @@ window.HONORS={"G8":{"id":1402,"note":"課名同樣是 Algebra 1，順序和一�
 ["Unit 7 多項式",33,34,["M15","M16"]],
 ["Unit 8 二次方程式",35,37,["M17","M18"]],
 ["Unit 9 函數與模型",38,40,["M19","二次迴歸"]],
-["Unit 5 指數函數",40,40,["M11"]]],"extra":[{"code":"M5H","t":"反函數"},{"code":"M6","t":"資料配適直線"},{"code":"M19H","t":"二次迴歸與選擇模型"}]},"G9":{"id":1195,"note":"Honors 上學期就上排列組合與機率，下學期最後五週先修 Algebra 2。","units":[["暑假作業複習",1,1,["暑假作業複習"]],
+["Unit 5 指數函數",40,40,["M11"]]],"extra":[{"code":"M5H","t":"反函數"},{"code":"M6","t":"資料配適直線"},{"code":"M19H","t":"二次迴歸與選擇模型"}]},"G9":{"id":1195,"en":["Summer Packet","Essentials of Geometry and Parallel Lines","Transformations and Congruence","Probabilities","Relationships Within Triangles","Quadrilaterals, Area and Volume","Triangles: Similarities","Trigonometry","Properties of Circles","Essentials of Algebra 2"],"note":"Honors 上學期就上排列組合與機率，下學期最後五週先修 Algebra 2。","units":[["暑假作業複習",1,1,["暑假作業複習"]],
 ["Unit 1 幾何基礎與平行線",2,5,["M1","M2","M3"]],
 ["Unit 3–4 變換與全等",6,10,["M5","M6","M7","M8"]],
 ["Unit 10 機率",11,16,["排列與組合","M20","M21","二項分布","貝氏定理","巴斯卡三角形"]],

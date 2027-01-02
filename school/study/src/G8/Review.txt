@@ -1,0 +1,281 @@
+# Review | Final Review: Modules 3–5, 9–10 | 期末總回顧：Module 3–5、9–10
+> 先做 10 題診斷，看哪裡要補；再補弱的章，最後寫兩份練習卷。
+@voc
+slope / rate of change | 斜率／變化率
+function | 函數
+transformation | 變換
+system of equations | 聯立方程式
+system of inequalities | 聯立不等式
+boundary line | 邊界線
+@les 診斷 | 10 questions, 20 minutes | 先找出要補的章
+- 限時 $20$ 分鐘，寫算式和答案就好，不會的先跳過。
+- 對答案時，把錯的題目後面寫的「回顧幾」圈起來，先補那幾章。
+& Determine the intercepts of $4x-5y=40$.
+! $(10,0)$ 和 $(0,-8)$。錯了補**回顧 1**。
+~ 4*10 == 40 and -5*(-8) == 40
+& Determine the slope of the line through $(-1,8)$ and $(3,-4)$.
+! $\dfrac{-4-8}{3-(-1)}=-3$。錯了補**回顧 1**。
+~ R(-4-8,3+1) == -3
+& Let $f(x)=7-2x$. Evaluate $f(-3)$ and solve $f(x)=1$.
+! $f(-3)=13$；$7-2x=1$，$x=3$。錯了補**回顧 2**。
+~ 7-2*(-3) == 13 and solve(7-2*x-1,x) == [3]
+& Write the equation of the line through $(2,1)$ and $(4,7)$ in slope-intercept form.
+! 斜率 $3$，$y-1=3(x-2)$，$y=3x-5$。錯了補**回顧 2**。
+~ 3*2-5 == 1 and 3*4-5 == 7
+& Translate $f(x)=4x+1$ by $2$ units to the right. Write the new function.
+! $4(x-2)+1=4x-7$。錯了補**回顧 3**。
+~ expand(4*(x-2)+1) == 4*x-7
+& Solve $y=3x-4$ and $2x+y=11$.
+! $2x+3x-4=11$，$x=3$，$y=5$。錯了補**回顧 4**。
+~ solve([Eq(y,3*x-4),Eq(2*x+y,11)],[x,y]) == {x:3,y:5}
+& Solve $2x+3y=4$ and $5x-2y=-9$.
+! 分別乘 $2$、乘 $3$ 再相加：$19x=-19$，$x=-1$，$y=2$。錯了補**回顧 4**。
+~ solve([Eq(2*x+3*y,4),Eq(5*x-2*y,-9)],[x,y]) == {x:-1,y:2}
+& Determine the number of solutions of $y=4x-1$ and $8x-2y=5$. Explain.
+! 代入得 $2=5$，不成立，所以無解，兩線平行。錯了補**回顧 4**。
+~ expand(8*x-2*(4*x-1)) == 2
+& Solve $-3y<6x+9$ for $y$. Describe the boundary line and the shaded side.
+! 除以 $-3$ 要反向：$y>-2x-3$。虛線，塗上方。錯了補**回顧 5**。
+~ expand((6*x+9)/(-3)) == -2*x-3
+& Is $(1,3)$ a solution of the system $y\ge2x$ and $x+y<4$? Explain.
+! $3\ge2$ 成立，但 $4<4$ 不成立，所以不是。錯了補**回顧 5**。
+~ 3 >= 2 and not 1+3 < 4
+@les 回顧 1 | Module 3 Linear Equations in Two Variables | 二元一次方程式
+- 標準式 $Ax+By=C$：令 $y=0$ 求 $x$ 截距，令 $x=0$ 求 $y$ 截距。
+- 斜率 $m=\dfrac{y_2-y_1}{x_2-x_1}$，$y$ 的變化放上面。
+- 水平線斜率 $0$，鉛直線斜率沒有定義。
+? 一桶水有 $48$ 公升，每分鐘流出 $3$ 公升。寫成標準式，並說明兩個截距的意思。
+= 先看小的：$1$ 分鐘剩 $45$，$2$ 分鐘剩 $42$，所以 $y=48-3x$
+= 標準式：$3x+y=48$
+= $y$ 截距 $48$：一開始有 $48$ 公升。$x$ 截距 $16$：$16$ 分鐘流完
+~ solve(48-3*x,x) == [16]
+& Determine the slope and both intercepts of $6x+2y=18$.
+! $y=-3x+9$: slope $-3$, intercepts $(3,0)$ and $(0,9)$.
+~ solve(6*x+2*y-18,y)[0] == 9-3*x
+& A hiker is at $350$ m after $2$ hours and at $800$ m after $5$ hours. Determine the average rate of change with units.
+! $\dfrac{800-350}{5-2}=150$ m per hour
+~ R(800-350,3) == 150
+@les 回顧 2 | Module 4 Linear Functions and Models | 線性函數與模型
+- 函數：每個輸入只有一個輸出。定義域看 $x$，值域看 $y$。
+- 求直線：先算斜率，再用 $y-y_1=m(x-x_1)$。
+- 應用題要說明斜率（每多 $1$ 單位變多少）和 $y$ 截距（一開始是多少）的意思。
+? 手機充電，$10$ 分鐘時電量 $35\%$，$30$ 分鐘時 $65\%$，充電速率固定。寫出模型，並求充到 $95\%$ 的時間。
+= 斜率：$\dfrac{65-35}{30-10}=1.5$，每分鐘增加 $1.5$ 個百分點
+= $P-35=1.5(t-10)$，即 $P=1.5t+20$
+= $1.5t+20=95$，$t=50$ 分鐘
+~ R(65-35,20) == R(3,2) and solve(R(3,2)*t+20-95,t) == [50]
+& The table shows a linear function. Write its rule and determine the zero.
+%table $x$ | $0$ | $2$ | $4$ | $6$
+%table $f(x)$ | $15$ | $9$ | $3$ | $-3$
+! Slope $\dfrac{9-15}{2}=-3$, so $f(x)=-3x+15$. Zero: $x=5$.
+~ [-3*i+15 for i in (0,2,4,6)] == [15,9,3,-3] and solve(-3*x+15,x) == [5]
+& A taxi ride of $4$ km costs \$145 and a ride of $10$ km costs \$295. The cost is linear.
+(a) Write a function for the cost $C$ of a ride of $d$ km.
+(b) Explain what the slope and the $y$-intercept mean.
+! (a) $m=\dfrac{295-145}{10-4}=25$. $C-145=25(d-4)$, so $C=25d+45$.
+! (b) Each kilometer costs \$25. The starting fee is \$45.
+~ R(295-145,6) == 25 and 25*4+45 == 145 and 25*10+45 == 295
+@les 回顧 3 | Module 5 Relationships Among Linear Functions | 線性函數的變換與比較
+- $f(x)+k$ 上下移，$f(x-h)$ 左右移（$h>0$ 向右）。
+- $a\cdot f(x)$：斜率和截距都乘 $a$。$-f(x)$ 對 $x$ 軸鏡射。
+- 比快慢看 $|m|$，比起點看 $b$，一樣多的時候就是交點。
+? 找規律題怎麼寫：把 $y=3x$ 分別向右移 $1$、$2$、$3$，$y$ 截距怎麼變？寫出一般式並說明。
+= 先做小的：右移 $1$ 得 $3(x-1)=3x-3$，右移 $2$ 得 $3x-6$，右移 $3$ 得 $3x-9$
+= 規律：$y$ 截距是 $-3,-6,-9$，每多移 $1$ 就少 $3$，所以右移 $h$ 時是 $-3h$
+= 驗證：$h=5$ 時 $3(x-5)=3x-15$，$-3\times5=-15$，對
+= 說明理由：$3(x-h)=3x-3h$，展開後常數就是 $-3h$
+~ [expand(3*(x-i)) for i in (1,2,3,5)] == [3*x-3,3*x-6,3*x-9,3*x-15]
+& Let $f(x)=2x-5$. Write each function in simplest form.
+(a) $g(x)=f(x)+8$
+(b) $h(x)=f(x+3)$
+(c) $k(x)=4f(x)$
+! (a) $2x+3$
+! (b) $2(x+3)-5=2x+1$
+! (c) $8x-20$
+~ expand(2*(x+3)-5) == 2*x+1 and expand(4*(2*x-5)) == 8*x-20
+& Function $f$ is $f(x)=-5x+40$. Function $g$ has initial value $12$ and slope $2$. Determine when $f(x)=g(x)$, and which is greater when $x=6$.
+! $-5x+40=2x+12$, $x=4$. At $x=6$: $f(6)=10$ and $g(6)=24$, so $g$ is greater.
+~ solve(-5*x+40-2*x-12,x) == [4] and -5*6+40 == 10 and 2*6+12 == 24
+@les 回顧 4 | Module 9 Systems of Linear Equations | 聯立方程式
+- 已經有 $y=$ 或係數是 $1$：用代入。係數相同或相反：用加減。都不是：先乘再加減。
+- 最後得到 $0=0$ 是無限多解；得到 $0=5$ 這種不成立的式子是無解。
+- 應用題四步：設未知數（附單位）、列兩條式子、解、用一句話回答並檢查合不合理。
+? 船順流 $48$ km 要 $3$ 小時，逆流回來要 $4$ 小時。求船在靜水的速率和水流的速率。
+= 設船速 $b$、水速 $c$（km／小時）
+= 順流時速 $48\div3=16$：$b+c=16$；逆流時速 $48\div4=12$：$b-c=12$
+= 相加：$2b=28$，$b=14$，$c=2$
+= 船速每小時 $14$ km，水速每小時 $2$ km。檢查：$16\times3=48$，$12\times4=48$，對
+~ solve([Eq(3*(b+c),48),Eq(4*(b-c),48)],[b,c]) == {b:14,c:2}
+& Solve each system. Choose a method.
+(a) $x+4y=2$ and $3x+5y=-8$
+(b) $6x+5y=8$ and $6x-y=-16$
+! (a) $x=2-4y$: $6-12y+5y=-8$, $y=2$, $x=-6$. Solution $(-6,2)$.
+! (b) Subtract: $6y=24$, $y=4$, $x=-2$. Solution $(-2,4)$.
+~ solve([Eq(x+4*y,2),Eq(3*x+5*y,-8)],[x,y]) == {x:-6,y:2} and solve([Eq(6*x+5*y,8),Eq(6*x-y,-16)],[x,y]) == {x:-2,y:4}
+& A box holds $30$ coins, all \$5 and \$10 coins. The total value is \$215. Determine how many of each coin there are.
+! $f+t=30$, $5f+10t=215$. Multiply by $5$: $5f+5t=150$. Subtract: $5t=65$, $t=13$, $f=17$.
+! $17$ five-dollar coins and $13$ ten-dollar coins. Check: $85+130=215$.
+~ 17+13 == 30 and 5*17+10*13 == 215
+@les 回顧 5 | Module 10 Linear Inequalities | 二元一次不等式
+- 先畫邊界線：有等號畫實線，沒有等號畫虛線。再代測試點決定塗哪邊。
+- 兩邊乘或除以負數，不等號要反向。
+- 聯立不等式取**重疊**的區域；在虛線上的點不算解。
+%fig win -3 7 -4 7; shade > x-3; shade < -x/2+3; fn x-3; fn -x/2+3 dash; pt 4 1 open; pt 0 0 "(0, 0)"
+? 上圖是哪一組聯立不等式？寫出一個解並檢查。
+= 實線過 $(0,-3)$、斜率 $1$，塗上方：$y\ge x-3$
+= 虛線過 $(0,3)$、斜率 $-\dfrac12$，塗下方：$y<-\dfrac12x+3$
+= $(0,0)$ 在重疊區：$0\ge-3$、$0<3$，都成立，是解
+~ 0 >= -3 and 0 < 3 and solve([Eq(y,x-3),Eq(y,-x/2+3)],[x,y]) == {x:4,y:1}
+& A phone has $64$ GB of space. Each video uses $4$ GB and each game uses $6$ GB.
+(a) Write an inequality for $v$ videos and $g$ games.
+(b) Can the phone hold $7$ videos and $6$ games? Explain.
+(c) There are already $5$ games. Determine the greatest number of videos.
+! (a) $4v+6g\le64$, with $v\ge0$ and $g\ge0$
+! (b) $28+36=64\le64$. Yes, it is exactly full.
+! (c) $4v+30\le64$, $v\le8.5$. At most $8$ videos.
+~ 4*7+6*6 == 64 and max(i for i in range(20) if 4*i+30 <= 64) == 8
+@les 指令字 | Command terms | 題目開頭的動詞
+- 先圈出指令字，再作答。只寫答案、沒照指令字做，會少分。
+%table Determine | 求出答案，並寫出算式
+%table Show work | 每一步都寫出來
+%table Explain | 用句子說出理由，常用 because
+%table Justify | 用算出來的數字支持你的結論
+%table Describe | 用文字說清楚圖形或規律，要有方向和數量
+%table Verify | 代回去或用新的例子檢查
+%table Write a general rule | 用字母寫出適用所有情形的式子
+& A student is asked: "Is $(2,5)$ a solution of $y>2x+1$? Justify." The student writes only "No." Write a complete answer.
+! No. Substitute $x=2$: $2(2)+1=5$. Since $5>5$ is false, $(2,5)$ is not a solution.
+~ not 5 > 2*2+1
+@sum
+- 求直線方程式的步驟是什麼？ => 先算斜率，再代一個點，最後化成題目要的形式。
+- 解聯立方程式的兩種方法，各在什麼時候用？ => 有係數是 $1$ 的字母用代入；係數相同或相反（或可以乘成這樣）用加減。
+- 畫不等式的三個步驟是什麼？ => 畫邊界線、決定實線或虛線、用測試點決定塗哪邊。
+- 應用題一定要寫的四樣東西是什麼？ => 未知數代表什麼、式子、過程、附單位的答案。
+@err
+- 求 $x$ 截距時令 $x=0$ => 求 $x$ 截距要令 $y=0$
+- $f(x-4)$ 看成向左移 => $f(x-4)$ 向右移 $4$
+- 兩式相減只減左邊或只減第一項 => 兩邊的每一項都要減
+- 乘一個數時漏掉等號右邊 => 等號右邊也要乘
+- 除以負數沒有改方向 => 不等號要反向
+- 應用題只寫 $x=70$ => 寫成「全票賣了 $70$ 張」
+@paper Unit 2: Linear Functions
+#10 **Determine** the slope and both intercepts of $3x-5y=30$. **Show work.**
+%line 4
+! $y=\dfrac35x-6$: slope $\dfrac35$, intercepts $(10,0)$ and $(0,-6)$.
+~ solve(3*x-5*y-30,y)[0] == R(3,5)*x-6 and 3*10 == 30
+#15 Let $f(x)=-4x+10$.
+(a) **Evaluate** $f(-2)$.
+%line 1
+(b) **Solve** $f(x)=-6$.
+%line 2
+(c) **Determine** the zero and **state** whether $f$ is increasing or decreasing.
+%line 2
+! (a) $18$
+! (b) $-4x=-16$, $x=4$
+! (c) $x=2.5$. Decreasing, because the slope is negative.
+~ -4*(-2)+10 == 18 and solve(-4*x+10+6,x) == [4] and solve(-4*x+10,x) == [R(5,2)]
+#15 A line passes through $(-2,7)$ and $(4,-5)$.
+(a) **Write** its equation in point-slope form.
+%line 2
+(b) **Write** it in slope-intercept form.
+%line 2
+(c) **Determine** whether $(1,1)$ is on the line. **Show work.**
+%line 1
+! (a) $m=\dfrac{-5-7}{4-(-2)}=-2$. $y-7=-2(x+2)$
+! (b) $y=-2x+3$
+! (c) $-2(1)+3=1$. Yes.
+~ R(-5-7,6) == -2 and -2*(-2)+3 == 7 and -2*1+3 == 1
+#20 The graph shows $y=f(x)$.
+%fig win -5 6 -4 6; seg -4 0 -1 3; seg -1 3 3 1; pt -4 0 "(-4, 0)"; pt -1 3 "(-1, 3)"; pt 3 1 "(3, 1)"
+(a) **State** the domain and the range of $f$.
+%line 2
+(b) **Write** the three marked points after the transformation $g(x)=f(x-2)+1$.
+%line 2
+(c) **Describe** the transformation from $f$ to $g$ in words.
+%line 2
+! (a) Domain $-4\le x\le3$, range $0\le y\le3$
+! (b) $(-2,1)$, $(1,4)$ and $(5,2)$
+! (c) A translation $2$ units right and $1$ unit up.
+~ [(i+2,j+1) for i,j in ((-4,0),(-1,3),(3,1))] == [(-2,1),(1,4),(5,2)]
+#20 Hexagons are made from sticks in a row. Neighboring hexagons share one stick.
+%fig win -1.2 6.5 -1.2 1.2 noaxes equal; poly 0.866 0.5 0 1 -0.866 0.5 -0.866 -0.5 0 -1 0.866 -0.5; poly 2.598 0.5 1.732 1 0.866 0.5 0.866 -0.5 1.732 -1 2.598 -0.5; poly 4.33 0.5 3.464 1 2.598 0.5 2.598 -0.5 3.464 -1 4.33 -0.5
+(a) **Determine** the number of sticks for $1$, $2$, $3$ and $4$ hexagons.
+%line 2
+(b) **Write** a general rule $S(n)$ for $n$ hexagons.
+%line 1
+(c) **Verify** your rule for $n=5$.
+%line 2
+(d) **Justify** why the rule works for every $n$.
+%line 3
+! (a) $6$, $11$, $16$, $21$
+! (b) $S(n)=5n+1$
+! (c) $S(5)=26$. Adding one hexagon to $4$ hexagons gives $21+5=26$.
+! (d) The first hexagon needs $6$ sticks. Each new one shares a side, so it needs $5$ more: $6+5(n-1)=5n+1$.
+~ [5*i+1 for i in (1,2,3,4,5)] == [6,11,16,21,26] and expand(6+5*(n-1)) == 5*n+1
+#20 Consider lines of the form $y=mx+6$ with $m=-1,-2,-3$, and the triangle each line makes with the axes.
+(a) **Determine** the $x$-intercept and the area of the triangle for each value of $m$.
+%line 4
+(b) **Write** a general rule for the area when $m=-k$ and $k>0$.
+%line 2
+(c) **Verify** your rule for $k=6$ and **justify** it.
+%line 3
+! (a) $m=-1$: $x=6$, area $18$. $m=-2$: $x=3$, area $9$. $m=-3$: $x=2$, area $6$.
+! (b) Area $=\dfrac{18}{k}$
+! (c) $y=-6x+6$: $x$-intercept $1$, area $\dfrac{1\times6}{2}=3=\dfrac{18}{6}$.
+! In general the $x$-intercept is $\dfrac6k$, so the area is $\dfrac12\times\dfrac6k\times6=\dfrac{18}{k}$.
+~ [R(6,i)*6/2 for i in (1,2,3,6)] == [18,9,6,3]
+@paper Unit 3: Linear Systems
+#15 **Solve** each system. **Show work.**
+(a) $y=5x-7$ and $3x+2y=12$
+%line 3
+(b) $3x-4y=10$ and $2x+5y=-1$
+%line 4
+! (a) $3x+10x-14=12$, $x=2$, $y=3$. Solution $(2,3)$.
+! (b) Multiply by $2$ and by $3$: $6x-8y=20$, $6x+15y=-3$. Subtract: $23y=-23$, $y=-1$, $x=2$. Solution $(2,-1)$.
+~ solve([Eq(y,5*x-7),Eq(3*x+2*y,12)],[x,y]) == {x:2,y:3} and solve([Eq(3*x-4*y,10),Eq(2*x+5*y,-1)],[x,y]) == {x:2,y:-1}
+#15 Consider $y=3x-2$ and $6x-2y=c$.
+(a) **Determine** the value of $c$ that gives infinitely many solutions.
+%line 3
+(b) **Explain** what happens on the graph for every other value of $c$.
+%line 3
+! (a) Substitute: $6x-2(3x-2)=4$, so $c=4$.
+! (b) The lines have the same slope $3$ but different intercepts. They are parallel, so there is no solution.
+~ expand(6*x-2*(3*x-2)) == 4
+#15 Consider the system $y<-2x+6$ and $y\ge x$.
+(a) **Graph** the system and shade the solution.
+%space win -3 6 -3 8
+(b) **Determine** whether $(2,2)$ is a solution. **Explain.**
+%line 2
+! %fig win -3 6 -3 8; shade < -2*x+6; shade > x; fn -2*x+6 dash; fn x; pt 2 2 open
+! (b) No. $2\ge2$ is true, but $2<2$ is false. The point is on the dashed line.
+~ solve([Eq(y,-2*x+6),Eq(y,x)],[x,y]) == {x:2,y:2}
+#15 A student says: "The system $x+y=5$ and $x+y=8$ has the solution $x=5$, $y=8$."
+(a) **Explain** why this is wrong.
+%line 2
+(b) **Describe** the graph of the system and **state** the number of solutions.
+%line 3
+! (a) $5+8=13$, which is not $5$ or $8$. The point is on neither line.
+! (b) Both lines have slope $-1$ with intercepts $5$ and $8$. They are parallel, so there is no solution.
+~ 5+8 == 13 and solve([Eq(x+y,5),Eq(x+y,8)],[x,y]) == []
+#20 A lab needs $60$ mL of a $20\%$ salt solution. It has a $10\%$ solution and a $40\%$ solution.
+(a) **Define** your variables and **write** a system of equations.
+%line 3
+(b) **Determine** how much of each solution is needed. **Show work.**
+%line 4
+(c) **Explain** why your answer makes sense.
+%line 2
+! (a) Let $x$ be the mL of the $10\%$ solution and $y$ the mL of the $40\%$ solution. $x+y=60$, $0.1x+0.4y=12$.
+! (b) Multiply by $10$: $x+4y=120$. Subtract: $3y=60$, $y=20$, $x=40$. $40$ mL of $10\%$ and $20$ mL of $40\%$.
+! (c) $20\%$ is closer to $10\%$ than to $40\%$, so more of the $10\%$ solution is used. Salt: $4+8=12$ mL, and $20\%$ of $60$ is $12$.
+~ solve([Eq(x+y,60),Eq(R(1,10)*x+R(4,10)*y,12)],[x,y]) == {x:40,y:20}
+#20 A student club rents vans and buses for a trip with at least $150$ people. A van carries $10$ people and costs \$1,500. A bus carries $40$ people and costs \$4,000. The club can spend at most \$18,000.
+(a) **Write** a system of inequalities.
+%line 3
+(b) **Determine** whether $3$ vans and $3$ buses meet both conditions.
+%line 3
+(c) The club rents $2$ vans. **Determine** all possible numbers of buses.
+%line 4
+! (a) Let $v$ be vans and $b$ be buses: $10v+40b\ge150$, $1500v+4000b\le18000$, $v\ge0$, $b\ge0$.
+! (b) $30+120=150\ge150$ and $4500+12000=16500\le18000$. Yes.
+! (c) $20+40b\ge150$ gives $b\ge3.25$. $3000+4000b\le18000$ gives $b\le3.75$. No whole number is between them, so $2$ vans cannot work.
+~ 10*3+40*3 == 150 and 1500*3+4000*3 == 16500 and [i for i in range(20) if 20+40*i >= 150 and 3000+4000*i <= 18000] == []

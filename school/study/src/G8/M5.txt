@@ -23,6 +23,17 @@ image | 變換後的圖形（像）
 = $-f(x)$：$(4,-1)$
 = $f(-x)$：$(-4,1)$
 ~ (1+2, -1, -4) == (3, -1, -4)
+& The point $(-3,6)$ is on the graph of $y=f(x)$. Write the matching point on each graph.
+(a) $y=f(x)-4$
+(b) $y=f(x+2)$
+(c) $y=-f(x)$
+! (a) Down $4$: $(-3,2)$
+! (b) Left $2$: $(-5,6)$
+! (c) Reflect in the $x$-axis: $(-3,-6)$
+~ (6-4, -3-2, -6) == (2, -5, -6)
+& Describe in words how to get the graph of $g(x)=f(x-5)+1$ from the graph of $f$.
+! Translate the graph $5$ units to the right and $1$ unit up.
+~ True
 @les 5.2 | Transform Linear Functions | 線性函數的變換
 - 以 $f(x)=x$ 為基本函數：$g(x)=x+3$ 是上移 $3$。
 - $a\cdot f(x)$ 把每個點的高度乘 $a$：$|a|>1$ 變陡，$0<|a|<1$ 變緩；$a<0$ 還多一次上下翻轉。
@@ -31,6 +42,31 @@ image | 變換後的圖形（像）
 = $g(x)=2(x-4)+1=2x-7$：斜率不變，向右 $4$。
 = $h(x)=3(2x+1)=6x+3$：斜率和 $y$ 截距都變 $3$ 倍。
 ~ expand(2*(x-4)+1) == 2*x-7 and expand(3*(2*x+1)) == 6*x+3
+? 把 $f(x)=2x+1$（實線）向右移 $3$，得到虛線。同一條虛線也可以看成向下移幾單位？
+%fig win -4 7 -6 7; fn 2*x+1; fn 2*x-5 dash; pt 0 1 "(0, 1)"; pt 3 1 "(3, 1)"; pt 0 -5 "(0, -5)"
+= 向右 $3$：$2(x-3)+1=2x-5$
+= 和 $2x+1$ 比，常數少了 $6$，所以也是**向下移 $6$**
+= 原因：斜率 $2$，向右少走 $3$ 就少升 $2\times3=6$
+~ expand(2*(x-3)+1) == 2*x-5 and 1-(-5) == 2*3
+& Let $f(x)=3x-2$. Write the rule for $g$ after each transformation.
+(a) translation $5$ units up
+(b) translation $2$ units right
+(c) vertical stretch by a factor of $2$
+(d) reflection in the $x$-axis
+! (a) $g(x)=f(x)+5=3x+3$
+! (b) $g(x)=f(x-2)=3(x-2)-2=3x-8$
+! (c) $g(x)=2f(x)=6x-4$
+! (d) $g(x)=-f(x)=-3x+2$
+~ expand(3*(x-2)-2) == 3*x-8 and expand(2*(3*x-2)) == 6*x-4
+& Describe the transformations from $f(x)=x$ to $g(x)=\dfrac12x-3$.
+! First a vertical compression by a factor of $\dfrac12$ (the line becomes less steep). Then a translation $3$ units down.
+~ True
+& A gym costs $F(m)=25m+60$ dollars for $m$ months.
+(a) The sign-up fee rises by \$15. Write the new function and describe the change in the graph.
+(b) Instead, only the monthly fee doubles. Write the new function. Is it $2F(m)$? Explain.
+! (a) $G(m)=25m+75$. The graph moves up $15$ and keeps the same slope.
+! (b) $H(m)=50m+60$. No: $2F(m)=50m+120$ would double the sign-up fee too.
+~ 60+15 == 75 and expand(2*(25*m+60)) == 50*m+120
 @les 5.3 | Compare Linear Functions | 比較線性函數
 - 函數可以用式子、表格、圖形或文字表示。比較前先把各自的**斜率**和**起始值**找出來。
 - 「變化比較快」比的是 $|m|$；「一開始比較多」比的是 $b$。
@@ -40,6 +76,38 @@ image | 變換後的圖形（像）
 = $4x+3=2x+10$，$x=3.5$。
 = $f$ 的斜率大，所以 $x>3.5$ 時 $f(x)>g(x)$。
 ~ solve(4*x+3-(2*x+10), x) == [R(7,2)]
+& Compare $f(x)=-2x+11$ with the function $g$ in the table.
+%table $x$ | $0$ | $1$ | $2$ | $3$
+%table $g(x)$ | $2$ | $5$ | $8$ | $11$
+(a) Determine which function has the greater initial value.
+(b) Determine which function changes faster. Explain.
+(c) Determine the value of $x$ where $f(x)=g(x)$.
+! (a) $f$: $11$ is greater than $2$.
+! (b) $g$. Compare $|-2|=2$ with $|3|=3$.
+! (c) $g(x)=3x+2$. $-2x+11=3x+2$, $x=\dfrac95$
+~ [3*i+2 for i in range(4)] == [2,5,8,11] and solve(-2*x+11-(3*x+2),x) == [R(9,5)]
+& Ann's savings are shown in the graph. Ben's savings after $w$ weeks are $B(w)=14w+4$ dollars.
+%fig win 0 8 0 110; step 1 10; xl "Weeks w"; yl "Ann's savings ($)"; fn 10*x+20; pt 0 20; pt 2 40; pt 6 80
+(a) Write a function for Ann's savings.
+(b) Determine when they have the same amount.
+(c) Who has more after $6$ weeks? Show work.
+! (a) Slope $\dfrac{40-20}{2-0}=10$, so $A(w)=10w+20$.
+! (b) $10w+20=14w+4$, $w=4$. Both have \$60.
+! (c) Ann: \$80. Ben: $14(6)+4=88$, so \$88. Ben has more.
+~ solve(10*w+20-(14*w+4),w) == [4] and 14*6+4 == 88 and 10*4+20 == 60
+& Water plan A costs \$30 plus \$8 per cubic meter. Plan B costs \$60 plus \$5 per cubic meter.
+(a) Determine the usage for which the costs are equal.
+(b) A family uses $12$ cubic meters. Which plan is cheaper? Justify.
+! (a) $30+8x=60+5x$, $x=10$ cubic meters
+! (b) A: $30+96=126$. B: $60+60=120$. Plan B is cheaper by \$6.
+~ solve(30+8*x-60-5*x,x) == [10] and 30+8*12 == 126 and 60+5*12 == 120
+@sum
+- $f(x)+k$ 和 $f(x-h)$ 各往哪個方向移？ => $f(x)+k$ 上下移 $k$；$f(x-h)$ 左右移 $h$，$h>0$ 是向右。
+- $a\cdot f(x)$ 會改變直線的哪些部分？ => 斜率和 $y$ 截距都乘 $a$。
+- 比較兩個函數，先找哪兩個數？ => 斜率（變化快慢）和起始值。
+@ask
+- $f(x-3)$ 有減號，為什麼圖形是往右？ => 新圖形要等 $x$ 多 $3$，才會得到原來的輸入，所以每個點都晚 $3$ 單位出現，也就是往右。
+- 起始值小的函數，後來一定比較小嗎？ => 不一定。斜率比較大的話，過了交點就會超過對方。
 @err
 - 以為 $f(x+2)$ 是向右移 => $f(x+2)$ 向**左**移 $2$
 - $3f(x)$ 只乘斜率，寫成 $3mx+b$ => 整個輸出乘 $3$：$3mx+3b$

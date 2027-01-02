@@ -7,7 +7,7 @@
 <title>學習站｜數學教學網頁</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <script src="../theme.js?v=0617f0176b"></script>
-<link rel="stylesheet" href="site.css?v=6984639af4">
+<link rel="stylesheet" href="site.css?v=f636a19990">
 <script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},svg:{fontCache:'global'},startup:{typeset:false}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <style>
@@ -63,10 +63,10 @@ mjx-container.w{display:block;overflow-x:auto;overflow-y:hidden}
 @media print{:root{color-scheme:light}header.top,.side,.tools,.pn,.crumb,.disc{display:none!important}.wrap{display:block}main{padding:0;max-width:none}body{background:#fff;font-size:11.5pt}.paper{border:0;padding:0}.ques{break-inside:avoid;padding-bottom:70px}.show .ques{padding-bottom:10px}}
 .prh{font-size:1.05rem;margin:20px 0 4px;color:var(--c)}.pr{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;padding:10px 0;border-top:1px solid var(--line)}.pr p,.qa p{margin:4px 0}.pr summary{color:var(--c);font-weight:700;cursor:pointer}
 .wl{border-bottom:1px solid var(--mut);height:34px}.kp .hd{border:0;padding:0;margin-bottom:12px;flex-wrap:nowrap}.kp .hd h1{margin-bottom:6px}.kp .sc{border:1.5px solid var(--ink);flex:0 0 112px;height:56px;padding:4px 8px;font-weight:700}
-.kp .ques{grid-template-columns:62px minmax(0,1fr);border:0;padding:10px 0}.kp .ques .p{border:1.5px solid var(--ink);height:36px;line-height:28px;font-weight:700}.kp p{margin:6px 0}.zh{display:none}.tv .zh,.show .zh{display:block;color:var(--mut);font-weight:400}.kp p.sub{margin-top:10px}.show .wl,.show .sp{display:none}.sp{height:150px}.les .tw{margin:10px 0}
+.kp .ques{grid-template-columns:62px minmax(0,1fr);border:0;padding:10px 0}.kp .ques .p{border:1.5px solid var(--ink);height:36px;line-height:28px;font-weight:700}.kp p{margin:6px 0}.zh{display:none}.tv .zh,.show .zh{display:block;color:var(--mut);font-weight:400}.kp p.sub{margin-top:10px}.show .wl,.show .sp{display:none}.sp{height:150px}.sp.gr{height:auto}.gr svg.fig{width:100%;max-width:330px!important}.les .tw{margin:10px 0}
 /* 學生版列印：.sheets 是分好頁的紙本，版面量法和印出來一樣 */
 .sheets{position:absolute;left:0;top:0;width:186mm;visibility:hidden;border:0;padding:0;border-radius:0}.sheets .pg{height:280mm;overflow:hidden}
-.sheets .ques{padding:1mm 0;border:0}.kp.sheets{font:10pt/1.3 Arial,"Microsoft JhengHei",sans-serif}.sheets .hd h1{font:700 13pt Arial,sans-serif}.sheets p{margin:0 0 1mm}.sheets p.sub{margin-top:1.2mm}.sheets .wl{height:6.5mm;border-color:#000}.sheets :not(.wl)+.wl{height:9.5mm}.sheets .ques>div:last-child{display:flow-root}.sheets svg.fig{float:right;width:66mm;max-width:66mm!important;margin:1mm 0 2mm 5mm}.sheets .wl,.sheets .sp{overflow:hidden}.sheets .sp{height:34mm}.sheets .crit{font:700 11pt Arial,sans-serif;margin:1mm 0}
+.sheets .ques{padding:1mm 0;border:0}.kp.sheets{font:10pt/1.3 Arial,"Microsoft JhengHei",sans-serif}.sheets .hd h1{font:700 13pt Arial,sans-serif}.sheets p{margin:0 0 1mm}.sheets p.sub{margin-top:1.2mm}.sheets .wl{height:6.5mm;border-color:#000}.sheets :not(.wl)+.wl{height:9.5mm}.sheets .ques>div:last-child{display:flow-root}.sheets svg.fig{float:right;width:66mm;max-width:66mm!important;margin:1mm 0 2mm 5mm}.sheets .wl,.sheets .sp{overflow:hidden}.sheets .sp{height:34mm}.sheets .sp.gr{height:auto}.sheets .gr svg.fig{float:none;display:block;width:auto;height:62mm;max-width:100%!important;margin:1mm 0}.sheets .crit{font:700 11pt Arial,sans-serif;margin:1mm 0}
 @media print{@page{size:A4;margin:8mm 12mm}.kp{font:10pt/1.3 Arial,"Microsoft JhengHei",sans-serif}.kp .hd h1{font:700 13pt Arial,sans-serif}.kp .ques,.show .kp .ques{padding:1mm 0;break-inside:avoid}.kp p{margin:0 0 1mm}.kp:not(.sheets) svg.fig{max-width:66mm!important;margin:1mm 0}
 body.sheeting>:not(.sheets){display:none!important}.sheets{position:static;visibility:visible}.sheets .pg+.pg{break-before:page}
 .pr{break-inside:avoid}#main:not(.tv) .pr{padding-bottom:24mm}#main:not(.tv) .pr details,#main:not(.tv) .qa details{display:none}#main:not(.tv) .qa{padding-bottom:16mm;break-inside:avoid}}
@@ -74,16 +74,19 @@ body.sheeting>:not(.sheets){display:none!important}.sheets{position:static;visib
 .top .pick{max-width:460px}.w{margin-left:auto;padding-left:8px;color:var(--mut);font-weight:400;font-size:.84rem;white-space:nowrap}
 .side summary{display:grid;grid-template-columns:14px 50px minmax(0,1fr) auto;align-items:baseline;list-style:none}.side summary::-webkit-details-marker{display:none}.side summary::before{content:"▸";color:var(--mut)}.side details[open]>summary::before{content:"▾"}.side a.m{display:flex;align-items:baseline;margin-left:14px;padding-right:0}.side .hn summary{grid-template-columns:14px 0 minmax(0,1fr) auto}
 .side .nw,.side .nw .w,.tile.now .w{color:var(--now)}.tile{position:relative}.tile .w{position:absolute;top:14px;right:16px;color:var(--mut)}
+.zhn{font-size:1.15rem;margin:2px 0 6px}.twl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.95rem}.twl b{font-weight:700}
 </style>
 </head>
 <body data-page="study">
 <main id="main"></main>
 <script src="nav.js?v=82987b4c0a"></script>
-<script src="hub/grades.js?v=67dcd2376b"></script>
-<script src="hub/courses.js?v=67dccfa401"></script>
-<script src="progress.js?v=e594cc27c5"></script>
+<script src="hub/grades.js?v=614f8b0f7f"></script>
+<script src="hub/courses.js?v=ff8ccce0f6"></script>
+<script src="hub/tw.js?v=1a0a22e9f4"></script>
+<script src="hub/twmap.js?v=c88d2d523b"></script>
+<script src="progress.js?v=6282416acf"></script>
 <script src="study/G7.js?v=6b821dda68"></script>
-<script src="study/G8.js?v=30e1bc6ca5"></script>
+<script src="study/G8.js?v=40a54470ce"></script>
 <script src="study/G9.js?v=28eb318f11"></script>
 <script>
 {
@@ -92,19 +95,24 @@ const CR={A:'Criterion A: Knowing and understanding',B:'Criterion B: Investigati
 // G7 學校公開課程只有一套，加深的四章是本站自編；G8、G9 的 Honors 依學校課程地圖
 const X7=[{code:'H1',t:'有理數加深：循環小數與巧算'},{code:'H2',t:'比例加深：連比、濃度與工作'},{code:'H3',t:'方程式加深：兩邊都有未知數、絕對值'},{code:'H4',t:'面積加深：等高三角形與縮放'}];
 const HX=g=>g==='G7'?X7:window.HONORS[g]?.extra||[],HN=g=>g==='G7'?'Honors 加深':'Honors 多上的';
-const {cur,ALIAS,weeks,wtag}=window.PROGRESS;
+const {cur,ALIAS,weeks,wtag,duo}=window.PROGRESS;
 // 班別：g 是年級，k 是代號；單元 = {n,t,w,codes,txt,u}
-const REG=g=>{const L=units(g).map(u=>({n:u.n,t:u.t,w:u.w,codes:u.mods.map(m=>m[0]),txt:[],u,href:`#${g}-${u.id}`}));if(S[g]?.mods.Review)L.splice(4,0,{n:'',t:S[g].mods.Review.zh,w:null,codes:['Review'],txt:[],href:`#${g}-Review`});return L};
+const REG=g=>{const L=units(g).map(u=>({n:u.n,t:u.t,e:u.e,w:u.w,codes:u.mods.map(m=>m[0]),txt:[],u,href:`#${g}-${u.id}`}));if(S[g]?.mods.Review)L.splice(g==='G8'?3:4,0,{n:'',t:S[g].mods.Review.zh,e:S[g].mods.Review.en,w:null,codes:['Review'],txt:[],href:`#${g}-Review`});return L};
 // 教師版：全部答案展開，記住上次的選擇
 try{if(localStorage.getItem('study-nosb')==='1')document.documentElement.classList.add('nosb')}catch(e){}
 let tv=false;try{tv=localStorage.getItem('study-teacher')==='1'}catch(e){}
 const tvText=()=>tv?'收起答案和中文':'教師版：答案＋中文對照';
 const tvBar=()=>`<div class="tools"><button class="btn" id="tv" type="button" aria-pressed="${tv}">${tvText()}</button><button class="btn alt" onclick="print()" type="button">列印</button></div>`;
 const applyTv=()=>{$('#main').classList.toggle('tv',tv&&!$('.paper'));document.querySelectorAll('.qa details,.pr details').forEach(d=>d.open=tv);$('.paper')?.classList.toggle('show',tv);const b=$('#ans');if(b)b.textContent=tv?'收起答案和中文':'看答案＋中文'};
-const HON=g=>g==='G7'?X7.map((e,i)=>({n:'加深 '+(i+1),t:e.t.split('：')[1],w:null,codes:[e.code],txt:[],href:`#G7-${e.code}`})):window.HONORS[g].units.map((u,i)=>{const m=u[0].match(/^(Unit [\d–]+)?\s*(?:M\d+ )?(.*)$/),codes=[...new Set(u[3].map(x=>ALIAS[x]||x).filter(x=>S[g]?.mods[x]))];return {n:'',t:m[2],w:[u[1],u[2]],codes,txt:u[3].filter(x=>!ALIAS[x]&&!/^M\d/.test(x)),href:`#${g}H-${i+1}`}});
+const HON=g=>g==='G7'?X7.map((e,i)=>({n:'加深 '+(i+1),t:e.t.split('：')[1],e:en(g,e.code),w:null,codes:[e.code],txt:[],href:`#G7-${e.code}`})):window.HONORS[g].units.map((u,i)=>{const m=u[0].match(/^(Unit [\d–]+)?\s*(?:M\d+ )?(.*)$/),codes=[...new Set(u[3].map(x=>ALIAS[x]||x).filter(x=>S[g]?.mods[x]))];return {n:'',t:m[2],e:window.HONORS[g].en[i],w:[u[1],u[2]],codes,txt:u[3].filter(x=>!ALIAS[x]&&!/^M\d/.test(x)),href:`#${g}H-${i+1}`}});
 const TR=[['G7','G7','Pre-Algebra','Pre-Honors'],['G7H','G7','Pre-Algebra','Honors'],['G8','G8','Algebra 1','Pre-Honors'],['G8H','G8','Algebra 1','Honors'],['G9','G9','Geometry','Pre-Honors'],['G9H','G9','Geometry','Honors']];
 const units=g=>G[g].units, order=g=>[...units(g).flatMap(u=>u.mods.map(m=>m[0])),...HX(g).map(e=>e.code)];
 const zh=(g,c)=>S[g]?.mods[c]?.zh||units(g).flatMap(u=>u.mods).find(m=>m[0]===c)?.[2]||HX(g).find(e=>e.code===c)?.t||c;
+const en=(g,c)=>S[g]?.mods[c]?.en||units(g).flatMap(u=>u.mods).find(m=>m[0]===c)?.[1]||c;
+const dz=(g,c)=>duo(en(g,c),zh(g,c));
+// 章對到台灣國中六冊的節
+const twSec=k=>{const [b,c,s]=k.split('-'),B=window.TW.books.find(x=>x.id===b),x=B.chapters.find(y=>y.n===+c).secs.find(y=>y[0]===c+'-'+s);return `<a href="index.html#tw-${k}">${B.name.replace('年級','')} ${x[0]} ${x[1]}</a>`};
+const twLine=(g,c)=>{const t=window.TWMAP[g][c];return !t?'':`<p class="twl"><b>台灣章節</b>${Array.isArray(t)?t.length?t.map(twSec).join(''):'<span>國中沒有這一章</span>':'<span>國小學過</span>'}</p>`};
 const uOf=(g,c)=>units(g).find(u=>u.mods.some(m=>m[0]===c));
 const paperHref=(g,u,q)=>`#${g}-${u.id}-${q?'q'+q.n:'test'}`;
 // 選擇列：上排年級，下排班別。track 記住上次選的班別，章節頁共用
@@ -116,34 +124,34 @@ const nowLn=()=>CAL.week>=1&&CAL.week<41?`<p class="mut sm">W＝學校第幾週�
 function side(g,on){const h=isH(g),W=weeks(g,h),a=(c,t,w,o,s)=>`<a class="m${o?' on':''}${!s&&nowIn(w)?' nw':''}" href="${c}"${o?' aria-current="page"':''}><span>${t}</span><span class="w">${wtag(w)}</span></a>`;
   const L=h?HON(g):REG(g);
   return `<aside class="side ${g.toLowerCase()}"><button class="btn alt" id="more" type="button" title="收起或展開章節目錄"><span>章節目錄</span><small>收起</small><svg class="in" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M7.5 3.5v13M13.5 7.5 11 10l2.5 2.5"/></svg><svg class="out" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>${pick(g,h)}<div class="list${h?' hn':''}">${L.map((u,i)=>{
-    if(!u.w)return a(u.href,u.t,null,u.codes.includes(on));
+    if(!u.w)return a(u.href,duo(u.e,u.t),null,u.codes.includes(on));
     const T=!h&&S[g]?.units[u.u.id]?.test,key=h?'H'+(i+1):u.u.id;
-    return `<details${on===key||u.codes.includes(on)?' open':''}><summary${nowU(u)?' class="nw"':''}><span>${u.n.replace('Unit ','U')}</span><span>${u.t}</span><span class="w">${wtag(u.w)}</span></summary>${u.codes.map(c=>a(`#${g}-${c}`,zh(g,c),W[c],on===c,u.u?.skip)).join('')}${T?a(`#${g}-${u.u.id}`,'小考與單元考',[T.w,T.w],on===u.u.id,u.u.skip):''}</details>`}).join('')}</div></aside>`}
+    return `<details${on===key||u.codes.includes(on)?' open':''}><summary${nowU(u)?' class="nw"':''}><span>${u.n.replace('Unit ','U')}</span>${duo(u.e,u.t)}<span class="w">${wtag(u.w)}</span></summary>${u.codes.map(c=>a(`#${g}-${c}`,dz(g,c),W[c],on===c,u.u?.skip)).join('')}${T?a(`#${g}-${u.u.id}`,'小考與單元考',[T.w,T.w],on===u.u.id,u.u.skip):''}</details>`}).join('')}</div></aside>`}
 const cards=(g,u,filter)=>{const d=S[g]?.units[u.id];if(!d)return '';const now=u.skip?0:Math.floor(CAL.week);
   const qs=d.quiz.filter(q=>!filter||q.mods.includes(filter));
-  return `<div class="papers">${filter?lead(g,filter):u.mods.map(m=>lead(g,m[0])).join('')}${qs.map(q=>`<a href="${paperHref(g,u,q)}"${q.w===now?' class="now"':''}><b>小考 ${q.n}</b><br>${q.mods.map(m=>zh(g,m)).join('、')}<br><span class="mut sm">${CAL.range(q.w,q.w)}${q.w===now?'　本週':''}</span></a>`).join('')}${d.test?`<a class="test" href="${paperHref(g,u)}"><b>單元考</b><br>${u.t}<br><span class="mut sm">${CAL.range(d.test.w,d.test.w)}</span></a>`:''}</div>`};
+  return `<div class="papers">${filter?lead(g,filter):u.mods.map(m=>lead(g,m[0])).join('')}${qs.map(q=>`<a href="${paperHref(g,u,q)}"${q.w===now?' class="now"':''}><b>小考 ${q.n}</b><br>${duo(q.mods.map(m=>en(g,m)).join(' / '),q.mods.map(m=>zh(g,m)).join('、'))}<br><span class="mut sm">${CAL.range(q.w,q.w)}${q.w===now?'　本週':''}</span></a>`).join('')}${d.test?`<a class="test" href="${paperHref(g,u)}"><b>單元考</b><br>${duo(u.e,u.t)}<br><span class="mut sm">${CAL.range(d.test.w,d.test.w)}</span></a>`:''}</div>`};
 const disc='<p class="mut sm disc">本站自編的英文模擬題，不是學校考卷。</p>';
 const ask=x=>`<div class="qa">${x[0]}<details><summary>參考答案</summary>${x[1]}</details></div>`;
-const lead=(g,c)=>(S[g]?.mods[c]?.papers||[]).map((p,i,a)=>`<a class="test" href="#${g}-${c}-paper${i||''}"><b>練習卷${a.length>1?' '+'ABC'[i]:''}</b><br>${zh(g,c)}<br><span class="mut sm">100 分，可列印書寫</span></a>`).join('');
+const lead=(g,c)=>(S[g]?.mods[c]?.papers||[]).map((p,i,a)=>`<a class="test" href="#${g}-${c}-paper${i||''}"><b>練習卷${a.length>1?' '+'ABC'[i]:''}</b><br>${c==='Review'?p.name:dz(g,c)}<br><span class="mut sm">100 分，可列印書寫</span></a>`).join('');
 function mod(g,c){const d=S[g]?.mods[c],u=uOf(g,c),o=order(g),i=o.indexOf(c);
-  if(!d)return `<h1>${zh(g,c)}</h1><p>這一章還在編寫。</p>`;
-  const nx=k=>k?`<a href="#${g}-${k}">${zh(g,k)}</a>`:'';
-  return `<p class="mut crumb">${NM[g]}　${[c==='Review'?'':u&&!isH(g)?u.n+' '+u.t:'Honors',wtag(weeks(g,isH(g))[c])].filter(Boolean).join('　')}</p><h1>${d.zh}</h1><p class="mut">${d.en}</p><p class="lead">${d.sum}</p>${tvBar()}
-  <div class="jump">${d.les.map(l=>`<a href="#" data-j="l${l.n}">${l.n} ${l.zh}</a>`).join('')}<a href="#" data-j="err">容易錯的地方</a>${d.fill.length?'<a href="#" data-j="sum">自己整理</a>':''}${u&&S[g].units[u.id]||d.papers.length?`<a href="#" data-j="quiz">${d.papers.length?u?'練習卷與小考':'練習卷':'小考與單元考'}</a>`:''}${d.ext.length?'<a href="#" data-j="ext">延伸到 AMC</a>':''}</div>
+  if(!d)return `<h1>${dz(g,c)}</h1><p>這一章還在編寫。</p>`;
+  const nx=k=>k?`<a href="#${g}-${k}">${en(g,k)}</a>`:'';
+  return `<p class="mut crumb">${NM[g]}　${[c==='Review'?'':u&&!isH(g)?u.n+' '+u.e:'Honors',wtag(weeks(g,isH(g))[c])].filter(Boolean).join('　')}</p><h1 lang="en">${d.en}</h1><p class="zhn">${d.zh}</p>${twLine(g,c)}<p class="lead">${d.sum}</p>${tvBar()}
+  <div class="jump">${d.les.map(l=>`<a href="#" data-j="l${l.n}">${l.n} ${c==='Review'?l.zh:l.en}</a>`).join('')}<a href="#" data-j="err">容易錯的地方</a>${d.fill.length?'<a href="#" data-j="sum">自己整理</a>':''}${u&&S[g].units[u.id]||d.papers.length?`<a href="#" data-j="quiz">${d.papers.length?u?'練習卷與小考':'練習卷':'小考與單元考'}</a>`:''}${d.ext.length?'<a href="#" data-j="ext">延伸到 AMC</a>':''}</div>
   <div class="voc">${d.voc.map(v=>`<span><b>${v[0]}</b> ${v[1]}</span>`).join('')}</div>
-  ${d.les.map(l=>`<section class="les" id="l${l.n}"><h2>${l.n} ${l.zh}<small>${l.en}</small></h2><ul>${l.pts.map(p=>/^<(svg|div)/.test(p)?`</ul>${p}<ul>`:`<li>${p}</li>`).join('')}</ul>${l.eg.map(e=>`<div class="eg"><div class="q">${e.q}</div><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>`).join('')}${l.pr.length?`<h3 class="prh">換你練習</h3>${l.pr.map((q,i)=>`<div class="pr"><b>${i+1}</b><div>${q.q}<details><summary>對答案</summary>${q.a}</details></div></div>`).join('')}`:''}</section>`).join('')}
+  ${d.les.map(l=>`<section class="les" id="l${l.n}"><h2>${l.n} ${l.en}<small>${l.zh}</small></h2><ul>${l.pts.map(p=>/^<(svg|div)/.test(p)?`</ul>${p}<ul>`:`<li>${p}</li>`).join('')}</ul>${l.eg.map(e=>`<div class="eg"><div class="q">${e.q}</div><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol></div>`).join('')}${l.pr.length?`<h3 class="prh">換你練習</h3>${l.pr.map((q,i)=>`<div class="pr"><b>${i+1}</b><div>${q.q}<details><summary>對答案</summary>${q.a}</details></div></div>`).join('')}`:''}</section>`).join('')}
   ${d.fill.length?`<h2 id="sum">自己整理一次</h2><p class="mut">先寫在筆記本上，再打開對照。</p>${d.fill.map(ask).join('')}`:''}${d.ask.length?`<h2>想一想，說出理由</h2>${d.ask.map(ask).join('')}`:''}
   <h2 id="err">容易錯的地方</h2><ul class="err">${d.err.map(e=>`<li><span>${e[0]}</span><span>${e[1]}</span></li>`).join('')}</ul>
   ${u&&S[g].units[u.id]?`<h2 id="quiz">${d.papers.length?'練習卷與小考':'小考與單元考'}</h2>${cards(g,u,c)}${disc}`:d.papers.length?`<h2 id="quiz">練習卷</h2><div class="papers">${lead(g,c)}</div>${disc}`:''}
   ${d.ext.length?`<h2 id="ext">延伸到 AMC</h2>${d.ext.map(q=>`<div class="qa">${q.q}<details><summary>答案與想法</summary>${q.a}</details></div>`).join('')}`:''}
   <div class="pn"><span>${i>0?'← '+nx(o[i-1]):''}</span><span>${i>=0&&i<o.length-1?nx(o[i+1])+' →':''}</span></div>`}
-const unitPage=(g,u)=>`<p class="crumb"><a href="#${g}">← ${NM[g]}</a></p><h1>${u.t}</h1><p class="mut">${u.n}　${wtag(u.w)}（${CAL.range(...u.w)}）</p><div class="tiles">${u.mods.map(m=>`<a class="tile" href="#${g}-${m[0]}"><strong>${zh(g,m[0])}</strong><span>${wtag(weeks(g)[m[0]])}</span></a>`).join('')}</div><h2>小考與單元考</h2>${cards(g,u)}${disc}`;
+const unitPage=(g,u)=>`<p class="crumb"><a href="#${g}">← ${NM[g]}</a></p><h1 lang="en">${u.e}</h1><p class="zhn">${u.t}</p><p class="mut">${u.n}　${wtag(u.w)}（${CAL.range(...u.w)}）</p><div class="tiles">${u.mods.map(m=>`<a class="tile" href="#${g}-${m[0]}"><strong>${dz(g,m[0])}</strong><span>${wtag(weeks(g)[m[0]])}</span></a>`).join('')}</div><h2>小考與單元考</h2>${cards(g,u)}${disc}`;
 function paper(g,u,k){const d=S[g].units[u.id],q=k==='test'?null:d.quiz.find(x=>'q'+x.n===k),p=q||d.test;if(!p)return '<h1>找不到這份考卷</h1>';
   const tot=p.qs.reduce((s,x)=>s+x.p,0);let c='';
   return `<p class="crumb"><a href="#${g}-${u.id}">← ${u.n} 小考與單元考</a></p><div class="tools"><button class="btn" id="ans" type="button">看答案＋中文</button><button class="btn alt" data-print="0" type="button">列印學生版</button><button class="btn alt" data-print="1" type="button">列印解答版</button></div>
   <article class="paper kp"><div class="hd"><div><h1>${g} ${q?`${u.n.replace(/^U/,'Unit ').replace('Unit nit','Unit')} Quiz ${q.n}`:d.test.name+' Test'}　Scope: ${p.scope}</h1><span>Class: ______　Name: ______________　Time: ______</span></div><div class="sc">Score:</div></div>
   ${p.qs.map((x,i)=>{let h='';if(x.c&&x.c!==c){c=x.c;h=`<h2 class="crit">${CR[c]}　(${p.qs.filter(y=>y.c===c).reduce((s,y)=>s+y.p,0)} points)</h2>`}return `${h}<div class="ques"><div class="p">/${x.p}</div><div>${x.q.replace('<p>',`<p>${i+1}. `)}<div class="ans">${x.a}</div></div></div>`}).join('')}</article>
-  <p>複習重點：${(q?q.mods:u.mods.map(m=>m[0])).map(m=>`<a href="#${g}-${m}">${zh(g,m)}</a>`).join('、')}</p>${disc}`}
+  <p>複習重點：${(q?q.mods:u.mods.map(m=>m[0])).map(m=>`<a href="#${g}-${m}">${en(g,m)}</a>`).join('、')}</p>${disc}`}
 // 小考、單元考沒有指定書寫線：依指令字補上，要畫圖的留空白
 function addLines(){document.querySelectorAll('.paper .ques').forEach(q=>{if(q.querySelector('.wl,.sp'))return;
   const B=q.children[1],A=B.querySelector('.ans'),pts=+q.children[0].textContent.slice(1),subs=[...B.children].filter(e=>e.matches('p.sub'));
@@ -171,26 +179,26 @@ addEventListener('beforeprint',sheets);
 addEventListener('afterprint',()=>{document.querySelector('.sheets')?.remove();document.body.classList.remove('sheeting');if(keep!==null){$('.paper')?.classList.toggle('show',keep);keep=null}});
 // 仿康橋版面的練習卷：配分框、書寫橫線
 function kpaper(g,c,k){const d=S[g].mods[c],p=d.papers[k];if(!p)return '<h1>找不到這份練習卷</h1>';
-  return `<p class="crumb"><a href="#${g}-${c}">← ${d.zh}</a></p><div class="tools"><button class="btn" id="ans" type="button">看答案＋中文</button><button class="btn alt" data-print="0" type="button">列印學生版</button><button class="btn alt" data-print="1" type="button">列印解答版</button></div>
+  return `<p class="crumb"><a href="#${g}-${c}">← ${d.en}</a></p><div class="tools"><button class="btn" id="ans" type="button">看答案＋中文</button><button class="btn alt" data-print="0" type="button">列印學生版</button><button class="btn alt" data-print="1" type="button">列印解答版</button></div>
   <article class="paper kp"><div class="hd"><div><h1>${g} Practice Test　${c==='Review'?'':`Module ${c.slice(1)}: `}${p.name}${d.papers.length>1?' ('+'ABC'[k]+')':''}</h1><span>Class: ______　Name: ______________　Time: ______</span></div><div class="sc">Score:</div></div>
   ${p.qs.map((x,i)=>`<div class="ques"><div class="p">/${x.p}</div><div>${x.q.replace('<p>',`<p>${i+1}. `)}<div class="ans">${x.a}</div></div></div>`).join('')}</article>${disc}`}
 const nowU=u=>u.u?cur(u.u,CAL.week):nowIn(u.w);
 const nowIn=w=>w&&CAL.week>=w[0]&&CAL.week<w[1]+1;
 function course(k){const [,g,c,b]=TR.find(t=>t[0]===k),h=k.endsWith('H'),U=h?HON(g):REG(g);
-  return `<div class="top ${g.toLowerCase()}">${pick(g,h)}<h1>${g} ${c}　${b}</h1>${k==='G7H'?'<p>學校 G7 沒有分班。這四章是加深，給想升 G8 Honors 的學生。</p>':(h?'<p>Honors 上得比較快，也比較深。</p>':'')+nowLn()}<div class="tiles">${U.map(u=>`<a class="tile${nowU(u)?' now':''}" href="${u.href}">${u.n?`<b>${u.n}</b>`:''}<strong>${u.t}</strong><span>${u.w?wtag(u.w)+'　'+CAL.range(...u.w):''}</span>${nowU(u)?'<span>現在上這裡</span>':''}</a>`).join('')}</div></div>`}
+  return `<div class="top ${g.toLowerCase()}">${pick(g,h)}<h1>${g} ${c}　${b}</h1>${k==='G7H'?'<p>學校 G7 沒有分班。這四章是加深，給想升 G8 Honors 的學生。</p>':(h?'<p>Honors 上得比較快，也比較深。</p>':'')+nowLn()}<div class="tiles">${U.map(u=>`<a class="tile${nowU(u)?' now':''}" href="${u.href}">${u.n?`<b>${u.n}</b>`:''}<strong>${duo(u.e,u.t)}</strong><span>${u.w?wtag(u.w)+'　'+CAL.range(...u.w):''}</span>${nowU(u)?'<span>現在上這裡</span>':''}</a>`).join('')}</div></div>`}
 function honUnit(g,i){const u=HON(g)[i-1];if(!u)return '<h1>找不到這個單元</h1>';
   const qs=units(g).flatMap(x=>(S[g].units[x.id]?.quiz||[]).filter(q=>q.mods.every(m=>u.codes.includes(m))).map(q=>[x,q]));
-  return `<div><h1>${u.t}</h1><p class="mut">${wtag(u.w)}（${CAL.range(...u.w)}）</p>${u.codes.length?`<div class="tiles">${u.codes.map(c=>`<a class="tile" href="#${g}-${c}"><strong>${zh(g,c)}</strong><span>${wtag(weeks(g,true)[c])}</span></a>`).join('')}</div>`:''}${u.txt.length?`<p>學校還會上：${u.txt.join('、')}</p>`:''}${qs.length?`<h2>模擬小考</h2><div class="papers">${qs.map(([x,q])=>`<a href="${paperHref(g,x,q)}"><b>小考 ${q.n}</b><br>${q.mods.map(m=>zh(g,m)).join('、')}</a>`).join('')}</div>${disc}`:''}</div>`}
+  return `<div><h1 lang="en">${u.e}</h1><p class="zhn">${u.t}</p><p class="mut">${wtag(u.w)}（${CAL.range(...u.w)}）</p>${u.codes.length?`<div class="tiles">${u.codes.map(c=>`<a class="tile" href="#${g}-${c}"><strong>${dz(g,c)}</strong><span>${wtag(weeks(g,true)[c])}</span></a>`).join('')}</div>`:''}${u.txt.length?`<p>學校還會上：${u.txt.join('、')}</p>`:''}${qs.length?`<h2>模擬小考</h2><div class="papers">${qs.map(([x,q])=>`<a href="${paperHref(g,x,q)}"><b>小考 ${q.n}</b><br>${duo(q.mods.map(m=>en(g,m)).join(' / '),q.mods.map(m=>zh(g,m)).join('、'))}</a>`).join('')}</div>${disc}`:''}</div>`}
 let fit=()=>{};
 function show(){
   const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^(G[789])(?:-(U[\d-]*\d)(?:-(q\d+|test))?|-(.+))?$/);let html,t='學習站';
   const hu=h.match(/^(G[89])H-(\d+)$/);
   const old=h.match(/^week-(G[789])/);if(old){location.replace('#'+old[1]);return}
   if(h===''||/^week-/.test(h)){location.replace('#'+(TR.some(x=>x[0]===track)?track:'G7'));return}
-  if(TR.some(x=>x[0]===h)){setTrack(h);html=course(h);t=TR.find(x=>x[0]===h).slice(1).join(' ')}else if(hu){const g=hu[1];setTrack(g+'H');html=`<div class="wrap">${side(g,'H'+hu[2])}<div class="${g.toLowerCase()}">${honUnit(g,+hu[2])}</div></div>`;t=HON(hu[1])[hu[2]-1]?.t||t}else if(!m){location.replace('#G7');return}else{const g=m[1],u=m[2]&&units(g).find(x=>x.id===m[2]),c=(m[4]||'').replace(/-paper\d?$/,'');
+  if(TR.some(x=>x[0]===h)){setTrack(h);html=course(h);t=TR.find(x=>x[0]===h).slice(1).join(' ')}else if(hu){const g=hu[1];setTrack(g+'H');html=`<div class="wrap">${side(g,'H'+hu[2])}<div class="${g.toLowerCase()}">${honUnit(g,+hu[2])}</div></div>`;t=HON(hu[1])[hu[2]-1]?.e||t}else if(!m){location.replace('#G7');return}else{const g=m[1],u=m[2]&&units(g).find(x=>x.id===m[2]),c=(m[4]||'').replace(/-paper\d?$/,'');
     // 章節只屬於其中一個班時，自動切到那個班
     if(c==='Review')setTrack(g);else if(u||!isH(g)&&!uOf(g,c)){setTrack(u?g:g+'H')}else if(isH(g)&&!HON(g).some(x=>x.codes.includes(c)))setTrack(g);else if(!isH(g))setTrack(g);
-    html=`<div class="wrap">${side(g,u?u.id:c)}<div class="${g.toLowerCase()}">${u?(m[3]?paper(g,u,m[3]):unitPage(g,u)):/-paper\d?$/.test(m[4])&&S[g].mods[c]?kpaper(g,c,+m[4].match(/\d?$/)[0]):mod(g,c)}</div></div>`;t=c?zh(g,c):h}
+    html=`<div class="wrap">${side(g,u?u.id:c)}<div class="${g.toLowerCase()}">${u?(m[3]?paper(g,u,m[3]):unitPage(g,u)):/-paper\d?$/.test(m[4])&&S[g].mods[c]?kpaper(g,c,+m[4].match(/\d?$/)[0]):mod(g,c)}</div></div>`;t=c?en(g,c):u?u.e:h}
   $('#main').innerHTML=html;addLines();applyTv();document.title=t+'｜數學教學網頁';setTab('study');scrollTo(0,0);
   const s=$('.side'),on=$('.side a.on.m');if(on&&s)s.scrollTop=on.offsetTop-s.clientHeight/2;
   fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(x=>{if(x.offsetParent&&x.getBoundingClientRect().width>x.closest('.sub>span,p,li,td,th,h2,h3,div').clientWidth)x.classList.add('w')});

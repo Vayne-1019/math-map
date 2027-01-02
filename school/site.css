@@ -35,3 +35,6 @@ th{font-size:.88rem;color:var(--mut)}
 details>summary{cursor:pointer}
 
 @media(max-width:480px){#site{flex-wrap:nowrap;gap:9px;font-size:.92rem}#site a{white-space:nowrap}}
+
+/* 章節名：英文在上，中文小字在下 */
+.duo{display:inline-block}.duo>small{display:block;color:var(--mut);font-weight:400;font-size:.86em;line-height:1.4}.pick a .duo>small,.btn .duo>small{color:inherit}.nowln .duo>small{display:inline;margin-left:6px}

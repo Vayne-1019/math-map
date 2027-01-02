@@ -24,6 +24,35 @@ ordered pair | 有序數對
 = $3(4)+2(3)=18$，成立。
 = 意思是買 $4$ 顆蘋果和 $3$ 顆橘子剛好 \$90。顆數只能取非負整數。
 ~ 15*4+10*3 == 90
+? 把 $y=-\dfrac23x+5$ 化成標準式。
+= 先去分母：兩邊**每一項**都乘 $3$，得 $3y=-2x+15$
+= 把 $x$ 移到左邊：$2x+3y=15$
+= 檢查：$x=0$ 時原式 $y=5$，標準式 $3y=15$ 也是 $y=5$
+~ expand(3*(-R(2,3)*x+5)+2*x) == 15
+& Determine the $x$-intercept and the $y$-intercept of each line.
+(a) $3x+4y=24$
+(b) $5x-2y=-20$
+! (a) $y=0$: $x=8$, point $(8,0)$. $x=0$: $y=6$, point $(0,6)$.
+! (b) $y=0$: $x=-4$, point $(-4,0)$. $x=0$: $y=10$, point $(0,10)$.
+~ 3*8 == 24 and 4*6 == 24 and 5*(-4) == -20 and -2*10 == -20
+& Write each equation in standard form with integer coefficients.
+(a) $y=-\dfrac12x+3$
+(b) $y=\dfrac35x-4$
+! (a) Multiply by $2$: $2y=-x+6$, so $x+2y=6$.
+! (b) Multiply by $5$: $5y=3x-20$, so $3x-5y=20$.
+~ expand(x+2*(-x/2+3)) == 6 and expand(3*x-5*(R(3,5)*x-4)) == 20
+& Graph $2x-y=4$ using the intercepts. Label both intercepts.
+! %fig win -3 6 -6 5; fn 2*x-4; pt 2 0 "(2, 0)"; pt 0 -4 "(0, -4)"
+! $y=0$ gives $x=2$. $x=0$ gives $y=-4$. Draw the line through $(2,0)$ and $(0,-4)$.
+~ 2*2-0 == 4 and 2*0-(-4) == 4
+& Adult bus tickets cost \$30 and child tickets cost \$15. A group spends exactly \$180 on $x$ adult tickets and $y$ child tickets.
+(a) Write an equation in standard form.
+(b) Explain what each intercept means.
+(c) Determine how many different combinations are possible. Explain.
+! (a) $30x+15y=180$, or $2x+y=12$
+! (b) $(6,0)$: $6$ adult tickets and no child tickets. $(0,12)$: $12$ child tickets and no adult tickets.
+! (c) $x$ can be $0,1,2,\dots,6$, so there are $7$ combinations. Ticket numbers must be whole numbers and not negative.
+~ len([i for i in range(13) for j in range(13) if 30*i+15*j == 180]) == 7
 @les 3.2 | Slopes of Lines and Rates of Change | 斜率與變化率
 - 先看例子：$x$ 每加 $1$，$y$ 都加 $3$，斜率就是 $3$。$x$ 加 $2$、$y$ 加 $6$，比值還是 $3$。
 - 一般式：$m=\dfrac{y_2-y_1}{x_2-x_1}$。分子分母要用同樣的點順序。
@@ -37,6 +66,47 @@ ordered pair | 有序數對
 = $\dfrac{27-11}{6-2}=\dfrac{16}{4}=4$
 = 每秒增加 $4$ MB。
 ~ R(27-11, 6-2) == 4
+? 上圖四條線：$A$ 是斜的實線，$B$ 是虛線，$C$ 是水平線，$D$ 是鉛直線。斜率各是什麼情形？
+%fig win -5 5 -5 5 equal; fn x+1; fn -2*x-2 dash; seg -5 4 5 4; vline 4; txt 2 1.9 "A"; txt -3.3 3.1 "B"; txt -3.6 4.5 "C"; txt 4.5 -3 "D"
+= $A$ 由左到右上升：向右 $1$、向上 $1$，斜率是 $1$
+= $B$ 由左到右下降：向右 $1$、向下 $2$，斜率是 $-2$
+= $C$ 沒有上下變化：斜率是 $0$
+= $D$ 沒有左右變化：分母會是 $0$，斜率**沒有定義**（undefined）
+~ R(3-1,2-0) == 1 and R(-4-(-2),1-0) == -2
+? 求 $3x-4y=12$ 的斜率。
+= 把 $y$ 單獨留在左邊：$-4y=-3x+12$
+= 每一項除以 $-4$：$y=\dfrac34x-3$
+= 斜率是 $x$ 前面的數 $\dfrac34$。用截距 $(4,0)$、$(0,-3)$ 檢查：$\dfrac{-3-0}{0-4}=\dfrac34$，對
+~ R(-3-0,0-4) == R(3,4)
+& Determine the slope of the line through each pair of points. Show work.
+(a) $(2,3)$ and $(6,11)$
+(b) $(-4,5)$ and $(2,-7)$
+(c) $(3,-1)$ and $(3,8)$
+! (a) $\dfrac{11-3}{6-2}=\dfrac84=2$
+! (b) $\dfrac{-7-5}{2-(-4)}=\dfrac{-12}{6}=-2$
+! (c) $\dfrac{8-(-1)}{3-3}=\dfrac90$. The slope is undefined.
+~ R(11-3,6-2) == 2 and R(-7-5,2+4) == -2 and 3-3 == 0
+& The table shows the water left in a tank.
+%table Time (min) | $0$ | $3$ | $6$ | $9$
+%table Water (L) | $40$ | $34$ | $28$ | $22$
+(a) Determine the rate of change. Include units.
+(b) Explain what the sign of the rate means.
+! (a) $\dfrac{34-40}{3-0}=-2$ L per minute. The other steps give the same value.
+! (b) Negative means the water is decreasing: $2$ L flows out each minute.
+~ R(34-40,3) == R(28-34,3) == R(22-28,3) == -2
+& The line through $(2,k)$ and $(6,9)$ has slope $\dfrac32$. Determine $k$.
+! $\dfrac{9-k}{6-2}=\dfrac32$, so $9-k=6$ and $k=3$.
+~ solve(Eq((9-k)/4,R(3,2)),k) == [3]
+& Ramp A rises $12$ cm over a horizontal distance of $150$ cm. Ramp B rises $9$ cm over $90$ cm. Determine which ramp is steeper. Explain.
+! A: $\dfrac{12}{150}=0.08$. B: $\dfrac{9}{90}=0.1$. Ramp B is steeper because its slope is greater.
+~ R(12,150) == R(8,100) and R(9,90) == R(1,10) and R(9,90) > R(12,150)
+@sum
+- 求 $x$ 截距、$y$ 截距，各要令哪個字母是 $0$？ => $x$ 截距令 $y=0$；$y$ 截距令 $x=0$。
+- 斜率公式是什麼？上面放哪個方向的變化？ => $m=\dfrac{y_2-y_1}{x_2-x_1}$，上面放 $y$（上下）的變化。
+- 水平線和鉛直線的斜率各是什麼？ => 水平線是 $0$；鉛直線沒有定義。
+@ask
+- 同一條直線上，任選兩點算斜率，為什麼結果都一樣？ => 直線每向右 $1$ 單位，上升的量固定，所以上下變化和左右變化的比值不變。
+- 「速度是每小時 $60$ 公里」和斜率有什麼關係？ => 橫軸放時間、縱軸放距離，圖是斜率 $60$ 的直線。斜率就是每多 $1$ 小時，距離多多少。
 @err
 - 斜率寫成 $\dfrac{x_2-x_1}{y_2-y_1}$ => 上面放 $y$ 的變化，下面放 $x$ 的變化
 - 分子用「第二點減第一點」，分母卻反過來 => 上下順序要一致

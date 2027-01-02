@@ -233,7 +233,49 @@ Determine the rate of change, with units, and explain its meaning.
 ! (c) $A(12)=15.6$ and $B(12)=18.6$, so A is cheaper by \$3.
 ~ R(16-3,10) == R(13,10) and solve(R(13,10)*x+3-(R(8,10)*x+6), x) == [6]
 ~ (R(13,10)*12+3) - (R(8,10)*12+6) == 3
-@test Unit 2 | 16 | 3.1-5.3 | B C
+@test Unit 2 | 16 | 3.1-5.3 | A B
+@crit A
+#6 Determine the slope and both intercepts of $3x-4y=24$.
+! $y=\dfrac34x-6$: slope $\dfrac34$, intercepts $(8,0)$ and $(0,-6)$.
+~ solve(3*x-4*y-24,y)[0] == R(3,4)*x-6 and 3*8 == 24
+#6 Let $f(x)=-3x+14$.
+(a) Evaluate $f(-2)$.
+(b) Solve $f(x)=5$.
+! (a) $-3(-2)+14=20$
+! (b) $-3x=-9$, $x=3$
+~ -3*(-2)+14 == 20 and solve(-3*x+14-5,x) == [3]
+#6 The table lists students' names and their lockers.
+%table Student | Ana | Ben | Cal | Dee
+%table Locker | 12 | 15 | 12 | 20
+(a) Is locker a function of student? Explain.
+(b) Is student a function of locker? Explain.
+! (a) Yes. Each student has exactly one locker.
+! (b) No. Locker $12$ is matched with two students, Ana and Cal.
+~ len([12,15,12,20]) == 4 and len(set([12,15,12,20])) == 3
+#6 Describe in words how the graph of $g(x)=f(x+3)-2$ is obtained from the graph of $f$. Then give the image of the point $(1,4)$.
+! Translate $3$ units left and $2$ units down.
+! $(1,4)$ moves to $(-2,2)$.
+~ (1-3, 4-2) == (-2, 2)
+#8 The graph shows a delivery robot's distance from its station.
+%fig win 0 14 0 250; step 2 50; xl "Time (minutes)"; yl "Distance (m)"; seg 0 0 4 200; seg 4 200 7 200; seg 7 200 12 0; pt 4 200; pt 7 200; pt 12 0
+(a) Describe the trip in words, using the speed in each part.
+(b) State the domain and range.
+! (a) It travels away at $50$ m/min for $4$ minutes, stops for $3$ minutes, then returns at $40$ m/min for $5$ minutes.
+! (b) Domain $0\le t\le12$, range $0\le d\le200$
+~ (R(200,4), R(200,12-7)) == (50, 40)
+#9 A line passes through $(2,-5)$ and $(6,1)$. Write its equation in point-slope form, slope-intercept form and standard form. Show each step.
+! $m=\dfrac{1-(-5)}{6-2}=\dfrac32$, so $y+5=\dfrac32(x-2)$.
+! $y=\dfrac32x-8$
+! $3x-2y=16$
+~ 3*2-2*(-5) == 16 and 3*6-2*1 == 16 and R(3,2)*2-8 == -5
+#9 A drone starts $30$ m above the ground and climbs $5$ m each second. The height of a second drone is $W(t)=90-7t$ metres after $t$ seconds.
+(a) Represent the first drone with a function and with a table for $t=0,2,4,6$.
+(b) Compare the two rates of change in words.
+(c) Determine when the heights are equal and explain what this looks like on a graph.
+! (a) $V(t)=30+5t$; values $30,40,50,60$ (in metres).
+! (b) The first drone climbs $5$ m per second. The second descends $7$ m per second, so its height changes faster.
+! (c) $30+5t=90-7t$ gives $t=5$ seconds, when both are $55$ m high. The two lines intersect at $(5,55)$.
+~ [30+5*i for i in (0,2,4,6)] == [30,40,50,60] and solve(30+5*t-(90-7*t), t) == [5] and 30+5*5 == 55
 @crit B
 #10 Squares are built from sticks in a row, as shown for $1$, $2$ and $3$ squares.
 %fig win -0.5 8.5 -0.5 1.5 noaxes equal; poly 0 0 1 0 1 1 0 1; poly 2 0 3 0 3 1 2 1; poly 3 0 4 0 4 1 3 1; poly 5 0 6 0 6 1 5 1; poly 6 0 7 0 7 1 6 1; poly 7 0 8 0 8 1 7 1
@@ -278,44 +320,3 @@ Determine the rate of change, with units, and explain its meaning.
 ! (c) The slope stays $m$ and the $y$-intercept becomes $-b$, because $-f(-x)=-(-mx+b)=mx-b$.
 ~ (-(2*x+5)).subs(x,-x) == 2*x-5 and (-(-3*x+4)).subs(x,-x) == -3*x-4
 ~ expand(-(m*(-x)+b)) == m*x-b
-@crit C
-#6 Describe clearly how to graph $3x-4y=24$ using intercepts. Include the two points.
-! Set $y=0$: $x=8$, point $(8,0)$. Set $x=0$: $y=-6$, point $(0,-6)$.
-! Plot both points and draw the straight line through them, extending in both directions.
-~ 3*8-4*0 == 24 and 3*0-4*(-6) == 24
-#6 The table lists students' names and their lockers.
-%table Student | Ana | Ben | Cal | Dee
-%table Locker | 12 | 15 | 12 | 20
-(a) Is locker a function of student? Explain.
-(b) Is student a function of locker? Explain.
-! (a) Yes. Each student has exactly one locker.
-! (b) No. Locker $12$ is matched with two students, Ana and Cal.
-~ len([12,15,12,20]) == 4 and len(set([12,15,12,20])) == 3
-#6 A student found the slope through $(1,2)$ and $(4,11)$ as $\dfrac{4-1}{11-2}=\dfrac13$. Explain the error and give the correct slope with units if $x$ is in days and $y$ is in centimetres.
-! The student divided the change in $x$ by the change in $y$. Slope is the change in $y$ over the change in $x$.
-! $\dfrac{11-2}{4-1}=3$ cm per day.
-~ R(11-2,4-1) == 3
-#6 Describe in words how the graph of $g(x)=f(x+3)-2$ is obtained from the graph of $f$. Then give the image of the point $(1,4)$.
-! Translate $3$ units left and $2$ units down.
-! $(1,4)$ moves to $(-2,2)$.
-~ (1-3, 4-2) == (-2, 2)
-#8 The graph shows a delivery robot's distance from its station.
-%fig win 0 14 0 250; step 2 50; xl "Time (minutes)"; yl "Distance (m)"; seg 0 0 4 200; seg 4 200 7 200; seg 7 200 12 0; pt 4 200; pt 7 200; pt 12 0
-(a) Describe the trip in words, using the speed in each part.
-(b) State the domain and range.
-! (a) It travels away at $50$ m/min for $4$ minutes, stops for $3$ minutes, then returns at $40$ m/min for $5$ minutes.
-! (b) Domain $0\le t\le12$, range $0\le d\le200$
-~ (R(200,4), R(200,12-7)) == (50, 40)
-#9 A line passes through $(2,-5)$ and $(6,1)$. Write its equation in point-slope form, slope-intercept form and standard form. Show each step.
-! $m=\dfrac{1-(-5)}{6-2}=\dfrac32$, so $y+5=\dfrac32(x-2)$.
-! $y=\dfrac32x-8$
-! $3x-2y=16$
-~ 3*2-2*(-5) == 16 and 3*6-2*1 == 16 and R(3,2)*2-8 == -5
-#9 A drone starts $30$ m above the ground and climbs $5$ m each second. The height of a second drone is $W(t)=90-7t$ metres after $t$ seconds.
-(a) Represent the first drone with a function and with a table for $t=0,2,4,6$.
-(b) Compare the two rates of change in words.
-(c) Determine when the heights are equal and explain what this looks like on a graph.
-! (a) $V(t)=30+5t$; values $30,40,50,60$ (in metres).
-! (b) The first drone climbs $5$ m per second. The second descends $7$ m per second, so its height changes faster.
-! (c) $30+5t=90-7t$ gives $t=5$ seconds, when both are $55$ m high. The two lines intersect at $(5,55)$.
-~ [30+5*i for i in (0,2,4,6)] == [30,40,50,60] and solve(30+5*t-(90-7*t), t) == [5] and 30+5*5 == 55

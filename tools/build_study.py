@@ -201,6 +201,7 @@ def block(lines, where, bi=False):
         flush()
         if l.startswith("%fig"): out.append(figure(l[4:].strip(), where))
         elif l.startswith("%line"): out.append('<div class="wl"></div>' * int(l[5:]))   # 書寫橫線
+        elif l.startswith("%space win"): out.append(f'<div class="sp gr">{figure(l[6:].strip() + " equal", where)}</div>')   # 空白坐標格
         elif l.startswith("%space"): out.append('<div class="sp"></div>')   # 畫圖用的空白
         elif m := re.match(r"\(([a-z]+)\)\s*(.*)", l): out.append(f'<p class="sub"><i>({m[1]})</i><span>{inline(m[2], where)}{wrap(m[2], "span")}</span></p>')
         elif l.strip(): out.append(f"<p>{inline(l, where)}</p>" + wrap(l, "p"))

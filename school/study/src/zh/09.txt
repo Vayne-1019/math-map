@@ -1,0 +1,636 @@
+= Determine the $x$-intercept and the $y$-intercept of each line.
+求每條直線的 $x$ 截距和 $y$ 截距。
+
+= Write each equation in standard form with integer coefficients.
+把每個方程式寫成整數係數的標準式。
+
+= Graph $2x-y=4$ using the intercepts. Label both intercepts.
+用截距畫出 $2x-y=4$，並標出兩個截距。
+
+= Adult bus tickets cost \$30 and child tickets cost \$15. A group spends exactly \$180 on $x$ adult tickets and $y$ child tickets.
+公車全票 \$30、兒童票 \$15。一群人買 $x$ 張全票、$y$ 張兒童票，剛好花 \$180。
+
+= Explain what each intercept means.
+說明兩個截距各代表什麼意思。
+
+= Determine how many different combinations are possible. Explain.
+求一共有幾種不同的買法。說明理由。
+
+= $(2,3)$ and $(6,11)$
+$(2,3)$ 和 $(6,11)$
+
+= $(-4,5)$ and $(2,-7)$
+$(-4,5)$ 和 $(2,-7)$
+
+= $(3,-1)$ and $(3,8)$
+$(3,-1)$ 和 $(3,8)$
+
+= The table shows the water left in a tank.
+下表是水箱裡剩下的水量。
+
+= Time (min)
+時間（分鐘）
+
+= Water (L)
+水量（公升）
+
+= Determine the rate of change. Include units.
+求變化率，要寫單位。
+
+= Explain what the sign of the rate means.
+說明變化率的正負號代表什麼。
+
+= The line through $(2,k)$ and $(6,9)$ has slope $\dfrac32$. Determine $k$.
+通過 $(2,k)$ 和 $(6,9)$ 的直線斜率是 $\dfrac32$。求 $k$。
+
+= Ramp A rises $12$ cm over a horizontal distance of $150$ cm. Ramp B rises $9$ cm over $90$ cm. Determine which ramp is steeper. Explain.
+坡道 A 水平走 $150$ cm 上升 $12$ cm；坡道 B 水平走 $90$ cm 上升 $9$ cm。求哪一條坡道比較陡。說明理由。
+
+= Determine whether each relation is a function. Explain.
+判斷每個關係是不是函數。說明理由。
+
+= The graph shows a function. State the domain and the range.
+圖中是一個函數。寫出定義域和值域。
+
+= In a vending machine, the code you press is the input and the snack is the output.
+自動販賣機上，按的代碼是輸入，掉出來的零食是輸出。
+
+= Explain why this relation should be a function.
+說明為什麼這個關係應該是函數。
+
+= Two different codes give the same snack. Is it still a function? Explain.
+兩個不同的代碼給同一種零食，它還是函數嗎？說明理由。
+
+= Let $f(x)=3x-7$.
+設 $f(x)=3x-7$。
+
+= Evaluate $f(4)$.
+求 $f(4)$ 的值。
+
+= Evaluate $f(-3)$.
+求 $f(-3)$ 的值。
+
+= Solve $f(x)=14$.
+解 $f(x)=14$。
+
+= Determine whether the table represents a linear function. Explain.
+判斷這個表格是不是線性函數。說明理由。
+
+= Let $f(x)=5-2x$. Write $f(a+1)$ in simplest form.
+設 $f(x)=5-2x$。把 $f(a+1)$ 化到最簡。
+
+= Printing $n$ yearbooks costs $C(n)=45n+200$ dollars.
+印 $n$ 本畢業紀念冊的費用是 $C(n)=45n+200$ 元。
+
+= Solve $C(n)=1100$ and explain the meaning of your answer.
+解 $C(n)=1100$，並說明答案的意思。
+
+= For $f(x)=3x-12$, determine the slope, the $y$-intercept and the zero. State whether $f$ is increasing or decreasing.
+對 $f(x)=3x-12$，求斜率、$y$ 截距和零點，並寫出 $f$ 是遞增還是遞減。
+
+= The graph shows the water $W$ (L) in a tank after $t$ minutes.
+圖中是 $t$ 分鐘後水箱的水量 $W$（公升）。
+
+= State the domain and the range.
+寫出定義域和值域。
+
+= Explain what the zero means.
+說明零點代表什麼。
+
+= A shuttle bus holds at most $40$ passengers. Each passenger pays \$15, so the income is $R(n)=15n$.
+接駁車最多載 $40$ 位乘客，每位付 \$15，所以收入是 $R(n)=15n$。
+
+= State the domain. Explain.
+寫出定義域。說明理由。
+
+= Determine the greatest value of $R(n)$.
+求 $R(n)$ 的最大值。
+
+= Should the points on the graph be joined by a solid line? Explain.
+圖上的點應該用實線連起來嗎？說明理由。
+
+= A line has slope $4$ and passes through $(3,-2)$. Write its equation in point-slope form and in slope-intercept form.
+一條直線的斜率是 $4$，通過 $(3,-2)$。寫出它的點斜式和斜截式。
+
+= Write the equation of the line through $(-1,6)$ and $(3,-2)$ in slope-intercept form. Show work.
+寫出通過 $(-1,6)$ 和 $(3,-2)$ 的直線的斜截式。寫出計算過程。
+
+= A line is parallel to $y=-3x+1$ and passes through $(2,5)$. Write its equation.
+一條直線和 $y=-3x+1$ 平行，通過 $(2,5)$。寫出它的方程式。
+
+= A pool is filled at a constant rate. After $3$ hours the water is $0.9$ m deep. After $7$ hours it is $1.7$ m deep.
+游泳池以固定速率注水。$3$ 小時後水深 $0.9$ m，$7$ 小時後水深 $1.7$ m。
+
+= Write a linear model for the depth $d$ after $t$ hours.
+寫出 $t$ 小時後水深 $d$ 的線性模型。
+
+= Explain what the slope and the $y$-intercept mean.
+說明斜率和 $y$ 截距各代表什麼。
+
+= Determine when the water is $2$ m deep.
+求什麼時候水深是 $2$ m。
+
+= The point $(-3,6)$ is on the graph of $y=f(x)$. Write the matching point on each graph.
+點 $(-3,6)$ 在 $y=f(x)$ 的圖形上。寫出它在下列各圖形上的對應點。
+
+= Describe in words how to get the graph of $g(x)=f(x-5)+1$ from the graph of $f$.
+用文字說明怎麼從 $f$ 的圖形得到 $g(x)=f(x-5)+1$ 的圖形。
+
+= Let $f(x)=3x-2$. Write the rule for $g$ after each transformation.
+設 $f(x)=3x-2$。寫出每次變換後 $g$ 的式子。
+
+= translation $5$ units up
+向上平移 $5$ 單位
+
+= translation $2$ units right
+向右平移 $2$ 單位
+
+= vertical stretch by a factor of $2$
+鉛直拉長成 $2$ 倍
+
+= reflection in the $x$-axis
+對 $x$ 軸鏡射
+
+= Describe the transformations from $f(x)=x$ to $g(x)=\dfrac12x-3$.
+說明從 $f(x)=x$ 到 $g(x)=\dfrac12x-3$ 經過哪些變換。
+
+= A gym costs $F(m)=25m+60$ dollars for $m$ months.
+某健身房 $m$ 個月的費用是 $F(m)=25m+60$ 元。
+
+= The sign-up fee rises by \$15. Write the new function and describe the change in the graph.
+入會費漲 \$15。寫出新的函數，並說明圖形怎麼變。
+
+= Instead, only the monthly fee doubles. Write the new function. Is it $2F(m)$? Explain.
+改成只有月費變兩倍。寫出新的函數。它是 $2F(m)$ 嗎？說明理由。
+
+= Compare $f(x)=-2x+11$ with the function $g$ in the table.
+比較 $f(x)=-2x+11$ 和表格中的函數 $g$。
+
+= Determine which function changes faster. Explain.
+求哪個函數變化比較快。說明理由。
+
+= Determine the value of $x$ where $f(x)=g(x)$.
+求使 $f(x)=g(x)$ 的 $x$ 值。
+
+= Ann's savings are shown in the graph. Ben's savings after $w$ weeks are $B(w)=14w+4$ dollars.
+圖中是 Ann 的存款。Ben 在 $w$ 週後的存款是 $B(w)=14w+4$ 元。
+
+= Write a function for Ann's savings.
+寫出 Ann 存款的函數。
+
+= Determine when they have the same amount.
+求兩人什麼時候存款一樣多。
+
+= Who has more after $6$ weeks? Show work.
+$6$ 週後誰的存款比較多？寫出計算過程。
+
+= Water plan A costs \$30 plus \$8 per cubic meter. Plan B costs \$60 plus \$5 per cubic meter.
+用水方案 A 固定 \$30，每立方公尺再加 \$8。方案 B 固定 \$60，每立方公尺再加 \$5。
+
+= Determine the usage for which the costs are equal.
+求用水量是多少時兩個方案一樣貴。
+
+= A family uses $12$ cubic meters. Which plan is cheaper? Justify.
+一家人用 $12$ 立方公尺，哪個方案比較便宜？說明理由。
+
+= Solve by graphing. Check your answer.
+用圖解法求解，並檢查答案。
+
+= Without graphing, determine the number of solutions of each system. Explain.
+不畫圖，求每組聯立方程式有幾組解。說明理由。
+
+= $y=3x+2$ and $y=3x-5$
+$y=3x+2$ 和 $y=3x-5$
+
+= $y=2x-1$ and $4x-2y=2$
+$y=2x-1$ 和 $4x-2y=2$
+
+= $y=x+4$ and $y=-x+4$
+$y=x+4$ 和 $y=-x+4$
+
+= The graph shows the savings of Kai (solid) and Lin (dashed).
+圖中是 Kai（實線）和 Lin（虛線）的存款。
+
+= Explain what the point of intersection means.
+說明交點代表什麼。
+
+= Write a system of equations for the two lines.
+寫出這兩條線的聯立方程式。
+
+= $y=x+3$ and $2x+y=12$
+$y=x+3$ 和 $2x+y=12$
+
+= $x=2y-1$ and $3x-4y=5$
+$x=2y-1$ 和 $3x-4y=5$
+
+= Solve $4x+y=1$ and $3x-2y=20$ by substitution.
+用代入消去法解 $4x+y=1$ 和 $3x-2y=20$。
+
+= Use substitution on $y=2x+5$ and $6x-3y=4$. Explain what your result means.
+對 $y=2x+5$ 和 $6x-3y=4$ 用代入消去法。說明結果代表什麼。
+
+= The perimeter of a rectangle is $54$ cm. The length is $3$ cm more than twice the width. Determine the length and the width.
+長方形的周長是 $54$ cm，長比寬的兩倍多 $3$ cm。求長和寬。
+
+= Solve by adding or subtracting. Show work.
+用加減消去法求解。寫出計算過程。
+
+= $x+y=9$ and $x-y=3$
+$x+y=9$ 和 $x-y=3$
+
+= $4x+3y=10$ and $4x-y=-6$
+$4x+3y=10$ 和 $4x-y=-6$
+
+= The sum of two numbers is $65$ and their difference is $17$. Determine the two numbers.
+兩數的和是 $65$，差是 $17$。求這兩個數。
+
+= To solve $5x+2y=14$ and $3x+2y=6$, a student subtracts and writes $2x=20$. Describe the error and solve the system correctly.
+解 $5x+2y=14$ 和 $3x+2y=6$ 時，一位學生相減後寫出 $2x=20$。說明錯在哪裡，並正確求解。
+
+= Solve each system by elimination.
+用加減消去法解每組聯立方程式。
+
+= $2x+3y=13$ and $x-2y=-4$
+$2x+3y=13$ 和 $x-2y=-4$
+
+= $4x+5y=7$ and $6x-2y=20$
+$4x+5y=7$ 和 $6x-2y=20$
+
+= Determine the number of solutions. Explain.
+求有幾組解。說明理由。
+
+= $2x-3y=5$ and $-4x+6y=-10$
+$2x-3y=5$ 和 $-4x+6y=-10$
+
+= $3x+y=4$ and $6x+2y=9$
+$3x+y=4$ 和 $6x+2y=9$
+
+= $5$ notebooks and $3$ pens cost \$27. $2$ notebooks and $4$ pens cost \$15. Determine the price of each item.
+$5$ 本筆記本和 $3$ 枝筆共 \$27，$2$ 本筆記本和 $4$ 枝筆共 \$15。求兩種東西的單價。
+
+= A shop mixes nuts that cost \$12 per kg with raisins that cost \$7 per kg to make $10$ kg of a mix worth \$9 per kg. Determine how much of each is needed.
+商店把每公斤 \$12 的堅果和每公斤 \$7 的葡萄乾混成 $10$ 公斤、每公斤值 \$9 的綜合包。求各需要多少。
+
+= Consider the system $y=2x+1$ and $y=-x+4$.
+考慮聯立方程式 $y=2x+1$ 和 $y=-x+4$。
+
+= **Graph** both lines on the same coordinate plane.
+在同一個坐標平面上**畫出**兩條直線。
+
+= **State** the solution and **check** it in both equations.
+**寫出**解，並代回兩個方程式**檢查**。
+
+= **Solve** each system. **Show work.**
+**解**每組聯立方程式。**寫出計算過程。**
+
+= $x=3y-2$ and $2x+5y=18$
+$x=3y-2$ 和 $2x+5y=18$
+
+= $3x+2y=5$ and $5x-2y=19$
+$3x+2y=5$ 和 $5x-2y=19$
+
+= **Determine** the number of solutions without graphing. **Explain.**
+不畫圖，**求**有幾組解。**說明理由。**
+
+= $y=-2x+3$ and $4x+2y=9$
+$y=-2x+3$ 和 $4x+2y=9$
+
+= $x-3y=6$ and $2x-6y=12$
+$x-3y=6$ 和 $2x-6y=12$
+
+= A student solves $y=x-4$ and $3x-2y=11$ and writes $3x-2x-8=11$.
+一位學生解 $y=x-4$ 和 $3x-2y=11$ 時，寫出 $3x-2x-8=11$。
+
+= **Describe** the error.
+**說明**錯在哪裡。
+
+= **Solve** the system correctly. **Show work.**
+正確地**解**這組聯立方程式。**寫出計算過程。**
+
+= A school show sells $120$ tickets. Adult tickets cost \$14 and student tickets cost \$9. The total income is \$1,430.
+學校表演賣出 $120$ 張票。全票 \$14，學生票 \$9，總收入 \$1,430。
+
+= **Define** your variables and **write** a system of equations.
+**寫出**未知數代表什麼，並**列出**聯立方程式。
+
+= **Determine** how many tickets of each type were sold. **Show work.**
+**求**兩種票各賣了幾張。**寫出計算過程。**
+
+= **Check** your answer in the context.
+用題目的情境**檢查**答案。
+
+= A class orders T-shirts. Shop A charges \$200 for the design and \$15 per shirt. Shop B charges \$80 for the design and \$21 per shirt.
+一個班級要訂 T 恤。A 店設計費 \$200，每件 \$15；B 店設計費 \$80，每件 \$21。
+
+= **Write** an equation for the cost at each shop.
+**寫出**每家店費用的方程式。
+
+= **Determine** the number of shirts for which the costs are equal.
+**求**幾件時兩家店一樣貴。
+
+= The class needs $35$ shirts. **Determine** which shop is cheaper and by how much.
+班上需要 $35$ 件。**求**哪家店比較便宜，便宜多少。
+
+= **Explain** one other factor the class should consider.
+**說明**班上還應該考慮的一個因素。
+
+= Determine whether each point is a solution of $3x-y<5$. Show work.
+判斷每個點是不是 $3x-y<5$ 的解。寫出計算過程。
+
+= Graph $x+2y\ge6$.
+畫出 $x+2y\ge6$ 的圖形。
+
+= Write the inequality shown in the graph.
+寫出圖中的不等式。
+
+= Juice packs cost \$25 and sandwiches cost \$40. A class can spend at most \$400 on $x$ juice packs and $y$ sandwiches.
+果汁一組 \$25，三明治一個 \$40。一個班級買 $x$ 組果汁和 $y$ 個三明治，最多花 \$400。
+
+= Can the class buy $6$ of each? Justify.
+可以兩種各買 $6$ 份嗎？說明理由。
+
+= The class buys $8$ juice packs. Determine the greatest number of sandwiches.
+班上買了 $8$ 組果汁。求最多可以買幾個三明治。
+
+= Determine whether $(2,1)$ is a solution of the system $y\le2x$ and $x+y>4$. Show work.
+判斷 $(2,1)$ 是不是聯立不等式 $y\le2x$ 和 $x+y>4$ 的解。寫出計算過程。
+
+= Graph the system $y>-x+2$ and $y\le2x-1$. Name one solution.
+畫出聯立不等式 $y>-x+2$ 和 $y\le2x-1$，並寫出一個解。
+
+= The region is given by $x\ge0$, $y\ge0$ and $2x+y\le8$.
+一個區域由 $x\ge0$、$y\ge0$ 和 $2x+y\le8$ 圍成。
+
+= Determine the vertices of the region.
+求這個區域的頂點。
+
+= Mia earns \$200 per hour tutoring and \$150 per hour in a shop. Mia can work at most $12$ hours a week and wants to earn at least \$1,950.
+Mia 當家教每小時 \$200，在商店打工每小時 \$150。Mia 一週最多工作 $12$ 小時，想至少賺 \$1,950。
+
+= Write a system of inequalities.
+列出聯立不等式。
+
+= Is $7$ hours of tutoring and $5$ hours in the shop possible? Justify.
+家教 $7$ 小時、商店 $5$ 小時可以嗎？說明理由。
+
+= Mia works exactly $12$ hours. Determine the least number of tutoring hours.
+Mia 剛好工作 $12$ 小時。求家教最少要幾小時。
+
+= **Determine** whether each point is a solution of $4x-3y\le12$. **Show work.**
+**判斷**每個點是不是 $4x-3y\le12$ 的解。**寫出計算過程。**
+
+= Consider $2x+y<4$.
+考慮 $2x+y<4$。
+
+= **Explain** why the boundary line is solid or dashed.
+**說明**邊界線為什麼是實線或虛線。
+
+= A student changes $-5x-2y\ge10$ into $y\ge-\dfrac52x-5$.
+一位學生把 $-5x-2y\ge10$ 改寫成 $y\ge-\dfrac52x-5$。
+
+= **Write** the correct inequality and **verify** it with a test point.
+**寫出**正確的不等式，並用一個測試點**驗證**。
+
+= The graph shows a system of inequalities.
+圖中是一組聯立不等式。
+
+= **Write** the system. The solution is the darker region.
+**寫出**這組聯立不等式。解是顏色比較深的區域。
+
+= **Determine** whether $(3,1)$ is a solution. **Explain.**
+**判斷** $(3,1)$ 是不是解。**說明理由。**
+
+= Consider the system $y\ge\dfrac12x-1$ and $y<-x+5$.
+考慮聯立不等式 $y\ge\dfrac12x-1$ 和 $y<-x+5$。
+
+= **Graph** the system and shade the solution.
+**畫出**這組聯立不等式，並塗出解的區域。
+
+= **Write** one solution and **verify** it.
+**寫出**一個解並**驗證**。
+
+= **Determine** whether $(4,1)$ is a solution. **Justify.**
+**判斷** $(4,1)$ 是不是解。**說明理由。**
+
+= A bake sale can make at most $40$ items. Each box of cookies earns \$30 and each cake earns \$50. The club wants to earn at least \$1,500.
+義賣最多能做 $40$ 份點心。每盒餅乾賺 \$30，每個蛋糕賺 \$50。社團想至少賺 \$1,500。
+
+= **Define** your variables and **write** a system of inequalities.
+**寫出**未知數代表什麼，並**列出**聯立不等式。
+
+= **Determine** whether $20$ boxes of cookies and $18$ cakes meet both conditions.
+**判斷** $20$ 盒餅乾和 $18$ 個蛋糕是否符合兩個條件。
+
+= The club makes $10$ boxes of cookies. **Determine** the least and the greatest number of cakes.
+社團做了 $10$ 盒餅乾。**求**蛋糕最少和最多幾個。
+
+= **Explain** why not every point in the shaded region is a possible answer.
+**說明**為什麼塗色區域裡不是每個點都能當答案。
+
+= Determine the intercepts of $4x-5y=40$.
+求 $4x-5y=40$ 的兩個截距。
+
+= Determine the slope of the line through $(-1,8)$ and $(3,-4)$.
+求通過 $(-1,8)$ 和 $(3,-4)$ 的直線斜率。
+
+= Let $f(x)=7-2x$. Evaluate $f(-3)$ and solve $f(x)=1$.
+設 $f(x)=7-2x$。求 $f(-3)$ 的值，並解 $f(x)=1$。
+
+= Write the equation of the line through $(2,1)$ and $(4,7)$ in slope-intercept form.
+寫出通過 $(2,1)$ 和 $(4,7)$ 的直線的斜截式。
+
+= Translate $f(x)=4x+1$ by $2$ units to the right. Write the new function.
+把 $f(x)=4x+1$ 向右平移 $2$ 單位。寫出新的函數。
+
+= Solve $y=3x-4$ and $2x+y=11$.
+解 $y=3x-4$ 和 $2x+y=11$。
+
+= Solve $2x+3y=4$ and $5x-2y=-9$.
+解 $2x+3y=4$ 和 $5x-2y=-9$。
+
+= Determine the number of solutions of $y=4x-1$ and $8x-2y=5$. Explain.
+求 $y=4x-1$ 和 $8x-2y=5$ 有幾組解。說明理由。
+
+= Solve $-3y<6x+9$ for $y$. Describe the boundary line and the shaded side.
+把 $-3y<6x+9$ 改寫成 $y$ 的不等式，並說明邊界線和塗色的那一側。
+
+= Is $(1,3)$ a solution of the system $y\ge2x$ and $x+y<4$? Explain.
+$(1,3)$ 是不是聯立不等式 $y\ge2x$ 和 $x+y<4$ 的解？說明理由。
+
+= Determine the slope and both intercepts of $6x+2y=18$.
+求 $6x+2y=18$ 的斜率和兩個截距。
+
+= A hiker is at $350$ m after $2$ hours and at $800$ m after $5$ hours. Determine the average rate of change with units.
+一位登山者 $2$ 小時後在海拔 $350$ m，$5$ 小時後在 $800$ m。求平均變化率，要寫單位。
+
+= The table shows a linear function. Write its rule and determine the zero.
+表格是一個線性函數。寫出它的式子，並求零點。
+
+= A taxi ride of $4$ km costs \$145 and a ride of $10$ km costs \$295. The cost is linear.
+搭計程車 $4$ km 要 \$145，$10$ km 要 \$295。費用是線性的。
+
+= Write a function for the cost $C$ of a ride of $d$ km.
+寫出搭 $d$ km 的費用 $C$ 的函數。
+
+= Let $f(x)=2x-5$. Write each function in simplest form.
+設 $f(x)=2x-5$。把每個函數化到最簡。
+
+= Function $f$ is $f(x)=-5x+40$. Function $g$ has initial value $12$ and slope $2$. Determine when $f(x)=g(x)$, and which is greater when $x=6$.
+函數 $f$ 是 $f(x)=-5x+40$，函數 $g$ 的起始值是 $12$、斜率是 $2$。求什麼時候 $f(x)=g(x)$，以及 $x=6$ 時哪個比較大。
+
+= Solve each system. Choose a method.
+解每組聯立方程式，自己選方法。
+
+= $x+4y=2$ and $3x+5y=-8$
+$x+4y=2$ 和 $3x+5y=-8$
+
+= $6x+5y=8$ and $6x-y=-16$
+$6x+5y=8$ 和 $6x-y=-16$
+
+= A box holds $30$ coins, all \$5 and \$10 coins. The total value is \$215. Determine how many of each coin there are.
+盒子裡有 $30$ 枚硬幣，只有 \$5 和 \$10 兩種，總共 \$215。求兩種硬幣各有幾枚。
+
+= A phone has $64$ GB of space. Each video uses $4$ GB and each game uses $6$ GB.
+手機有 $64$ GB 的空間。每部影片占 $4$ GB，每個遊戲占 $6$ GB。
+
+= Write an inequality for $v$ videos and $g$ games.
+寫出 $v$ 部影片、$g$ 個遊戲的不等式。
+
+= Can the phone hold $7$ videos and $6$ games? Explain.
+放得下 $7$ 部影片和 $6$ 個遊戲嗎？說明理由。
+
+= There are already $5$ games. Determine the greatest number of videos.
+已經有 $5$ 個遊戲。求最多再放幾部影片。
+
+= A student is asked: "Is $(2,5)$ a solution of $y>2x+1$? Justify." The student writes only "No." Write a complete answer.
+題目問：「$(2,5)$ 是不是 $y>2x+1$ 的解？說明理由。」一位學生只寫「不是」。寫出完整的答案。
+
+= **Determine** the slope and both intercepts of $3x-5y=30$. **Show work.**
+**求** $3x-5y=30$ 的斜率和兩個截距。**寫出計算過程。**
+
+= Let $f(x)=-4x+10$.
+設 $f(x)=-4x+10$。
+
+= **Evaluate** $f(-2)$.
+**求** $f(-2)$ 的值。
+
+= **Solve** $f(x)=-6$.
+**解** $f(x)=-6$。
+
+= **Determine** the zero and **state** whether $f$ is increasing or decreasing.
+**求**零點，並**寫出** $f$ 是遞增還是遞減。
+
+= A line passes through $(-2,7)$ and $(4,-5)$.
+一條直線通過 $(-2,7)$ 和 $(4,-5)$。
+
+= **Write** its equation in point-slope form.
+**寫出**它的點斜式。
+
+= **Write** it in slope-intercept form.
+把它**寫成**斜截式。
+
+= **Determine** whether $(1,1)$ is on the line. **Show work.**
+**判斷** $(1,1)$ 在不在這條直線上。**寫出計算過程。**
+
+= The graph shows $y=f(x)$.
+圖中是 $y=f(x)$。
+
+= **State** the domain and the range of $f$.
+**寫出** $f$ 的定義域和值域。
+
+= **Write** the three marked points after the transformation $g(x)=f(x-2)+1$.
+**寫出**圖上三個點經過變換 $g(x)=f(x-2)+1$ 之後的位置。
+
+= **Describe** the transformation from $f$ to $g$ in words.
+用文字**說明**從 $f$ 到 $g$ 的變換。
+
+= Hexagons are made from sticks in a row. Neighboring hexagons share one stick.
+用小棒排成一排六邊形，相鄰的六邊形共用一根小棒。
+
+= **Determine** the number of sticks for $1$, $2$, $3$ and $4$ hexagons.
+**求** $1$、$2$、$3$、$4$ 個六邊形各需要幾根小棒。
+
+= **Write** a general rule $S(n)$ for $n$ hexagons.
+**寫出** $n$ 個六邊形的一般式 $S(n)$。
+
+= **Verify** your rule for $n=5$.
+用 $n=5$ **驗證**你的式子。
+
+= **Justify** why the rule works for every $n$.
+**說明**為什麼這個式子對每個 $n$ 都成立。
+
+= Consider lines of the form $y=mx+6$ with $m=-1,-2,-3$, and the triangle each line makes with the axes.
+考慮 $y=mx+6$ 這種直線，$m=-1,-2,-3$，以及每條直線和兩坐標軸圍成的三角形。
+
+= **Determine** the $x$-intercept and the area of the triangle for each value of $m$.
+對每個 $m$，**求** $x$ 截距和三角形的面積。
+
+= **Write** a general rule for the area when $m=-k$ and $k>0$.
+當 $m=-k$、$k>0$ 時，**寫出**面積的一般式。
+
+= **Verify** your rule for $k=6$ and **justify** it.
+用 $k=6$ **驗證**你的式子，並**說明理由**。
+
+= $y=5x-7$ and $3x+2y=12$
+$y=5x-7$ 和 $3x+2y=12$
+
+= $3x-4y=10$ and $2x+5y=-1$
+$3x-4y=10$ 和 $2x+5y=-1$
+
+= Consider $y=3x-2$ and $6x-2y=c$.
+考慮 $y=3x-2$ 和 $6x-2y=c$。
+
+= **Determine** the value of $c$ that gives infinitely many solutions.
+**求**使聯立方程式有無限多組解的 $c$ 值。
+
+= **Explain** what happens on the graph for every other value of $c$.
+**說明** $c$ 是其他值時，圖形會是什麼樣子。
+
+= Consider the system $y<-2x+6$ and $y\ge x$.
+考慮聯立不等式 $y<-2x+6$ 和 $y\ge x$。
+
+= **Determine** whether $(2,2)$ is a solution. **Explain.**
+**判斷** $(2,2)$ 是不是解。**說明理由。**
+
+= A student says: "The system $x+y=5$ and $x+y=8$ has the solution $x=5$, $y=8$."
+一位學生說：「聯立方程式 $x+y=5$ 和 $x+y=8$ 的解是 $x=5$、$y=8$。」
+
+= **Explain** why this is wrong.
+**說明**為什麼這樣不對。
+
+= **Describe** the graph of the system and **state** the number of solutions.
+**說明**這組聯立方程式的圖形，並**寫出**有幾組解。
+
+= A lab needs $60$ mL of a $20\%$ salt solution. It has a $10\%$ solution and a $40\%$ solution.
+實驗室需要 $60$ mL 的 $20\%$ 食鹽水，手上有 $10\%$ 和 $40\%$ 兩種食鹽水。
+
+= **Determine** how much of each solution is needed. **Show work.**
+**求**兩種食鹽水各需要多少。**寫出計算過程。**
+
+= **Explain** why your answer makes sense.
+**說明**為什麼你的答案合理。
+
+= A student club rents vans and buses for a trip with at least $150$ people. A van carries $10$ people and costs \$1,500. A bus carries $40$ people and costs \$4,000. The club can spend at most \$18,000.
+社團要租廂型車和遊覽車，至少載 $150$ 人。廂型車載 $10$ 人，一輛 \$1,500；遊覽車載 $40$ 人，一輛 \$4,000。社團最多能花 \$18,000。
+
+= **Write** a system of inequalities.
+**列出**聯立不等式。
+
+= **Determine** whether $3$ vans and $3$ buses meet both conditions.
+**判斷** $3$ 輛廂型車和 $3$ 輛遊覽車是否符合兩個條件。
+
+= The club rents $2$ vans. **Determine** all possible numbers of buses.
+社團租了 $2$ 輛廂型車。**求**遊覽車所有可能的輛數。
+
+= Determine the slope and both intercepts of $3x-4y=24$.
+求 $3x-4y=24$ 的斜率和兩個截距。
+
+= Let $f(x)=-3x+14$.
+設 $f(x)=-3x+14$。
+
+= Evaluate $f(-2)$.
+求 $f(-2)$ 的值。
+
+= Solve $f(x)=5$.
+解 $f(x)=5$。
+
