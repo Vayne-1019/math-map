@@ -111,7 +111,7 @@ segs=pat.split("0");pos=0
 for g in segs:
     cx=20+38*pos+(len(g)*38-8)/2 if g else 20+38*pos-4
     out+=f'<text x="{cx:.0f}" y="66" text-anchor="middle" fill="{R}">{len(g)}</text>';pos+=len(g)+1
-F['II25_10']=svg(640,80,b+out,"綠色是有人坐，白色是空椅。8 張空椅隔出 9 個空隙，紅字是每個空隙的人數，每格最多 2，總和是 8。","椅子與空隙")
+F['II25_10']=svg(640,80,b+out,"綠色是有人坐，沒塗色的是空椅。8 張空椅隔出 9 個空隙，紅字是每個空隙的人數，每格最多 2，總和是 8。","椅子與空隙")
 # 2024 II 9 塗色
 rows="BWBBW";cols="WBBWB"
 b=""

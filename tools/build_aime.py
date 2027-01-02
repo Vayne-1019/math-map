@@ -1,7 +1,8 @@
 """把 aime/src/ 組成網站裡的 AIME 專題（#aime，資料檔 aime/course.js）。
 
   aime/src/<單元>.html   觀念與證明；[[12]] 表示第 12 題接在這裡
-  aime/src/problems.py   題目、提示、分步詳解
+  aime/src/problems.py   第 1–18 題的題目、提示、答案、另解
+  aime/src/handout.txt   第 1–18 題的分步詳解：@@ 題號，之後和 bank/*.txt 一樣用「# 步驟標題」「圖 名稱」；附圖在 figs.py 和 bankfigs/handout.py
   aime/src/figs.py       附圖（座標由題目條件算出並檢查）
   aime/src/lesson<N>.txt 第 N 堂課：@ 代號 | 小節名稱；<li>觀念</li>；{{單元|觀念開頭幾個字}} 引用單元的觀念；[[題號]]；練習 題號 題號；
                          單獨一行「=== 補充」之前照講義排（先重點、後題目，題號連續），之後是補充，放在頁面最下面
@@ -92,6 +93,7 @@ def card(p, label="第 %d 題", extra="", en=""):
 
 def units(render, times=None):
     """回傳 (分頁按鈕, 各單元內容)。render(題號) 給出題目卡片。"""
+    read_handout()
     tabs, panes, seen = "", "", []
     for key, short, name in UNITS:
         s = open(os.path.join(SRC, key + ".html"), encoding="utf-8").read().strip()
@@ -166,6 +168,7 @@ def concept(li):
 
 
 def course():
+    read_handout()
     names, out, seen = {k: (s, n) for k, s, n in UNITS}, [], []
     for key in ORDER:
         s = open(os.path.join(SRC, key + ".html"), encoding="utf-8").read()
@@ -208,6 +211,24 @@ def block(text, figs):
     return out
 
 
+def steps_html(steps, figs):
+    return "".join(f'<p class="st">第 {i} 步　{t}</p>{block(b, figs)}' for i, (t, _, b) in enumerate((x.partition("\n") for x in steps), 1))
+
+
+def read_handout():
+    """handout.txt 的分步詳解接到 problems.PR。"""
+    if "sol" in problems.PR[1]:
+        return
+    import figs
+    pics = {**figs.F, **read_figs()}
+    for raw in re.split(r"(?m)^@@ ", open(os.path.join(SRC, "handout.txt"), encoding="utf-8").read())[1:]:
+        no, _, body = raw.partition("\n")
+        pre, *steps = re.split(r"(?m)^# ", body)
+        assert not pre.strip() and steps and "sol" not in problems.PR[int(no)], ("詳解格式不對或重複", no)
+        problems.PR[int(no)]["sol"] = steps_html(steps, pics)
+    assert all("sol" in p for p in problems.PR.values()), "有題目缺詳解"
+
+
 def read_bank():
     """aime/src/bank/*.txt → {題號: 題目}。一題的格式：
     @@ 題號 | 出處 | 主題 | 用到的工具, 用逗號分開 | 答案
@@ -227,7 +248,7 @@ def read_bank():
             ask = re.findall(r"(?m)^\? (.+)$", q)
             q = re.sub(r"(?m)^\? .+$", "", q)
             assert steps and 0 <= int(ans) <= 999, ("缺詳解或答案", no)
-            sol = "".join(f'<p class="st">第 {i} 步　{t}</p>{block(b, figs)}' for i, (t, _, b) in enumerate((x.partition("\n") for x in steps), 1))
+            sol = steps_html(steps, figs)
             out[no] = {"no": no, "src": src, "topic": topic, "tools": [x.strip() for x in tools.split(",")],
                        "q": block(q, figs), "ask": ask, "ans": f"{int(ans):03d}", "sol": sol}
     return out

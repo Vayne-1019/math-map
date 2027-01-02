@@ -62,7 +62,7 @@
 | `school/nav.js`、`school/site.css` | `school/` 兩頁共用的選單與樣式。選單和 `math-map.html` 相同，改一邊要同步改另一邊 |
 | `school/materials/` | AMC 8 講義，改寫自歷屆題目；使用者確認前只留本機，不要 commit |
 | `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |
-| `aime/src/` | AIME 專題來源：`<單元>.html` 觀念與證明、`problems.py` 題目與分步詳解、`figs.py` 附圖；上課內容在 `lesson1.txt`、`lesson2.txt`（`#aime-lesson1`），第 19 題起的題目在 `bank/*.txt`、附圖在 `bankfigs/*.py`，加題只要在 `bank/` 加一段、把題號放進 `lesson<N>.txt`；網站上是 `math-map.html` 的 `#aime`，版面和 AMC 10／12 相同。`aime/course.js` 是建置產物，`aime/index.html` 只把舊網址轉過去 |
+| `aime/src/` | AIME 專題來源：`<單元>.html` 觀念與證明、`problems.py` 題目與提示、`handout.txt` 第 1～18 題分步詳解（附圖在 `bankfigs/handout.py`）、`figs.py` 附圖；上課內容在 `lesson1.txt`、`lesson2.txt`（`#aime-lesson1`），第 19 題起的題目在 `bank/*.txt`、附圖在 `bankfigs/*.py`，加題只要在 `bank/` 加一段、把題號放進 `lesson<N>.txt`；網站上是 `math-map.html` 的 `#aime`，版面和 AMC 10／12 相同。`aime/course.js` 是建置產物，`aime/index.html` 只把舊網址轉過去 |
 | `data/books/<cz\|gz>/L<NN>.txt` | 書本入口：初中／高中教程逐講重寫 |
 | `data/books/jd/L<NN>.txt` | 教大講義專欄（`#book-jd`）：講義與平時考的題目，詳解重寫。老師的 PDF 在 `教大講義/`，只留本機 |
 | `data/units/<單元>/<book>-L<NN>.txt` | 單元入口：消化後的重點圖卡 |
