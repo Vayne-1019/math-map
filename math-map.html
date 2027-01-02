@@ -1536,7 +1536,7 @@ function aimeItem(p, lab) {
   if (!p.no) return `<div class="item thm">${p.title ? `<div class="ih"><b>${p.title}</b></div>` : ''}<div class="body">${p.body}</div></div>`;
   return `<div class="item" data-lab="aime-${p.no}"><div class="ih"><b>${typeof lab === 'string' ? lab : `第 ${p.no} 題`}</b><span class="srcchip">${esc(p.src)}</span><span class="lab">${p.topic}</span></div>
     <div class="body">${p.q}</div><details><summary>提示</summary><div>${p.ask.length ? `<ol>${p.ask.map(a => `<li>${a}</li>`).join('')}</ol>` : ''}<p class="note">用到：${p.tools.join('、')}</p></div></details>
-    <details><summary>詳解</summary><div class="steps"><p class="ansline">答案：${p.ans}</p>${p.sol}</div></details></div>`;
+    <details><summary>詳解</summary><div class="steps"><p class="ansline">答案：${p.ans}</p>${p.sol}</div></details>${p.note ? `<details><summary>${p.note.title}</summary><div class="steps">${p.note.body}</div></details>` : ''}</div>`;
 }
 function viewAimeUnit(key) {
   const crumb = d => `<div class="crumb"><a href="#aime">AIME</a>${d ? `<span>›</span><span>${d} ${DNAME[d]}</span>` : ''}</div>`;
@@ -1577,7 +1577,7 @@ function viewAimeLesson(no, to) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "a354814bd3", "school/hub/contests.js": "d5f8490bd5"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "9a481993e8", "school/hub/contests.js": "d5f8490bd5"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {

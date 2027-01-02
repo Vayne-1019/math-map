@@ -236,6 +236,7 @@ def read_bank():
     ? 提示（一行一個）
     # 步驟標題
     這一步的內容
+    + 補充標題（可省略；放在詳解下面，另外收合，內容也可以用「# 步驟標題」）
     """
     figs, out = read_figs(), {}
     for path in sorted(glob.glob(os.path.join(SRC, "bank", "*.txt"))):
@@ -244,6 +245,7 @@ def read_bank():
             no, src, topic, tools, ans = [x.strip() for x in head.split(" | ")]
             no = int(no)
             assert no not in out and no not in problems.PR, ("題號重複", no, path)
+            body, *extra = re.split(r"(?m)^\+ ", body)
             q, *steps = re.split(r"(?m)^# ", body)
             ask = re.findall(r"(?m)^\? (.+)$", q)
             q = re.sub(r"(?m)^\? .+$", "", q)
@@ -251,6 +253,11 @@ def read_bank():
             sol = steps_html(steps, figs)
             out[no] = {"no": no, "src": src, "topic": topic, "tools": [x.strip() for x in tools.split(",")],
                        "q": block(q, figs), "ask": ask, "ans": f"{int(ans):03d}", "sol": sol}
+            if extra:
+                assert len(extra) == 1, ("補充只能一段", no)
+                title, _, text = extra[0].partition("\n")
+                pre, *more = re.split(r"(?m)^# ", text)
+                out[no]["note"] = {"title": title.strip(), "body": block(pre, figs) + steps_html(more, figs)}
     return out
 
 
