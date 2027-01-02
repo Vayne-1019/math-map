@@ -123,4 +123,27 @@ for i,r_ in enumerate(rows):
         b+=f'<rect x="{58+j*36}" y="{40+i*36}" width="36" height="36" fill="var(--cell)" stroke="{C}"/>'
         if r_==c_: b+=f'<circle cx="{76+j*36}" cy="{58+i*36}" r="12" fill="{col[r_]}" stroke="{C}"/>'
 F['II24_9']=svg(260,235,b,"紅框是給每一列、每一行選的顏色。列色和行色相同的格子才放棋子。","列色與行色決定擺法")
+# 2024 II 9 的分步小圖：W 白、B 黑、. 空格、x 放不下、? 還能放；rows、cols 是列色、行色（紅框）
+def board(ox,oy,cells,rows="",cols="",cap="",z=36):
+    fill={"W":"#fff","B":"#1d2330"};o=""
+    for i,r in enumerate(cells):
+        for j,c in enumerate(r):
+            x,y=ox+j*z,oy+i*z;o+=f'<rect x="{x}" y="{y}" width="{z}" height="{z}" fill="var(--cell)" stroke="{C}"/>'
+            if c in fill:o+=f'<circle cx="{x+z/2}" cy="{y+z/2}" r="{z/3:.0f}" fill="{fill[c]}" stroke="{C}"/>'
+            elif c in "x?":o+=f'<text x="{x+z/2}" y="{y+z/2+6}" text-anchor="middle" font-size="18" fill="{R if c=="x" else G}">{"×" if c=="x" else "？"}</text>'
+    for i,c in enumerate(rows):o+=f'<rect x="{ox-24}" y="{oy+i*z+3}" width="16" height="{z-6}" fill="{fill[c]}" stroke="{R}" stroke-width="2"/>'
+    for j,c in enumerate(cols):o+=f'<rect x="{ox+j*z+3}" y="{oy-24}" width="{z-6}" height="16" fill="{fill[c]}" stroke="{R}" stroke-width="2"/>'
+    n=len(cells);return o+(f'<text x="{ox+n*z/2}" y="{oy+n*z+22}" text-anchor="middle" font-size="15">{cap}</text>' if cap else "")
+def fill_by(rows,cols):  # 列色和行色相同才放
+    return ["".join(r if r==c else "." for c in cols) for r in rows]
+F['II24_9a']=svg(300,110,board(35,8,["W?",".."],cap="還能再放")+board(193,8,["Wx","xB"],cap="不能再放"),"左圖：「？」那格可以放白棋，還沒放完。右圖：兩個「×」都放不下。","還能再放與不能再放")
+_six=[("WW","WW"),("BB","BB"),("WB","WB"),("BW","BW"),("WB","BW"),("BW","WB")]
+F['II24_9b']=svg(300,225,"".join(board(14+100*(k%3),8+112*(k//3),fill_by(r,c),cap=f"第 {k+1} 種") for k,(r,c) in enumerate(_six)),"2×2 的全部 6 種放法。","2×2 的六種放法")
+F['II24_9c']=svg(300,135,board(50,32,fill_by("WB","WB"),"WB","WB",cap="可以")+board(200,32,fill_by("WW","WB"),"WW","WB",cap="不行"),"紅框是列色和行色。右圖的右邊那一行塗黑，但沒有一列是黑的，所以整行放不了棋子。","可以的塗法與不行的塗法")
+def _maxi(n):  # 直接窮舉：合規則而且不能再放的盤面
+    import itertools
+    def ok(b):
+        L=[b[i*n:i*n+n] for i in range(n)]+[b[i::n] for i in range(n)];return all(not("W" in l and "B" in l) for l in L)
+    return {b for b in map("".join,itertools.product(".WB",repeat=n*n)) if ok(b) and not any(b[i]=="." and ok(b[:i]+c+b[i+1:]) for i in range(n*n) for c in "WB")}
+CHK+=[{"".join(fill_by(r,c)) for r,c in _six}==_maxi(2),len(_maxi(3))==2+(2**3-2)**2,2+(2**5-2)**2==902]
 assert all(CHK),CHK
