@@ -4,7 +4,8 @@ amc8/src/<A|N|C|G>.txt 一個領域一檔：
   %domain <代號> <名稱>        下一行「目標 …」
   %topic <觀念名稱>            後面每行一個欄位：
                                小例（可多行，從最小的例子一步一步看懂）、重點（可多行）、原因、注意（可多行，常見錯誤）
-                               例題、習題：各可多題，每題後面接自己的 英文、附圖、提示、步驟（可多行）、答案、驗算
+                               例題、習題：自編題，各可多題，每題後面接自己的 英文、附圖、提示、步驟（可多行）、答案、驗算
+                               （2027-01-03 起不放上網頁，只留在來源檔，建置時仍會驗算）
                                講義／練習（題號，用空格隔開；第 21～25 題自動移到「挑戰」）
   驗算是一行 Python 判斷式，建置時要成立，不會放上網頁（可用 math、F＝Fraction、C＝math.comb、P＝itertools）
   %words                       單字表：英文 | 中文 | 說明
@@ -95,10 +96,10 @@ def main():
                 assert arg[0] == d
                 dom["name"], dom["goal"] = arg[2:], lines[0].split(" ", 1)[1]
             elif kind == "topic":
-                f, ex, ho = topic(lines, arg)
+                f, _, _ = topic(lines, arg)
                 l, r = f.get("講義", "").split(), f.get("練習", "").split()
                 hard = [n for n in l + r if int(n.split("-")[1]) > 20]
-                t = {"name": arg, "sm": f.get("小例", []), "pts": f["重點"], "why": f.get("原因", ""), "no": f.get("注意", []), "ex": ex, "ho": ho,
+                t = {"name": arg, "sm": f.get("小例", []), "pts": f["重點"], "why": f.get("原因", ""), "no": f.get("注意", []),
                      "lec": [n for n in l if n not in hard], "prac": [n for n in r if n not in hard], "ext": hard}
                 for n in l + r:
                     assert qs[n]["d"] == d, (arg, n, "領域不同")
@@ -110,12 +111,11 @@ def main():
     assert len(used) == len(set(used)) and set(used) == set(qs), ("題目重複或漏放", sorted(set(qs) - set(used)))
     if only:
         for t in (t for x in out for t in x["topics"]):
-            print(t["name"], "小例", len(t["sm"]), "例題", len(t["ex"]), "練習", len(t["ho"]), "講義", *t["lec"], "｜歷屆", *t["prac"], "｜挑戰", *t["ext"])
+            print(t["name"], "小例", len(t["sm"]), "講義", *t["lec"], "｜歷屆", *t["prac"], "｜挑戰", *t["ext"])
         return
     with open(os.path.join(ROOT, "amc8", "course.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("window.AMC8=" + json.dumps({"domains": out, "q": qs}, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print("amc8/course.js ", "、".join(f"{x['name']} {len(x['topics'])} 個觀念 {sum(q['d'] == x['d'] for q in qs.values())} 題" for x in out))
-    print("自編例題", sum(len(t["ex"]) for x in out for t in x["topics"]), "自編練習", sum(len(t["ho"]) for x in out for t in x["topics"]))
 
 
 if __name__ == "__main__":

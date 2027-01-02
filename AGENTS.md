@@ -64,7 +64,7 @@
 | `school/nav.js`、`school/site.css` | `school/` 兩頁共用的選單與樣式。選單和 `math-map.html` 相同，改一邊要同步改另一邊 |
 | `school/materials/` | AMC 8 講義原檔，只留本機，不要 commit；內容已經放上 `#amc8` |
 | `own/*.html` | 本站題庫的單題互動圖解，一題一頁；題目本身寫在 `math-map.html` 的 `PROBLEMS`，編號 `own-<領域>-<三位數>`（如 `own-g-001`），用 `page` 連到這裡 |
-| `amc8/src/` | AMC 8 四領域（`#amc8`、`#amc8-A`／`N`／`C`／`G`）：`<領域>.txt` 是觀念（小例子、重點、容易錯的地方、例題、自編練習）、題號清單與單字表，`problems-<領域>.txt` 是 201 題的中英敘述、附圖、詳解，程度以「前 20 題拿得到」為準，寫得白話、步驟細；第 21～25 題自動收進「挑戰」。格式見 `tools/build_amc8.py` 開頭；`amc8/course.js` 是建置產物。英文要自己改寫，不貼官方原文 |
+| `amc8/src/` | AMC 8 四領域（`#amc8`、`#amc8-A`／`N`／`C`／`G`）：`<領域>.txt` 是觀念（小例子、重點、容易錯的地方）、題號清單與單字表，`problems-<領域>.txt` 是 201 題的中英敘述、附圖、詳解，程度以「前 20 題拿得到」為準，寫得白話、步驟細；第 21～25 題自動收進「挑戰」。頁面只放講義題目和歷屆試題，不放自編例題、練習（使用者指定；來源檔裡留著沒刪）。格式見 `tools/build_amc8.py` 開頭；`amc8/course.js` 是建置產物。英文要自己改寫，不貼官方原文 |
 | `aime/src/` | AIME 專題來源：`<單元>.html` 觀念與證明、`problems.py` 題目與提示、`handout.txt` 第 1～18 題分步詳解（附圖在 `bankfigs/handout.py`）、`figs.py` 附圖；上課內容在 `lesson1.txt`、`lesson2.txt`（`#aime-lesson1`），第 19 題起的題目在 `bank/*.txt`、附圖在 `bankfigs/*.py`，加題只要在 `bank/` 加一段、把題號放進 `lesson<N>.txt`；網站上是 `math-map.html` 的 `#aime`，版面和 AMC 10／12 相同。`aime/course.js` 是建置產物，`aime/index.html` 只把舊網址轉過去 |
 | `data/books/<cz\|gz>/L<NN>.txt` | 書本入口：初中／高中教程逐講重寫 |
 | `data/books/jd/L<NN>.txt` | 教大講義專欄（`#book-jd`）：講義與平時考的題目，詳解重寫。老師的 PDF 在 `教大講義/`，只留本機 |
