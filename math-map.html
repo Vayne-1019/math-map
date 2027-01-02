@@ -1577,7 +1577,7 @@ function viewAimeLesson(no, to) {
 /* ===================== 書本（入口一）與單元消化版（入口二） ===================== */
 const loaded = {};
 /* 各資料檔的版本號，由 tools/stamp.py 自動寫入（內容變了雜湊就變，瀏覽器才會抓新的） */
-const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "9a481993e8", "school/hub/contests.js": "d5f8490bd5"};
+const DATA_V = {"books/cz.js": "4a216556c2", "books/digest.js": "16786e7041", "books/gz.js": "66ce31f79a", "books/jd.js": "be44fc0de1", "books/tk.js": "5d29fb676b", "books/ys.js": "991a9f4c2b", "bank/zh.js": "76e2b99c3a", "amc/course.js": "fd5c82fd06", "aime/course.js": "b3f4d49153", "school/hub/contests.js": "d5f8490bd5"};
 function need(src, ok) {  // lazy <script>; true when ready
   if (ok()) return true;
   if (!loaded[src]) {
